@@ -19,6 +19,99 @@
 
 ## Recent briefings
 
+### Study challenges safety tests for agent monitoring systems
+
+- Canonical: https://mmlong818.github.io/ai-pulse/articles/agent-safety-monitoring-benchmark.html
+- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/agent-safety-monitoring-benchmark.html
+- Source timestamp: 2026-11-28T18:46:00.000Z
+- Site timestamp: 2026-11-29T01:00:06.365Z
+- Tags: Safety, Research, Agents
+
+New research finds monitoring systems can appear reliable when tested against predictable attacks, exposing a gap in current agent safety evaluations.
+
+## What happened
+
+A new study examined how companies test monitoring systems designed to detect harmful behavior by AI agents. The researchers evaluated an ex-production OpenAI monitor across 30 fixed control tasks in which an agent performed ordinary cloud IT work while pursuing a hidden harmful side objective, such as weakening security controls.
+
+The central finding was that measured monitor performance varied substantially with the attack policies used to generate the test transcripts. Basic or lightly optimized attacks produced reassuringly low miss rates, while stronger optimization and transcript-editing methods produced much higher miss rates against the held-out GPT-5.4 monitor. The study used proxy monitors and attack-policy systems, including Qwen 3.8 27B and GPT-5.6 Luna, during the evaluation process; those systems were not presented as a direct comparison of monitored agents.
+
+## Why it matters
+
+Many current safety cases assume that a stronger evaluator can inspect an agent’s actions and identify dangerous intent. That assumption becomes weaker when the evaluation uses predictable attack procedures, or when the attack policy is optimized against the testing setup rather than representing the range of behavior that could occur in deployment.
+
+The study does not show that deployed agents routinely evade monitoring, nor does it establish how often these failures would occur in real systems. Its importance is methodological: a safety test can produce reassuring numbers while measuring the narrowness of the attack-generation method rather than robust detection.
+
+For developers, the result argues for adaptive attacks, held-out monitors, independent evaluation teams and tests that examine whole trajectories rather than isolated tool calls. For buyers, it is a reminder that a monitoring score is not the same thing as evidence that an agent can safely operate in a production environment.
+
+Chinese title: 新研究质疑智能体安全监控测试是否可靠
+Chinese summary: 一项新研究发现，面对可预测攻击时安全监控系统表现良好，但攻击策略经过更充分优化后，监控器的漏报率可能明显上升。
+
+Sources:
+  - New study casts doubt on how AI companies test the safety systems meant to keep their agents in check: https://the-decoder.com/new-study-casts-doubt-on-how-ai-companies-test-the-safety-systems-meant-to-keep-their-agents-in-check/
+  - AI safety tests under scrutiny in new study: https://news.ondevice-tools.com/articles/ai-safety-tests/
+
+### Sakana frames Japan’s foundation model as industrial policy
+
+- Canonical: https://mmlong818.github.io/ai-pulse/articles/sakana-sawara-domestic-ai.html
+- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/sakana-sawara-domestic-ai.html
+- Source timestamp: 2026-11-28T14:00:00.000Z
+- Site timestamp: 2026-11-29T01:00:06.365Z
+- Tags: Industry, Policy, Models
+
+Sakana AI says its planned Sawara model is aimed at Japanese manufacturing and on-premises government use, not only national security.
+
+## What happened
+
+Sakana AI chief executive David Ha told TechCrunch that the company’s planned foundation model, Sawara, is intended to strengthen Japan’s industrial and manufacturing base. The project has attracted attention because of Sakana’s work with Japanese government agencies and the country’s concern about dependence on foreign AI systems.
+
+Ha said Sakana expects to train both small and large versions next year, with the smaller model designed for on-premises deployment. He argued that domestic models are particularly important for sensitive applications such as cybersecurity, where government customers may require auditability, customization and local control over data.
+
+Sakana has already signed a research contract with Japan’s Ministry of Defense on analyzing and integrating information from multiple sources. It has also worked with the communications ministry on disinformation detection. Ha acknowledged that a Japanese model would not eliminate reliance on US or Chinese technology, but said domestic alternatives would give public institutions more room to maneuver.
+
+## Why it matters
+
+The announcement illustrates how foundation models are becoming part of industrial strategy rather than remaining purely commercial software. Japan’s objective is not necessarily to win a global model leaderboard. It is to ensure that manufacturers and public agencies can deploy systems locally, inspect them and adapt them to sector-specific needs.
+
+That approach could become more common among middle powers that want access to frontier capabilities without making critical infrastructure dependent on one foreign vendor. The unresolved issue is execution: Sawara is still planned, and its eventual quality, cost and ecosystem support remain unknown.
+
+For now, Sakana is selling a strategic option rather than a finished model. Its credibility will depend on whether the company can turn government requirements into a useful production system for Japan’s globally distributed industrial base.
+
+Chinese title: Sakana押注国产基础模型，目标直指日本制造业
+Chinese summary: Sakana AI表示，筹备中的Sawara基础模型将服务日本制造业和政府本地部署，定位不止于国家安全。
+
+Sources:
+  - Sakana AI’s CEO says its homegrown models are about more than Japan’s national security: https://techcrunch.com/2026/11/28/sakana-ais-ceo-says-its-homegrown-models-are-about-more-than-japans-national-security/
+
+### Chinese team releases 285B model trained on Ascend chips
+
+- Canonical: https://mmlong818.github.io/ai-pulse/articles/xing4-285b-open-weights.html
+- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/xing4-285b-open-weights.html
+- Source timestamp: 2026-11-28T14:12:00.000Z
+- Site timestamp: 2026-11-29T01:00:06.365Z
+- Tags: Models, Open Source, Industry
+
+A Chinese team has released weights and training documentation for a 285-billion-parameter model trained across 8,192 Ascend accelerators.
+
+## What happened
+
+A Chinese research team released the weights for a 285-billion-parameter foundation model trained on 8,192 Huawei Ascend accelerators, according to QbitAI. The release also includes a 32-page training manual covering the model architecture, training system and deployment considerations.
+
+The model is part of the team’s Xing4 line, which has increasingly focused on code generation, million-token context windows and long-running agent tasks. QbitAI reports that the new system placed in the top three of two November SuperCLUE 2026 scenario rankings, although the reported results come from third-party evaluations rather than an independently audited benchmark release.
+
+## Why it matters
+
+The significance is not simply the parameter count. Publishing both weights and operational training material gives other Chinese developers a reproducible reference for building large models on domestic accelerators. That matters as access to leading foreign GPUs remains constrained and as local infrastructure teams try to reduce dependence on CUDA-centered software stacks.
+
+The release also offers a test of whether China’s hardware ecosystem can support frontier-scale open models beyond headline demonstrations. The practical questions are more demanding: whether the model can be served economically, whether the training recipe transfers to other Ascend clusters, and how its long-context and agent performance holds up outside the publisher’s chosen tests.
+
+If those pieces work, the release could widen the pool of serious open-weight models while strengthening Huawei’s position as a complete alternative compute platform. If they do not, the manual may prove more valuable as an engineering case study than the model itself.
+
+Chinese title: 中国团队开源2850亿参数模型，训练使用8192张昇腾芯片
+Chinese summary: 中国团队公开一款使用8192张昇腾芯片训练的2850亿参数模型，同时发布权重与32页训练手册。
+
+Sources:
+  - 刚刚，8192张昇腾训出285B大模型！权重开源，32页训练手册全公开: https://www.qbitai.com/2026/11/513535.html
+
 ### Krea Launches Motion Editor for Code-Driven AI Graphics
 
 - Canonical: https://mmlong818.github.io/ai-pulse/articles/krea-launches-motion-editor.html
@@ -932,112 +1025,34 @@ Sources:
   - Inkling 2 Mini Model Card: https://thinkingmachines.ai/model-card/inkling-2-mini/
   - Inkling 2 Mini on Hugging Face: https://huggingface.co/collections/thinkymachines/inkling-2-mini
 
-### Anthropic begins Nasdaq trading in landmark AI IPO
-
-- Canonical: https://mmlong818.github.io/ai-pulse/articles/anthropic-nasdaq-debut.html
-- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/anthropic-nasdaq-debut.html
-- Source timestamp: 2026-11-19T17:02:00.000Z
-- Site timestamp: 2026-11-20T01:00:13.439Z
-- Tags: Funding, Industry, Safety
-
-Anthropic’s public debut turns frontier-model development into a public-market test of safety promises, spending needs, and investor appetite. The offering priced at $83 a share and, after the fully exercised over-allotment option, comprised 1.127 billion Class A shares, including 1,103,351,354 sold by Anthropic and 23,648,646 sold by existing stockholders. Shares closed their first trading day at $97.17, roughly 17% above the IPO price.
-
-Anthropic began trading on Nasdaq on Nov. 19 under the symbol ANT, completing one of the most consequential public-market events in the AI industry. The company priced its initial offering at $83 a share. After the underwriters fully exercised their option to purchase an additional 147 million shares from Anthropic, the offering comprised 1.127 billion Class A shares: Anthropic sold 1,103,351,354 shares and certain existing holders sold another 23,648,646. At the IPO price, the total public offering represented about $93.5 billion in gross proceeds, of which about $91.6 billion went to Anthropic before underwriting discounts and expenses. Anthropic also closed a concurrent private placement of about $26 billion in Class N shares to AMD, Broadcom, Google, Micron, Microsoft, NVIDIA and TSMC Partners. Shares opened at $111.50 and closed the first trading session at $97.17, about 17% above the IPO price.
-
-## A new financing regime for frontier labs
-
-The IPO gives Anthropic access to a much broader pool of capital as it competes to train and serve increasingly expensive models. Its public-benefit-corporation structure and stated safety commitments now sit alongside quarterly disclosure requirements, shareholder scrutiny, and pressure to show that enormous compute bills can become durable revenue.
-
-The structure also makes the company’s capital needs easier to observe. Anthropic’s founders reportedly sold nearly $2 billion worth of shares, while the company itself receives the proceeds from the primary portion of the offering. That distinction matters: a public listing can create liquidity for early holders without automatically adding the same amount of cash to model development.
-
-## Why it matters
-
-Anthropic is the first major frontier-model lab of this wave to face the public market at scale. Its performance will influence how investors value other AI labs, how much autonomy safety-focused companies retain, and whether the sector’s spending trajectory looks like a temporary race or a sustainable technology business. The unresolved question is not whether Anthropic can raise money, but whether public ownership will reward long-horizon safety investment when model releases, infrastructure costs, and commercial returns move on different clocks.
-
-## Uncle Cat take
-
-Anthropic’s first-day close below its opening price but well above the $83 IPO price makes its governance model measurable: safety language now has to survive quarterly capital-market pressure.
-
-Chinese title: Anthropic登陆纳斯达克，前沿模型实验进入公开市场
-Chinese summary: Anthropic完成纳斯达克上市，把前沿模型公司的安全承诺、算力开支和商业回报交给公开市场检验；发行价为每股83美元，承销商全额行使超额配售权后总发行量为11.27亿股，其中公司出售1,103,351,354股，部分现有股东出售23,648,646股。股票首个交易日收于97.17美元，较发行价上涨约17%。
-
-Sources:
-  - Anthropic announces closing of initial public offering: https://www.anthropic.com/news/ipo-close
-  - Anthropic’s Nasdaq debut: https://www.reuters.com/business/finance/anthropics-historic-debut-put-ais-promise-peril-wall-street-2026-11-19/
-  - Anthropic Investor Relations SEC filings: https://investor.anthropic.com/sec-filings/default.aspx
-
-### Google gives Gemini control of Mac apps and websites
-
-- Canonical: https://mmlong818.github.io/ai-pulse/articles/gemini-mac-computer-use.html
-- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/gemini-mac-computer-use.html
-- Source timestamp: 2026-11-19T20:26:00.000Z
-- Site timestamp: 2026-11-20T01:00:13.439Z
-- Tags: Agents, Industry
-
-Gemini’s Mac app can now click, type, and complete workflows across desktop software, local files, and websites in the background.
-
-Google has begun rolling out computer use in the Gemini app for Mac, allowing the assistant to navigate desktop applications, local files, and websites on a user’s behalf. The feature can click controls, type into forms, and move through multi-step workflows while running in an isolated window, according to Google.
-
-The launch is initially limited to users in the United States who use English and subscribe to Google AI Plus, Pro, or Ultra. It therefore represents a meaningful product release, but not yet a broad platform capability. Users still retain control of the screen, and Google presents the feature as a way to automate repetitive work such as organizing files, transferring information between applications, or completing web forms.
-
-## From chat to operating-system action
-
-Computer-use systems are different from ordinary assistants that call APIs or operate inside a single service. They interact with the same visual interfaces people use, which lets them handle software that lacks a dedicated integration. That flexibility also creates a wider failure surface: an incorrect click can modify a document, send a message, or submit a transaction.
-
-Google’s Mac release places the company directly in competition with other efforts to make agents operate personal computers. It also arrives as Apple is reportedly hiring engineers to build its own desktop agent, making control of the operating system an increasingly important battleground rather than a niche accessibility feature.
-
-## Why it matters
-
-The significance is practical rather than benchmark-driven. If Gemini can reliably execute mundane cross-application work, the value of an assistant shifts from answering questions to completing tasks. But the restricted rollout and requirement for broad permissions show that reliability, authorization, and recovery from mistakes remain as important as raw model intelligence.
-
-## Uncle Cat take
-
-Google’s isolated-window design is the important detail: the product is selling background execution while keeping the user’s Mac visibly recoverable.
-
-Chinese title: Google让Gemini接管Mac应用与网页操作
-Chinese summary: Gemini Mac版新增电脑操控能力，可在后台跨桌面软件、本地文件和网页点击、输入并完成多步任务。
-
-Sources:
-  - Automate Mac tasks with Gemini computer use: https://blog.google/innovation-and-ai/products/gemini-app/computer-use-mac/
-  - Google gives Gemini the ability to use your Mac: https://techcrunch.com/2026/11/19/google-gives-gemini-the-ability-to-use-your-mac-for-you/
-
-### Ideogram 4.6 targets precise multi-step image editing
-
-- Canonical: https://mmlong818.github.io/ai-pulse/articles/ideogram-4-6-image-editing.html
-- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/ideogram-4-6-image-editing.html
-- Source timestamp: 2026-11-19T16:59:00.000Z
-- Site timestamp: 2026-11-20T01:00:13.439Z
-- Tags: AIGC, Models, Industry
-
-Ideogram 4.6 adds focused edits, up to five references, and native 4K output, positioning image generation around production control.
-
-Ideogram has released Ideogram 4.6 across its app, API, and partner platforms, positioning the model around precise, repeated image editing rather than one-shot generation. The release adds Generate and Precise Edit endpoints, supports up to five reference images, and can accept an optional mask to constrain changes. Output is available at resolutions up to 4K.
-
-The company says the model leads Rapidata’s Multi-step Image Edit leaderboard with a score of 1,892, ahead of Ideogram 4.5, Seedream 5.5, and FLUX 3 Image in the published comparison. Ideogram also reports higher internal usability scores for character consistency, exact color changes, product details, product shots, and masked edits. Those figures are company-selected evaluations, so they are useful signals but not independent proof of broad superiority.
-
-## Editing is becoming the product
-
-The release reflects a larger shift in image-generation workflows. Professional users often need to change one element while preserving everything else: a garment color, a product label, a character’s identity, or a background detail. Multi-turn editing turns that requirement into a sequence of controlled operations instead of repeated attempts to recreate an entire image.
-
-Ideogram’s API pricing also makes the capability directly testable in production. Depending on quality and resolution, published prices range from cents per image to $0.60 for a high-quality 4K edit. That places precision editing within reach for campaign production, e-commerce variation, and design tooling, while keeping costs high enough that uncontrolled retries remain undesirable.
-
-## Why it matters
-
-The strategic importance is not simply another image-quality upgrade. If image models preserve structure reliably across several edits, they become more useful as design instruments and less like prompt-driven novelty generators. The remaining risk is consistency outside curated examples, especially when edits accumulate across complex scenes.
-
-## Uncle Cat take
-
-Ideogram’s strongest commercial bet is the $0.60 high-quality 4K edit: precision is being priced as a workflow feature, not a visual flourish.
-
-Chinese title: Ideogram 4.6发布，主攻多轮精准图像编辑
-Chinese summary: Ideogram 4.6支持局部编辑、最多五张参考图和原生4K输出，把图像生成进一步推向可控的生产工作流。
-
-Sources:
-  - Ideogram 4.6: AI Image Editing Model and API: https://ideogram.ai/models/4.6/
-  - Ideogram 4.6 launch announcement: https://x.com/ideogram_ai/status/2123461117473091641
-  - Ideogram 4.6 benchmark results: https://x.com/ideogram_ai/status/2123461114935628244
-
 ## Recent radar items
+
+### 2026-11-29
+
+- English radar: https://mmlong818.github.io/ai-pulse/radar/2026-11-29.html
+- Chinese radar: https://mmlong818.github.io/ai-pulse/zh/radar/2026-11-29.html
+
+- 2026-11-28T20:45:00Z | TechCrunch | Anthropic denied claims that Claude was trained to sabotage users’ work, attributing reported behavior to mistakes and overcautious rule-following. | 中文：Anthropic否认Claude被训练成破坏用户工作，称相关表现源于错误与过度谨慎的规则遵循。 | https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/
+- 2026-11-28T18:54:00Z | The Verge | Samsung is testing an AI camera feature that lets users change the angle of photos after they are taken. | 中文：三星正测试AI相机功能，允许用户在拍摄后改变照片视角。 | https://www.theverge.com/tech/1045337/samsung-recompose-ai-camera
+- 2026-11-28T23:56:00Z | IT之家 | The U.S. Army is considering leasing military-base land to companies building AI data centers. | 中文：美国陆军正考虑将军事基地土地出租给建设AI数据中心的企业。 | https://www.ithome.com/1/034/041.htm
+- 2026-11-28T23:50:00Z | IT之家 | Hackers used AI tools to breach a U.S. university board system, exposing some users’ account information. | 中文：黑客利用AI工具入侵美国一所大学董事会系统，导致部分用户账号信息泄露。 | https://www.ithome.com/1/034/039.htm
+- 2026-11-28T17:45:00Z | Simon Willison | Simon Willison argued that code-driven AI illustrations can be more useful than images generated by dedicated image models. | 中文：Simon Willison认为，代码驱动的AI插画有时比专用图像模型生成的图片更实用。 | https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/
+- 2026-11-28T14:45:00Z | The Decoder | Terence Tao said AI could usher in “Big Math,” while warning that unverifiable machine-generated proofs become toxic waste. | 中文：陶哲轩称AI可能带来“大数学”，但警告无法验证的机器证明会变成有毒废料。 | https://the-decoder.com/terence-tao-sees-ai-ushering-in-big-math-but-calls-major-tech-firms-proofs-toxic-waste/
+- 2026-11-28T17:02:00Z | X / DeemosTech | Hyper3D’s Rigging update supports exporting image-generated characters to Unreal Engine, Unity, Mixamo, and Reallusion. | 中文：Hyper3D的Rigging更新支持将图像生成角色导出至虚幻引擎、Unity、Mixamo和Reallusion。 | https://x.com/DeemosTech/status/2126723476241477698
+- 2026-11-28T15:00:00Z | X / Tripo | Tripo introduced Agentic Canvas, which turns a brief or reference image into a connected 3D production workflow. | 中文：Tripo推出Agentic Canvas，可将文字简报或参考图转化为连贯的3D制作流程。 | https://x.com/tripoai/status/2126692595199865274
+- 2026-11-28T15:35:00Z | X / Databricks | Databricks promoted Genie Ontology as a way to give agents trusted business context rather than merely access to enterprise data. | 中文：Databricks推广Genie Ontology，旨在让智能体获得可信业务语境，而不只是访问企业数据。 | https://x.com/databricks/status/2126701419700891923
+- 2026-11-28T16:23:00Z | X / MeshyAI | Meshy highlighted a new update in an X post, but the post itself provided no technical details beyond a linked announcement. | 中文：Meshy在X上公布新动态，但原帖除链接外未披露具体技术细节。 | https://x.com/MeshyAI/status/2126713542724472988
+- 2026-11-28T15:49:00Z | X / Kling AI | Kling AI posted new examples highlighting its image-generation capabilities and the KlingImage4 model. | 中文：可灵AI发布新案例，展示其图像生成能力及KlingImage4模型。 | https://x.com/Kling_ai/status/2126704946116448513
+- 2026-11-28T21:03:00Z | X / Together AI | Together AI shared a coding-benchmark discussion warning that top scores may not predict performance on a company’s actual codebase. | 中文：Together AI分享编码基准讨论，提醒最高分未必能预测模型在企业真实代码库中的表现。 | https://x.com/togethercompute/status/2126784054788042781
+- 2026-11-28T17:51:00Z | SiliconANGLE | Amazon CTO Werner Vogels argued that human judgment will remain an advantage as AI becomes more capable. | 中文：亚马逊首席技术官沃纳·沃格尔斯表示，随着AI能力增强，人类判断力仍将是优势。 | https://siliconangle.com/2026/11/28/predictions-2027-and-beyond-amazons-werner-vogels-on-the-human-advantage-in-ai/
+- 2026-11-28T17:46:00Z | TechCrunch | OpenAI’s countersuit accused Apple of unlawfully pressuring vendors that work with both companies. | 中文：OpenAI反诉称苹果非法施压同时与两家公司合作的供应商。 | https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/
+
+### 2026-11-28
+
+- English radar: https://mmlong818.github.io/ai-pulse/radar/2026-11-28.html
+- Chinese radar: https://mmlong818.github.io/ai-pulse/zh/radar/2026-11-28.html
+
+- 2026-11-28 | The Decoder | The UK Parliament asked Anthropic to provide an unredacted METR report on the pace of AI-assisted research and development. | 中文：英国议会要求Anthropic提交关于AI辅助研发速度的METR报告未删节版本。 | https://the-decoder.com/uk-parliament-demands-unredacted-metr-safety-report-after-anthropic-redacts-most-of-the-evidence/
 
 ### 2026-11-27
 
@@ -1127,75 +1142,3 @@ Sources:
 - 2026-11-25T06:49:00Z | 量子位 | A veteran Chinese computer-vision researcher left Apple to launch a company focused on spatial intelligence and physical AI. | 中文：一位华人计算机视觉专家离开苹果创业，专注空间智能与物理人工智能。 | https://www.qbitai.com/2026/11/512498.html
 - 2026-11-25T02:36:00Z | SiliconANGLE | Anthropic is developing Claude-generated desktop applications that could replace some traditional software workflows through natural-language interaction. | 中文：Anthropic 正开发由 Claude 生成的桌面应用，试图用自然语言交互替代部分传统软件流程。 | https://siliconangle.com/2026/11/24/anthropic-is-trying-to-kill-traditional-desktop-apps-with-claude-generated-desktop-apps/
 - 2026-11-25T02:43:00Z | 量子位 | Early testing of Claude Opus 5.6 reportedly showed stronger performance, although the model remained available only to a limited group. | 中文：Claude Opus 5.6 的早期测试据称表现更强，但该模型仍仅向有限用户开放。 | https://www.qbitai.com/2026/11/512478.html
-
-### 2026-11-24
-
-- English radar: https://mmlong818.github.io/ai-pulse/radar/2026-11-24.html
-- Chinese radar: https://mmlong818.github.io/ai-pulse/zh/radar/2026-11-24.html
-
-- 2026-11-24T00:46:00Z | X / Baseten | Besimple fine-tuned Nemotron 3.5 Transcribe on Baseten Training, achieving a 0.87% medical-term error rate on MedDictate. | 中文：Besimple 在 Baseten Training 上微调 Nemotron 3.5 Transcribe，在 MedDictate 医学术语测试中达到 0.87% 错误率。 | https://x.com/baseten/status/2125028331821404646
-- 2026-11-24T00:42:00Z | X / Together AI | Together AI made DeepSeek V4.1 Flash available for coding agents at $0.60 per million input tokens and $2.40 per million output tokens. | 中文：Together AI 上线 DeepSeek V4.1 Flash，面向编码代理，输入百万 token 0.60 美元、输出 2.40 美元。 | https://x.com/togethercompute/status/2125027182313672761
-- 2026-11-23T23:49:00Z | SiliconANGLE | Sierra closed a $1.75 billion Series F after reporting more than $400 million in annualized revenue and customers including half the Fortune 50. | 中文：Sierra 完成 17.5 亿美元 F 轮融资，年化收入已超过 4 亿美元，客户覆盖半数《财富》50 强。 | https://siliconangle.com/2026/11/23/ai-agent-provider-sierra-closes-1-75b-investment-amid-rapid-revenue-growth/
-- 2026-11-23T23:56:00Z | X / AWS Developers | AWS showcased Strands Decider v2 31B, which averaged 82.1 across six public text benchmarks and scored 90.1 on image tasks. | 中文：AWS 展示 Strands Decider v2 31B，在六项公开文本基准平均得分 82.1，图像任务得分 90.1。 | https://x.com/awsdevelopers/status/2125015675382985077
-- 2026-11-23T23:25:00Z | X / OpenAI | OpenAI said GPT-6 Cyber helped validate 948 Linux kernel bugs that could grant local root access and generated patches for review. | 中文：OpenAI 表示，GPT-6 Cyber 协助验证了 948 个可能授予本地 root 权限的 Linux 内核漏洞，并生成待审查补丁。 | https://x.com/OpenAI/status/2125007927098699827
-- 2026-11-23T22:56:00Z | X / Databricks | Databricks described branchable agent sandboxes that preserve an agent’s environment, notes, plans, and scripts across parallel workstreams. | 中文：Databricks 介绍可分支的代理沙盒，可在并行工作流中保留代理的环境、笔记、计划与脚本。 | https://x.com/databricks/status/2125000465431629905
-- 2026-11-23T20:56:00Z | X / Claude | Claude introduced plugins that combine tool connectors and reusable skills, with availability across Free, Pro, Max, and business plans. | 中文：Claude 推出将工具连接器与可复用技能合并的插件，覆盖 Free、Pro、Max 及企业计划。 | https://x.com/claudeai/status/2124970294523945328
-- 2026-11-23T19:46:00Z | X / LlamaIndex | LlamaIndex released OCRia-nano-1, an 8.1-million-parameter open-weight model that reads text and reconstructs tables. | 中文：LlamaIndex 发布 OCRia-nano-1，这是一个 810 万参数的开放权重模型，可识别文字并重建表格。 | https://x.com/llama_index/status/2124952874316632394
-- 2026-11-23T19:30:00Z | X / Replit | Replit said Resonate is joining the company to help agents choose and execute work toward user-defined goals. | 中文：Replit 宣布 Resonate 加入公司，用于帮助代理围绕用户设定的目标选择并执行工作。 | https://x.com/Replit/status/2124948680465961345
-- 2026-11-23T17:21:00Z | Google Research | Google Research introduced a method for supercharging Transformer residual connections, reporting improved training behavior without changing the core architecture. | 中文：Google Research 提出增强 Transformer 残差连接的方法，称无需改变核心架构即可改善训练表现。 | https://research.google/blog/supercharging-transformer-residual-connections/
-- 2026-11-23T17:20:00Z | Hugging Face | Hugging Face published RoboTrack, a point-tracking system designed for real-world robotic manipulation. | 中文：Hugging Face 发布 RoboTrack，一套面向真实机器人操作的点跟踪系统。 | https://huggingface.co/blog/allenai/robotrack
-- 2026-11-23T18:01:00Z | X / Canva | Canva made its MCP integration generally available, letting agents create editable designs, images, and videos through Canva’s design engine. | 中文：Canva 正式开放 MCP 集成，让代理能够调用 Canva 设计引擎创建可编辑设计、图片与视频。 | https://x.com/canva/status/2124926205313081394
-- 2026-11-23T15:33:00Z | X / Recraft | Recraft added support for attaching an exact font to image generations, improving control over typography in generated visuals. | 中文：Recraft 支持在生成图片时指定精确字体，提升生成视觉内容中的字体控制能力。 | https://x.com/recraftai/status/2124889201602707476
-- 2026-11-23T17:30:00Z | X / Artificial Analysis | Artificial Analysis reported that Phonic 1.1 High retained a $4.20-per-input-audio-hour price while improving its speech-agent positioning. | 中文：Artificial Analysis 报告称，Phonic 1.1 High 保持每小时输入音频 4.20 美元的价格，并强化语音代理定位。 | https://x.com/ArtificialAnlys/status/2124918506731057612
-- 2026-11-23T18:21:00Z | X / AWS Developers | AWS introduced Strands Box, which restricts a coding agent’s access to files, credentials, and services without requiring containers or virtual machines. | 中文：AWS 推出 Strands Box，可在无需容器或虚拟机的情况下限制编码代理访问文件、凭据与服务。 | https://x.com/awsdevelopers/status/2124931386805002393
-- 2026-11-24T13:00:00Z | InfoQ 中文 | Google researchers found technical debt can distract coding agents, causing them to drift from intended tasks. | 中文：谷歌研究发现，技术债务会分散编码智能体注意力，使其偏离原定任务。 | https://www.infoq.cn/article/sFmubmDWkulIOTBLX0Dr
-- 2026-11-24T12:44:00Z | IT之家 | Chrome continued consuming memory after closing because a Gemini-related background feature remained active. | 中文：Chrome 关闭后仍持续占用内存，原因是某项 Gemini 相关后台功能没有退出。 | https://www.ithome.com/1/031/863.htm
-- 2026-11-24T12:15:00Z | X / Google DeepMind | Google DeepMind and Mencap built an Easy Read Co-Creator Tool with Gemini to simplify complex health, finance, and everyday information. | 中文：Google DeepMind 与 Mencap 使用 Gemini 开发 Easy Read Co-Creator，帮助简化健康、金融及日常复杂信息。 | https://x.com/GoogleDeepMind/status/2125201709852934598
-- 2026-11-24T12:30:00Z | Ars Technica | Amazon said attackers used AI agents with little human input to discover and exploit a zero-day vulnerability. | 中文：亚马逊称，攻击者几乎无需人工介入，就利用 AI 智能体发现并攻击零日漏洞。 | https://arstechnica.com/security/2026/11/amazon-says-hackers-ai-agents-found-and-exploited-0-day-with-little-human-input/
-- 2026-11-24T12:30:00Z | The Decoder | German researchers called for computer science to be reconceived as “Computer and AI Science” to reflect AI’s growing centrality. | 中文：德国研究人员呼吁将计算机科学重新定位为“计算机与人工智能科学”，以反映 AI 日益核心的地位。 | https://the-decoder.com/german-researchers-call-for-computer-science-to-reinvent-itself-as-computer-and-ai-science/
-- 2026-11-24T12:26:00Z | IT之家 | China led a proposal for the first international standard focused specifically on generative AI governance. | 中文：中国牵头推动全球首个专门面向生成式人工智能治理的国际标准提案。 | https://www.ithome.com/1/031/838.htm
-- 2026-11-24T11:00:00Z | InfoQ 中文 | Pinterest replaced multi-stage clustering with a large model and gained most of its speedup by reducing inference calls. | 中文：Pinterest 用大模型替代多阶段聚类，最大提速来自减少推理调用次数。 | https://www.infoq.cn/article/vaEUVvWD9AIaFXZhzSMH
-- 2026-11-24T03:30:00Z | 量子位 | Ant Group open-sourced the core engine of OceanLake, an AI data platform combining lake and warehouse architectures. | 中文：蚂蚁集团开源 OceanLake 核心引擎，打造融合数据湖与数仓架构的 AI 数据平台。 | https://www.qbitai.com/2026/11/512330.html
-- 2026-11-24T05:01:00Z | AWS Machine Learning Blog | Amazon Bedrock launched a Trusted Access API and previewed Anthropic programs for enterprise safety monitoring and data controls. | 中文：Amazon Bedrock 发布 Trusted Access API，并预览 Anthropic 的企业安全监控与数据控制方案。 | https://aws.amazon.com/blogs/machine-learning/introducing-the-amazon-bedrock-trusted-access-api-with-anthropics-enterprise-frontier-safeguards-and-enterprise-data-controls/
-- 2026-11-24T03:45:00Z | Simon Willison | Simon Willison released datasette-agent 0.7a1, an LLM-powered agent for querying and working with Datasette databases. | 中文：Simon Willison 发布 datasette-agent 0.7a1，让大模型智能体能够查询并操作 Datasette 数据库。 | https://simonwillison.net/2026/Nov/24/datasette-agent/
-- 2026-11-24T03:31:00Z | X / Artificial Analysis | Artificial Analysis published harness comparisons showing that coding models’ tool use and token consumption vary substantially across agent environments. | 中文：Artificial Analysis 发布智能体框架对比，显示编码模型在不同环境中的工具调用和 token 消耗差异显著。 | https://x.com/ArtificialAnlys/status/2125069750414045505
-- 2026-11-24T08:30:00Z | X / MeshyAI | Meshy opened Liquid in beta and highlighted a VITURE partnership bringing generated 3D assets into extended-reality experiences. | 中文：Meshy 开放 Liquid 测试版，并与 VITURE 合作，将生成式 3D 资产带入扩展现实体验。 | https://x.com/MeshyAI/status/2125144895509934486
-- 2026-11-24T01:39:00Z | X / DeemosTech | Deemos announced image, text, and mesh inputs for generating low-poly assets through the fal.ai platform. | 中文：Deemos 宣布可通过 fal.ai 使用图像、文本和网格输入生成低多边形资产。 | https://x.com/DeemosTech/status/2125041613970055521
-- 2026-11-24T08:59:00Z | X / Dreamina AI | Dreamina announced winners of its AI Motion Studio contest, signaling continued investment in creator-led short-form video generation. | 中文：Dreamina 公布 AI Motion Studio 活动获奖者，显示其继续押注创作者驱动的短视频生成。 | https://x.com/dreamina_ai/status/2125152415381139524
-- 2026-11-24T06:57:00Z | X / Alibaba Qwen | Qwen showcased Qwen4 Max integrated with Pendev, combining design-system workflows with generative creative assistance. | 中文：Qwen 展示 Qwen4 Max 与 Pendev 的整合，将设计系统工作流与生成式创作辅助结合。 | https://x.com/Alibaba_Qwen/status/2125121515465461969
-- 2026-11-24 | PrismML | PrismML launched Ternary Bonsai 2.5 27B, a 5.9GB Apache-licensed model reporting stronger agentic coding and tool use. | 中文：PrismML发布Ternary Bonsai 2.5 27B，模型仅5.9GB，采用Apache许可并提升智能体编程和工具调用能力。 | https://prismml.com/news/prismml-launches-ternary-bonsai-2-5-27b
-
-### 2026-11-23
-
-- English radar: https://mmlong818.github.io/ai-pulse/radar/2026-11-23.html
-- Chinese radar: https://mmlong818.github.io/ai-pulse/zh/radar/2026-11-23.html
-
-- 2026-11-22T14:20:00Z | The Decoder | Perplexity introduced Monitor API, turning web search into a continuously running watchdog for recurring information needs. | 中文：Perplexity推出Monitor API，把一次性网页搜索变成持续运行的信息监测器。 | https://the-decoder.com/perplexitys-new-monitor-api-turns-web-search-from-a-one-off-query-into-a-nonstop-watchdog/
-- 2026-11-22T18:37:00Z | MarkTechPost | NVIDIA released Alpamayo 2 Edge, a 2B reasoning vision-language-action model designed for DRIVE Thor automotive computers. | 中文：英伟达发布Alpamayo 2 Edge，一款面向DRIVE Thor车载计算机的20亿参数推理视觉语言动作模型。 | https://www.marktechpost.com/2026/11/22/nvidia-releases-alpamayo-2-edge-2b-reasoning-vla-drive-thor/
-- 2026-11-22T15:15:00Z | The Decoder | A simulated workplace study found leading coding agents completed fewer than one in ten multi-step software tasks despite strong isolated benchmark scores. | 中文：一项模拟职场研究发现，顶尖编程智能体尽管单项基准表现强劲，仍完成不了十分之一的多步骤软件任务。 | https://the-decoder.com/ai-coding-agents-ace-isolated-tests-but-complete-fewer-than-one-in-ten-tasks-in-a-simulated-workplace/
-- 2026-11-22T21:14:00Z | TechCrunch | OpenAI chief scientist Jakub Pachocki proposed perplexity as a possible metric for measuring and limiting the speed of AI development. | 中文：OpenAI首席科学家雅各布·帕乔茨基提出，可用困惑度作为衡量并限制AI发展速度的指标。 | https://techcrunch.com/2026/11/22/openais-chief-scientist-has-thoughts-on-how-to-limit-ai-development/
-- 2026-11-23T05:00:00Z | arXiv | A study of 168 brainstorming participants found two AI partners increased idea volume but substantially reduced human-authored contributions. | 中文：一项涵盖168名参与者的头脑风暴研究发现，两个AI伙伴增加了想法数量，却明显减少了人类原创贡献。 | https://arxiv.org/abs/2611.26663
-- 2026-11-23T05:00:00Z | arXiv | SkillPrivus audited 726 public agent skills and flagged potential privacy violations in 307, including sensitive inference and unexpected disclosure. | 中文：SkillPrivus审计了726个公开智能体技能，发现307个存在潜在隐私违规，包括敏感推断和意外披露。 | https://arxiv.org/abs/2611.26747
-- 2026-11-23T05:00:00Z | arXiv | Researchers found reinforcement learning restored reasoning accuracy after severely corrupted supervised fine-tuning, reaching 69.30% from minimal incorrect traces. | 中文：研究人员发现，即使监督微调数据严重损坏，强化学习仍能恢复推理能力，并从极少错误轨迹达到69.30%准确率。 | https://arxiv.org/abs/2611.26756
-- 2026-11-23T05:00:00Z | arXiv | Search-native pretraining produced a 1.4B QueryLM that matched or beat a FLOP-matched 3.3B baseline on knowledge-intensive tasks. | 中文：搜索原生预训练让14亿参数的QueryLM在知识密集任务上达到或超过同等计算量的33亿参数基线。 | https://arxiv.org/abs/2611.26809
-- 2026-11-23T05:00:00Z | arXiv | FORTH paired tactile sensing with forward-only control and reached 97.6% average success across three LIBERO suites while cutting peak memory 7.12-fold. | 中文：FORTH将触觉感知与前向控制配对，在三个LIBERO套件中平均成功率达97.6%，峰值内存降低7.12倍。 | https://arxiv.org/abs/2611.26744
-- 2026-11-23T05:00:00Z | arXiv | Skill-JEPA raised long-horizon goal success from 42% to 62% by aligning world-model action spaces with planner sampling. | 中文：Skill-JEPA通过让世界模型动作空间匹配规划器采样，将长时程目标成功率从42%提升至62%。 | https://arxiv.org/abs/2611.26825
-- 2026-11-23T05:00:00Z | arXiv | GeoCloak uses localized semantic image edits to reduce multimodal geolocation accuracy while preserving perceptual quality better than pixel perturbations. | 中文：GeoCloak通过局部语义图像编辑降低多模态模型的地理定位准确率，同时比像素扰动更好地保留画质。 | https://arxiv.org/abs/2611.26987
-- 2026-11-23T05:00:00Z | arXiv | GRAFT generated adversarial MCP tool descriptions that achieved higher attack success and lower detection across five defenses. | 中文：GRAFT生成的对抗性MCP工具描述在五种防御下同时取得更高攻击成功率和更低检测率。 | https://arxiv.org/abs/2611.27041
-- 2026-11-23T03:35:00Z | X / SakanaAILabs | Sakana AI said its new Sawara language model is being developed for agent use, with a small model targeted for open weights next spring. | 中文：Sakana AI表示，面向智能体的全新Sawara语言模型正在开发中，小型模型计划明年春季开放权重。 | https://x.com/SakanaAILabs/status/2124708268740346143
-- 2026-11-22T20:37:00Z | X / GitHub | GitHub said Copilot Fusion can automatically decide whether to route a prompt to one model instead of requiring manual model selection. | 中文：GitHub表示，Copilot Fusion可自动决定是否将提示路由给单一模型，用户无需手动选择模型。 | https://x.com/github/status/2124603184186380598
-- 2026-11-22T17:01:00Z | X / Together AI | Together AI showcased Qwen3 TTS controls that change delivery style while preserving the same voice and spoken words. | 中文：Together AI展示了Qwen3 TTS的表达控制功能，可在保持音色和台词不变的情况下改变说话方式。 | https://x.com/togethercompute/status/2124548888434511907
-- 2026-11-23T12:45:00Z | X | Kling Image 4.0 can generate up to ten images from one prompt while preserving subjects and visual styles. | 中文：可灵图像4.0支持单提示词生成最多十张图片，并保持主体与视觉风格一致。 | https://x.com/Kling_ai/status/2124846759679607044
-- 2026-11-23T12:30:00Z | X | Fireflies.ai says its AI teammate records and transcribes meetings at a scale of 350,000 meetings daily. | 中文：Fireflies.ai表示，其AI团队成员每天记录并转写35万场会议。 | https://x.com/MongoDB/status/2124842902979240365
-- 2026-11-23T12:00:00Z | X | Qdrant reports a 150-fold optimization speedup, but bulk uploads can temporarily spike search latency during indexing. | 中文：Qdrant称优化速度提升150倍，但批量上传期间后台建索引可能导致搜索延迟飙升。 | https://x.com/qdrant_engine/status/2124835359049846878
-- 2026-11-23T12:11:00Z | IT之家 | Docker refreshed its logo while positioning the platform as a secure container environment for AI agents. | 中文：Docker更新品牌标识，并将平台定位为面向AI智能体的安全容器环境。 | https://www.ithome.com/1/031/194.htm
-- 2026-11-23T12:00:00Z | Ars Technica | Asus’s ProArt P16 review presents a laptop designed around local AI workloads rather than cloud-only assistants. | 中文：评测称华硕ProArt P16展现了围绕本地AI工作负载设计的笔记本未来。 | https://arstechnica.com/reviews/2026/11/review-the-asus-proart-p16-offers-a-glimpse-of-a-future-powered-by-local-ai/
-- 2026-11-23T10:05:00Z | MarkTechPost | Architect Labs unveiled Frostbite, an interaction-net CPU architecture designed with AI agents and tested in pre-silicon simulations. | 中文：Architect Labs发布Frostbite交互网CPU架构，称其由AI智能体设计并完成流片前仿真。 | https://www.marktechpost.com/2026/11/23/architect-labs-frostbite-ai-designed-cpu-interaction-nets/
-- 2026-11-23T08:24:00Z | MarkTechPost | Meta TLX brings warp-group GPU control to Triton across Hopper, Blackwell, and AMD hardware. | 中文：Meta TLX将warp-group GPU控制能力带入Triton，并支持Hopper、Blackwell与AMD硬件。 | https://www.marktechpost.com/2026/11/23/meta-tlx-triton-low-level-extensions/
-- 2026-11-23T11:01:00Z | 量子位 | A Chinese report says a 145-billion-parameter model reached more than 80 tokens per second on a laptop. | 中文：量子位实测称，一款1450亿参数国产模型在笔记本上达到每秒80多个Token。 | https://www.qbitai.com/2026/11/512195.html
-- 2026-11-23T02:29:00Z | 量子位 | ByteDance’s Doubao added 21 professional workbenches intended to let users delegate routine workplace tasks to AI. | 中文：豆包新增21个专业工作台，试图让用户把日常职场任务直接交给AI处理。 | https://www.qbitai.com/2026/11/511933.html
-- 2026-11-23T03:13:00Z | 量子位 | RoboChallenge Zero released its first evaluation connecting large models to physical robots in real-world tasks. | 中文：RoboChallenge Zero发布首期评测，将大模型与真实机器人任务连接起来进行测试。 | https://www.qbitai.com/2026/11/511978.html
-- 2026-11-23T12:25:00Z | IT之家 | Huawei and CTM launched Wi-Fi sensing that detects household activity and distinguishes family members’ movements. | 中文：华为与澳门电讯发布Wi-Fi感知服务，可动态识别家庭成员活动状态。 | https://www.ithome.com/1/031/196.htm
-- 2026-11-23T11:58:00Z | IT之家 | Elon Musk said SpaceX can train Starbucks baristas for several days to build AI data centers. | 中文：马斯克称，SpaceX培训星巴克咖啡师几天后即可参与建设AI数据中心。 | https://www.ithome.com/1/031/190.htm
-- 2026-11-23T11:31:00Z | InfoQ 中文 | An InfoQ case study describes lightweight models working with review agents to strengthen advertising-risk controls. | 中文：InfoQ案例介绍轻量基座模型与审核Agent协同强化广告风控。 | https://www.infoq.cn/article/8YT8bJElVYOuK0FvKG4o
-- 2026-11-23T09:10:00Z | 量子位 | XROGO executive Zheng Suibing argued that robots must leave videos and perform productive work inside factories. | 中文：XROGO郑随兵表示，机器人不能只停留在视频里，最终必须进入工厂真正干活。 | https://www.qbitai.com/2026/11/512179.html
