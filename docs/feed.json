@@ -13,6 +13,170 @@
   ],
   "items": [
     {
+      "id": "https://mmlong818.github.io/ai-pulse/articles/qwen-audio-live-agent-voice.html",
+      "url": "https://mmlong818.github.io/ai-pulse/articles/qwen-audio-live-agent-voice.html",
+      "title": "Qwen-Audio-3.1-Live brings full-duplex voice to agents",
+      "summary": "Alibaba’s Qwen team released a real-time speech model that can listen and speak simultaneously while a backend model executes tasks.",
+      "content_text": "## What launched\nAlibaba’s Qwen team introduced Qwen-Audio-3.1-Live, a real-time, full-duplex speech model designed for conversations in which the system can listen and speak at the same time. The model supports text and audio input and output, function calling, and two operating modes: a client mode in which an application handles tasks, and a responses mode in which QwenCloud connects the voice front end to a specified backend model.\n\nThat split is the important architectural detail. The speech model handles low-latency interaction while another model performs longer reasoning or tool work. It can continue talking to the user with task updates instead of forcing a silent wait while an agent searches, calls an API, or completes an action. Qwen’s documentation also lists a 65,536-token limit for combined system instructions and function configuration, and prices the service by connected session time rather than by text token alone.\n\n## Why it matters\nVoice agents have generally inherited the turn-taking behavior of phone trees: speak, wait, receive, then respond. Full duplex changes that interaction model by making interruptions, back-channel responses, and progress narration native capabilities. For customer service, translation, tutoring, and hands-free device control, that could matter more than another incremental benchmark gain.\n\nThe constraint is that Qwen-Audio-3.1-Live is a service component, not a complete autonomous agent. Its usefulness will depend on the backend model, tool permissions, interruption handling, and the reliability of the surrounding application. Still, Alibaba is positioning voice as an agent interface rather than a standalone transcription feature, and the release gives Asian developers a new building block for continuous spoken workflows.\n\n**Uncle Cat take:** Qwen’s 65,536-token instruction budget and separate backend design make this an agent interface upgrade, not merely a faster voice demo.",
+      "date_published": "2026-11-30T09:35:00.000Z",
+      "date_modified": "2026-11-30T13:00:05.955Z",
+      "tags": [
+        "Models",
+        "Agents",
+        "AIGC"
+      ],
+      "authors": [
+        {
+          "name": "Uncle Cat AI Radar AI Newsroom",
+          "url": "https://mmlong818.github.io/ai-pulse/about.html"
+        }
+      ],
+      "language": "en",
+      "_ai_pulse": {
+        "canonical_en": "https://mmlong818.github.io/ai-pulse/articles/qwen-audio-live-agent-voice.html",
+        "canonical_zh": "https://mmlong818.github.io/ai-pulse/zh/articles/qwen-audio-live-agent-voice.html",
+        "source_published_at": "2026-11-30T09:35:00.000Z",
+        "site_published_at": "2026-11-30T13:00:05.955Z",
+        "sources": [
+          {
+            "title": "Alibaba Qwen announcement on X",
+            "url": "https://x.com/Alibaba_Qwen/status/2127335657353969688"
+          },
+          {
+            "title": "Qwen-Audio-3.1-Live documentation",
+            "url": "https://docs.qwencloud.com/models/qwen-audio-3-1-live"
+          },
+          {
+            "title": "Qwen-Audio-3.1-Realtime technical report",
+            "url": "https://arxiv.org/abs/2609.25176"
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://mmlong818.github.io/ai-pulse/articles/reflection-iris-safety-evaluations.html",
+      "url": "https://mmlong818.github.io/ai-pulse/articles/reflection-iris-safety-evaluations.html",
+      "title": "Reflection opens Iris benchmark for model safety testing",
+      "summary": "Reflection released a 1,500-conversation safety evaluation set and urged NIST to establish voluntary standards for open-weight models.",
+      "content_text": "## What changed\nReflection AI released Iris Safety Evaluations v1, an open evaluation set of 1,500 human-written English conversations covering 15 categories of harmful content. The accompanying code is available on GitHub and the dataset on Hugging Face. The company says the benchmark is designed to test both sides of the safety problem: whether a model refuses genuinely harmful requests and whether it remains useful on harmless or ambiguous ones.\n\nReflection’s launch was paired with a policy proposal asking the U.S. National Institute of Standards and Technology to develop voluntary safety guidance for open-weight models. The proposed framework would emphasize repeatable evaluations, transparency, and accountability rather than a single pass-or-fail safety score. Reflection argues that common standards could make safety claims easier to compare as open models spread across companies, governments, and private deployments.\n\nThe benchmark’s central finding is that models often behave similarly on clearly safe and clearly unsafe prompts, but diverge sharply on gray-area and adversarial requests. That is a practical warning for developers who rely on simple refusal-rate measurements or synthetic test sets.\n\n## Why it matters\nOpen-weight models distribute control and deployment responsibility. Once weights are public, a model creator cannot centrally update every safeguard or inspect every downstream system. A reproducible public test set therefore has value as shared infrastructure, even if it cannot capture every misuse scenario or prevent fine-tuning around the test.\n\nThe limits are equally important. Iris is English-only, human-written, and released by a model developer with an interest in shaping the standards conversation. It is a useful artifact, not a neutral certification regime. The stronger development is the combination of a runnable benchmark and a concrete standards request: open-model safety is beginning to look like an evaluation and governance layer that must travel with the weights.\n\n**Uncle Cat take:** Iris’s 1,500 human-written prompts are useful precisely because gray-area failures expose weaknesses that refusal percentages conceal.",
+      "date_published": "2026-11-30T12:00:00.000Z",
+      "date_modified": "2026-11-30T13:00:05.955Z",
+      "tags": [
+        "Safety",
+        "Open Source",
+        "Policy"
+      ],
+      "authors": [
+        {
+          "name": "Uncle Cat AI Radar AI Newsroom",
+          "url": "https://mmlong818.github.io/ai-pulse/about.html"
+        }
+      ],
+      "language": "en",
+      "_ai_pulse": {
+        "canonical_en": "https://mmlong818.github.io/ai-pulse/articles/reflection-iris-safety-evaluations.html",
+        "canonical_zh": "https://mmlong818.github.io/ai-pulse/zh/articles/reflection-iris-safety-evaluations.html",
+        "source_published_at": "2026-11-30T12:00:00.000Z",
+        "site_published_at": "2026-11-30T13:00:05.955Z",
+        "sources": [
+          {
+            "title": "Iris Safety Evaluations v1",
+            "url": "https://reflection.ai/blog/iris-safety-evaluations"
+          },
+          {
+            "title": "Why NIST should develop guidance for open-weight model safety",
+            "url": "https://reflection.ai/blog/why-nist-should-develop-guidance-for-open-weight-model-safety"
+          },
+          {
+            "title": "Iris Safety Evaluations code and dataset announcement",
+            "url": "https://reflection.ai/project-iris/blog/open-model-safety-lessons"
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://mmlong818.github.io/ai-pulse/articles/sakana-continuous-memory-machines.html",
+      "url": "https://mmlong818.github.io/ai-pulse/articles/sakana-continuous-memory-machines.html",
+      "title": "Sakana AI adds persistent memory to its brain-inspired models",
+      "summary": "Sakana AI introduced memory and plasticity extensions to its Continuous Thought Machine, targeting longer retention and adaptation.",
+      "content_text": "## What the research adds\nSakana AI introduced Continuous Memory Machines and Plastic Continuous Thought Machines, two extensions of its biologically inspired Continuous Thought Machine architecture. The original CTM used neuron-level temporal processing and synchronization as a learned representation. Sakana’s new work addresses a limitation of that design: information was compressed into a short recent-history window and a decaying synchronization signal, making long-horizon retention difficult.\n\nThe Continuous Memory Machine separates short-term and long-term memory into distinct matrix-valued recurrent states. A Transformer updates both and allows information to move in both directions between them. Sakana reports gains over recurrent and memory-augmented baselines on algorithmic and reasoning-oriented tasks, with interpretable memory-access patterns.\n\nThe Plastic CTM takes a different route. It changes parts of the model’s weights during inference, using ongoing neural synchronization to drive fast updates. In continual-learning experiments, disabling plasticity sharply reduced performance for the Plastic CTM, suggesting that the adaptive weights were carrying meaningful task-specific information rather than acting as a cosmetic feature.\n\n## Why it matters\nMost production AI systems treat memory as an external retrieval layer or a larger context window. Sakana is exploring a more radical alternative: memory as part of the recurrent computation itself, with the system changing how it processes new observations based on experience. If the approach scales, it could offer a path toward agents that learn across interactions without repeatedly rebuilding context from scratch.\n\nThe evidence remains early. The reported results are on research tasks, not long-running deployments with noisy users, conflicting memories, privacy requirements, or changing tools. The models are also far from demonstrating the broad capabilities of frontier language systems. Still, the release is significant because it tests a specific architectural response to a problem that current context-window scaling has not solved cleanly: persistent adaptation over time.\n\n**Uncle Cat take:** Sakana’s strongest evidence is the performance drop when plasticity is disabled, but no result yet proves the mechanism survives real-world scale.",
+      "date_published": "2026-11-30T12:46:00.000Z",
+      "date_modified": "2026-11-30T13:00:05.955Z",
+      "tags": [
+        "Research",
+        "Models",
+        "Open Source"
+      ],
+      "authors": [
+        {
+          "name": "Uncle Cat AI Radar AI Newsroom",
+          "url": "https://mmlong818.github.io/ai-pulse/about.html"
+        }
+      ],
+      "language": "en",
+      "_ai_pulse": {
+        "canonical_en": "https://mmlong818.github.io/ai-pulse/articles/sakana-continuous-memory-machines.html",
+        "canonical_zh": "https://mmlong818.github.io/ai-pulse/zh/articles/sakana-continuous-memory-machines.html",
+        "source_published_at": "2026-11-30T12:46:00.000Z",
+        "site_published_at": "2026-11-30T13:00:05.955Z",
+        "sources": [
+          {
+            "title": "From Continuous Thought to Continuous Memory",
+            "url": "https://pub.sakana.ai/cmm/"
+          },
+          {
+            "title": "Sakana AI announcement on X",
+            "url": "https://x.com/SakanaAILabs/status/2127383746383130663"
+          },
+          {
+            "title": "Continuous Thought Machines code repository",
+            "url": "https://github.com/SakanaAI/continuous-thought-machines/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://mmlong818.github.io/ai-pulse/articles/tencent-hy3d-36-professional-assets.html",
+      "url": "https://mmlong818.github.io/ai-pulse/articles/tencent-hy3d-36-professional-assets.html",
+      "title": "Tencent Hy3D 3.6 targets professional 3D asset pipelines",
+      "summary": "Tencent’s updated 3D model adds cleaner high-poly geometry and PBR materials, with deployment across cloud APIs and creative production tools.",
+      "content_text": "## What launched\nTencent released Hy3D 3.6, an update to its Hunyuan 3D generation stack aimed at professional asset creation rather than quick consumer mock-ups. Tencent says the model improves high-polygon geometry, surface cleanliness, structural detail, and physically based rendering textures covering materials such as skin, fabric, metal, wood, and leather.\n\nThe model is available through Tencent Cloud TokenHub and has been integrated into Tencent Design Miora, the company’s agentic creative studio, LAP, Tencent Games’ asset-generation platform, and WorkRally, an AI production platform for film and television. Tencent describes a unified pipeline in which a variational autoencoder represents geometry and textures in a compact format while a diffusion transformer generates both in response to a reference image.\n\nThe company also says hundreds of professional 3D artists and modelers took part in blind evaluations, where Hy3D 3.6 outperformed comparable systems on geometry quality, texture quality, and usability. Those are vendor-run results, so they should be treated as directional rather than an independent ranking.\n\n## Why it matters\nThe 3D generation market is moving from concept art toward assets that can survive handoff into game engines, animation tools, and production review. High-poly output and PBR texture maps address two practical bottlenecks: geometry that requires extensive cleanup and materials that do not behave convincingly under changing light.\n\nTencent’s distribution is as important as the model update. By placing Hy3D 3.6 inside game, design, and film workflows, the company can measure value in completed assets instead of image-generation engagement. The unresolved question is whether the cleaner output reduces total artist labor once topology repair, rigging, UV work, and engine integration are counted.\n\n**Uncle Cat take:** Tencent’s 2-million-face and 8K-texture claims matter only if artists spend fewer hours repairing meshes after generation.",
+      "date_published": "2026-11-30T12:38:00.000Z",
+      "date_modified": "2026-11-30T13:00:05.955Z",
+      "tags": [
+        "AIGC",
+        "Models",
+        "Industry"
+      ],
+      "authors": [
+        {
+          "name": "Uncle Cat AI Radar AI Newsroom",
+          "url": "https://mmlong818.github.io/ai-pulse/about.html"
+        }
+      ],
+      "language": "en",
+      "_ai_pulse": {
+        "canonical_en": "https://mmlong818.github.io/ai-pulse/articles/tencent-hy3d-36-professional-assets.html",
+        "canonical_zh": "https://mmlong818.github.io/ai-pulse/zh/articles/tencent-hy3d-36-professional-assets.html",
+        "source_published_at": "2026-11-30T12:38:00.000Z",
+        "site_published_at": "2026-11-30T13:00:05.955Z",
+        "sources": [
+          {
+            "title": "Tencent announcement on Hy3D 3.6",
+            "url": "https://x.com/TencentHunyuan/status/2127381848011731395"
+          },
+          {
+            "title": "Tencent launches Hy3D 3.6",
+            "url": "https://www.prnewswire.com/news-releases/tencent-launches-hy3d-3-6-to-advance-professional-3d-asset-generation-302952420.html"
+          },
+          {
+            "title": "腾讯混元 3D 升级 3.6",
+            "url": "https://developer.cloud.tencent.com/article/2795594"
+          }
+        ]
+      }
+    },
+    {
       "id": "https://mmlong818.github.io/ai-pulse/articles/agent-safety-monitoring-benchmark.html",
       "url": "https://mmlong818.github.io/ai-pulse/articles/agent-safety-monitoring-benchmark.html",
       "title": "Study challenges safety tests for agent monitoring systems",
@@ -1725,156 +1889,6 @@
           {
             "title": "OpenAI frontier AI safety resources",
             "url": "https://deploymentsafety.openai.com/"
-          }
-        ]
-      }
-    },
-    {
-      "id": "https://mmlong818.github.io/ai-pulse/articles/google-gemini-tasks-free.html",
-      "url": "https://mmlong818.github.io/ai-pulse/articles/google-gemini-tasks-free.html",
-      "title": "Google makes Gemini Tasks free across six international markets",
-      "summary": "Google is turning Gemini from a conversational assistant into an execution layer that can make calls, handle bills and complete approved tasks.",
-      "content_text": "Google has begun rolling out Tasks in Gemini free of charge to hundreds of millions of users in the United States, Japan, South Korea, Canada, Australia and India. The feature lets people switch Gemini from Chat to Task mode and delegate multi-step personal work rather than merely request information.\n\n## From answers to execution\n\nGoogle’s examples include making phone calls, paying bills, arranging appointments, adding events to calendars and handling actions from email. Users can also forward messages to gemini@google.com or interact through Google Messages and iMessage, turning the assistant into a task intake channel outside the main app.\n\nThe rollout is powered by Gemini 4 Hydrogen, while advanced features begin in the United States. Google says the system can use connected services and user-provided context to complete work, with the user remaining responsible for approval and final decisions where required.\n\nThat distinction matters. A chatbot’s value is measured by answer quality; an execution agent is judged by whether it can safely navigate accounts, forms, communications and payments. Each additional integration expands usefulness but also creates new failure modes around authorization, ambiguity, incorrect recipients and irreversible actions.\n\n## Distribution is the strategic advantage\n\nGoogle is not introducing a standalone productivity product. Tasks is being placed inside an assistant already used by hundreds of millions of people, with entry points in the mobile app, email and messaging. Free access removes an important barrier to experimentation and gives Google a large real-world test bed for agent behavior.\n\nThe initial market list is also notable. It extends beyond the United States to major Asian and Pacific markets, suggesting Google is treating personal task automation as a global platform feature rather than a limited domestic experiment.\n\n## Why it matters\n\nThe announcement marks a practical shift in the assistant market: the key question is no longer whether an AI can suggest the next step, but whether it can complete the step across services. Google’s advantage is distribution; its unresolved challenge is earning enough trust for users to delegate consequential actions repeatedly.",
-      "date_published": "2026-11-17T17:00:00.000Z",
-      "date_modified": "2026-11-18T01:00:00.000Z",
-      "tags": [
-        "Agents",
-        "Industry"
-      ],
-      "authors": [
-        {
-          "name": "Uncle Cat AI Radar AI Newsroom",
-          "url": "https://mmlong818.github.io/ai-pulse/about.html"
-        }
-      ],
-      "language": "en",
-      "_ai_pulse": {
-        "canonical_en": "https://mmlong818.github.io/ai-pulse/articles/google-gemini-tasks-free.html",
-        "canonical_zh": "https://mmlong818.github.io/ai-pulse/zh/articles/google-gemini-tasks-free.html",
-        "source_published_at": "2026-11-17T17:00:00.000Z",
-        "site_published_at": "2026-11-18T01:00:00.000Z",
-        "sources": [
-          {
-            "title": "How to use Tasks in Gemini for personal assistance",
-            "url": "https://blog.google/innovation-and-ai/products/gemini-app/tasks-in-gemini-free-new-features/"
-          },
-          {
-            "title": "Google’s Spark AI agent becomes Tasks — and now it’s free",
-            "url": "https://www.theverge.com/tech/1035756/google-spark-ai-tasks-free"
-          }
-        ]
-      }
-    },
-    {
-      "id": "https://mmlong818.github.io/ai-pulse/articles/isomorphic-labs-five-billion.html",
-      "url": "https://mmlong818.github.io/ai-pulse/articles/isomorphic-labs-five-billion.html",
-      "title": "Isomorphic Labs raises $5 billion for AI drug discovery",
-      "summary": "Alphabet-backed Isomorphic Labs has secured a record-scale Series C to expand AI-native drug design and move more candidates toward patients.",
-      "content_text": "Isomorphic Labs has raised $5 billion in a Series C round to scale its AI drug-design platform and therapeutic pipeline. The financing was co-led by Greenoaks and Sequoia Capital, with participation from Andreessen Horowitz and continued significant backing from Alphabet and the company’s existing investors.\n\n## A second mega-round in six months\n\nThe company says the funding will accelerate development of its proprietary IsoDDE engine and support the design of new medicines. Existing backers include Thrive Capital, MGX, GV, CapitalG, Temasek and the UK Sovereign AI Fund. The round follows another large financing earlier in the year, making the pace of capital formation almost as notable as the headline amount.\n\nIsomorphic Labs was founded around the idea that AI can improve drug discovery by modeling biological interactions and proposing therapeutic candidates with greater speed and precision. Its connection to Alphabet gives it access to research lineage associated with DeepMind’s work on protein structure and biological modeling, while its commercial focus is on turning those capabilities into drug programs.\n\n## Capital is moving closer to the laboratory\n\nThe round is significant because it finances an operating model that sits between a software company and a biotechnology firm. Training and deploying advanced biological models requires substantial compute and data, but successful products also need wet-lab validation, toxicology, clinical development and regulatory approval. A large balance sheet can sustain those expensive transitions, but it cannot remove the scientific uncertainty between a promising model output and an approved medicine.\n\nAlphabet’s continued participation also signals that the parent company sees drug discovery as a strategic AI application rather than a side project. The investor mix broadens the company’s financial base while keeping a major technology platform closely involved.\n\n## Why it matters\n\nThis is one of the clearest signs that AI capital is moving from general-purpose model competition into domain-specific scientific infrastructure. The $5 billion commitment will be judged less by software benchmarks than by whether Isomorphic can produce validated candidates, partnerships and eventually medicines; that conversion remains the central unanswered question.",
-      "date_published": "2026-11-17T23:51:00.000Z",
-      "date_modified": "2026-11-18T01:00:00.000Z",
-      "tags": [
-        "Funding",
-        "Research",
-        "Industry"
-      ],
-      "authors": [
-        {
-          "name": "Uncle Cat AI Radar AI Newsroom",
-          "url": "https://mmlong818.github.io/ai-pulse/about.html"
-        }
-      ],
-      "language": "en",
-      "_ai_pulse": {
-        "canonical_en": "https://mmlong818.github.io/ai-pulse/articles/isomorphic-labs-five-billion.html",
-        "canonical_zh": "https://mmlong818.github.io/ai-pulse/zh/articles/isomorphic-labs-five-billion.html",
-        "source_published_at": "2026-11-17T23:51:00.000Z",
-        "site_published_at": "2026-11-18T01:00:00.000Z",
-        "sources": [
-          {
-            "title": "Isomorphic Labs announces Series C investment round",
-            "url": "https://www.isomorphiclabs.com/articles/isomorphic-labs-announces-series-c-investment-round"
-          },
-          {
-            "title": "Isomorphic Labs raises $5 billion in its second mega-round within six months",
-            "url": "https://the-decoder.com/isomorphic-labs-raises-5-billion-in-its-second-mega-round-within-six-months/"
-          }
-        ]
-      }
-    },
-    {
-      "id": "https://mmlong818.github.io/ai-pulse/articles/kling-image-4-native-8k.html",
-      "url": "https://mmlong818.github.io/ai-pulse/articles/kling-image-4-native-8k.html",
-      "title": "Kling Image 4.0 Brings Native 8K Image Generation",
-      "summary": "Kuaishou’s Kling Image 4.0 is live with native 8K output, longer text rendering and batch generation aimed at professional visual workflows.",
-      "content_text": "## What happened\n\nKling announced that Kling Image 4.0 was live at 10:33 UTC on November 18, expanding its image-generation line with native 8K output and a set of production-oriented controls. The model is available through Kling’s own platform and is also being integrated into partner products.\n\nThe company highlights three capabilities: high-resolution generation without relying on a simple upscale step, improved rendering of long text inside images, and batch image creation. Kling also positions the release around reference-driven workflows, allowing creators to maintain subjects, styles and visual direction across a set of outputs rather than generating isolated pictures.\n\nNative 8K matters less as a consumer specification than as a workflow promise. It can reduce the number of handoffs required for posters, advertising layouts, product visuals and other assets that need to survive cropping or large-format delivery. Text rendering is similarly practical: reliable typography is a prerequisite for localized campaigns, packaging and interface mockups, although the company’s claims still need broader independent testing.\n\n## Why it matters\n\nThe release adds pressure to the image-generation market’s shift from prompt novelty toward controllability and production throughput. Kling is not merely competing on photorealistic samples; it is targeting the operational details that determine whether a visual model can fit into a studio pipeline. Distribution through third-party creative platforms could also make the capability more visible to professional users outside China.\n\nThe unresolved question is consistency. Native resolution and longer text do not guarantee that characters, logos or layouts remain stable across batches. Until independent users test those failure modes, Kling Image 4.0 should be treated as a promising production upgrade rather than a settled replacement for design software.\n\n## Uncle Cat take\n\nKling’s real bet is batch consistency and usable typography; 8K alone will not rescue a model that changes the logo between frames.",
-      "date_published": "2026-11-18T10:33:00.000Z",
-      "date_modified": "2026-11-18T13:00:14.617Z",
-      "tags": [
-        "AIGC",
-        "Industry"
-      ],
-      "authors": [
-        {
-          "name": "Uncle Cat AI Radar AI Newsroom",
-          "url": "https://mmlong818.github.io/ai-pulse/about.html"
-        }
-      ],
-      "language": "en",
-      "_ai_pulse": {
-        "canonical_en": "https://mmlong818.github.io/ai-pulse/articles/kling-image-4-native-8k.html",
-        "canonical_zh": "https://mmlong818.github.io/ai-pulse/zh/articles/kling-image-4-native-8k.html",
-        "source_published_at": "2026-11-18T10:33:00.000Z",
-        "site_published_at": "2026-11-18T13:00:14.617Z",
-        "sources": [
-          {
-            "title": "Kling AI official release notes",
-            "url": "https://kling.ai/release-note/release-notes/Kling_Image_4"
-          },
-          {
-            "title": "Kling AI official announcement on X",
-            "url": "https://x.com/Kling_ai/status/2123001746373099899"
-          },
-          {
-            "title": "Kling AI API updates",
-            "url": "https://kling.ai/document-api/updates/api"
-          }
-        ]
-      }
-    },
-    {
-      "id": "https://mmlong818.github.io/ai-pulse/articles/openai-gpt-62-astra-sol.html",
-      "url": "https://mmlong818.github.io/ai-pulse/articles/openai-gpt-62-astra-sol.html",
-      "title": "OpenAI releases GPT-6.2 Astra and Sol with lower costs",
-      "summary": "OpenAI’s new frontier pair targets professional agents and everyday workflows, combining higher benchmark scores with cheaper inference and tighter safeguards.",
-      "content_text": "OpenAI has released GPT-6.2 Astra and GPT-6.2 Sol, dividing its latest model generation between demanding professional work and lower-cost everyday tasks. Both models are available immediately in ChatGPT Work and Codex for Plus, Pro, Enterprise and Edu users, as well as through the OpenAI API.\n\n## A stronger professional model at a lower price\n\nOpenAI says Astra improves long-horizon knowledge work, coding, science, document production and computer use. On the company’s Agents’ Last Exam, it scored 5.2 points above GPT-6 Astra while costing less than one-third as much per task. OpenAI also reports a nine-point gain on Terminal-Bench-Science 0.1 and first place on its AA-3D evaluation, where human judges preferred Astra-built interactive experiences over competing outputs.\n\nThe API launch is economically important. Astra’s standard price is $8 per million input tokens and $40 per million output tokens, with cached input priced at $0.40. OpenAI says those rates represent a 20% reduction from GPT-6 Astra, while improved token efficiency lowers the total cost of longer workflows further.\n\n## Sol broadens agent deployment\n\nSol is positioned as the default model for routine multistep work. OpenAI says it comes within 0.5 points of Astra on Cognition’s FrontierCode 2.0 while operating at roughly one-fifth of the cost. That combination makes it more relevant to large-scale agent deployment than a pure flagship benchmark win.\n\nThe release also raises the safety bar. OpenAI classifies both models as reaching its Critical threshold for cybersecurity and High threshold for biological and chemical capabilities. Astra additionally reaches the High threshold for AI self-improvement, prompting tighter restrictions, enhanced monitoring and staged access for higher-risk use cases.\n\n## Why it matters\n\nThis is more than a routine model refresh: OpenAI is pairing stronger autonomous work with materially lower unit economics. If the reported efficiency survives independent testing, the competitive pressure will shift from who has the best model to who can run capable agents continuously, safely and profitably.",
-      "date_published": "2026-11-17T17:45:00.000Z",
-      "date_modified": "2026-11-18T01:00:00.000Z",
-      "tags": [
-        "Models",
-        "Agents",
-        "Safety"
-      ],
-      "authors": [
-        {
-          "name": "Uncle Cat AI Radar AI Newsroom",
-          "url": "https://mmlong818.github.io/ai-pulse/about.html"
-        }
-      ],
-      "language": "en",
-      "_ai_pulse": {
-        "canonical_en": "https://mmlong818.github.io/ai-pulse/articles/openai-gpt-62-astra-sol.html",
-        "canonical_zh": "https://mmlong818.github.io/ai-pulse/zh/articles/openai-gpt-62-astra-sol.html",
-        "source_published_at": "2026-11-17T17:45:00.000Z",
-        "site_published_at": "2026-11-18T01:00:00.000Z",
-        "sources": [
-          {
-            "title": "Introducing GPT-6.2 Astra and Sol",
-            "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/"
-          },
-          {
-            "title": "GPT-6.2 Astra and Sol system card",
-            "url": "https://deploymentsafety.openai.com/gpt-6-2-astra-sol/additional-informational-assessments-2"
           }
         ]
       }

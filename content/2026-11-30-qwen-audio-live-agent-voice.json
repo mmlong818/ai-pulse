@@ -1,0 +1,36 @@
+{
+  "slug": "qwen-audio-live-agent-voice",
+  "title": "Qwen-Audio-3.1-Live brings full-duplex voice to agents",
+  "summary": "Alibaba’s Qwen team released a real-time speech model that can listen and speak simultaneously while a backend model executes tasks.",
+  "body": "## What launched\nAlibaba’s Qwen team introduced Qwen-Audio-3.1-Live, a real-time, full-duplex speech model designed for conversations in which the system can listen and speak at the same time. The model supports text and audio input and output, function calling, and two operating modes: a client mode in which an application handles tasks, and a responses mode in which QwenCloud connects the voice front end to a specified backend model.\n\nThat split is the important architectural detail. The speech model handles low-latency interaction while another model performs longer reasoning or tool work. It can continue talking to the user with task updates instead of forcing a silent wait while an agent searches, calls an API, or completes an action. Qwen’s documentation also lists a 65,536-token limit for combined system instructions and function configuration, and prices the service by connected session time rather than by text token alone.\n\n## Why it matters\nVoice agents have generally inherited the turn-taking behavior of phone trees: speak, wait, receive, then respond. Full duplex changes that interaction model by making interruptions, back-channel responses, and progress narration native capabilities. For customer service, translation, tutoring, and hands-free device control, that could matter more than another incremental benchmark gain.\n\nThe constraint is that Qwen-Audio-3.1-Live is a service component, not a complete autonomous agent. Its usefulness will depend on the backend model, tool permissions, interruption handling, and the reliability of the surrounding application. Still, Alibaba is positioning voice as an agent interface rather than a standalone transcription feature, and the release gives Asian developers a new building block for continuous spoken workflows.\n\n**Uncle Cat take:** Qwen’s 65,536-token instruction budget and separate backend design make this an agent interface upgrade, not merely a faster voice demo.",
+  "title_zh": "通义千问发布全双工语音模型，瞄准实时智能体",
+  "summary_zh": "阿里巴巴推出可同时听说的 Qwen-Audio-3.1-Live，并允许语音前端与后端模型协同完成工具调用和复杂任务。",
+  "body_zh": "## 发布了什么\n阿里巴巴通义千问团队发布 Qwen-Audio-3.1-Live，一款面向实时交互的全双工语音模型。它支持文本与音频输入输出、函数调用，并提供两种工作方式：客户端模式由应用负责具体任务；Responses 模式则由 QwenCloud 将语音前端连接到指定的后端模型。\n\n真正值得关注的是这种分工。语音模型负责低延迟交流，另一个模型负责较长链路的推理和工具操作。当智能体正在搜索、调用接口或执行任务时，前端可以继续向用户播报进度，而不必让对话陷入长时间沉默。官方文档还显示，系统指令与函数配置合计最多支持 65,536 个 token，服务按连接时长计费，而不是只按文本 token 计费。\n\n## 为什么重要\n过去的语音智能体大多仍像电话语音菜单：用户说完、系统等待、模型处理、再给出回答。全双工能力改变的是交互方式本身，让打断、附和式回应和任务进度播报成为原生能力。客服、翻译、辅导和免手操作等场景，可能因此获得比单纯提高识别准确率更明显的体验改善。\n\n但它仍是一个语音组件，并非完整的自治智能体。最终效果取决于后端模型、工具权限、打断处理和应用层可靠性。即便如此，阿里巴巴已经把语音定位为智能体的操作界面，而不只是转写功能；这为亚洲开发者构建连续语音工作流提供了新的基础模块。\n\n**Uncle Cat take：** 65,536 token 的指令空间加上独立后端设计，说明它升级的是智能体入口，而非单纯做语音炫技。",
+  "tags": [
+    "Models",
+    "Agents",
+    "AIGC"
+  ],
+  "sources": [
+    {
+      "title": "Alibaba Qwen announcement on X",
+      "url": "https://x.com/Alibaba_Qwen/status/2127335657353969688"
+    },
+    {
+      "title": "Qwen-Audio-3.1-Live documentation",
+      "url": "https://docs.qwencloud.com/models/qwen-audio-3-1-live"
+    },
+    {
+      "title": "Qwen-Audio-3.1-Realtime technical report",
+      "url": "https://arxiv.org/abs/2609.25176"
+    }
+  ],
+  "featured": true,
+  "featured_reason": "It is the edition’s clearest Asian-cycle move from voice generation toward continuously operating AI agents.",
+  "featured_reason_zh": "这是本期亚洲时区最明确的一步：把语音从生成能力推进为持续运行的智能体入口。",
+  "cat_take_zh": "全双工只是入口，真正的门槛在后端模型能否可靠执行任务",
+  "cat_take_en": "Full duplex is only the entry point; dependable backend task execution will determine whether this becomes useful.",
+  "date": "2026-11-30",
+  "published": "2026-11-30T09:35:00Z",
+  "published_at": "2026-11-30T13:00:05.955Z"
+}

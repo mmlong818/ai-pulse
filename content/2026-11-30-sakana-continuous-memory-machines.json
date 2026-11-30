@@ -1,0 +1,36 @@
+{
+  "slug": "sakana-continuous-memory-machines",
+  "title": "Sakana AI adds persistent memory to its brain-inspired models",
+  "summary": "Sakana AI introduced memory and plasticity extensions to its Continuous Thought Machine, targeting longer retention and adaptation.",
+  "body": "## What the research adds\nSakana AI introduced Continuous Memory Machines and Plastic Continuous Thought Machines, two extensions of its biologically inspired Continuous Thought Machine architecture. The original CTM used neuron-level temporal processing and synchronization as a learned representation. Sakana’s new work addresses a limitation of that design: information was compressed into a short recent-history window and a decaying synchronization signal, making long-horizon retention difficult.\n\nThe Continuous Memory Machine separates short-term and long-term memory into distinct matrix-valued recurrent states. A Transformer updates both and allows information to move in both directions between them. Sakana reports gains over recurrent and memory-augmented baselines on algorithmic and reasoning-oriented tasks, with interpretable memory-access patterns.\n\nThe Plastic CTM takes a different route. It changes parts of the model’s weights during inference, using ongoing neural synchronization to drive fast updates. In continual-learning experiments, disabling plasticity sharply reduced performance for the Plastic CTM, suggesting that the adaptive weights were carrying meaningful task-specific information rather than acting as a cosmetic feature.\n\n## Why it matters\nMost production AI systems treat memory as an external retrieval layer or a larger context window. Sakana is exploring a more radical alternative: memory as part of the recurrent computation itself, with the system changing how it processes new observations based on experience. If the approach scales, it could offer a path toward agents that learn across interactions without repeatedly rebuilding context from scratch.\n\nThe evidence remains early. The reported results are on research tasks, not long-running deployments with noisy users, conflicting memories, privacy requirements, or changing tools. The models are also far from demonstrating the broad capabilities of frontier language systems. Still, the release is significant because it tests a specific architectural response to a problem that current context-window scaling has not solved cleanly: persistent adaptation over time.\n\n**Uncle Cat take:** Sakana’s strongest evidence is the performance drop when plasticity is disabled, but no result yet proves the mechanism survives real-world scale.",
+  "title_zh": "Sakana AI 推出连续记忆架构，探索模型持久学习",
+  "summary_zh": "Sakana AI 为 Continuous Thought Machine 增加长短期记忆与推理时可塑性，试图解决模型长期保留和持续适应难题。",
+  "body_zh": "## 研究新增了什么\nSakana AI 发布 Continuous Memory Machine 和 Plastic Continuous Thought Machine，分别从记忆结构和推理时权重变化两个方向扩展其仿生 Continuous Thought Machine。早期 CTM 通过神经元级时间处理和同步信号形成内部表示，但信息主要被压缩进近期活动窗口和不断衰减的同步状态，长期保留能力受到限制。\n\nContinuous Memory Machine 将短期记忆与长期记忆拆成不同的矩阵式循环状态，再由 Transformer 同时更新，并允许信息在两类记忆之间双向读写。Sakana 称，该架构在算法和推理任务上超过多种循环网络及记忆增强基线，并展现出较为可解释的记忆访问模式。\n\nPlastic CTM 则选择另一条路径：模型在推理过程中改变部分权重，用持续产生的神经同步信号驱动快速更新。在持续学习实验中，关闭可塑性后，Plastic CTM 的性能明显下降。这表明自适应权重确实承载了任务相关信息，而不是只在架构图中增加一个概念模块。\n\n## 为什么重要\n当前大多数生产级 AI 把记忆处理成外部检索系统，或者简单扩大上下文窗口。Sakana 探索的是更激进的方向：让记忆成为循环计算本身的一部分，使模型根据此前经历改变处理新输入的方式。如果这种方法能够扩展，它可能为长期运行的智能体提供另一条路线，减少每次都从头拼接历史上下文的需要。\n\n但证据仍处于早期阶段。现有结果来自研究任务，还没有经过真实部署中噪声用户、冲突记忆、隐私要求和工具变化的考验。这些模型也远未证明具备前沿语言模型的通用能力。它仍然值得关注，是因为它针对一个单独扩大上下文窗口尚未漂亮解决的问题给出了明确架构答案：让模型随着时间持续适应。\n\n**Uncle Cat take：** 关闭可塑性后性能下滑是最有说服力的证据，但还不能证明这套机制能撑过真实规模部署。",
+  "tags": [
+    "Research",
+    "Models",
+    "Open Source"
+  ],
+  "sources": [
+    {
+      "title": "From Continuous Thought to Continuous Memory",
+      "url": "https://pub.sakana.ai/cmm/"
+    },
+    {
+      "title": "Sakana AI announcement on X",
+      "url": "https://x.com/SakanaAILabs/status/2127383746383130663"
+    },
+    {
+      "title": "Continuous Thought Machines code repository",
+      "url": "https://github.com/SakanaAI/continuous-thought-machines/"
+    }
+  ],
+  "featured": false,
+  "featured_reason": "",
+  "featured_reason_zh": "",
+  "cat_take_zh": "可塑性关闭后性能骤降，证明机制有效但远未证明能规模化",
+  "cat_take_en": "The drop after disabling plasticity validates the mechanism, but says little about whether it can scale.",
+  "date": "2026-11-30",
+  "published": "2026-11-30T12:46:00Z",
+  "published_at": "2026-11-30T13:00:05.955Z"
+}

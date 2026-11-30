@@ -13,6 +13,170 @@
   ],
   "items": [
     {
+      "id": "https://mmlong818.github.io/ai-pulse/zh/articles/qwen-audio-live-agent-voice.html",
+      "url": "https://mmlong818.github.io/ai-pulse/zh/articles/qwen-audio-live-agent-voice.html",
+      "title": "通义千问发布全双工语音模型，瞄准实时智能体",
+      "summary": "阿里巴巴推出可同时听说的 Qwen-Audio-3.1-Live，并允许语音前端与后端模型协同完成工具调用和复杂任务。",
+      "content_text": "## 发布了什么\n阿里巴巴通义千问团队发布 Qwen-Audio-3.1-Live，一款面向实时交互的全双工语音模型。它支持文本与音频输入输出、函数调用，并提供两种工作方式：客户端模式由应用负责具体任务；Responses 模式则由 QwenCloud 将语音前端连接到指定的后端模型。\n\n真正值得关注的是这种分工。语音模型负责低延迟交流，另一个模型负责较长链路的推理和工具操作。当智能体正在搜索、调用接口或执行任务时，前端可以继续向用户播报进度，而不必让对话陷入长时间沉默。官方文档还显示，系统指令与函数配置合计最多支持 65,536 个 token，服务按连接时长计费，而不是只按文本 token 计费。\n\n## 为什么重要\n过去的语音智能体大多仍像电话语音菜单：用户说完、系统等待、模型处理、再给出回答。全双工能力改变的是交互方式本身，让打断、附和式回应和任务进度播报成为原生能力。客服、翻译、辅导和免手操作等场景，可能因此获得比单纯提高识别准确率更明显的体验改善。\n\n但它仍是一个语音组件，并非完整的自治智能体。最终效果取决于后端模型、工具权限、打断处理和应用层可靠性。即便如此，阿里巴巴已经把语音定位为智能体的操作界面，而不只是转写功能；这为亚洲开发者构建连续语音工作流提供了新的基础模块。\n\n**Uncle Cat take：** 65,536 token 的指令空间加上独立后端设计，说明它升级的是智能体入口，而非单纯做语音炫技。",
+      "date_published": "2026-11-30T09:35:00.000Z",
+      "date_modified": "2026-11-30T13:00:05.955Z",
+      "tags": [
+        "模型",
+        "Agent",
+        "AIGC"
+      ],
+      "authors": [
+        {
+          "name": "Uncle Cat AI Radar AI Newsroom",
+          "url": "https://mmlong818.github.io/ai-pulse/about.html"
+        }
+      ],
+      "language": "zh-CN",
+      "_ai_pulse": {
+        "canonical_en": "https://mmlong818.github.io/ai-pulse/articles/qwen-audio-live-agent-voice.html",
+        "canonical_zh": "https://mmlong818.github.io/ai-pulse/zh/articles/qwen-audio-live-agent-voice.html",
+        "source_published_at": "2026-11-30T09:35:00.000Z",
+        "site_published_at": "2026-11-30T13:00:05.955Z",
+        "sources": [
+          {
+            "title": "Alibaba Qwen announcement on X",
+            "url": "https://x.com/Alibaba_Qwen/status/2127335657353969688"
+          },
+          {
+            "title": "Qwen-Audio-3.1-Live documentation",
+            "url": "https://docs.qwencloud.com/models/qwen-audio-3-1-live"
+          },
+          {
+            "title": "Qwen-Audio-3.1-Realtime technical report",
+            "url": "https://arxiv.org/abs/2609.25176"
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://mmlong818.github.io/ai-pulse/zh/articles/reflection-iris-safety-evaluations.html",
+      "url": "https://mmlong818.github.io/ai-pulse/zh/articles/reflection-iris-safety-evaluations.html",
+      "title": "Reflection 开源 Iris 安全评测集，呼吁 NIST 制定开放模型规范",
+      "summary": "Reflection 发布覆盖 15 类风险的 1500 条人工对话评测集，并建议 NIST 为开放权重模型建立自愿性安全标准。",
+      "content_text": "## 发生了什么\nReflection AI 发布 Iris Safety Evaluations v1，一套包含 1500 条人工编写英文对话的开放评测集，覆盖 15 类有害内容。配套代码已在 GitHub 发布，数据集则上传至 Hugging Face。Reflection 称，该评测不仅检查模型能否拒绝真正危险的请求，也检查模型面对无害或模糊请求时是否仍能提供有用回答。\n\n这次发布还伴随着一项政策建议：希望美国国家标准与技术研究院 NIST 为开放权重模型制定自愿性安全指导。Reflection 倡议的重点包括可重复评测、透明度和问责，而不是用单一的“通过/不通过”分数判断安全性。公司认为，随着开放模型被企业、政府和私人用户广泛部署，统一标准有助于比较不同模型的安全声明。\n\n该评测的核心观察是，模型面对明显安全或明显危险的问题时表现往往相近，但在灰色地带和对抗性请求上会出现明显分化。这提醒开发者，简单统计拒答率或只使用合成测试集，可能无法反映真实风险。\n\n## 为什么重要\n开放权重模型把控制权和部署责任分散到更多主体手中。权重一旦公开，模型开发者无法集中更新所有防护措施，也无法检查每个下游系统。因此，一套可复现的公共评测即使不能覆盖所有滥用方式，仍具有基础设施价值。\n\n局限也必须说清楚：Iris 目前只覆盖英文，由模型开发商发布，且发布方本身希望影响行业标准讨论。它更像有用的工具，而不是中立认证体系。真正值得关注的是，公开可运行的基准与具体标准建议同时出现，说明开放模型的安全问题正在从厂商承诺，转向必须随权重一起部署的评测和治理层。\n\n**Uncle Cat take：** Iris 的价值不在 1500 这个数字，而在人工灰区问题揭开了拒答率掩盖的安全漏洞。",
+      "date_published": "2026-11-30T12:00:00.000Z",
+      "date_modified": "2026-11-30T13:00:05.955Z",
+      "tags": [
+        "安全",
+        "开源",
+        "政策"
+      ],
+      "authors": [
+        {
+          "name": "Uncle Cat AI Radar AI Newsroom",
+          "url": "https://mmlong818.github.io/ai-pulse/about.html"
+        }
+      ],
+      "language": "zh-CN",
+      "_ai_pulse": {
+        "canonical_en": "https://mmlong818.github.io/ai-pulse/articles/reflection-iris-safety-evaluations.html",
+        "canonical_zh": "https://mmlong818.github.io/ai-pulse/zh/articles/reflection-iris-safety-evaluations.html",
+        "source_published_at": "2026-11-30T12:00:00.000Z",
+        "site_published_at": "2026-11-30T13:00:05.955Z",
+        "sources": [
+          {
+            "title": "Iris Safety Evaluations v1",
+            "url": "https://reflection.ai/blog/iris-safety-evaluations"
+          },
+          {
+            "title": "Why NIST should develop guidance for open-weight model safety",
+            "url": "https://reflection.ai/blog/why-nist-should-develop-guidance-for-open-weight-model-safety"
+          },
+          {
+            "title": "Iris Safety Evaluations code and dataset announcement",
+            "url": "https://reflection.ai/project-iris/blog/open-model-safety-lessons"
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://mmlong818.github.io/ai-pulse/zh/articles/sakana-continuous-memory-machines.html",
+      "url": "https://mmlong818.github.io/ai-pulse/zh/articles/sakana-continuous-memory-machines.html",
+      "title": "Sakana AI 推出连续记忆架构，探索模型持久学习",
+      "summary": "Sakana AI 为 Continuous Thought Machine 增加长短期记忆与推理时可塑性，试图解决模型长期保留和持续适应难题。",
+      "content_text": "## 研究新增了什么\nSakana AI 发布 Continuous Memory Machine 和 Plastic Continuous Thought Machine，分别从记忆结构和推理时权重变化两个方向扩展其仿生 Continuous Thought Machine。早期 CTM 通过神经元级时间处理和同步信号形成内部表示，但信息主要被压缩进近期活动窗口和不断衰减的同步状态，长期保留能力受到限制。\n\nContinuous Memory Machine 将短期记忆与长期记忆拆成不同的矩阵式循环状态，再由 Transformer 同时更新，并允许信息在两类记忆之间双向读写。Sakana 称，该架构在算法和推理任务上超过多种循环网络及记忆增强基线，并展现出较为可解释的记忆访问模式。\n\nPlastic CTM 则选择另一条路径：模型在推理过程中改变部分权重，用持续产生的神经同步信号驱动快速更新。在持续学习实验中，关闭可塑性后，Plastic CTM 的性能明显下降。这表明自适应权重确实承载了任务相关信息，而不是只在架构图中增加一个概念模块。\n\n## 为什么重要\n当前大多数生产级 AI 把记忆处理成外部检索系统，或者简单扩大上下文窗口。Sakana 探索的是更激进的方向：让记忆成为循环计算本身的一部分，使模型根据此前经历改变处理新输入的方式。如果这种方法能够扩展，它可能为长期运行的智能体提供另一条路线，减少每次都从头拼接历史上下文的需要。\n\n但证据仍处于早期阶段。现有结果来自研究任务，还没有经过真实部署中噪声用户、冲突记忆、隐私要求和工具变化的考验。这些模型也远未证明具备前沿语言模型的通用能力。它仍然值得关注，是因为它针对一个单独扩大上下文窗口尚未漂亮解决的问题给出了明确架构答案：让模型随着时间持续适应。\n\n**Uncle Cat take：** 关闭可塑性后性能下滑是最有说服力的证据，但还不能证明这套机制能撑过真实规模部署。",
+      "date_published": "2026-11-30T12:46:00.000Z",
+      "date_modified": "2026-11-30T13:00:05.955Z",
+      "tags": [
+        "研究",
+        "模型",
+        "开源"
+      ],
+      "authors": [
+        {
+          "name": "Uncle Cat AI Radar AI Newsroom",
+          "url": "https://mmlong818.github.io/ai-pulse/about.html"
+        }
+      ],
+      "language": "zh-CN",
+      "_ai_pulse": {
+        "canonical_en": "https://mmlong818.github.io/ai-pulse/articles/sakana-continuous-memory-machines.html",
+        "canonical_zh": "https://mmlong818.github.io/ai-pulse/zh/articles/sakana-continuous-memory-machines.html",
+        "source_published_at": "2026-11-30T12:46:00.000Z",
+        "site_published_at": "2026-11-30T13:00:05.955Z",
+        "sources": [
+          {
+            "title": "From Continuous Thought to Continuous Memory",
+            "url": "https://pub.sakana.ai/cmm/"
+          },
+          {
+            "title": "Sakana AI announcement on X",
+            "url": "https://x.com/SakanaAILabs/status/2127383746383130663"
+          },
+          {
+            "title": "Continuous Thought Machines code repository",
+            "url": "https://github.com/SakanaAI/continuous-thought-machines/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://mmlong818.github.io/ai-pulse/zh/articles/tencent-hy3d-36-professional-assets.html",
+      "url": "https://mmlong818.github.io/ai-pulse/zh/articles/tencent-hy3d-36-professional-assets.html",
+      "title": "腾讯混元 Hy3D 3.6 升级，瞄准专业级 3D 资产生产",
+      "summary": "腾讯发布 Hy3D 3.6，强化高面数几何和 PBR 材质，并接入云 API、游戏资产和影视制作等专业流程。",
+      "content_text": "## 发布了什么\n腾讯发布混元 3D 模型 Hy3D 3.6，目标从快速生成消费级概念图，进一步转向专业资产制作。腾讯称，新版本重点改善高面数几何、表面干净度、结构细节和基于物理渲染的材质表现，可处理皮肤、布料、金属、木材和皮革等材质。\n\nHy3D 3.6 已通过腾讯云 TokenHub 提供 API，并接入腾讯设计智能体 Miora、腾讯游戏专业资产生成平台 LAP，以及面向影视制作的 WorkRally。腾讯介绍称，模型使用变分自编码器以统一方式压缩表示几何和纹理，再由扩散 Transformer 根据参考图同步生成两者。\n\n腾讯还表示，数百名专业 3D 艺术家和建模师参与了盲测，Hy3D 3.6 在几何质量、纹理质量和可用性方面优于可比模型。不过，这些结果来自厂商组织的评测，更适合看作方向性信号，而不是独立排名。\n\n## 为什么重要\n3D 生成正在从概念草图走向可以交给游戏引擎、动画软件和制作团队继续使用的生产资产。高面数模型和 PBR 贴图，正好对应两个现实瓶颈：几何结构需要大量清理，以及材质在不同光照下缺乏可信表现。\n\n腾讯的分发方式与模型升级同样重要。把 Hy3D 3.6 放进游戏、设计和影视工作流后，价值可以由最终完成的资产衡量，而不只是生成次数。真正尚未证明的是，模型输出更干净后，能否在拓扑修复、绑定、UV 展开和引擎导入等环节持续减少艺术家的总工时。\n\n**Uncle Cat take：** 200 万面数和 8K 贴图不是终点，只有能减少后期修模时间，才算真正进入生产环节。",
+      "date_published": "2026-11-30T12:38:00.000Z",
+      "date_modified": "2026-11-30T13:00:05.955Z",
+      "tags": [
+        "AIGC",
+        "模型",
+        "产业"
+      ],
+      "authors": [
+        {
+          "name": "Uncle Cat AI Radar AI Newsroom",
+          "url": "https://mmlong818.github.io/ai-pulse/about.html"
+        }
+      ],
+      "language": "zh-CN",
+      "_ai_pulse": {
+        "canonical_en": "https://mmlong818.github.io/ai-pulse/articles/tencent-hy3d-36-professional-assets.html",
+        "canonical_zh": "https://mmlong818.github.io/ai-pulse/zh/articles/tencent-hy3d-36-professional-assets.html",
+        "source_published_at": "2026-11-30T12:38:00.000Z",
+        "site_published_at": "2026-11-30T13:00:05.955Z",
+        "sources": [
+          {
+            "title": "Tencent announcement on Hy3D 3.6",
+            "url": "https://x.com/TencentHunyuan/status/2127381848011731395"
+          },
+          {
+            "title": "Tencent launches Hy3D 3.6",
+            "url": "https://www.prnewswire.com/news-releases/tencent-launches-hy3d-3-6-to-advance-professional-3d-asset-generation-302952420.html"
+          },
+          {
+            "title": "腾讯混元 3D 升级 3.6",
+            "url": "https://developer.cloud.tencent.com/article/2795594"
+          }
+        ]
+      }
+    },
+    {
       "id": "https://mmlong818.github.io/ai-pulse/zh/articles/agent-safety-monitoring-benchmark.html",
       "url": "https://mmlong818.github.io/ai-pulse/zh/articles/agent-safety-monitoring-benchmark.html",
       "title": "新研究质疑智能体安全监控测试是否可靠",
@@ -1725,156 +1889,6 @@
           {
             "title": "OpenAI frontier AI safety resources",
             "url": "https://deploymentsafety.openai.com/"
-          }
-        ]
-      }
-    },
-    {
-      "id": "https://mmlong818.github.io/ai-pulse/zh/articles/google-gemini-tasks-free.html",
-      "url": "https://mmlong818.github.io/ai-pulse/zh/articles/google-gemini-tasks-free.html",
-      "title": "Google在六个海外市场免费开放Gemini Tasks",
-      "summary": "Google正把Gemini从聊天助手升级为执行层，让用户授权它打电话、缴账单、处理邮件并完成多步骤事务。",
-      "content_text": "Google开始在美国、日本、韩国、加拿大、澳大利亚和印度免费推出Gemini Tasks，覆盖数亿用户。用户可将Gemini从Chat切换到Task模式，把多步骤个人事务交给它处理，而不只是让它提供信息。\n\n## 从回答问题转向执行任务\n\nGoogle展示的场景包括拨打电话、支付账单、预约服务、添加日历事件，以及直接处理邮件中的事项。用户还可以把邮件转发至gemini@google.com，或通过Google Messages和iMessage提交任务，使Gemini的入口延伸到主应用之外。\n\n这项服务由Gemini 4 Hydrogen驱动，高级功能先在美国推出。Google表示，系统可以调用关联服务并结合用户提供的上下文完成工作；在需要的场景中，用户仍需确认并对最终决定负责。\n\n这一点非常关键。聊天机器人的价值主要取决于回答是否准确，而执行型代理要面对账户、表单、通信和支付等真实环节。每增加一个服务连接，实用性都会提升，但误授权、理解歧义、发错对象和不可逆操作等风险也会同步增加。\n\n## 分发能力是Google的核心优势\n\nGoogle并没有把Tasks做成一款独立的生产力产品，而是把它嵌入已经拥有数亿用户的助手，并通过移动应用、邮箱和即时通信提供入口。免费开放降低了尝试门槛，也为Google提供了大规模观察代理行为的真实环境。\n\n首批市场覆盖美国之外的亚洲和太平洋地区，说明Google把个人事务自动化视为全球平台能力，而不是仅面向本土用户的实验功能。\n\n## 为什么重要\n\n这次发布代表助手市场正在发生实际转向：问题不再只是AI能否建议下一步，而是它能否跨服务完成这一步。Google拥有分发优势，但仍必须证明用户愿意反复授权它处理真正重要的事务。",
-      "date_published": "2026-11-17T17:00:00.000Z",
-      "date_modified": "2026-11-18T01:00:00.000Z",
-      "tags": [
-        "Agent",
-        "产业"
-      ],
-      "authors": [
-        {
-          "name": "Uncle Cat AI Radar AI Newsroom",
-          "url": "https://mmlong818.github.io/ai-pulse/about.html"
-        }
-      ],
-      "language": "zh-CN",
-      "_ai_pulse": {
-        "canonical_en": "https://mmlong818.github.io/ai-pulse/articles/google-gemini-tasks-free.html",
-        "canonical_zh": "https://mmlong818.github.io/ai-pulse/zh/articles/google-gemini-tasks-free.html",
-        "source_published_at": "2026-11-17T17:00:00.000Z",
-        "site_published_at": "2026-11-18T01:00:00.000Z",
-        "sources": [
-          {
-            "title": "How to use Tasks in Gemini for personal assistance",
-            "url": "https://blog.google/innovation-and-ai/products/gemini-app/tasks-in-gemini-free-new-features/"
-          },
-          {
-            "title": "Google’s Spark AI agent becomes Tasks — and now it’s free",
-            "url": "https://www.theverge.com/tech/1035756/google-spark-ai-tasks-free"
-          }
-        ]
-      }
-    },
-    {
-      "id": "https://mmlong818.github.io/ai-pulse/zh/articles/isomorphic-labs-five-billion.html",
-      "url": "https://mmlong818.github.io/ai-pulse/zh/articles/isomorphic-labs-five-billion.html",
-      "title": "Isomorphic Labs获50亿美元融资，加码AI制药研发",
-      "summary": "Alphabet支持的Isomorphic Labs完成50亿美元C轮融资，将扩大AI药物设计平台和候选药物管线，推动更多项目进入验证阶段。",
-      "content_text": "Isomorphic Labs完成50亿美元C轮融资，用于扩展AI药物设计平台和治疗候选物管线。本轮由Greenoaks和红杉资本共同领投，Andreessen Horowitz等机构参与，Alphabet及现有投资者继续提供重要支持。\n\n## 半年内再获巨额融资\n\n公司表示，新资金将加速其专有IsoDDE引擎和AI药物研发项目。现有投资者包括Thrive Capital、MGX、GV、CapitalG、淡马锡和英国主权AI基金。继今年早些时候完成另一轮大额融资后，这次融资的速度本身就与金额一样值得关注。\n\nIsomorphic Labs成立的核心逻辑，是利用AI建模生物相互作用，以更快、更精确的方式提出治疗候选物。公司与Alphabet关系紧密，能够承接DeepMind在蛋白质结构和生物建模方面的研究积累，同时又以推进实际药物项目为商业目标。\n\n## 资本开始更靠近实验室\n\n这笔融资的重要性在于，它支持的是一种介于软件公司和生物科技公司之间的运营模式。先进生物模型的训练和部署需要大量算力与数据，但真正的药物还必须经过湿实验、毒理验证、临床开发和监管审批。充足资金可以支撑这些昂贵环节，却无法消除从模型结果到获批药物之间的科学不确定性。\n\nAlphabet继续参与，也说明其把AI制药视为战略应用，而非边缘项目。新的投资者结构扩大了公司的资金来源，同时让一家大型科技平台继续深度参与。\n\n## 为什么重要\n\n这轮融资显示，AI资本正从通用模型竞争转向面向具体科学领域的基础设施。50亿美元最终要靠经过验证的候选药物、产业合作和真正上市的药品来证明价值；从模型输出到临床成果的转换，仍是这家公司的最大悬念。",
-      "date_published": "2026-11-17T23:51:00.000Z",
-      "date_modified": "2026-11-18T01:00:00.000Z",
-      "tags": [
-        "融资",
-        "研究",
-        "产业"
-      ],
-      "authors": [
-        {
-          "name": "Uncle Cat AI Radar AI Newsroom",
-          "url": "https://mmlong818.github.io/ai-pulse/about.html"
-        }
-      ],
-      "language": "zh-CN",
-      "_ai_pulse": {
-        "canonical_en": "https://mmlong818.github.io/ai-pulse/articles/isomorphic-labs-five-billion.html",
-        "canonical_zh": "https://mmlong818.github.io/ai-pulse/zh/articles/isomorphic-labs-five-billion.html",
-        "source_published_at": "2026-11-17T23:51:00.000Z",
-        "site_published_at": "2026-11-18T01:00:00.000Z",
-        "sources": [
-          {
-            "title": "Isomorphic Labs announces Series C investment round",
-            "url": "https://www.isomorphiclabs.com/articles/isomorphic-labs-announces-series-c-investment-round"
-          },
-          {
-            "title": "Isomorphic Labs raises $5 billion in its second mega-round within six months",
-            "url": "https://the-decoder.com/isomorphic-labs-raises-5-billion-in-its-second-mega-round-within-six-months/"
-          }
-        ]
-      }
-    },
-    {
-      "id": "https://mmlong818.github.io/ai-pulse/zh/articles/kling-image-4-native-8k.html",
-      "url": "https://mmlong818.github.io/ai-pulse/zh/articles/kling-image-4-native-8k.html",
-      "title": "可灵 Kling Image 4.0 上线，主打原生 8K 生图",
-      "summary": "可灵推出 Kling Image 4.0，加入原生 8K、长文本渲染和批量出图，瞄准广告与专业视觉生产流程。",
-      "content_text": "## 发生了什么\n\n可灵在 11 月 18 日 10:33 UTC 宣布 Kling Image 4.0 正式上线，新增原生 8K 生图、更长文本渲染和批量生成等面向生产的能力。该模型已在可灵平台提供，并通过合作产品扩展分发。\n\n官方重点强调三项能力：不依赖简单放大的原生高分辨率输出、在画面中生成更长文本，以及一次批量生成多张图像。可灵还将 Kling Image 4.0 定位为参考驱动的创作工具，试图让角色、风格和视觉方向在一组图像中保持一致，而不是只生成单张漂亮图片。\n\n原生 8K 的意义，并不只是消费级规格，而是减少海报、广告版式、商品视觉等素材在裁切和大尺寸交付时的返工。文本渲染同样直接影响商业可用性：本地化营销、包装设计和界面草图都需要更可靠的字体表现。不过，这些能力目前仍主要来自厂商说明，尚待更大范围的独立测试。\n\n## 为什么重要\n\n这次发布说明图像生成市场正在从“提示词出奇迹”转向可控性和生产效率竞争。可灵争夺的并非只有逼真样片，也包括能否进入设计团队的日常流程。通过第三方创意平台分发，也可能让它触达更多中国以外的专业用户。\n\n真正未解的是一致性。原生分辨率和长文本并不能保证批量输出中的人物、Logo 或版式稳定不变。在独立用户验证这些失败场景前，Kling Image 4.0 更适合被看作一次有潜力的生产升级，而不是设计软件的替代品。\n\n## Uncle Cat 判断\n\n可灵真正押注的是批量一致性和可用字体；如果 Logo 每张都变，8K 也救不了工作流。",
-      "date_published": "2026-11-18T10:33:00.000Z",
-      "date_modified": "2026-11-18T13:00:14.617Z",
-      "tags": [
-        "AIGC",
-        "产业"
-      ],
-      "authors": [
-        {
-          "name": "Uncle Cat AI Radar AI Newsroom",
-          "url": "https://mmlong818.github.io/ai-pulse/about.html"
-        }
-      ],
-      "language": "zh-CN",
-      "_ai_pulse": {
-        "canonical_en": "https://mmlong818.github.io/ai-pulse/articles/kling-image-4-native-8k.html",
-        "canonical_zh": "https://mmlong818.github.io/ai-pulse/zh/articles/kling-image-4-native-8k.html",
-        "source_published_at": "2026-11-18T10:33:00.000Z",
-        "site_published_at": "2026-11-18T13:00:14.617Z",
-        "sources": [
-          {
-            "title": "Kling AI official release notes",
-            "url": "https://kling.ai/release-note/release-notes/Kling_Image_4"
-          },
-          {
-            "title": "Kling AI official announcement on X",
-            "url": "https://x.com/Kling_ai/status/2123001746373099899"
-          },
-          {
-            "title": "Kling AI API updates",
-            "url": "https://kling.ai/document-api/updates/api"
-          }
-        ]
-      }
-    },
-    {
-      "id": "https://mmlong818.github.io/ai-pulse/zh/articles/openai-gpt-62-astra-sol.html",
-      "url": "https://mmlong818.github.io/ai-pulse/zh/articles/openai-gpt-62-astra-sol.html",
-      "title": "OpenAI发布GPT-6.2 Astra与Sol，API价格下调",
-      "summary": "OpenAI推出面向专业工作的Astra与日常任务的Sol，在提升基准成绩的同时降低推理成本，并收紧高风险能力的访问控制。",
-      "content_text": "OpenAI发布GPT-6.2 Astra和GPT-6.2 Sol，将最新一代模型分别定位于高难度专业工作和低成本日常任务。两款模型已向ChatGPT Work与Codex的Plus、Pro、Enterprise和Edu用户开放，同时通过OpenAI API提供。\n\n## 专业能力提升，价格反而下降\n\nOpenAI称，Astra在长流程知识工作、编程、科学研究、文档生成和电脑操作方面都有改进。在Agents’ Last Exam中，Astra比GPT-6 Astra高出5.2个百分点，单项任务成本不到后者三分之一；在Terminal-Bench-Science 0.1上则提升9个百分点，并在AA-3D评测中排名第一，人工评审更偏好它生成的互动体验。\n\n这次发布的经济意义同样突出。Astra API标准价格为每百万输入token 8美元、每百万输出token 40美元，缓存输入仅0.40美元。OpenAI表示，相比GPT-6 Astra，输入和输出价格均下降20%；更高的token效率还会进一步压低长流程任务的实际成本。\n\n## Sol瞄准规模化代理部署\n\nSol被定位为日常多步骤工作的默认模型。OpenAI称，它在Cognition的FrontierCode 2.0中距离Astra仅差0.5分，但成本约为后者的五分之一。对于需要大规模运行代理的企业而言，这种“接近旗舰、显著便宜”的组合比单纯刷新榜单更关键。\n\n安全方面，两款模型都达到OpenAI准备度框架中的网络安全“Critical”阈值，以及生物和化学能力“High”阈值。Astra还达到AI自我改进能力的“High”阈值，因此OpenAI加强了高风险请求限制、运行监控和分阶段访问控制。\n\n## 为什么重要\n\n这不是一次普通的模型迭代：OpenAI同时推动了自主工作能力和单位推理经济性。如果这些效率优势能经独立测试验证，竞争焦点将从“谁的模型最强”转向“谁能以可控成本长期运行更多代理”。",
-      "date_published": "2026-11-17T17:45:00.000Z",
-      "date_modified": "2026-11-18T01:00:00.000Z",
-      "tags": [
-        "模型",
-        "Agent",
-        "安全"
-      ],
-      "authors": [
-        {
-          "name": "Uncle Cat AI Radar AI Newsroom",
-          "url": "https://mmlong818.github.io/ai-pulse/about.html"
-        }
-      ],
-      "language": "zh-CN",
-      "_ai_pulse": {
-        "canonical_en": "https://mmlong818.github.io/ai-pulse/articles/openai-gpt-62-astra-sol.html",
-        "canonical_zh": "https://mmlong818.github.io/ai-pulse/zh/articles/openai-gpt-62-astra-sol.html",
-        "source_published_at": "2026-11-17T17:45:00.000Z",
-        "site_published_at": "2026-11-18T01:00:00.000Z",
-        "sources": [
-          {
-            "title": "Introducing GPT-6.2 Astra and Sol",
-            "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/"
-          },
-          {
-            "title": "GPT-6.2 Astra and Sol system card",
-            "url": "https://deploymentsafety.openai.com/gpt-6-2-astra-sol/additional-informational-assessments-2"
           }
         ]
       }

@@ -1,133 +1,152 @@
-# 猫叔的AI资讯雷达｜11月29日晚报：21名密码学家筹备声明：AI或触及理论突破
+# 猫叔的AI资讯雷达｜11月30日晚报：通义千问发布全双工语音模型，瞄准实时智能体
 
-这是「猫叔的AI资讯雷达」11月29日晚报。
+这是「猫叔的AI资讯雷达」11月30日晚报。
 
 本期由 AI 自动检索、筛选、撰写并附原始信源；时间口径按北京时间晚报窗口归档。
 
-**今晚重点**：21名密码学家正在准备一份声明，原因是越来越多迹象显示，AI实验室可能跨过了密码学长期存在的理论门槛。
+**今晚重点**：阿里巴巴推出可同时听说的 Qwen-Audio-3.1-Live，并允许语音前端与后端模型协同完成工具调用和复杂任务。
 
 ## 深度简报目录
 
-- 21名密码学家筹备声明：AI或触及理论突破
-- Stripe数据显示：AI购物代理已处理五位数消费
-- AI用22分钟锁定1808年素描本作者
+- 通义千问发布全双工语音模型，瞄准实时智能体
+- Sakana AI 推出连续记忆架构，探索模型持久学习
+- 腾讯混元 Hy3D 3.6 升级，瞄准专业级 3D 资产生产
+- Reflection 开源 Iris 安全评测集，呼吁 NIST 制定开放模型规范
 
 ## 快讯预览
 
-- 一次耗时 22 分钟的 AI 档案检索发现历史线索，引发研究者讨论机器辅助发现是否进入新阶段。
-- 两名业余研究者用 OpenAI 工具扫描 NASA 数据，发现候选系外行星信号，但仍待正式确认。
-- Mistral 展示面向生产监控的 Managed Agents，重点解决智能体夜间无人值守时静默失败的问题。
-- 微软预览 Azure Logic Apps 命令行工具，提供 64 条命令支持工作流本地开发、验证、测试与部署。
-- 新论文指出，部分工作负载仍离不开 FP64，而低比特格式受硬件可得性与可靠性限制。
-- 据本地报道，WorkBuddy 正成为腾讯内部 AI 产品竞赛中的领先项目。
-- LlamaIndex 发布 810 万参数开源权重 OCRia-nano-1，专为 CPU 高效运行的文档解析模型。
-- 一款可折叠家用机器人据称计划明年量产，紧凑型机器人形态正更接近普通消费者。
-- TriPlay-RL 通过联合训练攻击者、防御者与评估者，将越狱成功率从 25.6% 降至 4.6%。
-- 研究者发现，Claude 无需联网或候选名单，也能以约 55% 准确率识别匿名同行评审作者。
+- Shopify 推出 Remote Dev，用于协调 AI 驱动的移动应用开发。
+- InfoQ 文章认为，分布式系统正向智能体架构演进，并带来新的协同与可靠性要求。
+- InfoQ 文章总结 AI 智能体访问企业资源时的身份、权限与审计实践。
+- 70 多家机器人公司支持一种优化 Ego 视频位姿恢复的方法，可减少 43% GPU 用时。
+- Dreamina 宣布 Seed Audio 1.5 上线，可依据视频参考生成角色对白、背景音与音乐。
+- 物原科技发布物理世界模拟器 TensorOrbit，号称约十秒生成自主进化训练场。
+- 范式智能开源 Phai-A1 与 Phai-M1，并将权重发布至 Hugging Face 和 ModelScope。
+- AWS 宣布 Team Yellow 凭 AI 家庭应用 Funmily 赢得 Road to re:Invent 2026 黑客松及 10 万美元奖金。
+- Sakana AI 成立 Sakana Defense，专注防务与情报领域的 AI 应用。
 
-## 1. 21名密码学家筹备声明：AI或触及理论突破
+## 1. 通义千问发布全双工语音模型，瞄准实时智能体
 
-21名密码学家正在准备一份声明，原因是越来越多迹象显示，AI实验室可能跨过了密码学长期存在的理论门槛。
+阿里巴巴推出可同时听说的 Qwen-Audio-3.1-Live，并允许语音前端与后端模型协同完成工具调用和复杂任务。
+
+### 发布了什么
+阿里巴巴通义千问团队发布 Qwen-Audio-3.1-Live，一款面向实时交互的全双工语音模型。它支持文本与音频输入输出、函数调用，并提供两种工作方式：客户端模式由应用负责具体任务；Responses 模式则由 QwenCloud 将语音前端连接到指定的后端模型。
+
+真正值得关注的是这种分工。语音模型负责低延迟交流，另一个模型负责较长链路的推理和工具操作。当智能体正在搜索、调用接口或执行任务时，前端可以继续向用户播报进度，而不必让对话陷入长时间沉默。官方文档还显示，系统指令与函数配置合计最多支持 65,536 个 token，服务按连接时长计费，而不是只按文本 token 计费。
+
+### 为什么重要
+过去的语音智能体大多仍像电话语音菜单：用户说完、系统等待、模型处理、再给出回答。全双工能力改变的是交互方式本身，让打断、附和式回应和任务进度播报成为原生能力。客服、翻译、辅导和免手操作等场景，可能因此获得比单纯提高识别准确率更明显的体验改善。
+
+但它仍是一个语音组件，并非完整的自治智能体。最终效果取决于后端模型、工具权限、打断处理和应用层可靠性。即便如此，阿里巴巴已经把语音定位为智能体的操作界面，而不只是转写功能；这为亚洲开发者构建连续语音工作流提供了新的基础模块。
+
+**Uncle Cat take：** 65,536 token 的指令空间加上独立后端设计，说明它升级的是智能体入口，而非单纯做语音炫技。
+
+**原始信源**
+
+- [Alibaba Qwen announcement on X](https://x.com/Alibaba_Qwen/status/2127335657353969688)
+- [Qwen-Audio-3.1-Live documentation](https://docs.qwencloud.com/models/qwen-audio-3-1-live)
+- [Qwen-Audio-3.1-Realtime technical report](https://arxiv.org/abs/2609.25176)
+
+原文链接：[通义千问发布全双工语音模型，瞄准实时智能体｜猫叔的AI资讯雷达](https://mmlong818.github.io/ai-pulse/zh/articles/qwen-audio-live-agent-voice.html)
+
+---
+
+## 2. Sakana AI 推出连续记忆架构，探索模型持久学习
+
+Sakana AI 为 Continuous Thought Machine 增加长短期记忆与推理时可塑性，试图解决模型长期保留和持续适应难题。
+
+### 研究新增了什么
+Sakana AI 发布 Continuous Memory Machine 和 Plastic Continuous Thought Machine，分别从记忆结构和推理时权重变化两个方向扩展其仿生 Continuous Thought Machine。早期 CTM 通过神经元级时间处理和同步信号形成内部表示，但信息主要被压缩进近期活动窗口和不断衰减的同步状态，长期保留能力受到限制。
+
+Continuous Memory Machine 将短期记忆与长期记忆拆成不同的矩阵式循环状态，再由 Transformer 同时更新，并允许信息在两类记忆之间双向读写。Sakana 称，该架构在算法和推理任务上超过多种循环网络及记忆增强基线，并展现出较为可解释的记忆访问模式。
+
+Plastic CTM 则选择另一条路径：模型在推理过程中改变部分权重，用持续产生的神经同步信号驱动快速更新。在持续学习实验中，关闭可塑性后，Plastic CTM 的性能明显下降。这表明自适应权重确实承载了任务相关信息，而不是只在架构图中增加一个概念模块。
+
+### 为什么重要
+当前大多数生产级 AI 把记忆处理成外部检索系统，或者简单扩大上下文窗口。Sakana 探索的是更激进的方向：让记忆成为循环计算本身的一部分，使模型根据此前经历改变处理新输入的方式。如果这种方法能够扩展，它可能为长期运行的智能体提供另一条路线，减少每次都从头拼接历史上下文的需要。
+
+但证据仍处于早期阶段。现有结果来自研究任务，还没有经过真实部署中噪声用户、冲突记忆、隐私要求和工具变化的考验。这些模型也远未证明具备前沿语言模型的通用能力。它仍然值得关注，是因为它针对一个单独扩大上下文窗口尚未漂亮解决的问题给出了明确架构答案：让模型随着时间持续适应。
+
+**Uncle Cat take：** 关闭可塑性后性能下滑是最有说服力的证据，但还不能证明这套机制能撑过真实规模部署。
+
+**原始信源**
+
+- [From Continuous Thought to Continuous Memory](https://pub.sakana.ai/cmm/)
+- [Sakana AI announcement on X](https://x.com/SakanaAILabs/status/2127383746383130663)
+- [Continuous Thought Machines code repository](https://github.com/SakanaAI/continuous-thought-machines/)
+
+原文链接：[Sakana AI 推出连续记忆架构，探索模型持久学习｜猫叔的AI资讯雷达](https://mmlong818.github.io/ai-pulse/zh/articles/sakana-continuous-memory-machines.html)
+
+---
+
+## 3. 腾讯混元 Hy3D 3.6 升级，瞄准专业级 3D 资产生产
+
+腾讯发布 Hy3D 3.6，强化高面数几何和 PBR 材质，并接入云 API、游戏资产和影视制作等专业流程。
+
+### 发布了什么
+腾讯发布混元 3D 模型 Hy3D 3.6，目标从快速生成消费级概念图，进一步转向专业资产制作。腾讯称，新版本重点改善高面数几何、表面干净度、结构细节和基于物理渲染的材质表现，可处理皮肤、布料、金属、木材和皮革等材质。
+
+Hy3D 3.6 已通过腾讯云 TokenHub 提供 API，并接入腾讯设计智能体 Miora、腾讯游戏专业资产生成平台 LAP，以及面向影视制作的 WorkRally。腾讯介绍称，模型使用变分自编码器以统一方式压缩表示几何和纹理，再由扩散 Transformer 根据参考图同步生成两者。
+
+腾讯还表示，数百名专业 3D 艺术家和建模师参与了盲测，Hy3D 3.6 在几何质量、纹理质量和可用性方面优于可比模型。不过，这些结果来自厂商组织的评测，更适合看作方向性信号，而不是独立排名。
+
+### 为什么重要
+3D 生成正在从概念草图走向可以交给游戏引擎、动画软件和制作团队继续使用的生产资产。高面数模型和 PBR 贴图，正好对应两个现实瓶颈：几何结构需要大量清理，以及材质在不同光照下缺乏可信表现。
+
+腾讯的分发方式与模型升级同样重要。把 Hy3D 3.6 放进游戏、设计和影视工作流后，价值可以由最终完成的资产衡量，而不只是生成次数。真正尚未证明的是，模型输出更干净后，能否在拓扑修复、绑定、UV 展开和引擎导入等环节持续减少艺术家的总工时。
+
+**Uncle Cat take：** 200 万面数和 8K 贴图不是终点，只有能减少后期修模时间，才算真正进入生产环节。
+
+**原始信源**
+
+- [Tencent announcement on Hy3D 3.6](https://x.com/TencentHunyuan/status/2127381848011731395)
+- [Tencent launches Hy3D 3.6](https://www.prnewswire.com/news-releases/tencent-launches-hy3d-3-6-to-advance-professional-3d-asset-generation-302952420.html)
+- [腾讯混元 3D 升级 3.6](https://developer.cloud.tencent.com/article/2795594)
+
+原文链接：[腾讯混元 Hy3D 3.6 升级，瞄准专业级 3D 资产生产｜猫叔的AI资讯雷达](https://mmlong818.github.io/ai-pulse/zh/articles/tencent-hy3d-36-professional-assets.html)
+
+---
+
+## 4. Reflection 开源 Iris 安全评测集，呼吁 NIST 制定开放模型规范
+
+Reflection 发布覆盖 15 类风险的 1500 条人工对话评测集，并建议 NIST 为开放权重模型建立自愿性安全标准。
 
 ### 发生了什么
-据 The Decoder 报道，一个由21名密码学家组成的专家组正在准备公开声明。此前出现的迹象显示，AI系统可能在密码学研究中触及一道长期存在的理论门槛。值得关注的是，这并非普通的榜单提升或局部工程优化，而是可能涉及密码学基础假设的变化。
+Reflection AI 发布 Iris Safety Evaluations v1，一套包含 1500 条人工编写英文对话的开放评测集，覆盖 15 类有害内容。配套代码已在 GitHub 发布，数据集则上传至 Hugging Face。Reflection 称，该评测不仅检查模型能否拒绝真正危险的请求，也检查模型面对无害或模糊请求时是否仍能提供有用回答。
 
-目前公开信息并不能证明某种密码算法已经在现实系统中被攻破。现有报道描述的是：AI系统生成的研究结果，似乎足以挑战人们对某些数学问题难度的既有判断。专家组接下来需要核验相关论证、实验方法以及结果能否被独立复现。
+这次发布还伴随着一项政策建议：希望美国国家标准与技术研究院 NIST 为开放权重模型制定自愿性安全指导。Reflection 倡议的重点包括可重复评测、透明度和问责，而不是用单一的“通过/不通过”分数判断安全性。公司认为，随着开放模型被企业、政府和私人用户广泛部署，统一标准有助于比较不同模型的安全声明。
 
-### 为什么措辞很关键
-密码学依赖的是一批计算上足够困难的数学问题，但“困难”从来不等于永远无法解决。如果模型发现新的证明方法、更快的攻击路径，或此前被忽略的结构性捷径，公钥系统、零知识协议、数字签名以及后量子迁移计划都可能受到影响。最终影响有多大，取决于成果是否适用于现实部署的系统，而不是只在抽象问题上成立。
-
-因此，这仍是一条需要等待技术细节的新闻，而不是已经尘埃落定的结论。专家声明可能确认重大进展，也可能收窄其适用范围，甚至指出突破源于错误前提。在得到完整技术材料和独立验证前，直接宣称密码学已被“破解”并不负责任。
+该评测的核心观察是，模型面对明显安全或明显危险的问题时表现往往相近，但在灰色地带和对抗性请求上会出现明显分化。这提醒开发者，简单统计拒答率或只使用合成测试集，可能无法反映真实风险。
 
 ### 为什么重要
-这是本期潜在影响最大的一条消息。若 AI 辅助的密码学进展得到验证，政府、金融基础设施、云服务商和全球安全团队的风险时间表都可能被重新安排。眼下真正发生的事件，是专家组启动核验；决定性问题则是，它能否把一个强烈信号变成可复现的技术成果。
+开放权重模型把控制权和部署责任分散到更多主体手中。权重一旦公开，模型开发者无法集中更新所有防护措施，也无法检查每个下游系统。因此，一套可复现的公共评测即使不能覆盖所有滥用方式，仍具有基础设施价值。
 
-### 猫叔判断
-21人的专家复核比“突破”二字更关键：在可复现的攻击或证明出现前，市场应定价不确定性，而不是互联网已失守。
+局限也必须说清楚：Iris 目前只覆盖英文，由模型开发商发布，且发布方本身希望影响行业标准讨论。它更像有用的工具，而不是中立认证体系。真正值得关注的是，公开可运行的基准与具体标准建议同时出现，说明开放模型的安全问题正在从厂商承诺，转向必须随权重一起部署的评测和治理层。
+
+**Uncle Cat take：** Iris 的价值不在 1500 这个数字，而在人工灰区问题揭开了拒答率掩盖的安全漏洞。
 
 **原始信源**
 
-- [A 21-member cryptography panel is preparing a statement as signs mount that AI labs cracked a theoretical barrier](https://the-decoder.com/a-21-member-cryptography-panel-is-preparing-a-statement-as-signs-mount-that-ai-labs-cracked-a-theoretical-barrier/)
+- [Iris Safety Evaluations v1](https://reflection.ai/blog/iris-safety-evaluations)
+- [Why NIST should develop guidance for open-weight model safety](https://reflection.ai/blog/why-nist-should-develop-guidance-for-open-weight-model-safety)
+- [Iris Safety Evaluations code and dataset announcement](https://reflection.ai/project-iris/blog/open-model-safety-lessons)
 
-原文链接：[21名密码学家筹备声明：AI或触及理论突破｜猫叔的AI资讯雷达](https://mmlong818.github.io/ai-pulse/zh/articles/cryptography-panel-ai-barrier.html)
-
----
-
-## 2. Stripe数据显示：AI购物代理已处理五位数消费
-
-Stripe数据显示，部分消费者在黑色星期五允许AI代理花费超过1万美元，购物自动化正进入信任与责任的新阶段。
-
-### 黑色星期五释放的信号
-据 The Decoder 援引 Stripe 交易数据报道，部分消费者在黑色星期五允许 AI 代理完成超过1万美元的消费。这些案例表明，智能体电商正在从商品推荐、优惠搜索，走向具有真实财务后果的购买决策。
-
-不过，“1万美元”需要谨慎解读。它并不意味着自主代理已经普遍控制家庭大额预算，也无法说明这些交易究竟是完全委托，还是在最后一步经过人工确认。Stripe数据更像平台侧信号，而不是覆盖全人口的调查。即便如此，用户愿意授权五位数消费仍然具有战略意义：它正在测试人们把智能体视为普通软件助手，还是值得信任的购买代理。
-
-### 真正的运营难题
-购物代理不只是找商品，还要理解意图、比较商家、判断退货和保修条款、识别欺诈、遵守预算，并在不确定时请求人工确认。低价误购只是麻烦；如果涉及旅行、家电、奢侈品或商业设备，错误订单就可能引发商户和支付网络都难以处理的纠纷。
-
-黑色星期五的场景也很特殊：交易量大、促销密集、价格快速变化，稀缺性提示容易影响判断。代理可以降低搜索成本，却也可能让错误决策更快完成。
-
-对支付服务商而言，新的核心问题是责任归属：当代理误解指令、接受误导性优惠，或超出用户原本预算时，究竟由谁负责？这个答案将影响身份验证、交易监控、商户控制以及代理权限的设计。
-
-### 为什么重要
-这还不能证明自主购物已经普及，但能证明经济边界正在移动：用户开始以“数千美元”而不是“点击次数”来授权智能体。权限设计和交易可撤销性因此不再是后台细节，而会成为产品核心。
-
-### 猫叔判断
-最醒目的是1万美元，最关键的却是授权路径；没有后者，Stripe证明的是委托意愿，而非成熟自治。
-
-**原始信源**
-
-- [Some shoppers let AI agents spend more than $10,000 on Black Friday, Stripe data shows](https://the-decoder.com/some-shoppers-let-ai-agents-spend-more-than-10000-on-black-friday-stripe-data-shows/)
-
-原文链接：[Stripe数据显示：AI购物代理已处理五位数消费｜猫叔的AI资讯雷达](https://mmlong818.github.io/ai-pulse/zh/articles/ai-agents-black-friday-spending.html)
-
----
-
-## 3. AI用22分钟锁定1808年素描本作者
-
-GPT-6.2 Astra在22分钟内串联分散档案线索，帮助确认一部1808年加拿大素描本的可能作者。
-
-### 发现经过
-加拿大历史学家马克·汉弗莱斯利用 GPT-6.2 Astra 调查一部匿名素描本。素描本记录了1808年从蒙特利尔前往威廉堡的旅程，传统研究多年未能确定作者。模型提出，作者可能是法国贵族、当时在加拿大服役的英国军官路易-居伊-夏尔-纪尧姆·德·罗昂-沙博。
-
-模型给出的线索链相当具体：它将带日期的画作与旅行记录对应起来，把嫌疑人和威廉堡、圣约瑟夫堡联系在一起，并从一条脚注追到一份汉弗莱斯此前没有与素描本关联起来的旅行日记。汉弗莱斯随后从档案馆取得日记，并称其中的笔迹、行程以及对圣约瑟夫堡的描述，都与素描本相互吻合。
-
-据报道，Anthropic 的 Claude Fable 5.2 在独立测试中也得出了同一归因，但没有找到日记的第二部分。两个模型指向同一人增强了假设的可信度，却不意味着 AI 结论本身已经等同于历史定论。
-
-### 模型真正贡献了什么
-关键不只是检索，而是跨碎片化资料建立联系：模型比较候选人、追踪脚注，并找到可以证伪或确认归因的档案。这更接近档案研究中的“连接工作”——相关证据往往存在，只是分散在目录、日记、书信和未充分索引的资料中。
-
-限制同样明显。研究者仍需取得原始资料、核验笔迹、判断来源可靠性，并解释这项发现的历史意义。模型在读到旅行日记后反而持续怀疑归因，也说明它可能先提出强假设，却未必能稳定吸收确认性证据。
-
-### 为什么重要
-这起案例比“AI独立完成历史研究”的说法更可信。它显示，智能体可以降低复杂档案问题的搜索成本，同时把认证和解释留给人类。如果类似流程能在多语言、低数字化程度的资料库中重复，规模很小的研究团队也可能调查更多过去无法触及的问题。
-
-### 猫叔判断
-真正定案的不是22分钟答案，而是日记中6月18日的记录；AI找到了入口，档案才提供了证据。
-
-**原始信源**
-
-- [AI's 22-minute archive find has historians wondering whether their math moment has arrived](https://the-decoder.com/ais-22-minute-archive-find-has-historians-wondering-whether-their-math-moment-has-arrived/)
-
-原文链接：[AI用22分钟锁定1808年素描本作者｜猫叔的AI资讯雷达](https://mmlong818.github.io/ai-pulse/zh/articles/ai-identifies-1808-sketchbook-artist.html)
+原文链接：[Reflection 开源 Iris 安全评测集，呼吁 NIST 制定开放模型规范｜猫叔的AI资讯雷达](https://mmlong818.github.io/ai-pulse/zh/articles/reflection-iris-safety-evaluations.html)
 
 ## 一句话快讯
-- 一次耗时 22 分钟的 AI 档案检索发现历史线索，引发研究者讨论机器辅助发现是否进入新阶段。（[The Decoder](https://the-decoder.com/ais-22-minute-archive-find-has-historians-wondering-whether-its-math-moment-has-arrived/)）
-- 两名业余研究者用 OpenAI 工具扫描 NASA 数据，发现候选系外行星信号，但仍待正式确认。（[The Decoder](https://the-decoder.com/amateur-astronomers-use-openai-codex-to-spot-possible-new-exoplanets-in-old-nasa-data/)）
-- Mistral 展示面向生产监控的 Managed Agents，重点解决智能体夜间无人值守时静默失败的问题。（[X](https://x.com/MistralAI/status/2126964391413252367)）
-- 微软预览 Azure Logic Apps 命令行工具，提供 64 条命令支持工作流本地开发、验证、测试与部署。（[InfoQ 中文](https://www.infoq.cn/article/SIbrDUHW0RWVoNaKDGbA)）
-- 新论文指出，部分工作负载仍离不开 FP64，而低比特格式受硬件可得性与可靠性限制。（[arXiv](https://arxiv.org/abs/2609.37693)）
-- 据本地报道，WorkBuddy 正成为腾讯内部 AI 产品竞赛中的领先项目。（[量子位](https://www.qbitai.com/2026/11/513721.html)）
-- LlamaIndex 发布 810 万参数开源权重 OCRia-nano-1，专为 CPU 高效运行的文档解析模型。（[Hugging Face](https://huggingface.co/llamaindex/OCRia-nano-1)）
-- 一款可折叠家用机器人据称计划明年量产，紧凑型机器人形态正更接近普通消费者。（[量子位](https://www.qbitai.com/2026/11/513654.html)）
-- TriPlay-RL 通过联合训练攻击者、防御者与评估者，将越狱成功率从 25.6% 降至 4.6%。（[量子位](https://www.qbitai.com/2026/11/513642.html)）
-- 研究者发现，Claude 无需联网或候选名单，也能以约 55% 准确率识别匿名同行评审作者。（[量子位](https://www.qbitai.com/2026/11/513627.html)）
-- 美国陆军正考虑将军事基地土地出租给建设AI数据中心的企业。（[IT之家](https://www.ithome.com/1/034/041.htm)）
-- 黑客利用AI工具入侵美国一所大学董事会系统，导致部分用户账号信息泄露。（[IT之家](https://www.ithome.com/1/034/039.htm)）
+- Shopify 推出 Remote Dev，用于协调 AI 驱动的移动应用开发。（[InfoQ 中文](https://www.infoq.cn/article/p1T4GMO9EiC6Lz1AKswu)）
+- InfoQ 文章认为，分布式系统正向智能体架构演进，并带来新的协同与可靠性要求。（[InfoQ 中文](https://www.infoq.cn/article/et5NTZgD7ZSiBz6p3I59)）
+- InfoQ 文章总结 AI 智能体访问企业资源时的身份、权限与审计实践。（[InfoQ 中文](https://www.infoq.cn/article/YUzfNZZD8CZQqfJAGBl6)）
+- 70 多家机器人公司支持一种优化 Ego 视频位姿恢复的方法，可减少 43% GPU 用时。（[量子位](https://www.qbitai.com/2026/11/513919.html)）
+- Dreamina 宣布 Seed Audio 1.5 上线，可依据视频参考生成角色对白、背景音与音乐。（[X / Dreamina AI](https://x.com/dreamina_ai/status/2127302510985744881)）
+- 物原科技发布物理世界模拟器 TensorOrbit，号称约十秒生成自主进化训练场。（[量子位](https://www.qbitai.com/2026/11/513865.html)）
+- 范式智能开源 Phai-A1 与 Phai-M1，并将权重发布至 Hugging Face 和 ModelScope。（[量子位](https://www.qbitai.com/2026/11/513820.html)）
+- AWS 宣布 Team Yellow 凭 AI 家庭应用 Funmily 赢得 Road to re:Invent 2026 黑客松及 10 万美元奖金。（[X / AWS Developers](https://x.com/awsdevelopers/status/2127243787587965061)）
+- Sakana AI 成立 Sakana Defense，专注防务与情报领域的 AI 应用。（[X / Sakana AI](https://x.com/SakanaAILabs/status/2127222321589153851)）
 
 ---
 
-完整日报：[11月29日晚报网页](https://mmlong818.github.io/ai-pulse/zh/day/2026-11-29.html)
+完整日报：[11月30日晚报网页](https://mmlong818.github.io/ai-pulse/zh/day/2026-11-30.html)
 
 历史存档：[猫叔的AI资讯雷达存档](https://mmlong818.github.io/ai-pulse/zh/archive.html)
 
