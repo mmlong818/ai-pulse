@@ -1,150 +1,141 @@
-这是「猫叔的AI资讯雷达」11月30日晚报。
+这是「猫叔的AI资讯雷达」12月1日晚报。
 
 本期由 AI 自动检索、筛选、撰写并附原始信源；时间口径按北京时间晚报窗口归档。
 
-**今晚重点**：阿里巴巴推出可同时听说的 Qwen-Audio-3.1-Live，并允许语音前端与后端模型协同完成工具调用和复杂任务。
+**今晚重点**：DeepSeek公布面向华为昇腾的生产级推理代码，为国产加速器摆脱CUDA中心化部署提供了可复用路径。
 
 ## 深度简报目录
 
-- 通义千问发布全双工语音模型，瞄准实时智能体
-- Sakana AI 推出连续记忆架构，探索模型持久学习
-- 腾讯混元 Hy3D 3.6 升级，瞄准专业级 3D 资产生产
-- Reflection 开源 Iris 安全评测集，呼吁 NIST 制定开放模型规范
+- DeepSeek开源昇腾生产级推理代码
+- Artificial Analysis推出跨模型安全指数
+- AWS在开发者工具链中加码智能体编程
 
 ## 快讯预览
 
-- Shopify 推出 Remote Dev，用于协调 AI 驱动的移动应用开发。
-- InfoQ 文章认为，分布式系统正向智能体架构演进，并带来新的协同与可靠性要求。
-- InfoQ 文章总结 AI 智能体访问企业资源时的身份、权限与审计实践。
-- 70 多家机器人公司支持一种优化 Ego 视频位姿恢复的方法，可减少 43% GPU 用时。
-- Dreamina 宣布 Seed Audio 1.5 上线，可依据视频参考生成角色对白、背景音与音乐。
-- 物原科技发布物理世界模拟器 TensorOrbit，号称约十秒生成自主进化训练场。
-- 范式智能开源 Phai-A1 与 Phai-M1，并将权重发布至 Hugging Face 和 ModelScope。
-- AWS 宣布 Team Yellow 凭 AI 家庭应用 Funmily 赢得 Road to re:Invent 2026 黑客松及 10 万美元奖金。
-- Sakana AI 成立 Sakana Defense，专注防务与情报领域的 AI 应用。
+- 小米DriveFoundry技术报告总结自动驾驶大模型面临的六个设计问题。
+- 腾讯混元发布HyBioBench，包含研究人员设计的19项真实生命科学智能体任务。
+- 百度开源一款仅5亿参数的视觉模型，宣称达到GPT-6.2级视觉能力。
+- Interhuman发布Inter-2 Deep，主打解释模型如何读取社交信号。
+- Hetzner推出推理API，为模型部署增加了一个更低成本的欧洲选项。
+- 印度AI初创公司Soket融资2700万美元，此前投资者曾质疑其打造基础模型的雄心。
+- AI整合型初创公司Aries Global获得General Catalyst提供的5亿美元非稀释性资金。
+- 经过八年自筹发展后，Visium融资900万美元，扩大面向生物医药的主权AI智能体。
+- Claude-BugHunter以开源技能包形式出现，帮助Claude Code参与漏洞赏金工作流。
+- 亿脑万象在联合国发布工业大模型，主打将物理AI带入工厂场景。
 
-## 1. 通义千问发布全双工语音模型，瞄准实时智能体
+## 1. DeepSeek开源昇腾生产级推理代码
 
-阿里巴巴推出可同时听说的 Qwen-Audio-3.1-Live，并允许语音前端与后端模型协同完成工具调用和复杂任务。
+DeepSeek公布面向华为昇腾的生产级推理代码，为国产加速器摆脱CUDA中心化部署提供了可复用路径。
 
-### 发布了什么
-阿里巴巴通义千问团队发布 Qwen-Audio-3.1-Live，一款面向实时交互的全双工语音模型。它支持文本与音频输入输出、函数调用，并提供两种工作方式：客户端模式由应用负责具体任务；Responses 模式则由 QwenCloud 将语音前端连接到指定的后端模型。
+DeepSeek开源了面向华为昇腾加速器的生产级推理代码。这一动作的战略意义在于：它不只是把模型适配到国产硬件，而是把决定大模型能否低成本运行的服务栈一并公开。
 
-真正值得关注的是这种分工。语音模型负责低延迟交流，另一个模型负责较长链路的推理和工具操作。当智能体正在搜索、调用接口或执行任务时，前端可以继续向用户播报进度，而不必让对话陷入长时间沉默。官方文档还显示，系统指令与函数配置合计最多支持 65,536 个 token，服务按连接时长计费，而不是只按文本 token 计费。
+### 开源了什么
+
+项目名为DeepInfer。DeepSeek称，它是支撑自身大规模生产服务的推理框架，支持分布式推理、投机解码、结构化输出等能力，同时提供英伟达GPU和华为昇腾的部署路径。DeepSeek表示，昇腾版本重点优化了生产环境中的低延迟和成本效率。
+
+这与发布一个模型权重或开放API并不相同。真正被公开的是通常留在实验室内部的工程经验，包括调度、内存管理、通信以及解码优化。这些细节往往决定一个模型能否在真实业务中稳定、经济地运行。
+
+### 为什么是昇腾
+
+中国AI产业过去多年主要依靠兼容层和适配工具，把模型迁移到本土芯片上。来自头部开源模型实验室的生产框架，可以为昇腾提供更具说服力的参考负载，也让其他开发者能够检查、修改和测试这套实现。
+
+当然，这并不意味着英伟达的优势已经消失。DeepInfer目前支持的DeepSeek工作负载仍然有限，最终效果还取决于文档质量、算子成熟度、硬件供给，以及第三方能否复现其性能。代码也明显带有DeepSeek自身服务架构的痕迹。
 
 ### 为什么重要
-过去的语音智能体大多仍像电话语音菜单：用户说完、系统等待、模型处理、再给出回答。全双工能力改变的是交互方式本身，让打断、附和式回应和任务进度播报成为原生能力。客服、翻译、辅导和免手操作等场景，可能因此获得比单纯提高识别准确率更明显的体验改善。
 
-但它仍是一个语音组件，并非完整的自治智能体。最终效果取决于后端模型、工具权限、打断处理和应用层可靠性。即便如此，阿里巴巴已经把语音定位为智能体的操作界面，而不只是转写功能；这为亚洲开发者构建连续语音工作流提供了新的基础模块。
-
-**Uncle Cat take：** 65,536 token 的指令空间加上独立后端设计，说明它升级的是智能体入口，而非单纯做语音炫技。
+真正值得关注的不是又一个模型分数，而是生产推理经验被公开。如果外部团队能够复用这条昇腾路径，部署国产模型时对CUDA生态的依赖就可能下降，国内推理成本和硬件选择也会出现新的平衡点。
 
 **原始信源**
 
-- [Alibaba Qwen announcement on X](https://x.com/Alibaba_Qwen/status/2127335657353969688)
-- [Qwen-Audio-3.1-Live documentation](https://docs.qwencloud.com/models/qwen-audio-3-1-live)
-- [Qwen-Audio-3.1-Realtime technical report](https://arxiv.org/abs/2609.25176)
+- [DeepInfer deployment documentation](https://github.com/deepseek-ai/DeepInfer/blob/main/doc/inference_deployment_qa.md)
+- [DeepSeek DeepInfer repository](https://github.com/deepseek-ai/DeepInfer)
+- [国产算力换挡提速：DeepSeek开源昇腾推理代码](https://www.ithome.com/1/035/314.htm)
 
-原文链接：[通义千问发布全双工语音模型，瞄准实时智能体｜猫叔的AI资讯雷达](https://mmlong818.github.io/ai-pulse/zh/articles/qwen-audio-live-agent-voice.html)
+原文链接：[DeepSeek开源昇腾生产级推理代码｜猫叔的AI资讯雷达](https://mmlong818.github.io/ai-pulse/zh/articles/deepseek-ascend-inference-code.html)
 
 ---
 
-## 2. Sakana AI 推出连续记忆架构，探索模型持久学习
+## 2. Artificial Analysis推出跨模型安全指数
 
-Sakana AI 为 Continuous Thought Machine 增加长短期记忆与推理时可塑性，试图解决模型长期保留和持续适应难题。
+Artificial Analysis发布安全指数，把拒答表现与对抗攻击抵抗力纳入模型比较，补足行业长期偏重能力榜单的缺口。
 
-### 研究新增了什么
-Sakana AI 发布 Continuous Memory Machine 和 Plastic Continuous Thought Machine，分别从记忆结构和推理时权重变化两个方向扩展其仿生 Continuous Thought Machine。早期 CTM 通过神经元级时间处理和同步信号形成内部表示，但信息主要被压缩进近期活动窗口和不断衰减的同步状态，长期保留能力受到限制。
+Artificial Analysis推出安全指数，用于比较主流AI模型处理有害请求、正常请求以及常见对抗攻击时的表现。这个榜单为长期由智能和编程分数主导的模型评测市场，增加了风险维度。
 
-Continuous Memory Machine 将短期记忆与长期记忆拆成不同的矩阵式循环状态，再由 Transformer 同时更新，并允许信息在两类记忆之间双向读写。Sakana 称，该架构在算法和推理任务上超过多种循环网络及记忆增强基线，并展现出较为可解释的记忆访问模式。
+### 指数测什么
 
-Plastic CTM 则选择另一条路径：模型在推理过程中改变部分权重，用持续产生的神经同步信号驱动快速更新。在持续学习实验中，关闭可塑性后，Plastic CTM 的性能明显下降。这表明自适应权重确实承载了任务相关信息，而不是只在架构图中增加一个概念模块。
+根据发布信息，指数综合多个评估维度，并对拒答能力给予较高权重。同时发布的企业模型风险分类法，覆盖内容安全、网络安全、数据保护、偏见以及人机交互五类风险。
+
+初步结果呈现出一个值得注意的关系：Artificial Analysis智能指数排名最高的八个模型，在安全指数中得分约为78至81分；其余模型平均约为65分。这一结果反驳了“能力越强就越难治理”的简单判断，也可能说明头部模型供应商在后训练、监控和红队测试上投入更多资源。
+
+### 仍有哪些不确定性
+
+安全榜单的价值取决于测试设计。过度拒答可能带来更高分，而“正常请求是否应该完成”在不同语言、文化和行业中的判断并不总是一致。对抗测试还可能在供应商针对公开题型优化后迅速失去区分度。
+
+相比单一排名，风险分类法可能更适合企业采购，因为它帮助用户区分内容、网络、隐私和交互风险。但现有发布材料并没有证明该指数能够预测生产环境中的真实失效；在生产中，提示更长、工具已接入，用户也会主动寻找防护边界。
 
 ### 为什么重要
-当前大多数生产级 AI 把记忆处理成外部检索系统，或者简单扩大上下文窗口。Sakana 探索的是更激进的方向：让记忆成为循环计算本身的一部分，使模型根据此前经历改变处理新输入的方式。如果这种方法能够扩展，它可能为长期运行的智能体提供另一条路线，减少每次都从头拼接历史上下文的需要。
 
-但证据仍处于早期阶段。现有结果来自研究任务，还没有经过真实部署中噪声用户、冲突记忆、隐私要求和工具变化的考验。这些模型也远未证明具备前沿语言模型的通用能力。它仍然值得关注，是因为它针对一个单独扩大上下文窗口尚未漂亮解决的问题给出了明确架构答案：让模型随着时间持续适应。
-
-**Uncle Cat take：** 关闭可塑性后性能下滑是最有说服力的证据，但还不能证明这套机制能撑过真实规模部署。
+真正重要的是评测方式开始变化。如果采购方不再接受一个笼统的安全分数，而是要求供应商按风险类别披露结果，模型厂商就必须面对更具体的安全证据。这个指数是新的测量层，不是部署控制的替代品。
 
 **原始信源**
 
-- [From Continuous Thought to Continuous Memory](https://pub.sakana.ai/cmm/)
-- [Sakana AI announcement on X](https://x.com/SakanaAILabs/status/2127383746383130663)
-- [Continuous Thought Machines code repository](https://github.com/SakanaAI/continuous-thought-machines/)
+- [Artificial Analysis Safety Index announcement](https://x.com/ArtificialAnlys/status/2127706704251171029)
+- [Artificial Analysis Safety Index risk taxonomy](https://x.com/ArtificialAnlys/status/2127706706595692828)
+- [Artificial Analysis Safety Index model comparison](https://x.com/ArtificialAnlys/status/2127706710601306598)
 
-原文链接：[Sakana AI 推出连续记忆架构，探索模型持久学习｜猫叔的AI资讯雷达](https://mmlong818.github.io/ai-pulse/zh/articles/sakana-continuous-memory-machines.html)
+原文链接：[Artificial Analysis推出跨模型安全指数｜猫叔的AI资讯雷达](https://mmlong818.github.io/ai-pulse/zh/articles/artificial-analysis-safety-index.html)
 
 ---
 
-## 3. 腾讯混元 Hy3D 3.6 升级，瞄准专业级 3D 资产生产
+## 3. AWS在开发者工具链中加码智能体编程
 
-腾讯发布 Hy3D 3.6，强化高面数几何和 PBR 材质，并接入云 API、游戏资产和影视制作等专业流程。
+AWS在re:Invent推出智能体运行框架、协同编程团队和数学化漏洞发现工具，试图把AI开发从演示推进到生产环境。
 
-### 发布了什么
-腾讯发布混元 3D 模型 Hy3D 3.6，目标从快速生成消费级概念图，进一步转向专业资产制作。腾讯称，新版本重点改善高面数几何、表面干净度、结构细节和基于物理渲染的材质表现，可处理皮肤、布料、金属、木材和皮革等材质。
+AWS在re:Invent开发者主题演讲中扩大了软件智能体布局，推出一组用于构建、协作和检查AI生成应用的工具。这些产品把编程智能体接入更完整的云端开发流程，而不是停留在独立聊天界面。
 
-Hy3D 3.6 已通过腾讯云 TokenHub 提供 API，并接入腾讯设计智能体 Miora、腾讯游戏专业资产生成平台 LAP，以及面向影视制作的 WorkRally。腾讯介绍称，模型使用变分自编码器以统一方式压缩表示几何和纹理，再由扩散 Transformer 根据参考图同步生成两者。
+### 新增了哪些能力
 
-腾讯还表示，数百名专业 3D 艺术家和建模师参与了盲测，Hy3D 3.6 在几何质量、纹理质量和可用性方面优于可比模型。不过，这些结果来自厂商组织的评测，更适合看作方向性信号，而不是独立排名。
+AWS展示了Strands Harness。这是一套基于开源Strands Agents SDK的现成智能体运行框架，打包了上下文管理、记忆、工具、技能和工作流状态等能力，支持Python、TypeScript和Rust。AWS还展示了Kiro Crew和Shared Kiro Crew，让多个编程智能体协同工作并共享进展。
+
+AWS同时更新了Amplify，目标是帮助开发者更快地把应用从想法推进到线上环境；还预览了Project C2，一个采用神经符号方法进行漏洞发现的封闭预览项目，以及能够自动发现、排序、验证并修复软件漏洞的AWS Continuum。
+
+### 不只是又一个编程代理
+
+这组发布的战略重点在于整合。AWS试图掌控智能体获取上下文、编写软件、运行测试、发现缺陷和部署上线的完整环境。对客户而言，这提供了从试验走向生产的路径；对AWS而言，则意味着可以进一步控制身份、可观测性和算力使用。
+
+限制也很明显。多智能体协作可能放大错误，而不只是放大产出。AWS在主题演讲中反复强调边界和安全执行，Project C2目前仍然受限开放。Shared Crew最终是否有价值，也要看冲突处理、代码审查质量以及多代理运行成本。
 
 ### 为什么重要
-3D 生成正在从概念草图走向可以交给游戏引擎、动画软件和制作团队继续使用的生产资产。高面数模型和 PBR 贴图，正好对应两个现实瓶颈：几何结构需要大量清理，以及材质在不同光照下缺乏可信表现。
 
-腾讯的分发方式与模型升级同样重要。把 Hy3D 3.6 放进游戏、设计和影视工作流后，价值可以由最终完成的资产衡量，而不只是生成次数。真正尚未证明的是，模型输出更干净后，能否在拓扑修复、绑定、UV 展开和引擎导入等环节持续减少艺术家的总工时。
-
-**Uncle Cat take：** 200 万面数和 8K 贴图不是终点，只有能减少后期修模时间，才算真正进入生产环节。
+云厂商的竞争正在向软件生命周期上游延伸。决定性问题已经不是模型能否在演示中写代码，而是云平台能否让智能体生成的软件在大规模生产中可检查、可测试、可追责。
 
 **原始信源**
 
-- [Tencent announcement on Hy3D 3.6](https://x.com/TencentHunyuan/status/2127381848011731395)
-- [Tencent launches Hy3D 3.6](https://www.prnewswire.com/news-releases/tencent-launches-hy3d-3-6-to-advance-professional-3d-asset-generation-302952420.html)
-- [腾讯混元 3D 升级 3.6](https://developer.cloud.tencent.com/article/2795594)
+- [AWS re:Invent 2026 Developer Keynote](https://www.youtube.com/watch?v=4AiKCcx825g)
+- [AWS re:Invent 2026 Developer Keynote transcript](https://singjupost.com/aws-reinvent-2026-developer-keynote-transcript/)
+- [At re:Invent, AWS accelerates agentic coding](https://siliconangle.com/2026/11/30/at-reinvent-aws-accelerates-agentic-coding-with-mathematical-bug-hunting-tools-and-self-learning-agents/)
 
-原文链接：[腾讯混元 Hy3D 3.6 升级，瞄准专业级 3D 资产生产｜猫叔的AI资讯雷达](https://mmlong818.github.io/ai-pulse/zh/articles/tencent-hy3d-36-professional-assets.html)
-
----
-
-## 4. Reflection 开源 Iris 安全评测集，呼吁 NIST 制定开放模型规范
-
-Reflection 发布覆盖 15 类风险的 1500 条人工对话评测集，并建议 NIST 为开放权重模型建立自愿性安全标准。
-
-### 发生了什么
-Reflection AI 发布 Iris Safety Evaluations v1，一套包含 1500 条人工编写英文对话的开放评测集，覆盖 15 类有害内容。配套代码已在 GitHub 发布，数据集则上传至 Hugging Face。Reflection 称，该评测不仅检查模型能否拒绝真正危险的请求，也检查模型面对无害或模糊请求时是否仍能提供有用回答。
-
-这次发布还伴随着一项政策建议：希望美国国家标准与技术研究院 NIST 为开放权重模型制定自愿性安全指导。Reflection 倡议的重点包括可重复评测、透明度和问责，而不是用单一的“通过/不通过”分数判断安全性。公司认为，随着开放模型被企业、政府和私人用户广泛部署，统一标准有助于比较不同模型的安全声明。
-
-该评测的核心观察是，模型面对明显安全或明显危险的问题时表现往往相近，但在灰色地带和对抗性请求上会出现明显分化。这提醒开发者，简单统计拒答率或只使用合成测试集，可能无法反映真实风险。
-
-### 为什么重要
-开放权重模型把控制权和部署责任分散到更多主体手中。权重一旦公开，模型开发者无法集中更新所有防护措施，也无法检查每个下游系统。因此，一套可复现的公共评测即使不能覆盖所有滥用方式，仍具有基础设施价值。
-
-局限也必须说清楚：Iris 目前只覆盖英文，由模型开发商发布，且发布方本身希望影响行业标准讨论。它更像有用的工具，而不是中立认证体系。真正值得关注的是，公开可运行的基准与具体标准建议同时出现，说明开放模型的安全问题正在从厂商承诺，转向必须随权重一起部署的评测和治理层。
-
-**Uncle Cat take：** Iris 的价值不在 1500 这个数字，而在人工灰区问题揭开了拒答率掩盖的安全漏洞。
-
-**原始信源**
-
-- [Iris Safety Evaluations v1](https://reflection.ai/blog/iris-safety-evaluations)
-- [Why NIST should develop guidance for open-weight model safety](https://reflection.ai/blog/why-nist-should-develop-guidance-for-open-weight-model-safety)
-- [Iris Safety Evaluations code and dataset announcement](https://reflection.ai/project-iris/blog/open-model-safety-lessons)
-
-原文链接：[Reflection 开源 Iris 安全评测集，呼吁 NIST 制定开放模型规范｜猫叔的AI资讯雷达](https://mmlong818.github.io/ai-pulse/zh/articles/reflection-iris-safety-evaluations.html)
+原文链接：[AWS在开发者工具链中加码智能体编程｜猫叔的AI资讯雷达](https://mmlong818.github.io/ai-pulse/zh/articles/aws-agentic-coding-stack.html)
 
 ## 一句话快讯
-- Shopify 推出 Remote Dev，用于协调 AI 驱动的移动应用开发。（[InfoQ 中文](https://www.infoq.cn/article/p1T4GMO9EiC6Lz1AKswu)）
-- InfoQ 文章认为，分布式系统正向智能体架构演进，并带来新的协同与可靠性要求。（[InfoQ 中文](https://www.infoq.cn/article/et5NTZgD7ZSiBz6p3I59)）
-- InfoQ 文章总结 AI 智能体访问企业资源时的身份、权限与审计实践。（[InfoQ 中文](https://www.infoq.cn/article/YUzfNZZD8CZQqfJAGBl6)）
-- 70 多家机器人公司支持一种优化 Ego 视频位姿恢复的方法，可减少 43% GPU 用时。（[量子位](https://www.qbitai.com/2026/11/513919.html)）
-- Dreamina 宣布 Seed Audio 1.5 上线，可依据视频参考生成角色对白、背景音与音乐。（[X / Dreamina AI](https://x.com/dreamina_ai/status/2127302510985744881)）
-- 物原科技发布物理世界模拟器 TensorOrbit，号称约十秒生成自主进化训练场。（[量子位](https://www.qbitai.com/2026/11/513865.html)）
-- 范式智能开源 Phai-A1 与 Phai-M1，并将权重发布至 Hugging Face 和 ModelScope。（[量子位](https://www.qbitai.com/2026/11/513820.html)）
-- AWS 宣布 Team Yellow 凭 AI 家庭应用 Funmily 赢得 Road to re:Invent 2026 黑客松及 10 万美元奖金。（[X / AWS Developers](https://x.com/awsdevelopers/status/2127243787587965061)）
-- Sakana AI 成立 Sakana Defense，专注防务与情报领域的 AI 应用。（[X / Sakana AI](https://x.com/SakanaAILabs/status/2127222321589153851)）
+- 小米DriveFoundry技术报告总结自动驾驶大模型面临的六个设计问题。（[量子位](https://www.qbitai.com/2026/12/514239.html)）
+- 腾讯混元发布HyBioBench，包含研究人员设计的19项真实生命科学智能体任务。（[X @TencentHunyuan](https://x.com/TencentHunyuan/status/2127698207656583670)）
+- 百度开源一款仅5亿参数的视觉模型，宣称达到GPT-6.2级视觉能力。（[量子位](https://www.qbitai.com/2026/12/514133.html)）
+- Interhuman发布Inter-2 Deep，主打解释模型如何读取社交信号。（[SiliconANGLE](https://siliconangle.com/2026/12/01/interhuman-launches-inter-2-deep-an-ai-model-that-explains-how-it-reads-social-signals/)）
+- Hetzner推出推理API，为模型部署增加了一个更低成本的欧洲选项。（[Hetzner](https://www.hetzner.com/ai/inference-api/)）
+- 印度AI初创公司Soket融资2700万美元，此前投资者曾质疑其打造基础模型的雄心。（[TechCrunch](https://techcrunch.com/2026/12/01/india-leads-sokets-27m-round-after-vcs-doubted-its-ai-model-ambitions/)）
+- AI整合型初创公司Aries Global获得General Catalyst提供的5亿美元非稀释性资金。（[TechCrunch](https://techcrunch.com/2026/12/01/ai-rollup-startup-aries-global-lands-500m-in-non-dilutive-funding-from-general-catalyst/)）
+- 经过八年自筹发展后，Visium融资900万美元，扩大面向生物医药的主权AI智能体。（[SiliconANGLE](https://siliconangle.com/2026/12/01/after-8-years-bootstrapped-visium-bags-9m-in-funding-to-scale-its-sovereign-biopharma-ai-agents/)）
+- Claude-BugHunter以开源技能包形式出现，帮助Claude Code参与漏洞赏金工作流。（[MarkTechPost](https://www.marktechpost.com/2026/11/30/elementalsoul-claude-bughunter-claude-code/)）
+- 亿脑万象在联合国发布工业大模型，主打将物理AI带入工厂场景。（[量子位](https://www.qbitai.com/2026/12/514071.html)）
+- Cloudflare将Clairic与Clairic-Flash信息抽取模型开放权重，用于结构化数据提取。（[Cloudflare Blog](https://blog.cloudflare.com/open-clairic/)）
+- Sakana AI正式推出面向企业的API平台，提供Fugu与Namazu模型及团队、工作区和用量管理。（[X @SakanaAILabs](https://x.com/SakanaAILabs/status/2127584963998711869)）
+- 免费开源图像编辑器 Patchy 宣称 PSD 渲染匹配度达 98.7%，正面挑战 Photoshop。（[IT之家](https://www.ithome.com/1/034/792.htm)）
+- Fireworks 称，Nexus 编程代理相比全程使用 Opus 可降低 57% 内部 AI 开支，同时保留 98% 准确率。（[X / Fireworks AI](https://x.com/FireworksAI_HQ/status/2127564581837176890)）
 
 ---
 
-完整日报：[11月30日晚报网页](https://mmlong818.github.io/ai-pulse/zh/day/2026-11-30.html)
+完整日报：[12月1日晚报网页](https://mmlong818.github.io/ai-pulse/zh/day/2026-12-01.html)
 
 历史存档：[猫叔的AI资讯雷达存档](https://mmlong818.github.io/ai-pulse/zh/archive.html)
 

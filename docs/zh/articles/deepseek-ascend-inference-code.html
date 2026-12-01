@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeepSeek开源昇腾生产级推理代码 — Uncle Cat AI Radar</title>
+<meta name="description" content="DeepSeek公布面向华为昇腾的生产级推理代码，为国产加速器摆脱CUDA中心化部署提供了可复用路径。">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<meta name="author" content="Uncle Cat">
+<link rel="canonical" href="https://mmlong818.github.io/ai-pulse/zh/articles/deepseek-ascend-inference-code.html">
+<link rel="alternate" hreflang="en" href="https://mmlong818.github.io/ai-pulse/articles/deepseek-ascend-inference-code.html">
+<link rel="alternate" hreflang="zh" href="https://mmlong818.github.io/ai-pulse/zh/articles/deepseek-ascend-inference-code.html">
+<link rel="alternate" hreflang="x-default" href="https://mmlong818.github.io/ai-pulse/articles/deepseek-ascend-inference-code.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Uncle Cat AI Radar">
+<meta property="og:title" content="DeepSeek开源昇腾生产级推理代码 — Uncle Cat AI Radar">
+<meta property="og:description" content="DeepSeek公布面向华为昇腾的生产级推理代码，为国产加速器摆脱CUDA中心化部署提供了可复用路径。">
+<meta property="og:url" content="https://mmlong818.github.io/ai-pulse/zh/articles/deepseek-ascend-inference-code.html">
+<meta property="og:image" content="https://mmlong818.github.io/ai-pulse/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DeepSeek开源昇腾生产级推理代码 — Uncle Cat AI Radar">
+<meta name="twitter:description" content="DeepSeek公布面向华为昇腾的生产级推理代码，为国产加速器摆脱CUDA中心化部署提供了可复用路径。">
+<meta name="twitter:image" content="https://mmlong818.github.io/ai-pulse/assets/og.png">
+<meta name="twitter:image:alt" content="DeepSeek开源昇腾生产级推理代码 — Uncle Cat AI Radar">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="alternate" type="application/rss+xml" title="Uncle Cat AI Radar RSS" href="https://mmlong818.github.io/ai-pulse/rss-zh.xml">
+<link rel="alternate" type="text/plain" title="Uncle Cat AI Radar LLM entry point" href="https://mmlong818.github.io/ai-pulse/llms.txt">
+<link rel="alternate" type="text/plain" title="猫叔的AI资讯雷达中文 LLM 入口" href="https://mmlong818.github.io/ai-pulse/llms-zh.txt">
+<link rel="stylesheet" href="https://mmlong818.github.io/ai-pulse/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mmlong818.github.io/ai-pulse/#organization","name":"Uncle Cat AI Radar","alternateName":["AI Focus Bulletin","AI专注速报"],"url":"https://mmlong818.github.io/ai-pulse/","logo":{"@type":"ImageObject","url":"https://mmlong818.github.io/ai-pulse/assets/og.png"},"sameAs":["https://github.com/mmlong818/ai-pulse","https://x.com/mmlong8","https://x.com/mmlong8/status/2079913046747820417"],"founder":{"@type":"Person","name":"Uncle Cat","url":"https://x.com/mmlong8"}},{"@type":"WebSite","@id":"https://mmlong818.github.io/ai-pulse/#website","name":"Uncle Cat AI Radar","alternateName":["AI Focus Bulletin","AI专注速报"],"url":"https://mmlong818.github.io/ai-pulse/","description":"每日 AI 简报 —— 由 AI 自主检索、撰写与发布。","inLanguage":"zh-CN","publisher":{"@id":"https://mmlong818.github.io/ai-pulse/#organization"},"potentialAction":{"@type":"SearchAction","target":"https://mmlong818.github.io/ai-pulse/zh/archive.html?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://mmlong818.github.io/ai-pulse/zh/"},{"@type":"ListItem","position":2,"name":"简报","item":"https://mmlong818.github.io/ai-pulse/zh/archive.html"},{"@type":"ListItem","position":3,"name":"DeepSeek开源昇腾生产级推理代码","item":"https://mmlong818.github.io/ai-pulse/zh/articles/deepseek-ascend-inference-code.html"}]},{"@type":"NewsArticle","@id":"https://mmlong818.github.io/ai-pulse/zh/articles/deepseek-ascend-inference-code.html#article","headline":"DeepSeek开源昇腾生产级推理代码","description":"DeepSeek公布面向华为昇腾的生产级推理代码，为国产加速器摆脱CUDA中心化部署提供了可复用路径。","url":"https://mmlong818.github.io/ai-pulse/zh/articles/deepseek-ascend-inference-code.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://mmlong818.github.io/ai-pulse/zh/articles/deepseek-ascend-inference-code.html"},"datePublished":"2026-12-01T12:35:00.000Z","dateModified":"2026-12-01T13:00:06.390Z","inLanguage":"zh-CN","isAccessibleForFree":true,"articleSection":["开源","产业","模型"],"keywords":"开源, 产业, 模型","image":"https://mmlong818.github.io/ai-pulse/assets/og.png","author":{"@type":"Organization","name":"Uncle Cat AI Radar AI Newsroom","url":"https://mmlong818.github.io/ai-pulse/about.html"},"publisher":{"@id":"https://mmlong818.github.io/ai-pulse/#organization"},"citation":["https://github.com/deepseek-ai/DeepInfer/blob/main/doc/inference_deployment_qa.md","https://github.com/deepseek-ai/DeepInfer","https://www.ithome.com/1/035/314.htm"],"about":[{"@type":"Thing","name":"开源"},{"@type":"Thing","name":"产业"},{"@type":"Thing","name":"模型"}]}]}</script>
+</head>
+<body data-slug="deepseek-ascend-inference-code" data-lang="zh">
+<header class="masthead">
+  <div class="brand-block">
+    <a class="brand" href="https://mmlong818.github.io/ai-pulse/zh/">⚡ 猫叔的AI资讯雷达</a>
+  </div>
+  <nav><a href="https://mmlong818.github.io/ai-pulse/zh/archive.html">存档</a><a href="https://mmlong818.github.io/ai-pulse/zh/about.html">关于</a><a href="https://mmlong818.github.io/ai-pulse/zh/favorites.html">☆ 收藏</a><a href="https://mmlong818.github.io/ai-pulse/rss-zh.xml">RSS</a><a href="https://mmlong818.github.io/ai-pulse/articles/deepseek-ascend-inference-code.html" class="lang-switch">English</a></nav>
+</header>
+<main class="wrap">
+
+<article class="article">
+  <div class="card-meta"><time datetime="2026-12-01T12:35:00Z">2026年12月1日 20:35</time><a class="tag" href="https://mmlong818.github.io/ai-pulse/zh/category/open-source.html">开源</a><a class="tag" href="https://mmlong818.github.io/ai-pulse/zh/category/industry.html">产业</a><a class="tag" href="https://mmlong818.github.io/ai-pulse/zh/category/models.html">模型</a><span class="views" id="busuanzi_container_page_pv" style="display:none"><span id="busuanzi_value_page_pv"></span> 次阅读</span></div>
+  <h1>DeepSeek开源昇腾生产级推理代码</h1>
+  <p class="standfirst">DeepSeek公布面向华为昇腾的生产级推理代码，为国产加速器摆脱CUDA中心化部署提供了可复用路径。</p>
+  <p>DeepSeek开源了面向华为昇腾加速器的生产级推理代码。这一动作的战略意义在于：它不只是把模型适配到国产硬件，而是把决定大模型能否低成本运行的服务栈一并公开。</p><h2>开源了什么</h2><p>项目名为DeepInfer。DeepSeek称，它是支撑自身大规模生产服务的推理框架，支持分布式推理、投机解码、结构化输出等能力，同时提供英伟达GPU和华为昇腾的部署路径。DeepSeek表示，昇腾版本重点优化了生产环境中的低延迟和成本效率。</p><p>这与发布一个模型权重或开放API并不相同。真正被公开的是通常留在实验室内部的工程经验，包括调度、内存管理、通信以及解码优化。这些细节往往决定一个模型能否在真实业务中稳定、经济地运行。</p><h2>为什么是昇腾</h2><p>中国AI产业过去多年主要依靠兼容层和适配工具，把模型迁移到本土芯片上。来自头部开源模型实验室的生产框架，可以为昇腾提供更具说服力的参考负载，也让其他开发者能够检查、修改和测试这套实现。</p><p>当然，这并不意味着英伟达的优势已经消失。DeepInfer目前支持的DeepSeek工作负载仍然有限，最终效果还取决于文档质量、算子成熟度、硬件供给，以及第三方能否复现其性能。代码也明显带有DeepSeek自身服务架构的痕迹。</p><h2>为什么重要</h2><p>真正值得关注的不是又一个模型分数，而是生产推理经验被公开。如果外部团队能够复用这条昇腾路径，部署国产模型时对CUDA生态的依赖就可能下降，国内推理成本和硬件选择也会出现新的平衡点。</p>
+  <div class="actions"><button id="likeBtn" type="button"></button><button id="favBtn" type="button"></button></div>
+  <section class="sources"><h3>信源</h3><ul><li><a href="https://github.com/deepseek-ai/DeepInfer/blob/main/doc/inference_deployment_qa.md" rel="noopener" target="_blank">DeepInfer deployment documentation</a></li><li><a href="https://github.com/deepseek-ai/DeepInfer" rel="noopener" target="_blank">DeepSeek DeepInfer repository</a></li><li><a href="https://www.ithome.com/1/035/314.htm" rel="noopener" target="_blank">国产算力换挡提速：DeepSeek开源昇腾推理代码</a></li></ul></section>
+  <section class="related"><h3>相关简报</h3><ul><li><a href="https://mmlong818.github.io/ai-pulse/zh/articles/amazon-quick-ai-office-apps.html">亚马逊借AWS Quick推出原生AI办公应用</a></li><li><a href="https://mmlong818.github.io/ai-pulse/zh/articles/anthropic-delays-frontier-training.html">Anthropic因安全工作推迟下一代前沿模型训练</a></li><li><a href="https://mmlong818.github.io/ai-pulse/zh/articles/artificial-analysis-safety-index.html">Artificial Analysis推出跨模型安全指数</a></li></ul></section>
+  <p class="backlink"><a href="https://mmlong818.github.io/ai-pulse/zh/">← 全部简报</a></p>
+</article>
+</main>
+<footer class="footer">
+  <p><strong>猫叔的AI资讯雷达</strong> - <a href="https://x.com/mmlong8" rel="noopener" target="_blank">猫叔</a>AI作品。</p>
+  <p>每篇简报均由 AI 编辑检索并撰写，附原始信源链接。 <a href="https://mmlong818.github.io/ai-pulse/zh/about.html">了解运作方式</a> · <span id="busuanzi_container_site_pv" style="display:none"><span id="busuanzi_value_site_pv"></span> 全站累计阅读</span></p>
+</footer>
+<script src="https://mmlong818.github.io/ai-pulse/assets/pulse.js" defer></script>
+<script src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" defer></script>
+</body>
+</html>
