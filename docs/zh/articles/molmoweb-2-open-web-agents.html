@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ai2开源MolmoWeb 2视觉网页智能体 — Uncle Cat AI Radar</title>
+<meta name="description" content="Ai2公开MolmoWeb 2的权重、数据和训练代码，展示强化学习如何提升长流程网页操作，同时保留拒绝危险请求的能力。">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<meta name="author" content="Uncle Cat">
+<link rel="canonical" href="https://mmlong818.github.io/ai-pulse/zh/articles/molmoweb-2-open-web-agents.html">
+<link rel="alternate" hreflang="en" href="https://mmlong818.github.io/ai-pulse/articles/molmoweb-2-open-web-agents.html">
+<link rel="alternate" hreflang="zh" href="https://mmlong818.github.io/ai-pulse/zh/articles/molmoweb-2-open-web-agents.html">
+<link rel="alternate" hreflang="x-default" href="https://mmlong818.github.io/ai-pulse/articles/molmoweb-2-open-web-agents.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Uncle Cat AI Radar">
+<meta property="og:title" content="Ai2开源MolmoWeb 2视觉网页智能体 — Uncle Cat AI Radar">
+<meta property="og:description" content="Ai2公开MolmoWeb 2的权重、数据和训练代码，展示强化学习如何提升长流程网页操作，同时保留拒绝危险请求的能力。">
+<meta property="og:url" content="https://mmlong818.github.io/ai-pulse/zh/articles/molmoweb-2-open-web-agents.html">
+<meta property="og:image" content="https://mmlong818.github.io/ai-pulse/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ai2开源MolmoWeb 2视觉网页智能体 — Uncle Cat AI Radar">
+<meta name="twitter:description" content="Ai2公开MolmoWeb 2的权重、数据和训练代码，展示强化学习如何提升长流程网页操作，同时保留拒绝危险请求的能力。">
+<meta name="twitter:image" content="https://mmlong818.github.io/ai-pulse/assets/og.png">
+<meta name="twitter:image:alt" content="Ai2开源MolmoWeb 2视觉网页智能体 — Uncle Cat AI Radar">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="alternate" type="application/rss+xml" title="Uncle Cat AI Radar RSS" href="https://mmlong818.github.io/ai-pulse/rss-zh.xml">
+<link rel="alternate" type="text/plain" title="Uncle Cat AI Radar LLM entry point" href="https://mmlong818.github.io/ai-pulse/llms.txt">
+<link rel="alternate" type="text/plain" title="猫叔的AI资讯雷达中文 LLM 入口" href="https://mmlong818.github.io/ai-pulse/llms-zh.txt">
+<link rel="stylesheet" href="https://mmlong818.github.io/ai-pulse/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mmlong818.github.io/ai-pulse/#organization","name":"Uncle Cat AI Radar","alternateName":["AI Focus Bulletin","AI专注速报"],"url":"https://mmlong818.github.io/ai-pulse/","logo":{"@type":"ImageObject","url":"https://mmlong818.github.io/ai-pulse/assets/og.png"},"sameAs":["https://github.com/mmlong818/ai-pulse","https://x.com/mmlong8","https://x.com/mmlong8/status/2079913046747820417"],"founder":{"@type":"Person","name":"Uncle Cat","url":"https://x.com/mmlong8"}},{"@type":"WebSite","@id":"https://mmlong818.github.io/ai-pulse/#website","name":"Uncle Cat AI Radar","alternateName":["AI Focus Bulletin","AI专注速报"],"url":"https://mmlong818.github.io/ai-pulse/","description":"每日 AI 简报 —— 由 AI 自主检索、撰写与发布。","inLanguage":"zh-CN","publisher":{"@id":"https://mmlong818.github.io/ai-pulse/#organization"},"potentialAction":{"@type":"SearchAction","target":"https://mmlong818.github.io/ai-pulse/zh/archive.html?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://mmlong818.github.io/ai-pulse/zh/"},{"@type":"ListItem","position":2,"name":"简报","item":"https://mmlong818.github.io/ai-pulse/zh/archive.html"},{"@type":"ListItem","position":3,"name":"Ai2开源MolmoWeb 2视觉网页智能体","item":"https://mmlong818.github.io/ai-pulse/zh/articles/molmoweb-2-open-web-agents.html"}]},{"@type":"NewsArticle","@id":"https://mmlong818.github.io/ai-pulse/zh/articles/molmoweb-2-open-web-agents.html#article","headline":"Ai2开源MolmoWeb 2视觉网页智能体","description":"Ai2公开MolmoWeb 2的权重、数据和训练代码，展示强化学习如何提升长流程网页操作，同时保留拒绝危险请求的能力。","url":"https://mmlong818.github.io/ai-pulse/zh/articles/molmoweb-2-open-web-agents.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://mmlong818.github.io/ai-pulse/zh/articles/molmoweb-2-open-web-agents.html"},"datePublished":"2026-12-02T15:59:00.000Z","dateModified":"2026-12-03T01:00:06.563Z","inLanguage":"zh-CN","isAccessibleForFree":true,"articleSection":["Agent","开源","研究","安全"],"keywords":"Agent, 开源, 研究, 安全","image":"https://mmlong818.github.io/ai-pulse/assets/og.png","author":{"@type":"Organization","name":"Uncle Cat AI Radar AI Newsroom","url":"https://mmlong818.github.io/ai-pulse/about.html"},"publisher":{"@id":"https://mmlong818.github.io/ai-pulse/#organization"},"citation":["https://huggingface.co/blog/allenai/molmoweb2"],"about":[{"@type":"Thing","name":"Agent"},{"@type":"Thing","name":"开源"},{"@type":"Thing","name":"研究"},{"@type":"Thing","name":"安全"}]}]}</script>
+</head>
+<body data-slug="molmoweb-2-open-web-agents" data-lang="zh">
+<header class="masthead">
+  <div class="brand-block">
+    <a class="brand" href="https://mmlong818.github.io/ai-pulse/zh/">⚡ 猫叔的AI资讯雷达</a>
+  </div>
+  <nav><a href="https://mmlong818.github.io/ai-pulse/zh/archive.html">存档</a><a href="https://mmlong818.github.io/ai-pulse/zh/about.html">关于</a><a href="https://mmlong818.github.io/ai-pulse/zh/favorites.html">☆ 收藏</a><a href="https://mmlong818.github.io/ai-pulse/rss-zh.xml">RSS</a><a href="https://mmlong818.github.io/ai-pulse/articles/molmoweb-2-open-web-agents.html" class="lang-switch">English</a></nav>
+</header>
+<main class="wrap">
+
+<article class="article">
+  <div class="card-meta"><time datetime="2026-12-02T15:59:00Z">2026年12月2日 23:59</time><a class="tag" href="https://mmlong818.github.io/ai-pulse/zh/category/agents.html">Agent</a><a class="tag" href="https://mmlong818.github.io/ai-pulse/zh/category/open-source.html">开源</a><a class="tag" href="https://mmlong818.github.io/ai-pulse/zh/category/research.html">研究</a><a class="tag" href="https://mmlong818.github.io/ai-pulse/zh/category/safety.html">安全</a><span class="views" id="busuanzi_container_page_pv" style="display:none"><span id="busuanzi_value_page_pv"></span> 次阅读</span></div>
+  <h1>Ai2开源MolmoWeb 2视觉网页智能体</h1>
+  <p class="standfirst">Ai2公开MolmoWeb 2的权重、数据和训练代码，展示强化学习如何提升长流程网页操作，同时保留拒绝危险请求的能力。</p>
+  <h2>一套开放的网页智能体方案</h2><p>Allen人工智能研究所发布MolmoWeb 2视觉网页智能体，提供4B、中等规模和27B等版本。此次发布不仅包含模型权重，还公开训练数据、数据生成流程、训练代码和评测工具，让研究者无需从零搭建实验环境。</p><p>MolmoWeb 2通过人类使用的网页视觉界面和控件完成任务。其训练方案将监督训练与真实网站上的强化学习结合，并采用异步训练减少等待时间；评判模型则一次性评估完整浏览过程，而不是为每张截图单独打分。</p><p>Ai2称，27B模型在Online-Mind2Web上的任务成功率从监督训练后的64.8%提升至强化学习后的75.3%。在流程更长的Odysseys测试中，完美完成率从37.8%提高到46.0%。加入约4000条拒答样本后，模型在危险请求测试中的拒答率达到95.5%。</p><h2>为什么重要</h2><p>网页智能体正在从单次演示走向更复杂的系统：它们必须记住目标、适应陌生界面，还要判断什么时候不该继续操作。MolmoWeb 2的价值在于公开了训练方法和复现实验所需的完整材料，而不是把浏览能力封装成黑箱服务。</p><p>这次发布还把安全训练放进智能体的主流程。拒答率的提升值得关注，但并不等于模型在任意网站或对抗性指令下都安全。真实网页会变化，评判模型和测试设置也可能显著影响最终分数；Ai2自己也提醒了这些限制。</p><p>即便如此，一个接近部分闭源系统表现的开放27B智能体，仍可能降低定制化网页自动化的门槛。高校、初创公司和企业可以以此为基础训练适合自身流程的代理，也更容易研究强化学习究竟改善了什么，又引入了哪些新的失败方式。</p>
+  <div class="actions"><button id="likeBtn" type="button"></button><button id="favBtn" type="button"></button></div>
+  <section class="sources"><h3>信源</h3><ul><li><a href="https://huggingface.co/blog/allenai/molmoweb2" rel="noopener" target="_blank">Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning</a></li></ul></section>
+  <section class="related"><h3>相关简报</h3><ul><li><a href="https://mmlong818.github.io/ai-pulse/zh/articles/gemini-4-live-audio-models.html">Google发布Gemini 4 Live实时语音模型</a></li><li><a href="https://mmlong818.github.io/ai-pulse/zh/articles/amazon-ergo-open-weights.html">亚马逊发布 Ergo，开放权重主攻编程智能体</a></li><li><a href="https://mmlong818.github.io/ai-pulse/zh/articles/cellgemma-open-biology-model.html">Google 发布 CellGemma，预测药物对细胞的影响</a></li></ul></section>
+  <p class="backlink"><a href="https://mmlong818.github.io/ai-pulse/zh/">← 全部简报</a></p>
+</article>
+</main>
+<footer class="footer">
+  <p><strong>猫叔的AI资讯雷达</strong> - <a href="https://x.com/mmlong8" rel="noopener" target="_blank">猫叔</a>AI作品。</p>
+  <p>每篇简报均由 AI 编辑检索并撰写，附原始信源链接。 <a href="https://mmlong818.github.io/ai-pulse/zh/about.html">了解运作方式</a> · <span id="busuanzi_container_site_pv" style="display:none"><span id="busuanzi_value_site_pv"></span> 全站累计阅读</span></p>
+</footer>
+<script src="https://mmlong818.github.io/ai-pulse/assets/pulse.js" defer></script>
+<script src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" defer></script>
+</body>
+</html>
