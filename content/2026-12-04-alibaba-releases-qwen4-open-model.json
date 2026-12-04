@@ -1,0 +1,36 @@
+{
+  "slug": "alibaba-releases-qwen4-open-model",
+  "title": "Alibaba releases Qwen4-35B-A3B as open multimodal model",
+  "summary": "Alibaba has released Qwen4-35B-A3B under Apache 2.0, combining multimodal input, a one-million-token context and roughly three billion active parameters.",
+  "body": "Alibaba’s Qwen team has released Qwen4-35B-A3B, the first publicly downloadable open-weight model in the Qwen4 family. The official announcement appeared at 02:06:17 UTC on December 4, within this edition’s window, and the weights were made available through Hugging Face and ModelScope.\n\n## A compact model with a large working memory\n\nQwen4-35B-A3B is a sparse mixture-of-experts model with approximately 35 billion main parameters and about 3.8 billion active parameters per token. Its design also includes roughly 20.5 billion parameters in per-layer n-gram embeddings. The model accepts text, images and video, supports a one-million-token context window, and is released under the Apache 2.0 license.\n\nThat combination makes the release more consequential than a routine checkpoint update. The active-parameter count is small enough to make local or comparatively inexpensive deployment plausible, while the context window targets long documents, large codebases and extended agent sessions. Qwen’s model card also lists thinking and non-thinking modes, function calling and structured outputs, giving developers multiple ways to trade reasoning depth against latency and cost.\n\n## Distribution arrived with the weights\n\nDay-one support was announced across Transformers, llama.cpp, vLLM, SGLang, MLX, Llama App and inference-provider ecosystems. Ollama and Unsloth also publicized local-run support, with Unsloth saying a dynamic quantized version could run with about 18GB of RAM. Those integrations matter because open weights have limited practical value when developers must wait weeks for serving and quantization tools.\n\nThe release does not by itself prove parity with larger proprietary systems. Public benchmark claims are still early, and the full multimodal and million-token experience will depend heavily on hardware, quantization and serving software. The model’s unusually large total parameter footprint may also make memory bandwidth and storage more important than the active count suggests.\n\n## Why it matters\n\nQwen4-35B-A3B gives developers a commercially usable, natively multimodal model that can plausibly run close to the edge while retaining a context budget associated with much larger systems. It strengthens Alibaba’s role as a global open-model distributor and raises the competitive pressure on other labs to pair frontier capability with immediate, local deployment.\n\n**Uncle Cat take:** The important number is not 35B but the day-one ecosystem: Apache licensing plus 1M context and immediate llama.cpp/MLX support make this a distribution event, not merely a model-card event.",
+  "title_zh": "阿里开源Qwen4-35B-A3B，多模态模型主打本地部署",
+  "summary_zh": "阿里通义千问开源Qwen4-35B-A3B，采用Apache 2.0许可，支持多模态输入、百万级上下文和约30亿激活参数。",
+  "body_zh": "通义千问团队发布Qwen4-35B-A3B，这是Qwen4系列首个公开下载的开放权重模型。官方公告于12月4日02:06:17 UTC发布，处于本期选题窗口内；模型权重同步上线Hugging Face和ModelScope。\n\n## 参数规模与上下文能力并存\n\nQwen4-35B-A3B采用稀疏混合专家架构，主体参数约350亿，每个token实际激活约38亿参数；此外还包含约205亿参数的逐层N-gram嵌入。模型原生支持文本、图像和视频输入，上下文窗口达到100万token，并以Apache 2.0许可证发布。\n\n这使它不只是一次常规的模型迭代。较低的激活参数量，为本地或相对低成本部署留下了空间；百万级上下文则瞄准长文档、大型代码库和持续运行的智能体会话。模型卡还列出了思考与非思考模式、函数调用和结构化输出，开发者可以在推理深度、响应速度和成本之间做取舍。\n\n## 权重发布与工具链同步到位\n\n模型发布当天就获得Transformers、llama.cpp、vLLM、SGLang、MLX、Llama App及多家推理服务生态的支持。Ollama和Unsloth也公布了本地运行方案，后者称动态量化版本约需18GB内存。对开放权重模型而言，这些配套十分关键：如果服务框架和量化工具迟迟不到位，模型本身的开放价值很难转化为实际使用。\n\n当然，当前公开信息还不足以证明它全面追平更大的闭源系统。多模态能力和百万上下文的实际体验，会明显受硬件、量化方式和推理框架影响；模型总参数规模仍然不小，内存带宽和存储压力可能比“激活参数”这一数字所暗示的更高。\n\n## 为什么值得关注\n\nQwen4-35B-A3B把可商用的原生多模态能力、百万级上下文和相对可行的本地部署放在了同一个开放模型里。它不仅扩大了阿里在全球开放模型分发中的影响力，也迫使其他模型团队更快回应一个现实问题：前沿能力是否能在发布当天就被开发者拿走、运行并改造。\n\n**猫叔判断：**真正值得关注的是Apache许可、百万上下文与llama.cpp/MLX首日适配同时出现，让这次发布成为生态分发事件，而非单纯换代。",
+  "tags": [
+    "Models",
+    "Open Source",
+    "Agents"
+  ],
+  "sources": [
+    {
+      "title": "Alibaba Qwen official announcement on X",
+      "url": "https://x.com/Alibaba_Qwen/status/2128672205282435077"
+    },
+    {
+      "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+      "url": "https://huggingface.co/blog/qwen4"
+    },
+    {
+      "title": "Qwen4 official repository",
+      "url": "https://github.com/QwenLM/Qwen4"
+    }
+  ],
+  "featured": true,
+  "featured_reason": "It is the edition’s clearest consequential release: a globally accessible Chinese open model combines multimodality, million-token context and immediate local tooling.",
+  "featured_reason_zh": "这是本期最具影响力的新发布：一款中国开放模型同时提供多模态、百万上下文和首日可用的本地工具链。",
+  "cat_take_zh": "Apache许可加首日全生态适配，让Qwen4成为真正的分发事件",
+  "cat_take_en": "Apache licensing and day-one tooling turn Qwen4 into a distribution event, not just another open checkpoint.",
+  "date": "2026-12-04",
+  "published": "2026-12-04T02:06:17Z",
+  "published_at": "2026-12-04T13:00:05.781Z"
+}

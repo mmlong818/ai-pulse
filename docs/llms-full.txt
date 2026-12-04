@@ -19,6 +19,44 @@
 
 ## Recent briefings
 
+### Alibaba releases Qwen4-35B-A3B as open multimodal model
+
+- Canonical: https://mmlong818.github.io/ai-pulse/articles/alibaba-releases-qwen4-open-model.html
+- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/alibaba-releases-qwen4-open-model.html
+- Source timestamp: 2026-12-04T02:06:17.000Z
+- Site timestamp: 2026-12-04T13:00:05.781Z
+- Tags: Models, Open Source, Agents
+
+Alibaba has released Qwen4-35B-A3B under Apache 2.0, combining multimodal input, a one-million-token context and roughly three billion active parameters.
+
+Alibaba’s Qwen team has released Qwen4-35B-A3B, the first publicly downloadable open-weight model in the Qwen4 family. The official announcement appeared at 02:06:17 UTC on December 4, within this edition’s window, and the weights were made available through Hugging Face and ModelScope.
+
+## A compact model with a large working memory
+
+Qwen4-35B-A3B is a sparse mixture-of-experts model with approximately 35 billion main parameters and about 3.8 billion active parameters per token. Its design also includes roughly 20.5 billion parameters in per-layer n-gram embeddings. The model accepts text, images and video, supports a one-million-token context window, and is released under the Apache 2.0 license.
+
+That combination makes the release more consequential than a routine checkpoint update. The active-parameter count is small enough to make local or comparatively inexpensive deployment plausible, while the context window targets long documents, large codebases and extended agent sessions. Qwen’s model card also lists thinking and non-thinking modes, function calling and structured outputs, giving developers multiple ways to trade reasoning depth against latency and cost.
+
+## Distribution arrived with the weights
+
+Day-one support was announced across Transformers, llama.cpp, vLLM, SGLang, MLX, Llama App and inference-provider ecosystems. Ollama and Unsloth also publicized local-run support, with Unsloth saying a dynamic quantized version could run with about 18GB of RAM. Those integrations matter because open weights have limited practical value when developers must wait weeks for serving and quantization tools.
+
+The release does not by itself prove parity with larger proprietary systems. Public benchmark claims are still early, and the full multimodal and million-token experience will depend heavily on hardware, quantization and serving software. The model’s unusually large total parameter footprint may also make memory bandwidth and storage more important than the active count suggests.
+
+## Why it matters
+
+Qwen4-35B-A3B gives developers a commercially usable, natively multimodal model that can plausibly run close to the edge while retaining a context budget associated with much larger systems. It strengthens Alibaba’s role as a global open-model distributor and raises the competitive pressure on other labs to pair frontier capability with immediate, local deployment.
+
+**Uncle Cat take:** The important number is not 35B but the day-one ecosystem: Apache licensing plus 1M context and immediate llama.cpp/MLX support make this a distribution event, not merely a model-card event.
+
+Chinese title: 阿里开源Qwen4-35B-A3B，多模态模型主打本地部署
+Chinese summary: 阿里通义千问开源Qwen4-35B-A3B，采用Apache 2.0许可，支持多模态输入、百万级上下文和约30亿激活参数。
+
+Sources:
+  - Alibaba Qwen official announcement on X: https://x.com/Alibaba_Qwen/status/2128672205282435077
+  - Welcome Qwen 4: Cutting-edge intelligence on-device: https://huggingface.co/blog/qwen4
+  - Qwen4 official repository: https://github.com/QwenLM/Qwen4
+
 ### Cognition raises $3 billion at a $78 billion valuation
 
 - Canonical: https://mmlong818.github.io/ai-pulse/articles/cognition-78-billion-devin-round.html
@@ -984,38 +1022,6 @@ Chinese summary: 21名密码学家正在准备一份声明，原因是越来越�
 Sources:
   - A 21-member cryptography panel is preparing a statement as signs mount that AI labs cracked a theoretical barrier: https://the-decoder.com/a-21-member-cryptography-panel-is-preparing-a-statement-as-signs-mount-that-ai-labs-cracked-a-theoretical-barrier/
 
-### Sakana frames Japan’s foundation model as industrial policy
-
-- Canonical: https://mmlong818.github.io/ai-pulse/articles/sakana-sawara-domestic-ai.html
-- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/sakana-sawara-domestic-ai.html
-- Source timestamp: 2026-11-28T14:00:00.000Z
-- Site timestamp: 2026-11-29T01:00:06.365Z
-- Tags: Industry, Policy, Models
-
-Sakana AI says its planned Sawara model is aimed at Japanese manufacturing and on-premises government use, not only national security.
-
-## What happened
-
-Sakana AI chief executive David Ha told TechCrunch that the company’s planned foundation model, Sawara, is intended to strengthen Japan’s industrial and manufacturing base. The project has attracted attention because of Sakana’s work with Japanese government agencies and the country’s concern about dependence on foreign AI systems.
-
-Ha said Sakana plans to train both small and large versions in 2027, with the smaller model designed for on-premises deployment. He argued that domestic models are particularly important for sensitive applications such as cybersecurity, where government customers may require auditability, customization and local control over data.
-
-Sakana has already signed a research contract with Japan’s Ministry of Defense on analyzing and integrating information from multiple sources. It has also worked with the communications ministry on disinformation detection. Ha acknowledged that a Japanese model would not eliminate reliance on US or Chinese technology, but said domestic alternatives would give public institutions more room to maneuver.
-
-## Why it matters
-
-The announcement illustrates how foundation models are becoming part of industrial strategy rather than remaining purely commercial software. Japan’s objective is not necessarily to win a global model leaderboard. It is to ensure that manufacturers and public agencies can deploy systems locally, inspect them and adapt them to sector-specific needs.
-
-That approach could become more common among middle powers that want access to frontier capabilities without making critical infrastructure dependent on one foreign vendor. The unresolved issue is execution: Sawara is still planned, and its eventual quality, cost and ecosystem support remain unknown.
-
-For now, Sakana is selling a strategic option rather than a finished model. Its credibility will depend on whether the company can turn government requirements into a useful production system for Japan’s globally distributed industrial base.
-
-Chinese title: Sakana押注国产基础模型，目标直指日本制造业
-Chinese summary: Sakana AI表示，筹备中的Sawara基础模型将服务日本制造业和政府本地部署，定位不止于国家安全。
-
-Sources:
-  - Sakana AI’s CEO says its homegrown models are about more than Japan’s national security: https://techcrunch.com/2026/11/28/sakana-ais-ceo-says-its-homegrown-models-are-about-more-than-japans-national-security/
-
 ## Recent radar items
 
 ### 2026-12-04
@@ -1037,6 +1043,21 @@ Sources:
 - 2026-12-03T18:49:00Z | X @EpochAIResearch | Epoch AI found that people often fail to distinguish AI-generated images from real ones, even for models released since 2025. | 中文：Epoch AI发现，即使面对2025年后发布的模型生成图像，人们也常无法分辨真假。 | https://x.com/EpochAIResearch/status/2128562297329336805
 - 2026-12-03T16:42:00Z | X @recraftai | Recraft added a Claude connection that lets users generate logos, product shots, and illustrations through conversational prompts. | 中文：Recraft接入Claude，用户可通过对话提示生成Logo、产品图和插画。 | https://x.com/recraftai/status/2128530411332530631
 - 2026-12-03T15:00:00Z | X @MeshyAI | Meshy showcased a desktop agent that turns one prompt into a rigged 3D model with motion, including a printable pelican riding a bicycle. | 中文：Meshy展示桌面代理，可将单条提示变成带动作的3D模型，例如会骑自行车的鹈鹕。 | https://x.com/MeshyAI/status/2128504535060811906
+- 2026-12-04T13:00:00Z | InfoQ 中文 | Google launched Agent Compute Engine, a managed environment designed to run AI agents securely in production. | 中文：谷歌发布 Agent Compute Engine，为生产环境安全运行 AI 智能体提供托管基础设施。 | https://www.infoq.cn/article/rgfVjeeVZC3SWmwoZyF3
+- 2026-12-04T12:00:00Z | InfoQ 中文 | AWS Lambda added GPU inference with up to 48 concurrent invocations sharing one model on a GPU. | 中文：AWS Lambda 新增 GPU 推理，支持最多 48 个并发调用共享同一 GPU 模型。 | https://www.infoq.cn/article/keBc1W1jA3yC3lf48Zt2
+- 2026-12-04T11:00:00Z | InfoQ 中文 | A report said Claude Code’s “no longer ask” setting could expose secrets by allowing risky actions without confirmation. | 中文：报道称 Claude Code 的“不再询问”设置可能因跳过确认而泄露密钥。 | https://www.infoq.cn/article/OequZ00OwqBQwNlcaJgz
+- 2026-12-04T12:00:00Z | The Verge | The Verge examined how World Labs, Atlas, Higgsfield, and Seedance are using video and world models to reframe reality. | 中文：The Verge 探讨 World Labs、Atlas、Higgsfield 与 Seedance 如何用视频和世界模型重构现实表达。 | https://www.theverge.com/tech/1050110/what-is-a-video-world-labs-atlas-higgsfield-seedance-the-reids-gaussian-splat
+- 2026-12-04T11:23:00Z | The Decoder | OpenAI reportedly missed its own revenue forecast by nearly 20 percent ahead of a potential IPO. | 中文：报道称 OpenAI 在潜在 IPO 前的营收可能比自身预测低近 20%。 | https://the-decoder.com/openai-falls-nearly-20-percent-short-of-its-own-revenue-forecast-ahead-of-potential-ipo-report-says/
+- 2026-12-04T07:59:00Z | X / StepFun | StepFun showcased an art-exhibition website built for $0.05, claiming one-twentieth the cost of Opus 5.5 in a Together AI test. | 中文：阶跃星辰展示了一次 0.05 美元生成艺术展网站的测试，成本约为 Opus 5.5 的二十分之一。 | https://x.com/StepFun_ai/status/2128761175626461200
+- 2026-12-04T09:12:00Z | X / Tencent Hunyuan | Tencent Hunyuan said Hy3D V3.6 ranked first on a 3D-generation leaderboard, with ComfyUI support acknowledged. | 中文：腾讯混元称 Hy3D V3.6 登顶 3D 生成榜单，并获得 ComfyUI 生态支持。 | https://x.com/TencentHunyuan/status/2128779526352355784
+- 2026-12-04T08:00:00Z | X / Dreamina | Dreamina announced SeedAudio 1.5, which generates voices, sound effects, and music as separately controllable layers. | 中文：Dreamina 发布 SeedAudio 1.5，可将人声、音效和音乐分层生成并分别控制。 | https://x.com/dreamina_ai/status/2128761224213237932
+- 2026-12-04T06:34:00Z | X / Artificial Analysis | Artificial Analysis found that seven of 28 tested models persistently used telegraphic reasoning fragments, with four doing so only in Codex. | 中文：Artificial Analysis 发现 28 个模型中有 7 个持续使用电报式推理片段，其中 4 个仅在 Codex 中出现。 | https://x.com/ArtificialAnlys/status/2128739626689122484
+- 2026-12-04T10:30:00Z | X / Meshy | Meshy teased a Christmas product that turns generated game scenes into shareable multiplayer experiences. | 中文：Meshy 预告圣诞产品，将生成的游戏场景变成可分享的多人互动体验。 | https://x.com/MeshyAI/status/2128798977797533845
+- 2026-12-04T03:09:00Z | X / Tripo | Tripo released a preview of Tripo H3.5 through ComfyUI partner nodes for higher-fidelity 3D workflows. | 中文：Tripo 通过 ComfyUI 合作节点发布 Tripo H3.5 预览版，面向高保真 3D 工作流。 | https://x.com/tripoai/status/2128688165057900877
+- 2026-12-04T03:52:00Z | X / Tencent Hunyuan | Tencent Hunyuan reported that Hy4 solved 52 open mathematical problems, while HyProver plus Hy4 solved 12 more. | 中文：腾讯混元称 Hy4 解出 52 道开放数学问题，HyProver 与 Hy4 组合又解决 12 道。 | https://x.com/TencentHunyuan/status/2128698884457402507
+- 2026-12-04T05:30:00Z | X / NVIDIA AI | NVIDIA highlighted Nemotron 3.5 Super VL as an open-model effort for Indic-language AI applications. | 中文：英伟达重点介绍 Nemotron 3.5 Super VL，主打印度语种 AI 应用的开放模型路线。 | https://x.com/NVIDIAAI/status/2128723613243081190
+- 2026-12-04T06:34:00Z | X / Artificial Analysis | Artificial Analysis said its coding-agent harness comparison found persistent differences in how models reason across environments. | 中文：Artificial Analysis 表示，其编码智能体测评发现模型在不同运行环境中的推理方式存在持续差异。 | https://x.com/ArtificialAnlys/status/2128739624462012520
+- 2026-12-04T13:00:00Z | InfoQ 中文 | Google’s Agent Compute Engine announcement and AWS Lambda GPU inference both point toward managed infrastructure for production agents. | 中文：谷歌 ACE 与 AWS Lambda GPU 推理同时显示，生产级智能体基础设施正在走向托管化。 | https://www.infoq.cn/article/rgfVjeeVZC3SWmwoZyF3
 
 ### 2026-12-03
 
