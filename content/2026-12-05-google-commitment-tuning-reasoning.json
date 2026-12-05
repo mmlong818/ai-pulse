@@ -1,0 +1,27 @@
+{
+  "slug": "google-commitment-tuning-reasoning",
+  "title": "Google trains reasoning models without annotated rationales",
+  "summary": "Google Research introduced commitment tuning, a post-training method that teaches reasoning from question-answer pairs without requiring labeled chains of thought.",
+  "body": "## What happened\n\nGoogle Research introduced commitment tuning, a post-training method designed to teach reasoning models without annotated reasoning traces. The technique uses a single commitment parameter to connect reinforcement learning from verifiable rewards with maximum-likelihood training, the objective commonly associated with supervised fine-tuning.\n\nThe method targets a familiar weakness in reasoning-model training. Reinforcement learning can stall when a model almost never produces a correct answer, while supervised fine-tuning requires clean step-by-step demonstrations. In areas such as robotics, app use and chemistry, useful intermediate actions may be difficult to express as natural-language rationales or too expensive to label.\n\nGoogle’s formulation changes the weight assigned to each training example according to the model’s current success probability. Hard examples receive a stronger update when the model is failing on them, helping the system escape the “cold start” problem. Lower commitment is more tolerant of noisy supervision, while higher commitment supplies more force to difficult examples but can also memorize errors.\n\n## Why it matters\n\nIf the approach generalizes beyond the text experiments described in the announcement, it could reduce one of the hidden costs of reasoning-model development: creating large collections of high-quality annotated traces. That would be especially relevant for domains where the desired behavior is a sequence of actions, physical movements or scientific transformations rather than a written explanation.\n\nThe result is a training recipe, not a released model or proof of general reasoning improvement. The trade-off around noisy labels remains central, and the method still needs validation across larger models, modalities and tasks. Its significance lies in changing where post-training supervision can come from: developers may need only verifiable answers in cases where they previously needed a full explanation of how to reach them.\n\n**Uncle Cat take:** Google’s useful contribution is the per-example commitment weight, not the promise of annotation-free reasoning. The unresolved risk is that stronger updates on hard examples may also amplify mislabeled answers.",
+  "title_zh": "Google提出承诺调优，无需标注思维链也能训练推理模型",
+  "summary_zh": "Google Research发布承诺调优方法，试图仅凭问答对训练推理能力，减少对人工标注完整思维链的依赖。",
+  "body_zh": "## 发生了什么\n\nGoogle Research提出“承诺调优”方法，目标是在没有标注推理轨迹的情况下训练推理模型。该方法通过一个名为commitment的参数，把可验证奖励强化学习与通常用于监督微调的最大似然训练连接起来。\n\n这项研究针对的是推理模型训练中的常见难题：当模型几乎从未给出正确答案时，强化学习容易停滞；而监督微调又需要大量干净、逐步展开的示范。在机器人控制、应用操作和化学研究等领域，有用的中间动作未必能用自然语言思维链表达，也很难大规模标注。\n\nGoogle的方法会根据模型当前的成功概率调整每个训练样本的权重。模型越不擅长的题目，训练更新可能越强，从而帮助它摆脱“冷启动”。较低的commitment参数对噪声监督更稳健，较高的参数则更能推动模型攻克难题，但也可能放大错误标签。\n\n## 为什么重要\n\n如果这一方法能从文本实验推广到更多领域，它可能降低推理模型后训练中的一项隐性成本：制作大规模、高质量、带完整推理过程的标注数据。对于机器人动作、应用点击序列和科学反应变化等任务，这一点尤其重要，因为目标行为本来就不一定是一段文字解释。\n\n目前这仍是一套训练方法，而不是新模型，也不能证明它已经普遍提升了推理能力。噪声标签带来的权衡依然存在，方法还需要在更大模型、多模态和更多任务上验证。它真正改变的是后训练监督的来源：在某些任务中，开发者或许只需要可验证的答案，不再必须记录完整的解题过程。\n\n**猫叔判断：** Google真正有价值的是按样本调节更新强度，而非“无需标注”的宣传。难题上的强更新，也可能把错误答案一并放大。",
+  "tags": [
+    "Research",
+    "Models"
+  ],
+  "sources": [
+    {
+      "title": "Commitment tuning: Training reasoning models without annotated rationales",
+      "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/"
+    }
+  ],
+  "featured": false,
+  "featured_reason": "",
+  "featured_reason_zh": "",
+  "cat_take_zh": "难题强更新能摆脱冷启动，也可能把错误标签一并放大",
+  "cat_take_en": "Stronger updates on hard examples may beat cold starts, but they can amplify mislabeled answers too.",
+  "date": "2026-12-05",
+  "published": "2026-12-04T16:05:00Z",
+  "published_at": "2026-12-05T01:00:06.899Z"
+}

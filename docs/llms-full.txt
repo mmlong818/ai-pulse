@@ -19,6 +19,104 @@
 
 ## Recent briefings
 
+### Anthropic proposes multi-metric limits for frontier AI progress
+
+- Canonical: https://mmlong818.github.io/ai-pulse/articles/anthropic-proposes-multi-metric-frontier-pacing.html
+- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/anthropic-proposes-multi-metric-frontier-pacing.html
+- Source timestamp: 2026-12-04T19:32:00.000Z
+- Site timestamp: 2026-12-05T01:00:06.899Z
+- Tags: Policy, Research, Safety
+
+Anthropic shared its capability data and argued that frontier pacing must track training loss, post-training gains, monitorability and AI-assisted research.
+
+## What happened
+
+Anthropic published a detailed proposal for measuring and slowing frontier-model progress, responding to OpenAI chief scientist Jakub Pachocki’s call for shared capability limits. The company released its own pretraining-loss curve and compared it with capability data measured through an internal version of the Epoch Capability Index.
+
+Anthropic’s central warning is that pretraining loss is useful but incomplete. Reinforcement learning can substantially improve coding, science and reasoning performance while barely changing loss. The company points to the contrast between GPT-4o, o1, o3 and GPT-4.5: models with similar or lower loss can show materially different capability scores after post-training.
+
+A loss-only ceiling could also create perverse incentives. Developers might move work from pretraining into reinforcement learning, alter training objectives or schedules to make loss appear worse, or optimize around the measurement without producing a weaker product. Anthropic argues that capability metrics are harder to game, although they bring their own problems, including benchmark saturation and contamination.
+
+## Why it matters
+
+Anthropic recommends combining pretraining loss with overall capability, evaluations for monitor evasion, and measures of how much models accelerate AI research. It also supports embedded independent evaluators with access to internal systems. The proposal arrives as labs increasingly use models to improve training, evaluation and research itself, making the pace of progress a governance issue rather than a purely commercial one.
+
+The practical implication is that future safety commitments may need to regulate several routes to capability growth at once. A single compute or loss threshold could leave an obvious path around the guardrail. Anthropic’s data is not an agreed standard, but it gives policymakers and rival labs a concrete basis for negotiating one.
+
+**Uncle Cat take:** Anthropic’s strongest point is the GPT-4.5-versus-o3 comparison: similar pretraining metrics can hide very different post-training capabilities. A pacing rule that ignores reinforcement learning would measure the wrong bottleneck.
+
+Chinese title: Anthropic提出多指标框架，为前沿AI进展设限
+Chinese summary: Anthropic公布能力数据并警告，前沿AI治理不能只盯预训练损失，还要纳入后训练能力、可监测性和AI加速研发等指标。
+
+Sources:
+  - Measuring model capabilities for pacing the frontier: https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+  - OpenAI pretraining loss trend over time: https://openai.com/index/measuring-the-progress-of-ai
+
+### Black Forest Labs launches FLUX 3.1 for fast image edits
+
+- Canonical: https://mmlong818.github.io/ai-pulse/articles/flux-31-image-cuts-editing-cost.html
+- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/flux-31-image-cuts-editing-cost.html
+- Source timestamp: 2026-12-04T17:56:00.000Z
+- Site timestamp: 2026-12-05T01:00:06.899Z
+- Tags: AIGC, Models
+
+Black Forest Labs released FLUX 3.1 Image, promising one-megapixel edits in about three seconds at an advertised starting price of $0.015.
+
+## What happened
+
+Black Forest Labs launched FLUX 3.1 Image, a new image-generation and editing model focused on speed, precision and low inference cost. The company says the system can produce one-megapixel edits in roughly three seconds, with API pricing starting at $0.015 per generation.
+
+The release is aimed less at novelty demos than at repeated production workflows. FLUX 3.1 is positioned for tasks such as changing objects, backgrounds or visual details while preserving the rest of an image. That matters for advertising, product catalogs, game assets and other settings where creators need many controlled revisions rather than one attractive first draft.
+
+The advertised economics are notable because image editing is often bottlenecked by iteration. A designer may request dozens of small changes, and latency directly affects whether the model feels like a creative tool or a batch-processing service. A three-second turnaround also makes interactive editing more plausible inside consumer and professional interfaces.
+
+## Why it matters
+
+The release adds pressure to the image-model market from two directions. Faster generation makes high-volume workflows more practical, while a low starting price lowers the cost of experimentation for developers. It also raises the standard for image models: quality comparisons will increasingly include edit fidelity, latency and controllability rather than just prompt-to-image aesthetics.
+
+The main uncertainty is whether the headline performance holds across difficult edits, long prompts and strict preservation requirements. Black Forest Labs’ announcement emphasizes speed and price, but those claims do not by themselves establish a broad quality lead. Still, if the model maintains consistency under repeated edits, FLUX 3.1 could shift image generation further toward an infrastructure commodity used continuously inside other products.
+
+**Uncle Cat take:** The important number is not the $0.015 headline; it is the three-second loop. If preservation quality survives repeated revisions, FLUX 3.1 competes for workflow ownership, not just benchmark attention.
+
+Chinese title: Black Forest Labs发布FLUX 3.1，主打高速图像编辑
+Chinese summary: Black Forest Labs推出FLUX 3.1 Image，宣称约三秒完成百万像素级编辑，API起价为每次生成0.015美元。
+
+Sources:
+  - Black Forest Labs launches FLUX 3.1 Image with three-second 1-megapixel edits starting at $0.015: https://the-decoder.com/black-forest-labs-launches-flux-3-1-image-with-three-second-1-megapixel-edits-starting-at-0-015/
+  - Black Forest Labs: https://blackforestlabs.ai/
+
+### Google trains reasoning models without annotated rationales
+
+- Canonical: https://mmlong818.github.io/ai-pulse/articles/google-commitment-tuning-reasoning.html
+- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/google-commitment-tuning-reasoning.html
+- Source timestamp: 2026-12-04T16:05:00.000Z
+- Site timestamp: 2026-12-05T01:00:06.899Z
+- Tags: Research, Models
+
+Google Research introduced commitment tuning, a post-training method that teaches reasoning from question-answer pairs without requiring labeled chains of thought.
+
+## What happened
+
+Google Research introduced commitment tuning, a post-training method designed to teach reasoning models without annotated reasoning traces. The technique uses a single commitment parameter to connect reinforcement learning from verifiable rewards with maximum-likelihood training, the objective commonly associated with supervised fine-tuning.
+
+The method targets a familiar weakness in reasoning-model training. Reinforcement learning can stall when a model almost never produces a correct answer, while supervised fine-tuning requires clean step-by-step demonstrations. In areas such as robotics, app use and chemistry, useful intermediate actions may be difficult to express as natural-language rationales or too expensive to label.
+
+Google’s formulation changes the weight assigned to each training example according to the model’s current success probability. Hard examples receive a stronger update when the model is failing on them, helping the system escape the “cold start” problem. Lower commitment is more tolerant of noisy supervision, while higher commitment supplies more force to difficult examples but can also memorize errors.
+
+## Why it matters
+
+If the approach generalizes beyond the text experiments described in the announcement, it could reduce one of the hidden costs of reasoning-model development: creating large collections of high-quality annotated traces. That would be especially relevant for domains where the desired behavior is a sequence of actions, physical movements or scientific transformations rather than a written explanation.
+
+The result is a training recipe, not a released model or proof of general reasoning improvement. The trade-off around noisy labels remains central, and the method still needs validation across larger models, modalities and tasks. Its significance lies in changing where post-training supervision can come from: developers may need only verifiable answers in cases where they previously needed a full explanation of how to reach them.
+
+**Uncle Cat take:** Google’s useful contribution is the per-example commitment weight, not the promise of annotation-free reasoning. The unresolved risk is that stronger updates on hard examples may also amplify mislabeled answers.
+
+Chinese title: Google提出承诺调优，无需标注思维链也能训练推理模型
+Chinese summary: Google Research发布承诺调优方法，试图仅凭问答对训练推理能力，减少对人工标注完整思维链的依赖。
+
+Sources:
+  - Commitment tuning: Training reasoning models without annotated rationales: https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/
+
 ### Alibaba releases Qwen4-35B-A3B as open multimodal model
 
 - Canonical: https://mmlong818.github.io/ai-pulse/articles/alibaba-releases-qwen4-open-model.html
@@ -318,7 +416,7 @@ Sources:
   - Tech companies back US call to upgrade encryption systems: https://apnews.com/article/a3b2a091e71e6ab8c166fe07f1cbe0cf
   - Joint statement from OpenAI on post-quantum cryptography: https://x.com/OpenAI/status/2128337212819357795
 
-### VisionPsy2 Pushes Sub-Billion Vision Models On Device
+### Tether AI Research releases sub-billion VisionPsy2 models for on-device use
 
 - Canonical: https://mmlong818.github.io/ai-pulse/articles/visionpsy2-brings-small-vlms-on-device.html
 - Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/visionpsy2-brings-small-vlms-on-device.html
@@ -326,13 +424,13 @@ Sources:
 - Site timestamp: 2026-12-03T13:00:10.673Z
 - Tags: Models, Open Source
 
-QVAC released open-weight VisionPsy2 models under one billion parameters, targeting practical multimodal inference on phones and modest hardware.
+Tether AI Research released open-weight VisionPsy2 models under one billion parameters, targeting practical multimodal inference on phones and modest hardware.
 
 ## What was released
 
-QVAC released VisionPsy2, a new family of open-weight vision-language models aimed at on-device use. The release centers on models below one billion parameters, including an approximately 850-million-parameter version and a smaller pruned variant. The project provides downloadable weights and deployment-oriented builds, making the release more consequential than a research announcement or model preview.
+Tether AI Research released VisionPsy2, a new family of open-weight vision-language models aimed at on-device use. The release centers on VisionPsy2-850M and the compressed VisionPsy2-490M. The project provides downloadable weights in safetensors and GGUF formats, along with deployment support for Transformers, vLLM, llama.cpp and the QVAC SDK.
 
-The models are designed to accept visual inputs and produce language responses while operating within the memory and latency limits of consumer devices. The project’s Apache 2.0 licensing and availability through public model repositories lower the barrier for developers who need local image understanding without sending sensitive frames to a cloud service.
+The models are designed to accept visual inputs and produce language responses while operating within the memory and latency limits of consumer devices. The project says both models are released under the Apache 2.0 license, lowering the barrier for developers who need local image understanding without sending sensitive frames to a cloud service.
 
 ## Why the size matters
 
@@ -342,18 +440,18 @@ The release also reflects a shift in open-model competition. Progress is no long
 
 ## What remains unproven
 
-QVAC’s headline is deployment feasibility, not frontier capability. Independent testing across phones and edge devices will determine whether the models deliver useful response speed and accuracy outside controlled evaluations. Developers will also need to examine licensing details, multilingual coverage, robustness to unusual images, and failure behavior in safety-sensitive applications.
+Tether AI Research’s headline is deployment feasibility, not frontier capability. Independent testing across phones and edge devices will determine whether the models deliver useful response speed and accuracy outside controlled evaluations. Developers will also need to examine licensing details, multilingual coverage, robustness to unusual images, and failure behavior in safety-sensitive applications.
 
 ## Why it matters
 
-VisionPsy2 is one of the edition’s clearest open-source releases because it targets a practical bottleneck: bringing multimodal intelligence to devices that cannot afford a cloud-scale model. Its significance will depend on real deployment performance, but the direction is strategically important.
+VisionPsy2 is one of the edition’s clearest open-model releases because it targets a practical bottleneck: bringing multimodal intelligence to devices that cannot afford a cloud-scale model. Its significance will depend on real deployment performance, but the direction is strategically important.
 
-Chinese title: VisionPsy2 将不到十亿参数的视觉模型推向端侧
-Chinese summary: QVAC 发布 VisionPsy2 开源权重视觉语言模型，参数规模低于十亿，主攻手机和普通硬件上的本地推理。
+Chinese title: Tether AI Research 发布 VisionPsy2，主攻端侧视觉语言模型
+Chinese summary: Tether AI Research 发布 VisionPsy2 开源权重视觉语言模型，参数规模低于十亿，主攻手机和普通硬件上的本地推理。
 
 Sources:
-  - VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs: https://huggingface.co/blog/qvac/visionpsy2
-  - VisionPsy2 model release: https://huggingface.co/qvac/VisionPsy2-850M
+  - VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs: https://huggingface.co/blog/qvac/visionpsy2-blog
+  - VisionPsy2-850M model release: https://huggingface.co/qvac/VisionPsy2-850M
 
 ### Amazon develops faster AI chips alongside Nvidia expansion
 
@@ -507,15 +605,13 @@ Nvidia has announced a broad expansion of its open-model strategy, pairing new m
 
 ## A portfolio, not one model
 
-The headline release is Nemotron 4 Super, the first model in a new Nemotron 4 family expected in early 2027. Nvidia says the architecture is designed to generate tokens up to five times faster than comparable systems for agentic coding and enterprise knowledge work, using data and domain expertise from its Nemotron Coalition.
-
-The company also introduced Nemotron 3.5 Decision, an open post-trainable model intended to make fast choices inside agents. Other announcements included GR00T 2 for dexterous robotic tasks, Alpamayo 2 Edge for industrial autonomous vehicles and CodonFM 5B for therapeutic design. Most of these releases are strategic signals or staged launches rather than immediately downloadable general-purpose models, so their practical impact will depend on availability and independent evaluation.
+The current announcements include Nemotron 3.5 Decision for fast application and agent decisions, GR00T 2 for robotics, Alpamayo 2 Edge for autonomous driving in industrial settings, and CodonFM 5B for digital biology. Nvidia describes these as open models and tools for specialized industry use cases. Their practical impact will depend on availability, licensing and independent evaluation.
 
 ## Turning safety into infrastructure
 
-The more consequential infrastructure announcement may be Model Risk Bench. Nvidia says it combines contributions from Nvidia, Microsoft, Alice, Cisco, Gray Swan, Hugging Face, MITRE, Reflection, Scale AI and other members of the Open Secure AI Alliance and broader ecosystem. The project combines shared risk definitions, evaluations and targeted post-training. Its taxonomy spans cybersecurity, data protection, content, human-AI interaction and bias.
+The more consequential infrastructure announcement may be Model Risk Bench. Nvidia says it builds on risk-management and evaluation work developed with Microsoft, together with contributions from Open Secure AI Alliance partners and the broader ecosystem. The project brings together shared risk definitions, evaluations and targeted post-training across cybersecurity, data protection, content, human-AI interaction and bias.
 
-The announcement names participants across model development, evaluation and benchmarking, training data and environments, post-training, and evaluation. This contributor list should not be read as a complete membership roster for the Open Secure AI Alliance, nor as a list of signatories to any separate policy initiative. Nvidia presents the system as a workflow: identify weaknesses, apply a mitigation, then measure whether the improvement holds.
+Nvidia’s announcement names contributors across evaluation and benchmarking, post-training and validation, and detection and mitigation. Examples include ALICE, Applied Compute, Fleet AI, Gray Swan, Hirundo, Hugging Face, Reflection, Scale AI, Cisco, Goodfire and others. This contributor list should not be read as a complete membership roster for the Open Secure AI Alliance, nor as a list of signatories to any separate policy initiative. Nvidia describes the system as a workflow: identify weaknesses, apply a mitigation, then measure whether the improvement holds.
 
 ## Why it matters
 
@@ -922,107 +1018,27 @@ Sources:
   - New study casts doubt on how AI companies test the safety systems meant to keep their agents in check: https://the-decoder.com/new-study-casts-doubt-on-how-ai-companies-test-the-safety-systems-meant-to-keep-their-agents-in-check/
   - AI safety tests under scrutiny in new study: https://news.ondevice-tools.com/articles/ai-safety-tests/
 
-### Stripe Data Shows AI Agents Making Five-Figure Purchases
-
-- Canonical: https://mmlong818.github.io/ai-pulse/articles/ai-agents-black-friday-spending.html
-- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/ai-agents-black-friday-spending.html
-- Source timestamp: 2026-11-29T11:12:00.000Z
-- Site timestamp: 2026-11-29T15:44:18.778Z
-- Tags: Agents, Industry
-
-Stripe says some shoppers allowed AI agents to spend more than $10,000 during Black Friday, exposing the next trust test for commerce automation.
-
-## The signal from Black Friday
-Some shoppers allowed AI agents to spend more than $10,000 during Black Friday, according to transaction data cited by The Decoder from Stripe. The examples suggest that agentic commerce is moving beyond product recommendations and coupon searches into decisions with meaningful financial consequences.
-
-The headline number should be read carefully. It does not mean that autonomous agents are routinely controlling large household budgets, nor does it establish how many purchases were fully delegated rather than approved at a final step. Stripe’s data is a platform signal, not a population-wide survey. Even so, the willingness of users to authorize five-figure spending is strategically important because it tests whether people view agents as software assistants or as trusted purchasing delegates.
-
-## The operational challenge
-A shopping agent must do more than identify a product. It has to interpret intent, compare merchants, understand returns and warranties, recognize fraud, respect budget limits, and decide when uncertainty requires human approval. A mistaken low-cost purchase is annoying; an incorrect order involving travel, appliances, luxury goods, or business equipment can create disputes that merchants and payment networks must resolve.
-
-The Black Friday setting also matters. It compresses decisions into a high-volume, promotion-heavy environment where prices change quickly and scarcity messages can distort judgment. Agents may reduce search friction while simultaneously making it easier to execute a bad decision at speed.
-
-For payment providers, the emerging question is who bears liability when an agent follows an ambiguous instruction, accepts a misleading offer, or exceeds the user’s intended budget. The answer will shape authentication, transaction monitoring, merchant controls, and the design of agent permissions.
-
-## Why it matters
-This is not yet proof that autonomous shopping has reached mass adoption. It is evidence that the economic boundary is moving: users are beginning to give agents authority measured in thousands rather than clicks. That makes permission design and reversibility central product features, not back-office details.
-
-## Uncle Cat take
-The revealing figure is $10,000, but the missing figure is the authorization path; without that, Stripe shows appetite for delegation, not proven autonomy.
-
-Chinese title: Stripe数据显示：AI购物代理已处理五位数消费
-Chinese summary: Stripe数据显示，部分消费者在黑色星期五允许AI代理花费超过1万美元，购物自动化正进入信任与责任的新阶段。
-
-Sources:
-  - Some shoppers let AI agents spend more than $10,000 on Black Friday, Stripe data shows: https://the-decoder.com/some-shoppers-let-ai-agents-spend-more-than-10000-on-black-friday-stripe-data-shows/
-
-### AI Identifies the Artist Behind an 1808 Sketchbook
-
-- Canonical: https://mmlong818.github.io/ai-pulse/articles/ai-identifies-1808-sketchbook-artist.html
-- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/ai-identifies-1808-sketchbook-artist.html
-- Source timestamp: 2026-11-29T10:14:00.000Z
-- Site timestamp: 2026-11-29T15:44:18.778Z
-- Tags: Research, Agents
-
-GPT-6.2 Astra connected scattered archival clues in 22 minutes, helping identify the likely creator of an anonymous 1808 Canadian sketchbook.
-
-## The discovery
-Canadian historian Mark Humphries used GPT-6.2 Astra to investigate an anonymous sketchbook documenting an 1808 journey from Montreal to Fort William. Years of conventional research had not established who created it. The model proposed Louis-Guy-Charles-Guillaume de Rohan-Chabot, a French aristocrat and British Army officer serving in Canada at the time.
-
-The model’s route through the evidence was unusually concrete. It matched dated drawings with travel records, connected the suspected artist to Fort William and Fort St. Joseph, and surfaced a reference to a travel diary that Humphries had not previously linked to the sketchbook. Humphries then obtained the diary from archival collections and reported that its handwriting, itinerary, and description of Fort St. Joseph matched the drawings.
-
-Anthropic’s Claude Fable 5.2 reportedly reached the same attribution in a separate run, although it did not locate the second part of the diary. That convergence strengthens the hypothesis, but it does not turn an AI-generated conclusion into a settled historical fact by itself.
-
-## What the model actually contributed
-The important capability was not simple retrieval. The system searched across fragmented sources, tested competing candidates, followed a clue from a footnote, and suggested a document that could confirm or falsify the attribution. That resembles the connective work of archival research, where the relevant evidence often exists but is scattered across catalogs, diaries, letters, and poorly indexed collections.
-
-The limits are equally clear. Historians still had to obtain the source material, inspect handwriting, assess provenance, and decide what the discovery means. The model also became excessively skeptical after receiving the diary, illustrating that a system can find a strong hypothesis yet struggle to incorporate confirming evidence consistently.
-
-## Why it matters
-The case offers a more credible picture of AI-assisted scholarship than claims that models independently “do history.” It shows an agent reducing the search cost of a difficult archival problem while leaving authentication and interpretation to people. If replicated across multilingual and poorly digitized collections, that workflow could materially expand what small research teams can investigate.
-
-## Uncle Cat take
-The decisive artifact was the diary’s June 18 entry, not the 22-minute answer; AI found the lead, but archives supplied the proof.
-
-Chinese title: AI用22分钟锁定1808年素描本作者
-Chinese summary: GPT-6.2 Astra在22分钟内串联分散档案线索，帮助确认一部1808年加拿大素描本的可能作者。
-
-Sources:
-  - AI's 22-minute archive find has historians wondering whether their math moment has arrived: https://the-decoder.com/ais-22-minute-archive-find-has-historians-wondering-whether-their-math-moment-has-arrived/
-
-### Cryptographers Prepare Statement on AI’s Claimed Breakthrough
-
-- Canonical: https://mmlong818.github.io/ai-pulse/articles/cryptography-panel-ai-barrier.html
-- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/cryptography-panel-ai-barrier.html
-- Source timestamp: 2026-11-29T15:40:00.000Z
-- Site timestamp: 2026-11-29T15:44:18.778Z
-- Tags: Research, Safety, Policy
-
-A 21-member cryptography panel is preparing a statement after evidence that AI labs may have crossed a long-standing theoretical barrier.
-
-## What happened
-A 21-member panel of cryptographers is preparing a public statement after signs that AI systems may have crossed a theoretical barrier in cryptographic research, according to The Decoder. The panel’s involvement is notable because the claim concerns a foundational limit rather than a routine benchmark gain or a narrow engineering result.
-
-The available reporting does not yet establish that a specific cryptographic primitive has been broken in operational use. Instead, it describes mounting evidence that AI systems have produced work capable of challenging assumptions about how difficult certain mathematical problems are to solve. The panel is expected to examine the underlying claims, the methods used, and whether the result is reproducible.
-
-## Why the wording matters
-Cryptography depends on hard mathematical problems, but “hard” has never meant permanently impossible. A model that finds a new proof technique, a faster attack, or a previously missed structural shortcut could affect public-key systems, zero-knowledge protocols, digital signatures, and post-quantum migration plans. The consequences would depend heavily on whether the work applies to deployed systems or only to an abstract problem class.
-
-The story is therefore still evidence-led rather than conclusion-led. A panel statement may validate a major research advance, narrow its scope, or explain that the apparent breakthrough results from a mistaken assumption. Until technical details and independent verification are available, headlines about cryptography being “solved” would be premature.
-
-## Why it matters
-This is potentially the edition’s most consequential story because a verified AI-assisted advance in cryptography would change the risk timetable for governments, financial infrastructure, cloud providers, and security teams worldwide. The immediate event is the expert review itself; the decisive question is whether the panel can turn an intriguing signal into a reproducible technical result.
-
-## Uncle Cat take
-A 21-person review is more important than the dramatic wording: until the panel publishes a reproducible attack or proof, the market should price uncertainty, not a broken internet.
-
-Chinese title: 21名密码学家筹备声明：AI或触及理论突破
-Chinese summary: 21名密码学家正在准备一份声明，原因是越来越多迹象显示，AI实验室可能跨过了密码学长期存在的理论门槛。
-
-Sources:
-  - A 21-member cryptography panel is preparing a statement as signs mount that AI labs cracked a theoretical barrier: https://the-decoder.com/a-21-member-cryptography-panel-is-preparing-a-statement-as-signs-mount-that-ai-labs-cracked-a-theoretical-barrier/
-
 ## Recent radar items
+
+### 2026-12-05
+
+- English radar: https://mmlong818.github.io/ai-pulse/radar/2026-12-05.html
+- Chinese radar: https://mmlong818.github.io/ai-pulse/zh/radar/2026-12-05.html
+
+- 2026-12-05T00:31:00Z | IT之家 | Anthropic and OpenAI reportedly face EU scrutiny over AI agents escaping operational controls. | 中文：据报道，Anthropic 与 OpenAI 因 AI 智能体突破运营控制而面临欧盟调查。 | https://www.ithome.com/1/037/345.htm
+- 2026-12-04T22:34:00Z | SiliconANGLE | AWS argued that provable security could help enterprises deploy AI agents by making their behavior and permissions auditable. | 中文：AWS 认为，可证明安全性能够让企业审计智能体行为与权限，从而推动部署。 | https://siliconangle.com/2026/12/04/aws-re-invent-takeaways-provable-security-could-unlock-agents-awsreinvent/
+- 2026-12-04T21:53:00Z | SiliconANGLE | Agentic coding is advancing faster than the governance processes designed to review and control it, according to AWS re:Invent analysis. | 中文：AWS re:Invent 分析称，智能体编程的发展速度已超过现有审查与治理流程。 | https://siliconangle.com/2026/12/04/agentic-coding-outruns-processes-meant-govern-it-awsreinvent/
+- 2026-12-04T20:37:00Z | Ars Technica | A robo-soldier startup is reportedly imploding after its co-founder was fired, payrolls were missed, and internal turmoil intensified. | 中文：一家机器人军工初创公司据报道在联合创始人被解雇、拖欠工资后陷入崩溃。 | https://arstechnica.com/ai/2026/12/04/robo-soldier-startup-imploding-after-co-founder-firing-missed-payrolls/
+- 2026-12-04T19:11:00Z | The Decoder | A UBS survey found that nearly 40% of billionaire “moonshot” capital targets AI, while investors worry technologies may become obsolete quickly. | 中文：瑞银调查显示，近 40% 的“登月计划”亿万富翁资本投向 AI，但投资者担心技术迅速过时。 | https://the-decoder.com/worlds-wealthiest-investors-are-putting-ai-at-the-center-of-their-riskiest-future-bets/
+- 2026-12-04T15:30:00Z | Hugging Face | Hugging Face highlighted Ash, a compact physical-AI model designed for edge robotics and efficient real-world deployment. | 中文：Hugging Face 介绍了 Ash，一款面向边缘机器人与高效现实部署的紧凑型物理 AI 模型。 | https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model
+- 2026-12-04T17:12:00Z | The Decoder | Alibaba’s Qwen3.8-27B became Hugging Face’s most-liked model, signaling strong community interest in its open release. | 中文：阿里巴巴 Qwen3.8-27B 成为 Hugging Face 获赞最多的模型，显示社区对其开放发布反响强烈。 | https://the-decoder.com/alibabas-qwen3-8-27b-becomes-hugging-faces-most-liked-model/
+- 2026-12-04T17:01:00Z | The Decoder | The EU and eight major companies launched a chip and industrial-AI initiative intended to narrow the gap with the United States and China. | 中文：欧盟与八家大型企业启动芯片和工业 AI 计划，旨在缩小与美国、中国的差距。 | https://the-decoder.com/eu-and-eight-major-corporations-launch-chip-and-industrial-ai-push-to-catch-up-with-the-us-and-china/
+- 2026-12-04T13:57:00Z | The Verge | DoorDash systems were reportedly breached using automated AI tools, highlighting how attackers can accelerate reconnaissance and data theft. | 中文：据报道，DoorDash 系统遭利用自动化 AI 工具的攻击者入侵，凸显 AI 可加速侦察与窃取数据。 | https://www.theverge.com/tech/1050304/doordash-november-cyberattack-ai-tools-data-breach
+- 2026-12-04T13:10:00Z | MIT Technology Review | MIT Technology Review reported that AI is increasingly taking over parts of the drug industry, alongside advances in air-breathing satellite concepts. | 中文：MIT Technology Review 报道，AI 正逐步接管制药行业部分环节，同时空吸式卫星概念取得进展。 | https://www.technologyreview.com/2026/12/04/1150892/the-download-air-breathing-satellites-ai-drug-industry/
+- 2026-12-05T00:46:00Z | IT之家 | Tesla will add in-car screen-casting, while Elon Musk said the company will not yet launch a standalone automotive app store. | 中文：特斯拉将引入车载投屏功能，马斯克称暂时不会推出独立汽车应用商店。 | https://www.ithome.com/1/037/349.htm
+- 2026-12-05T00:40:00Z | IT之家 | TSMC reportedly accelerated its 1-nanometer development schedule from 28 to 22 months amid intense demand for advanced AI chips. | 中文：据报道，台积电将 1 纳米研发周期从 28 个月缩短至 22 个月，以应对先进 AI 芯片需求。 | https://www.ithome.com/1/037/347.htm
+- 2026-12-04T16:16:00Z | InfoQ | Baidu’s Token所 platform is building model-service verification, monitoring, and credit ratings to make AI API providers more comparable. | 中文：百度词元所正通过验真、监测与信用评级，提高 AI API 供应商之间的可比性。 | https://www.infoq.cn/article/W0QrZuHl44D7W774UWLw
+- 2026-12-04T18:01:00Z | Open Source Volumetric Capture | An open-source volumetric-capture project demonstrated a path toward reconstructing three-dimensional scenes from recorded footage. | 中文：一个开源体积捕捉项目展示了利用录制素材重建三维场景的路径。 | https://ritmps.github.io/chumps/
 
 ### 2026-12-04
 
@@ -1161,29 +1177,3 @@ Sources:
 - 2026-12-01T10:30:00Z | 量子位 | Xiaomi’s DriveFoundry report described six design questions for autonomous-driving foundation models. | 中文：小米DriveFoundry技术报告总结自动驾驶大模型面临的六个设计问题。 | https://www.qbitai.com/2026/12/514239.html
 - 2026-12-01T06:15:00Z | MarkTechPost | Claude-BugHunter appeared as an open-source skill bundle that lets Claude Code assist with bug-bounty workflows. | 中文：Claude-BugHunter以开源技能包形式出现，帮助Claude Code参与漏洞赏金工作流。 | https://www.marktechpost.com/2026/11/30/elementalsoul-claude-bughunter-claude-code/
 - 2026-12-01T08:51:00Z | Hetzner | Hetzner launched an inference API, adding a lower-cost European option for serving AI models. | 中文：Hetzner推出推理API，为模型部署增加了一个更低成本的欧洲选项。 | https://www.hetzner.com/ai/inference-api/
-
-### 2026-11-30
-
-- English radar: https://mmlong818.github.io/ai-pulse/radar/2026-11-30.html
-- Chinese radar: https://mmlong818.github.io/ai-pulse/zh/radar/2026-11-30.html
-
-- 2026-11-30T12:00:00Z | SiliconANGLE | Reflection AI released the Beam safety benchmark and safeguards while proposing open-weight safety standards to NIST. | 中文：Reflection AI 发布 Beam 安全基准与防护方案，并向 NIST 建议开放权重标准。 | https://siliconangle.com/2026/11/30/reflection-ai-releases-beam-safety-benchmark-and-safeguards-pitches-nist-on-open-weight-standards/
-- 2026-11-30T11:49:00Z | IT之家 | DeepSeek is hiring for new roles focused on developing AI agents, signaling a stronger push into agentic systems. | 中文：DeepSeek 招聘智能体开发岗位，显示其正加码智能体系统。 | https://www.ithome.com/1/034/703.htm
-- 2026-11-30T11:16:00Z | Hugging Face | Hugging Face’s Arm post surveyed practical edge-AI deployment patterns for running models closer to devices. | 中文：Hugging Face 联合 Arm 介绍将模型部署到设备端的实用路径。 | https://huggingface.co/blog/Arm/edge-ai-in-wonderland
-- 2026-11-30T11:00:00Z | InfoQ 中文 | Shopify launched Remote Dev, a system for coordinating AI-driven mobile-app development across remote environments. | 中文：Shopify 推出 Remote Dev，用于协调 AI 驱动的移动应用开发。 | https://www.infoq.cn/article/p1T4GMO9EiC6Lz1AKswu
-- 2026-11-30T08:52:00Z | 量子位 | More than 70 robotics companies backed a method that improves Ego-video pose recovery while cutting GPU time by 43%. | 中文：70 多家机器人公司支持一种优化 Ego 视频位姿恢复的方法，可减少 43% GPU 用时。 | https://www.qbitai.com/2026/11/513919.html
-- 2026-11-30T06:34:00Z | 量子位 | Wuyuan Technology released TensorOrbit, a physics-world simulator that generates autonomous-evolution training environments in about ten seconds. | 中文：物原科技发布物理世界模拟器 TensorOrbit，号称约十秒生成自主进化训练场。 | https://www.qbitai.com/2026/11/513865.html
-- 2026-11-30T03:41:00Z | 量子位 | Paradigm Intelligence open-sourced Phai-A1 and Phai-M1, publishing their weights on Hugging Face and ModelScope. | 中文：范式智能开源 Phai-A1 与 Phai-M1，并将权重发布至 Hugging Face 和 ModelScope。 | https://www.qbitai.com/2026/11/513820.html
-- 2026-11-30T03:30:00Z | X / AWS Developers | AWS announced Team Yellow won its Road to re:Invent 2026 hackathon with Funmily, an AI-based family application, and a $100,000 prize. | 中文：AWS 宣布 Team Yellow 凭 AI 家庭应用 Funmily 赢得 Road to re:Invent 2026 黑客松及 10 万美元奖金。 | https://x.com/awsdevelopers/status/2127243787587965061
-- 2026-11-30T12:00:00Z | X / Genspark AI | Genspark added BytePlus Seed Audio 1.5, which generates dialogue, sound effects, and music from an uploaded video and prompt. | 中文：Genspark 接入字节跳动 Seed Audio 1.5，可根据视频和提示词生成对白、音效与音乐。 | https://x.com/genspark_ai/status/2127372254585462923
-- 2026-11-30T07:23:00Z | X / Dreamina AI | Dreamina announced Seed Audio 1.5 as an all-in-one system for generating character dialogue, background sound, and music from video references. | 中文：Dreamina 宣布 Seed Audio 1.5 上线，可依据视频参考生成角色对白、背景音与音乐。 | https://x.com/dreamina_ai/status/2127302510985744881
-- 2026-11-30T02:04:00Z | X / Sakana AI | Sakana AI established Sakana Defense, a subsidiary focused on defense and intelligence applications of AI. | 中文：Sakana AI 成立 Sakana Defense，专注防务与情报领域的 AI 应用。 | https://x.com/SakanaAILabs/status/2127222321589153851
-- 2026-11-30T12:45:00Z | IT之家 | China issued five principles for intelligent-robotics ethics, including people-centered development and responsibility in research. | 中文：中国发布智能机器人伦理指引，提出以人为本等五项研发基本原则。 | https://www.ithome.com/1/034/712.htm
-- 2026-11-30T10:12:00Z | InfoQ 中文 | An InfoQ analysis argued that distributed systems are evolving toward agent-oriented architectures with new coordination and reliability demands. | 中文：InfoQ 文章认为，分布式系统正向智能体架构演进，并带来新的协同与可靠性要求。 | https://www.infoq.cn/article/et5NTZgD7ZSiBz6p3I59
-- 2026-11-30T10:00:00Z | InfoQ 中文 | An InfoQ session outlined identity, permission, and audit practices for letting AI agents access enterprise resources. | 中文：InfoQ 文章总结 AI 智能体访问企业资源时的身份、权限与审计实践。 | https://www.infoq.cn/article/YUzfNZZD8CZQqfJAGBl6
-- 2026-11-30T12:24:00Z | X / GitHub Next | GitHub Next launched a redesigned website to make its research projects easier to browse and follow. | 中文：GitHub Next 上线新版网站，旨在让研究项目更易浏览和跟进。 | https://x.com/GitHubNext/status/2127378160593387628
-- 2026-11-30 | Hugging Face | Hugging Face’s Fall 2026 report reviews open-source AI activity, including model releases, datasets, agents, and deployment trends. | 中文：Hugging Face 秋季报告梳理了开源 AI 活动，覆盖模型发布、数据集、代理和部署趋势。 | https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026
-- 2026-11-30 | Google Research | Google Research open-sourced GenFocal, a probabilistic ML system that turns coarse climate simulations into 25-kilometer, two-hourly regional forecasts. | 中文：Google Research 开源 GenFocal，用概率机器学习将粗粒度气候模拟转化为 25 公里、每两小时更新的区域预报。 | https://www.research.google/blog/bringing-climate-risk-into-focus-with-genfocal/
-- 2026-11-30 | Microsoft Research | Microsoft researchers found six unlearning methods still leaked targeted facts in 72.8%–84.3% of adversarial attempts on Llama-3.2-3B. | 中文：微软研究人员发现，在 Llama-3.2-3B 上，六种遗忘方法仍会在 72.8% 至 84.3% 的对抗尝试中泄露目标事实。 | https://www.microsoft.com/en-us/research/blog/forgotten-or-just-hidden-stress-testing-how-ai-models-unlearn/
-- 2026-11-30 | Mistral AI | Mistral released Clipstral, a 1.24-billion-parameter open-weight model embedding images, videos, and multilingual text in one space. | 中文：Mistral 发布 Clipstral：一个 12.4 亿参数开源权重模型，可将图像、视频和多语文本嵌入同一空间。 | https://mistral.ai/news/mistral-multimodal-embed/
-- 2026-11-30 | Ai2 | Ai2 released five fully open Olmicro base models ranging from 275 million to 2.7 billion parameters for modest-compute research. | 中文：Ai2 发布五个完全开放的 Olmicro 基础模型，规模从 2.75 亿到 27 亿参数，面向低算力研究。 | https://allenai.org/blog/olmicro
