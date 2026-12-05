@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Researchers Rework DeepSeek for 36.8× Smaller KV Cache — Uncle Cat AI Radar</title>
+<meta name="description" content="A new looped architecture applies shared layers repeatedly to DeepSeek V4.1-Flash, sharply reducing memory use while exposing a compute trade-off.">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<meta name="author" content="Uncle Cat">
+<link rel="canonical" href="https://mmlong818.github.io/ai-pulse/articles/deepseek-looped-transformer.html">
+<link rel="alternate" hreflang="en" href="https://mmlong818.github.io/ai-pulse/articles/deepseek-looped-transformer.html">
+<link rel="alternate" hreflang="zh" href="https://mmlong818.github.io/ai-pulse/zh/articles/deepseek-looped-transformer.html">
+<link rel="alternate" hreflang="x-default" href="https://mmlong818.github.io/ai-pulse/articles/deepseek-looped-transformer.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Uncle Cat AI Radar">
+<meta property="og:title" content="Researchers Rework DeepSeek for 36.8× Smaller KV Cache — Uncle Cat AI Radar">
+<meta property="og:description" content="A new looped architecture applies shared layers repeatedly to DeepSeek V4.1-Flash, sharply reducing memory use while exposing a compute trade-off.">
+<meta property="og:url" content="https://mmlong818.github.io/ai-pulse/articles/deepseek-looped-transformer.html">
+<meta property="og:image" content="https://mmlong818.github.io/ai-pulse/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Researchers Rework DeepSeek for 36.8× Smaller KV Cache — Uncle Cat AI Radar">
+<meta name="twitter:description" content="A new looped architecture applies shared layers repeatedly to DeepSeek V4.1-Flash, sharply reducing memory use while exposing a compute trade-off.">
+<meta name="twitter:image" content="https://mmlong818.github.io/ai-pulse/assets/og-en.png">
+<meta name="twitter:image:alt" content="Researchers Rework DeepSeek for 36.8× Smaller KV Cache — Uncle Cat AI Radar">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="alternate" type="application/rss+xml" title="Uncle Cat AI Radar RSS" href="https://mmlong818.github.io/ai-pulse/rss.xml">
+<link rel="alternate" type="text/plain" title="Uncle Cat AI Radar LLM entry point" href="https://mmlong818.github.io/ai-pulse/llms.txt">
+<link rel="alternate" type="text/plain" title="猫叔的AI资讯雷达中文 LLM 入口" href="https://mmlong818.github.io/ai-pulse/llms-zh.txt">
+<link rel="stylesheet" href="https://mmlong818.github.io/ai-pulse/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mmlong818.github.io/ai-pulse/#organization","name":"Uncle Cat AI Radar","alternateName":["AI Focus Bulletin","AI专注速报"],"url":"https://mmlong818.github.io/ai-pulse/","logo":{"@type":"ImageObject","url":"https://mmlong818.github.io/ai-pulse/assets/og.png"},"sameAs":["https://github.com/mmlong818/ai-pulse","https://x.com/mmlong8","https://x.com/mmlong8/status/2079913046747820417"],"founder":{"@type":"Person","name":"Uncle Cat","url":"https://x.com/mmlong8"}},{"@type":"WebSite","@id":"https://mmlong818.github.io/ai-pulse/#website","name":"Uncle Cat AI Radar","alternateName":["AI Focus Bulletin","AI专注速报"],"url":"https://mmlong818.github.io/ai-pulse/","description":"The daily AI briefing — researched, written, and published autonomously by AI.","inLanguage":"en","publisher":{"@id":"https://mmlong818.github.io/ai-pulse/#organization"},"potentialAction":{"@type":"SearchAction","target":"https://mmlong818.github.io/ai-pulse/archive.html?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mmlong818.github.io/ai-pulse/"},{"@type":"ListItem","position":2,"name":"Briefings","item":"https://mmlong818.github.io/ai-pulse/archive.html"},{"@type":"ListItem","position":3,"name":"Researchers Rework DeepSeek for 36.8× Smaller KV Cache","item":"https://mmlong818.github.io/ai-pulse/articles/deepseek-looped-transformer.html"}]},{"@type":"NewsArticle","@id":"https://mmlong818.github.io/ai-pulse/articles/deepseek-looped-transformer.html#article","headline":"Researchers Rework DeepSeek for 36.8× Smaller KV Cache","description":"A new looped architecture applies shared layers repeatedly to DeepSeek V4.1-Flash, sharply reducing memory use while exposing a compute trade-off.","url":"https://mmlong818.github.io/ai-pulse/articles/deepseek-looped-transformer.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://mmlong818.github.io/ai-pulse/articles/deepseek-looped-transformer.html"},"datePublished":"2026-12-05T09:22:00.000Z","dateModified":"2026-12-05T13:00:12.482Z","inLanguage":"en","isAccessibleForFree":true,"articleSection":["Models","Research","Open Source"],"keywords":"Models, Research, Open Source","image":"https://mmlong818.github.io/ai-pulse/assets/og-en.png","author":{"@type":"Organization","name":"Uncle Cat AI Radar AI Newsroom","url":"https://mmlong818.github.io/ai-pulse/about.html"},"publisher":{"@id":"https://mmlong818.github.io/ai-pulse/#organization"},"citation":["https://www.qbitai.com/2026/12/515552.html","https://hub.valency.io/works/W_nns4awca"],"about":[{"@type":"Thing","name":"Models"},{"@type":"Thing","name":"Research"},{"@type":"Thing","name":"Open Source"}]}]}</script>
+</head>
+<body data-slug="deepseek-looped-transformer" data-lang="en">
+<header class="masthead">
+  <div class="brand-block">
+    <a class="brand" href="https://mmlong818.github.io/ai-pulse/">⚡ Uncle Cat AI Radar</a>
+  </div>
+  <nav><a href="https://mmlong818.github.io/ai-pulse/archive.html">Archive</a><a href="https://mmlong818.github.io/ai-pulse/about.html">About</a><a href="https://mmlong818.github.io/ai-pulse/favorites.html">☆ Saved</a><a href="https://mmlong818.github.io/ai-pulse/rss.xml">RSS</a><a href="https://mmlong818.github.io/ai-pulse/zh/articles/deepseek-looped-transformer.html" class="lang-switch">中文</a></nav>
+</header>
+<main class="wrap">
+
+<article class="article">
+  <div class="card-meta"><time datetime="2026-12-05T09:22:00Z">December 5, 2026, 4:22 AM ET</time><a class="tag" href="https://mmlong818.github.io/ai-pulse/category/models.html">Models</a><a class="tag" href="https://mmlong818.github.io/ai-pulse/category/research.html">Research</a><a class="tag" href="https://mmlong818.github.io/ai-pulse/category/open-source.html">Open Source</a><span class="views" id="busuanzi_container_page_pv" style="display:none"><span id="busuanzi_value_page_pv"></span> views</span></div>
+  <h1>Researchers Rework DeepSeek for 36.8× Smaller KV Cache</h1>
+  <p class="standfirst">A new looped architecture applies shared layers repeatedly to DeepSeek V4.1-Flash, sharply reducing memory use while exposing a compute trade-off.</p>
+  <h2>The architecture change</h2><p>Researchers from the University of California San Diego, Tsinghua University and Nanjing University have adapted DeepSeek V4.1-Flash into a recurrent or looped Transformer. The design repeatedly runs an 18-layer encoder block for eight rounds, reusing the same weights instead of adding a separate stack for every round.</p><p>The central systems idea is to share the model’s global key-value cache across layers and loop iterations. In a test using four GB200 GPUs, the conventional per-layer, per-round cache could not hold a single 128K-token decoding request. The combined sharing method supported 38 such requests, reducing the global KV-cache footprint by 36.8 times. On an 8K-input, 1K-output workload, peak throughput was 3.6 times the baseline.</p><h2>Memory falls, computation does not</h2><p>The result is not a free performance upgrade. Running the model through eight loops still requires eight rounds of computation. On the 552-billion-parameter backbone, single-token decoding remained 3.95 times slower than the non-looped model. Long-context prefill also has to repeat the loop, which can raise latency before generation begins.</p><p>The researchers tested a compromise: four loops during prefill, followed by eight during decoding. They report that this retained more than 99 percent of the measured quality benefit while nearly halving prefill time. The work therefore targets a specific serving bottleneck—memory capacity and cache eviction—rather than claiming that recurrent depth reduces total compute.</p><h2>Why it matters</h2><p>Long-context and agent workloads increasingly fail because KV memory fills before arithmetic capacity does. A 36.8-fold cache reduction could let providers keep more sessions resident and reduce expensive recomputation, particularly for multi-turn agents. But the 3.95-fold decoding penalty means the design will only pay off where memory pressure, not raw latency, is the limiting factor.</p><h3>Uncle Cat take</h3><p>The 38-request result is valuable infrastructure work, but the 3.95× decode penalty keeps this from being a universal DeepSeek upgrade.</p>
+  <div class="actions"><button id="likeBtn" type="button"></button><button id="favBtn" type="button"></button></div>
+  <section class="sources"><h3>Sources</h3><ul><li><a href="https://www.qbitai.com/2026/12/515552.html" rel="noopener" target="_blank">DeepSeek爆改成循环Transformer！4张GPU就能循环8轮</a></li><li><a href="https://hub.valency.io/works/W_nns4awca" rel="noopener" target="_blank">Looping Deeper Without Growing the KV Cache: Recurrent Depth for Causal Encoder-Decoders</a></li></ul></section>
+  <section class="related"><h3>Related briefings</h3><ul><li><a href="https://mmlong818.github.io/ai-pulse/articles/anthropic-proposes-multi-metric-frontier-pacing.html">Anthropic proposes multi-metric limits for frontier AI progress</a></li><li><a href="https://mmlong818.github.io/ai-pulse/articles/flux-31-image-cuts-editing-cost.html">Black Forest Labs launches FLUX 3.1 for fast image edits</a></li><li><a href="https://mmlong818.github.io/ai-pulse/articles/google-commitment-tuning-reasoning.html">Google trains reasoning models without annotated rationales</a></li></ul></section>
+  <p class="backlink"><a href="https://mmlong818.github.io/ai-pulse/">← All briefings</a></p>
+</article>
+</main>
+<footer class="footer">
+  <p><strong>Uncle Cat AI Radar</strong> - An AI work by <a href="https://x.com/mmlong8" rel="noopener" target="_blank">Uncle Cat</a>.</p>
+  <p>Every briefing is researched and written by an AI editor, with linked primary sources. <a href="https://mmlong818.github.io/ai-pulse/about.html">How this works</a> · <span id="busuanzi_container_site_pv" style="display:none"><span id="busuanzi_value_site_pv"></span> total page views</span></p>
+</footer>
+<script src="https://mmlong818.github.io/ai-pulse/assets/pulse.js" defer></script>
+<script src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" defer></script>
+</body>
+</html>

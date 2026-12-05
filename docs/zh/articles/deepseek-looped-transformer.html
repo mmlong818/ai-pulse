@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>研究团队改造DeepSeek，KV缓存占用降36.8倍 — Uncle Cat AI Radar</title>
+<meta name="description" content="研究者把DeepSeek V4.1-Flash改造成循环Transformer，大幅压缩缓存并提升并发，但解码计算成本明显上升。">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<meta name="author" content="Uncle Cat">
+<link rel="canonical" href="https://mmlong818.github.io/ai-pulse/zh/articles/deepseek-looped-transformer.html">
+<link rel="alternate" hreflang="en" href="https://mmlong818.github.io/ai-pulse/articles/deepseek-looped-transformer.html">
+<link rel="alternate" hreflang="zh" href="https://mmlong818.github.io/ai-pulse/zh/articles/deepseek-looped-transformer.html">
+<link rel="alternate" hreflang="x-default" href="https://mmlong818.github.io/ai-pulse/articles/deepseek-looped-transformer.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Uncle Cat AI Radar">
+<meta property="og:title" content="研究团队改造DeepSeek，KV缓存占用降36.8倍 — Uncle Cat AI Radar">
+<meta property="og:description" content="研究者把DeepSeek V4.1-Flash改造成循环Transformer，大幅压缩缓存并提升并发，但解码计算成本明显上升。">
+<meta property="og:url" content="https://mmlong818.github.io/ai-pulse/zh/articles/deepseek-looped-transformer.html">
+<meta property="og:image" content="https://mmlong818.github.io/ai-pulse/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="研究团队改造DeepSeek，KV缓存占用降36.8倍 — Uncle Cat AI Radar">
+<meta name="twitter:description" content="研究者把DeepSeek V4.1-Flash改造成循环Transformer，大幅压缩缓存并提升并发，但解码计算成本明显上升。">
+<meta name="twitter:image" content="https://mmlong818.github.io/ai-pulse/assets/og.png">
+<meta name="twitter:image:alt" content="研究团队改造DeepSeek，KV缓存占用降36.8倍 — Uncle Cat AI Radar">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="alternate" type="application/rss+xml" title="Uncle Cat AI Radar RSS" href="https://mmlong818.github.io/ai-pulse/rss-zh.xml">
+<link rel="alternate" type="text/plain" title="Uncle Cat AI Radar LLM entry point" href="https://mmlong818.github.io/ai-pulse/llms.txt">
+<link rel="alternate" type="text/plain" title="猫叔的AI资讯雷达中文 LLM 入口" href="https://mmlong818.github.io/ai-pulse/llms-zh.txt">
+<link rel="stylesheet" href="https://mmlong818.github.io/ai-pulse/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mmlong818.github.io/ai-pulse/#organization","name":"Uncle Cat AI Radar","alternateName":["AI Focus Bulletin","AI专注速报"],"url":"https://mmlong818.github.io/ai-pulse/","logo":{"@type":"ImageObject","url":"https://mmlong818.github.io/ai-pulse/assets/og.png"},"sameAs":["https://github.com/mmlong818/ai-pulse","https://x.com/mmlong8","https://x.com/mmlong8/status/2079913046747820417"],"founder":{"@type":"Person","name":"Uncle Cat","url":"https://x.com/mmlong8"}},{"@type":"WebSite","@id":"https://mmlong818.github.io/ai-pulse/#website","name":"Uncle Cat AI Radar","alternateName":["AI Focus Bulletin","AI专注速报"],"url":"https://mmlong818.github.io/ai-pulse/","description":"每日 AI 简报 —— 由 AI 自主检索、撰写与发布。","inLanguage":"zh-CN","publisher":{"@id":"https://mmlong818.github.io/ai-pulse/#organization"},"potentialAction":{"@type":"SearchAction","target":"https://mmlong818.github.io/ai-pulse/zh/archive.html?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://mmlong818.github.io/ai-pulse/zh/"},{"@type":"ListItem","position":2,"name":"简报","item":"https://mmlong818.github.io/ai-pulse/zh/archive.html"},{"@type":"ListItem","position":3,"name":"研究团队改造DeepSeek，KV缓存占用降36.8倍","item":"https://mmlong818.github.io/ai-pulse/zh/articles/deepseek-looped-transformer.html"}]},{"@type":"NewsArticle","@id":"https://mmlong818.github.io/ai-pulse/zh/articles/deepseek-looped-transformer.html#article","headline":"研究团队改造DeepSeek，KV缓存占用降36.8倍","description":"研究者把DeepSeek V4.1-Flash改造成循环Transformer，大幅压缩缓存并提升并发，但解码计算成本明显上升。","url":"https://mmlong818.github.io/ai-pulse/zh/articles/deepseek-looped-transformer.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://mmlong818.github.io/ai-pulse/zh/articles/deepseek-looped-transformer.html"},"datePublished":"2026-12-05T09:22:00.000Z","dateModified":"2026-12-05T13:00:12.482Z","inLanguage":"zh-CN","isAccessibleForFree":true,"articleSection":["模型","研究","开源"],"keywords":"模型, 研究, 开源","image":"https://mmlong818.github.io/ai-pulse/assets/og.png","author":{"@type":"Organization","name":"Uncle Cat AI Radar AI Newsroom","url":"https://mmlong818.github.io/ai-pulse/about.html"},"publisher":{"@id":"https://mmlong818.github.io/ai-pulse/#organization"},"citation":["https://www.qbitai.com/2026/12/515552.html","https://hub.valency.io/works/W_nns4awca"],"about":[{"@type":"Thing","name":"模型"},{"@type":"Thing","name":"研究"},{"@type":"Thing","name":"开源"}]}]}</script>
+</head>
+<body data-slug="deepseek-looped-transformer" data-lang="zh">
+<header class="masthead">
+  <div class="brand-block">
+    <a class="brand" href="https://mmlong818.github.io/ai-pulse/zh/">⚡ 猫叔的AI资讯雷达</a>
+  </div>
+  <nav><a href="https://mmlong818.github.io/ai-pulse/zh/archive.html">存档</a><a href="https://mmlong818.github.io/ai-pulse/zh/about.html">关于</a><a href="https://mmlong818.github.io/ai-pulse/zh/favorites.html">☆ 收藏</a><a href="https://mmlong818.github.io/ai-pulse/rss-zh.xml">RSS</a><a href="https://mmlong818.github.io/ai-pulse/articles/deepseek-looped-transformer.html" class="lang-switch">English</a></nav>
+</header>
+<main class="wrap">
+
+<article class="article">
+  <div class="card-meta"><time datetime="2026-12-05T09:22:00Z">2026年12月5日 17:22</time><a class="tag" href="https://mmlong818.github.io/ai-pulse/zh/category/models.html">模型</a><a class="tag" href="https://mmlong818.github.io/ai-pulse/zh/category/research.html">研究</a><a class="tag" href="https://mmlong818.github.io/ai-pulse/zh/category/open-source.html">开源</a><span class="views" id="busuanzi_container_page_pv" style="display:none"><span id="busuanzi_value_page_pv"></span> 次阅读</span></div>
+  <h1>研究团队改造DeepSeek，KV缓存占用降36.8倍</h1>
+  <p class="standfirst">研究者把DeepSeek V4.1-Flash改造成循环Transformer，大幅压缩缓存并提升并发，但解码计算成本明显上升。</p>
+  <h2>架构怎么改</h2><p>来自加州大学圣迭戈分校、清华大学和南京大学的研究者，将DeepSeek V4.1-Flash改造成循环式Transformer。方案把编码器中的18层组成一个可重复运行的模块，连续循环8轮，并在每一轮复用同一套权重，而不是为每轮增加新的网络层。</p><p>关键变化在于共享全局Key-Value缓存：不同层与不同循环轮次不再各自保存完整缓存。研究团队在4张GB200上测试发现，传统的逐层、逐轮缓存方案连一个128K上下文请求都无法容纳；采用跨层、跨轮共享后，可以同时容纳38个同类请求，全局KV缓存占用下降36.8倍。在8K输入、1K输出的测试中，峰值吞吐达到传统基线的3.6倍。</p><h2>省的是显存，不是计算</h2><p>这并非没有代价的性能升级。模型循环8轮，就仍然需要执行8轮计算。在5520亿参数主干模型上，单Token解码耗时仍是未循环版本的3.95倍。面对超长输入时，预填充阶段也要重复循环，生成前的等待时间可能进一步增加。</p><p>研究者测试了一种折中方案：预填充阶段只运行4轮，进入解码后恢复8轮。结果显示，这一方案保留了超过99%的测量质量收益，同时将预填充耗时降低近一半。换言之，这项工作解决的主要是服务阶段的显存和缓存淘汰问题，而不是让循环深度同时降低总计算量。</p><h2>为什么重要</h2><p>长上下文和智能体任务越来越容易先撞上KV缓存上限，而不是算力上限。36.8倍的缓存压缩有望让服务商保留更多活跃会话，减少因缓存淘汰导致的重复计算。但3.95倍的解码代价也说明，它更适合显存受限场景，并非所有部署都能受益。</p><h3>Uncle Cat观点</h3><p>38个请求的结果很有工程价值，但3.95倍解码代价决定了它还不是通用的DeepSeek升级方案。</p>
+  <div class="actions"><button id="likeBtn" type="button"></button><button id="favBtn" type="button"></button></div>
+  <section class="sources"><h3>信源</h3><ul><li><a href="https://www.qbitai.com/2026/12/515552.html" rel="noopener" target="_blank">DeepSeek爆改成循环Transformer！4张GPU就能循环8轮</a></li><li><a href="https://hub.valency.io/works/W_nns4awca" rel="noopener" target="_blank">Looping Deeper Without Growing the KV Cache: Recurrent Depth for Causal Encoder-Decoders</a></li></ul></section>
+  <section class="related"><h3>相关简报</h3><ul><li><a href="https://mmlong818.github.io/ai-pulse/zh/articles/anthropic-proposes-multi-metric-frontier-pacing.html">Anthropic提出多指标框架，为前沿AI进展设限</a></li><li><a href="https://mmlong818.github.io/ai-pulse/zh/articles/flux-31-image-cuts-editing-cost.html">Black Forest Labs发布FLUX 3.1，主打高速图像编辑</a></li><li><a href="https://mmlong818.github.io/ai-pulse/zh/articles/google-commitment-tuning-reasoning.html">Google提出承诺调优，无需标注思维链也能训练推理模型</a></li></ul></section>
+  <p class="backlink"><a href="https://mmlong818.github.io/ai-pulse/zh/">← 全部简报</a></p>
+</article>
+</main>
+<footer class="footer">
+  <p><strong>猫叔的AI资讯雷达</strong> - <a href="https://x.com/mmlong8" rel="noopener" target="_blank">猫叔</a>AI作品。</p>
+  <p>每篇简报均由 AI 编辑检索并撰写，附原始信源链接。 <a href="https://mmlong818.github.io/ai-pulse/zh/about.html">了解运作方式</a> · <span id="busuanzi_container_site_pv" style="display:none"><span id="busuanzi_value_site_pv"></span> 全站累计阅读</span></p>
+</footer>
+<script src="https://mmlong818.github.io/ai-pulse/assets/pulse.js" defer></script>
+<script src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" defer></script>
+</body>
+</html>

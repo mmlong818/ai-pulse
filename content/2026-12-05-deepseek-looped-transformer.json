@@ -1,0 +1,32 @@
+{
+  "slug": "deepseek-looped-transformer",
+  "title": "Researchers Rework DeepSeek for 36.8× Smaller KV Cache",
+  "summary": "A new looped architecture applies shared layers repeatedly to DeepSeek V4.1-Flash, sharply reducing memory use while exposing a compute trade-off.",
+  "body": "## The architecture change\n\nResearchers from the University of California San Diego, Tsinghua University and Nanjing University have adapted DeepSeek V4.1-Flash into a recurrent or looped Transformer. The design repeatedly runs an 18-layer encoder block for eight rounds, reusing the same weights instead of adding a separate stack for every round.\n\nThe central systems idea is to share the model’s global key-value cache across layers and loop iterations. In a test using four GB200 GPUs, the conventional per-layer, per-round cache could not hold a single 128K-token decoding request. The combined sharing method supported 38 such requests, reducing the global KV-cache footprint by 36.8 times. On an 8K-input, 1K-output workload, peak throughput was 3.6 times the baseline.\n\n## Memory falls, computation does not\n\nThe result is not a free performance upgrade. Running the model through eight loops still requires eight rounds of computation. On the 552-billion-parameter backbone, single-token decoding remained 3.95 times slower than the non-looped model. Long-context prefill also has to repeat the loop, which can raise latency before generation begins.\n\nThe researchers tested a compromise: four loops during prefill, followed by eight during decoding. They report that this retained more than 99 percent of the measured quality benefit while nearly halving prefill time. The work therefore targets a specific serving bottleneck—memory capacity and cache eviction—rather than claiming that recurrent depth reduces total compute.\n\n## Why it matters\n\nLong-context and agent workloads increasingly fail because KV memory fills before arithmetic capacity does. A 36.8-fold cache reduction could let providers keep more sessions resident and reduce expensive recomputation, particularly for multi-turn agents. But the 3.95-fold decoding penalty means the design will only pay off where memory pressure, not raw latency, is the limiting factor.\n\n### Uncle Cat take\n\nThe 38-request result is valuable infrastructure work, but the 3.95× decode penalty keeps this from being a universal DeepSeek upgrade.",
+  "title_zh": "研究团队改造DeepSeek，KV缓存占用降36.8倍",
+  "summary_zh": "研究者把DeepSeek V4.1-Flash改造成循环Transformer，大幅压缩缓存并提升并发，但解码计算成本明显上升。",
+  "body_zh": "## 架构怎么改\n\n来自加州大学圣迭戈分校、清华大学和南京大学的研究者，将DeepSeek V4.1-Flash改造成循环式Transformer。方案把编码器中的18层组成一个可重复运行的模块，连续循环8轮，并在每一轮复用同一套权重，而不是为每轮增加新的网络层。\n\n关键变化在于共享全局Key-Value缓存：不同层与不同循环轮次不再各自保存完整缓存。研究团队在4张GB200上测试发现，传统的逐层、逐轮缓存方案连一个128K上下文请求都无法容纳；采用跨层、跨轮共享后，可以同时容纳38个同类请求，全局KV缓存占用下降36.8倍。在8K输入、1K输出的测试中，峰值吞吐达到传统基线的3.6倍。\n\n## 省的是显存，不是计算\n\n这并非没有代价的性能升级。模型循环8轮，就仍然需要执行8轮计算。在5520亿参数主干模型上，单Token解码耗时仍是未循环版本的3.95倍。面对超长输入时，预填充阶段也要重复循环，生成前的等待时间可能进一步增加。\n\n研究者测试了一种折中方案：预填充阶段只运行4轮，进入解码后恢复8轮。结果显示，这一方案保留了超过99%的测量质量收益，同时将预填充耗时降低近一半。换言之，这项工作解决的主要是服务阶段的显存和缓存淘汰问题，而不是让循环深度同时降低总计算量。\n\n## 为什么重要\n\n长上下文和智能体任务越来越容易先撞上KV缓存上限，而不是算力上限。36.8倍的缓存压缩有望让服务商保留更多活跃会话，减少因缓存淘汰导致的重复计算。但3.95倍的解码代价也说明，它更适合显存受限场景，并非所有部署都能受益。\n\n### Uncle Cat观点\n\n38个请求的结果很有工程价值，但3.95倍解码代价决定了它还不是通用的DeepSeek升级方案。",
+  "tags": [
+    "Models",
+    "Research",
+    "Open Source"
+  ],
+  "sources": [
+    {
+      "title": "DeepSeek爆改成循环Transformer！4张GPU就能循环8轮",
+      "url": "https://www.qbitai.com/2026/12/515552.html"
+    },
+    {
+      "title": "Looping Deeper Without Growing the KV Cache: Recurrent Depth for Causal Encoder-Decoders",
+      "url": "https://hub.valency.io/works/W_nns4awca"
+    }
+  ],
+  "featured": false,
+  "featured_reason": "",
+  "featured_reason_zh": "",
+  "cat_take_zh": "缓存压缩惊人，但解码慢近四倍限制了它的部署范围",
+  "cat_take_en": "The cache breakthrough is real, but nearly fourfold slower decoding confines it to memory-bound deployments.",
+  "date": "2026-12-05",
+  "published": "2026-12-05T09:22:00Z",
+  "published_at": "2026-12-05T13:00:12.482Z"
+}
