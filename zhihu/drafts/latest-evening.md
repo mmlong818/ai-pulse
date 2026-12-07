@@ -1,38 +1,94 @@
-# 猫叔的AI资讯雷达｜12月6日晚报
+# 猫叔的AI资讯雷达｜12月7日晚报：OpenAI 首席科学家呼吁为前沿 AI 设定停止线
 
-这是「猫叔的AI资讯雷达」12月6日晚报。
+这是「猫叔的AI资讯雷达」12月7日晚报。
 
 本期由 AI 自动检索、筛选、撰写并附原始信源；时间口径按北京时间晚报窗口归档。
 
+**今晚重点**：OpenAI 首席科学家认为，AI 能力增长不能无限自动延续，行业需要在评估和治理能力落后前设定明确停止线。
+
+## 深度简报目录
+
+- OpenAI 首席科学家呼吁为前沿 AI 设定停止线
+- G42 CEO 警告全球 AI 监管或赶不上重大事故
+
 ## 快讯预览
 
-- Google DeepMind推出Gemini Robotics 2.5，重点提升机器人安全性、灵巧度和学习速度。
-- Vercel推出实验性看板，用于协调人类任务与代码智能体的分工。
-- InfoQ介绍了AReno，一种面向大模型后训练与推理的一体化架构。
-- 研究人员用不到20美元搭建迷你虚拟互联网，训练出的研究工具表现超过基于真实网络训练的系统。
-- Meshy宣布桌面智能体可将一句提示词生成可打印的卡扣式恐龙拼装卡片。
-- Latent Space发布2026年论文百强榜，并通过alphaXiv预览可能入选NeurIPS的研究亮点。
-- 亚马逊发布Chronos-3，一个可通过自然语言指令操控的15亿参数时间序列基础模型。
-- 微软亚洲研究院发布开源智能体框架，据称在bash测试中超过三种主流官方Harness。
-- Datasette Agent 新增 SQLite 数据分析助手，让 Datasette 更接近对话式数据探索工具。
-- Sakana AI 的 Dream-Cubed 将在 NeurIPS 2026 作 spotlight，展示基于数十亿方块训练的可控 Minecraft 生成模型。
+- 量子位报道，AI 助理正把中国高校志愿填报、学习规划和就业指导串成一套流程。
+- 腾讯混元称，Hy4 在 ShellBench 日常 AI 任务基准上取得 49.3% 的综合成绩。
+- 蚂蚁集团开源 zkDTVM，称单张 RTX 5090 显卡即可达到以太坊实时证明标准。
+- 量子位报道，无问芯穹开源零知识证明虚拟机，单张消费级显卡即可生成实时证明。
+- Dreamina 发布 SeedAudio 1.5，支持一键将同一故事配音成 30 种目标语言。
+- 量子位称，端侧 AI 评测已成最后一公里，量化剪枝让 3B 至 7B 模型在本地设备运行。
+- 中国电信发布 2850 亿参数星辰大模型，称其训练完全脱离英伟达芯片、CUDA 和相关生态。
+- 一家中国 AI 初创公司据报道获得百万美元融资，试图让大模型研发不再只是大厂专属。
+- Together在NeurIPS安排了Together Compiler 2和推理优化主题演讲，并同步开展招聘活动。
+- Canva表示，其社区累计创作已达600亿份设计，速度约为每秒400份。
 
-## 一句话快讯
-- Google DeepMind推出Gemini Robotics 2.5，重点提升机器人安全性、灵巧度和学习速度。（[InfoQ 中文](https://www.infoq.cn/article/BDDoiabRmViHsqQMrfYD)）
-- Vercel推出实验性看板，用于协调人类任务与代码智能体的分工。（[InfoQ 中文](https://www.infoq.cn/article/XmvfSmNkTp214EKmZA4g)）
-- InfoQ介绍了AReno，一种面向大模型后训练与推理的一体化架构。（[InfoQ 中文](https://www.infoq.cn/article/P3Ua2QtTMwhiszcaGAva)）
-- 研究人员用不到20美元搭建迷你虚拟互联网，训练出的研究工具表现超过基于真实网络训练的系统。（[The Decoder](https://the-decoder.com/a-fake-mini-internet-built-for-under-20-can-train-ai-research-tools-that-outperform-systems-trained-on-the-live-web/)）
-- Meshy宣布桌面智能体可将一句提示词生成可打印的卡扣式恐龙拼装卡片。（[X @MeshyAI](https://x.com/MeshyAI/status/2129470899732795510)）
-- Latent Space发布2026年论文百强榜，并通过alphaXiv预览可能入选NeurIPS的研究亮点。（[Latent Space](https://latent.space/p/top_100_papers_of_2026_neurips_2026_preview_with_alphaxiv/)）
-- 亚马逊发布Chronos-3，一个可通过自然语言指令操控的15亿参数时间序列基础模型。（[MarkTechPost](https://www.marktechpost.com/2026/12/05/amazon-chronos-3-1-5b-time-series-foundation-model/)）
-- 微软亚洲研究院发布开源智能体框架，据称在bash测试中超过三种主流官方Harness。（[量子位](https://www.qbitai.com/2026/12/515599.html)）
-- Datasette Agent 新增 SQLite 数据分析助手，让 Datasette 更接近对话式数据探索工具。（[Simon Willison](https://simonwillison.net/2026/Dec/5/datasette-agent/)）
-- Sakana AI 的 Dream-Cubed 将在 NeurIPS 2026 作 spotlight，展示基于数十亿方块训练的可控 Minecraft 生成模型。（[X / Sakana AI Labs](https://x.com/SakanaAILabs/status/2129364448033001488)）
-- Datasette-LLM 0.2a0 更新开源工具包，支持用语言模型查询并丰富 SQLite 数据。（[Simon Willison](https://simonwillison.net/2026/Dec/5/datasette-llm/)）
+## 1. OpenAI 首席科学家呼吁为前沿 AI 设定停止线
+
+OpenAI 首席科学家认为，AI 能力增长不能无限自动延续，行业需要在评估和治理能力落后前设定明确停止线。
+
+### 来自前沿实验室内部的警告
+
+OpenAI 首席科学家在接受《麻省理工科技评论》采访时提出，AI 行业需要建立明确的“停止点”。他的核心观点不是用一纸禁令终结所有研究，而是认为，当系统能力继续提升、而社会仍无法充分评估和控制风险时，下一轮能力扩张不应再被视为理所当然。
+
+这一区分很关键。当前前沿模型的进步，已经不只是回答问题更准确，还包括更大规模训练、更长时间运行，以及调用工具完成多步骤任务。对话模型多提升一点准确率，和一个能够独立编写代码、操作软件并持续追踪目标的智能体，带来的治理难题并不在同一个量级。
+
+### 为什么现在值得关注
+
+行业正从聊天机器人转向能够执行任务的智能体，评估缺口因此会直接转化为部署风险。企业需要回答的问题也不再只是“模型是否更强”，而是它能否被可靠测试、是否会绕过限制，以及在敏感环境中应当拥有多大权限。
+
+设定停止点，还意味着必须先定义什么证据才足够。眼下各家公司使用不同的基准、披露方式和上线门槛，缺少统一标准。若没有可量化的阈值，“停止点”可能成为真正的安全闸门，也可能只是下一次发布前的修辞。
+
+这番话的重要性首先在制度层面：一家前沿实验室的核心研究者公开承认，能力提升可能需要附带条件，而非自动获得继续扩张的资格。它能否改变公司的发布决策，最终取决于阈值是否可测量、测试是否独立，以及越过红线后是否真的会承担后果。
+
+**原始信源**
+
+- [OpenAI’s chief scientist: “We must establish a stopping point”](https://www.technologyreview.com/2026/12/07/1151253/openais-chief-scientist-we-must-establish-a-stopping-point/)
+
+原文链接：[OpenAI 首席科学家呼吁为前沿 AI 设定停止线｜猫叔的AI资讯雷达](https://mmlong818.github.io/ai-pulse/zh/articles/openai-chief-scientist-calls-for-stopping-point.html)
 
 ---
 
-完整日报：[12月6日晚报网页](https://mmlong818.github.io/ai-pulse/zh/day/2026-12-06.html)
+## 2. G42 CEO 警告全球 AI 监管或赶不上重大事故
+
+G42 CEO 彭晓称，全球 AI 规则可能来得太晚，难以及时阻止一场严重的网络安全或生物技术事故。
+
+### 来自海湾 AI 产业的警告
+
+G42 CEO 彭晓警告称，全球 AI 规则可能无法及时出台，进而错过阻止重大网络安全或生物技术事故的窗口。这一判断来自海湾地区的重要 AI 基础设施参与者，也让全球 AI 治理讨论不再只是华盛顿、布鲁塞尔和北京之间的政策对话。
+
+问题并不是完全没有监管。各国正在推进安全规则、出口管制和报告义务，但前沿模型的能力进步速度，正在超过测试、监测和跨国协调机制的建设速度。网络安全和生物技术尤其敏感，因为 AI 既可能降低专业级工作的成本，也可能让危险实验更容易被复制和扩大。
+
+### 为什么这不是普通的政策评论
+
+G42 并非局外人。公司深度参与数据中心、模型部署和跨区域合作，处在全球 AI 供应链的实际运行环节。因此，彭晓的判断也带有现实层面的含义：企业可能会比政府更早遇到跨境风险，而各国仍未必能就风险定义和执法方式达成一致。
+
+当然，这番话属于风险评估，并不等于重大事故即将发生。它也没有给出足够具体的解决方案。仅靠原则性承诺很难应对一个可以跨司法辖区访问、被第三方改造，或连接到原始供应商无法控制的外部工具的模型生态。
+
+真正值得关注的是速度差。全球化的 AI 供应链可以快于单一国家立法，而网络攻击和生物风险不会停在国境线前。政策重点因此必须转向执行：如何共享事故信息、设置最低控制要求，并在危机迫使各方仓促合作之前，对高风险能力进行测试和约束。
+
+**原始信源**
+
+- [G42 CEO Peng Xiao warns global AI rules will arrive too late](https://the-decoder.com/g42-ceo-peng-xiao-warns-global-ai-rules-will-arrive-too-late-to-stop-a-major-cybersecurity-or-biotech-incident/)
+
+原文链接：[G42 CEO 警告全球 AI 监管或赶不上重大事故｜猫叔的AI资讯雷达](https://mmlong818.github.io/ai-pulse/zh/articles/g42-warns-ai-rules-will-lag-catastrophe.html)
+
+## 一句话快讯
+- 量子位报道，AI 助理正把中国高校志愿填报、学习规划和就业指导串成一套流程。（[量子位](https://www.qbitai.com/2026/12/515849.html)）
+- 腾讯混元称，Hy4 在 ShellBench 日常 AI 任务基准上取得 49.3% 的综合成绩。（[X @TencentHunyuan](https://x.com/TencentHunyuan/status/2129877122185576830)）
+- 蚂蚁集团开源 zkDTVM，称单张 RTX 5090 显卡即可达到以太坊实时证明标准。（[新浪科技](https://news.sina.cn/ai/2026-12-07/detail-inkcifnn6618049.d.html?oid=3835821612806030&vt=4)）
+- 量子位报道，无问芯穹开源零知识证明虚拟机，单张消费级显卡即可生成实时证明。（[量子位](https://www.qbitai.com/2026/12/515845.html)）
+- Dreamina 发布 SeedAudio 1.5，支持一键将同一故事配音成 30 种目标语言。（[X @dreamina_ai](https://x.com/dreamina_ai/status/2129849437732430127)）
+- 量子位称，端侧 AI 评测已成最后一公里，量化剪枝让 3B 至 7B 模型在本地设备运行。（[量子位](https://www.qbitai.com/2026/12/515814.html)）
+- 中国电信发布 2850 亿参数星辰大模型，称其训练完全脱离英伟达芯片、CUDA 和相关生态。（[量子位](https://www.qbitai.com/2026/12/515753.html)）
+- 一家中国 AI 初创公司据报道获得百万美元融资，试图让大模型研发不再只是大厂专属。（[量子位](https://www.qbitai.com/2026/12/515669.html)）
+- Together在NeurIPS安排了Together Compiler 2和推理优化主题演讲，并同步开展招聘活动。（[Together AI](https://x.com/togethercompute/status/2129730786169680254)）
+- Canva表示，其社区累计创作已达600亿份设计，速度约为每秒400份。（[Canva](https://x.com/canva/status/2129722540612255959)）
+
+---
+
+完整日报：[12月7日晚报网页](https://mmlong818.github.io/ai-pulse/zh/day/2026-12-07.html)
 
 历史存档：[猫叔的AI资讯雷达存档](https://mmlong818.github.io/ai-pulse/zh/archive.html)
 
