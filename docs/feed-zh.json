@@ -134,6 +134,112 @@
       }
     },
     {
+      "id": "https://mmlong818.github.io/ai-pulse/zh/articles/happywan-video-model-launch.html",
+      "url": "https://mmlong818.github.io/ai-pulse/zh/articles/happywan-video-model-launch.html",
+      "title": "阿里两支视频团队合并后首发HappyWan模型",
+      "summary": "HappyWan支持最多70个全模态参考和45秒直出，并以较低单价切入复杂影视与广告视频制作。",
+      "content_text": "## 新模型亮相\n\n阿里旗下HappyHorse与Wan视频团队合并后，推出了首款大型模型HappyWan。模型目前通过LibTV提供服务，HeyGen也在其Creative Studio中推广接入。它的核心卖点是长时长、多模态参考视频生成：单次最长输出45秒，可同时使用最多70张图片、视频或音频作为参考。\n\n产品定位并不是简单的短提示词生成，而是更复杂的制作场景。官方和平台展示重点包括多人场景、连续运镜、品牌广告、对白、多语言语音，以及人物服装、场景和表演状态的持续一致性。\n\n## 价格成为竞争焦点\n\nLibTV给出的刊例价为每秒0.6元，约为报道中Seedance 2.5价格的三分之一。按这一价格计算，一条45秒视频的基础生成成本约为27元，未计入促销活动和更高分辨率可能产生的额外费用。它的竞争力不只在画面效果，也在于让广告公司和独立创作者有余地反复试错，不必每次生成都承担过高成本。\n\n但目前证据主要来自平台演示和实测文章，发布材料没有提供标准化公开基准来证明其“准SOTA”说法。长视频、多人参考也带来明显的评测难题，包括人物身份漂移、物理连续性、音画同步和后期可编辑性。\n\n## 为什么重要\n\nHappyWan值得关注的地方，是把较难的复杂视频能力与明显更低的标价放在了一起。如果70个参考素材的工作流能在真实项目中稳定运行，它可能降低广告样片和影视预演的制作成本。不过，判断模型成色仍要看可重复的创作流程和独立测试，而不是少数经过挑选的45秒成片。",
+      "date_published": "2026-12-08T02:51:00.000Z",
+      "date_modified": "2026-12-08T13:00:09.599Z",
+      "tags": [
+        "AIGC",
+        "模型",
+        "产业"
+      ],
+      "authors": [
+        {
+          "name": "Uncle Cat AI Radar AI Newsroom",
+          "url": "https://mmlong818.github.io/ai-pulse/about.html"
+        }
+      ],
+      "language": "zh-CN",
+      "_ai_pulse": {
+        "canonical_en": "https://mmlong818.github.io/ai-pulse/articles/happywan-video-model-launch.html",
+        "canonical_zh": "https://mmlong818.github.io/ai-pulse/zh/articles/happywan-video-model-launch.html",
+        "source_published_at": "2026-12-08T02:51:00.000Z",
+        "site_published_at": "2026-12-08T13:00:09.599Z",
+        "sources": [
+          {
+            "title": "阿里视频合体首作给我看爽了！HappyWan实测准SOTA，LibTV联合首发",
+            "url": "https://www.qbitai.com/2026/12/515917.html"
+          },
+          {
+            "title": "HeyGen promotes HappyWan in Creative Studio",
+            "url": "https://x.com/HeyGen/status/2130134528811540783"
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://mmlong818.github.io/ai-pulse/zh/articles/hugging-face-harness-adapters.html",
+      "url": "https://mmlong818.github.io/ai-pulse/zh/articles/hugging-face-harness-adapters.html",
+      "title": "Hugging Face发布面向智能体运行时的开源适配器",
+      "summary": "Hugging Face推出在真实智能体框架内训练的LoRA适配器，提升开源模型编程成功率并显著减少Token消耗。",
+      "content_text": "## 发生了什么\n\nHugging Face发布了一组面向智能体运行时的轻量级LoRA适配器，目标是让开源模型在具体的Agent框架中工作得更稳定。首批适配器基于Qwen3.8-27B，覆盖Pi、OpenCode和Hermes Agent三套运行环境。训练过程中，基础模型参数保持冻结，强化学习直接针对真实运行时、工具调用、上下文处理和执行循环展开。\n\n此次发布同时提供独立适配器、合并版本、GGUF构建包、训练任务、交互轨迹以及safeagents插件，强调可复现性，而不是只展示一个封闭产品。\n\n## 数据亮眼，但不能横向照搬\n\n在Terminal-Bench 2.1上，面向Pi的适配器据称将pass@1从39%提升至55%，平均每项任务的Token消耗则由约2.9K降至1.5K。在SWE-bench Pro最难的51道任务中，报告得分从39.2%升至64.7%。提升部分来自更少但更有效的工具调用，以及更高的首次尝试成功率。\n\n不过，这并不等于模型本身获得了普遍升级。结果高度依赖Harness：Pi会自动压缩上下文，而OpenCode和Hermes对历史信息的处理方式不同。在使用自身Agent循环的300项AutomationBench测试中，适配器与基础模型的差距就很小。Hugging Face也提醒，合并适配器的表现受到了测试设置影响。\n\n## 为什么重要\n\n这次发布把行业注意力从单纯的模型权重，进一步拉向智能体真正运行的环境。如果围绕开源模型训练专用适配器的成本足够低，开发者就能在不重训前沿模型的情况下提升可靠性。真正悬而未决的是可迁移性：一个在Pi上有效的适配器，可能并不适合另一套Harness，开放的优化工具也可能带来更碎片化的Agent生态。",
+      "date_published": "2026-12-08T13:00:00.000Z",
+      "date_modified": "2026-12-08T13:00:09.599Z",
+      "tags": [
+        "Agent",
+        "开源",
+        "模型"
+      ],
+      "authors": [
+        {
+          "name": "Uncle Cat AI Radar AI Newsroom",
+          "url": "https://mmlong818.github.io/ai-pulse/about.html"
+        }
+      ],
+      "language": "zh-CN",
+      "_ai_pulse": {
+        "canonical_en": "https://mmlong818.github.io/ai-pulse/articles/hugging-face-harness-adapters.html",
+        "canonical_zh": "https://mmlong818.github.io/ai-pulse/zh/articles/hugging-face-harness-adapters.html",
+        "source_published_at": "2026-12-08T13:00:00.000Z",
+        "site_published_at": "2026-12-08T13:00:09.599Z",
+        "sources": [
+          {
+            "title": "Hugging Face推出Harness适配器，用于将开源模型优化为适用于代理运行时的专用模型",
+            "url": "https://www.infoq.cn/article/bNUHmWs1JJWu6iAfz2wA"
+          },
+          {
+            "title": "Hugging Face Hub",
+            "url": "https://huggingface.co"
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://mmlong818.github.io/ai-pulse/zh/articles/inco-ai-agent-inference.html",
+      "url": "https://mmlong818.github.io/ai-pulse/zh/articles/inco-ai-agent-inference.html",
+      "title": "Inco AI让智能体自动寻找更快的推理方案",
+      "summary": "Inco AI正用智能体搜索推理代码与配置优化，在不更换模型的情况下尝试降低延迟和运行成本。",
+      "content_text": "## 公司在做什么\n\nInco AI正在开发一套利用AI智能体优化模型推理的系统。与完全依赖工程师手动调试内核、批处理策略和部署参数不同，该系统让智能体检查代码、提出修改方案、运行测试并比较性能。\n\n它把推理服务看成一个持续搜索的工程问题：模型权重不变，也可以通过更好的内核选择、内存管理、量化方案和硬件调度，让执行更快、更便宜。Inco的判断是，智能体能够探索比小型性能工程团队更多的参数组合。\n\n## 为什么现在值得关注\n\n随着产品从偶发问答转向持续运行的Agent和大规模生成，推理已经成为AI公司的主要运营成本之一。这个问题还高度碎片化：最佳配置取决于模型结构、序列长度、加速器类型、服务栈和流量模式。一套通用优化方案，换到另一套生产环境后往往就会失效。\n\n因此，智能体优化的价值可能在于直接在客户自己的技术栈中反复测量。不过，验证会成为关键难点。一次更快的基准测试可能带来更差的尾部延迟、更高的内存压力、输出质量下降，或者在真实流量下出现不稳定。任何能够修改底层服务代码的系统，也都需要完善的正确性检查和回滚机制。\n\n## 为什么重要\n\nInco的意义不只是又推出一个Agent产品，而是尝试让智能体进入AI产品背后的基础设施。如果它能在不同硬件和服务环境中持续带来有效提升，企业就可能在等待新芯片之前降低模型运营成本。真正需要观察的是，优化结果能否经受生产环境考验，因为真实业务更看重稳定性和可预测延迟，而不是一张峰值吞吐量图表。",
+      "date_published": "2026-12-08T11:00:00.000Z",
+      "date_modified": "2026-12-08T13:00:09.599Z",
+      "tags": [
+        "Agent",
+        "产业"
+      ],
+      "authors": [
+        {
+          "name": "Uncle Cat AI Radar AI Newsroom",
+          "url": "https://mmlong818.github.io/ai-pulse/about.html"
+        }
+      ],
+      "language": "zh-CN",
+      "_ai_pulse": {
+        "canonical_en": "https://mmlong818.github.io/ai-pulse/articles/inco-ai-agent-inference.html",
+        "canonical_zh": "https://mmlong818.github.io/ai-pulse/zh/articles/inco-ai-agent-inference.html",
+        "source_published_at": "2026-12-08T11:00:00.000Z",
+        "site_published_at": "2026-12-08T13:00:09.599Z",
+        "sources": [
+          {
+            "title": "Inco AI wants to speed up AI inference using, you guessed it, AI agents",
+            "url": "https://techcrunch.com/2026/12/08/inco-ai-wants-to-speed-up-ai-inference-using-you-guessed-it-ai-agents/"
+          }
+        ]
+      }
+    },
+    {
       "id": "https://mmlong818.github.io/ai-pulse/zh/articles/suno-ai-music-label.html",
       "url": "https://mmlong818.github.io/ai-pulse/zh/articles/suno-ai-music-label.html",
       "title": "Suno 推出 AI 辅助音乐新标识方案",
@@ -1755,112 +1861,6 @@
           {
             "title": "A 21-member cryptography panel is preparing a statement as signs mount that AI labs cracked a theoretical barrier",
             "url": "https://the-decoder.com/a-21-member-cryptography-panel-is-preparing-a-statement-as-signs-mount-that-ai-labs-cracked-a-theoretical-barrier/"
-          }
-        ]
-      }
-    },
-    {
-      "id": "https://mmlong818.github.io/ai-pulse/zh/articles/sakana-sawara-domestic-ai.html",
-      "url": "https://mmlong818.github.io/ai-pulse/zh/articles/sakana-sawara-domestic-ai.html",
-      "title": "Sakana押注国产基础模型，目标直指日本制造业",
-      "summary": "Sakana AI表示，筹备中的Sawara基础模型将服务日本制造业和政府本地部署，定位不止于国家安全。",
-      "content_text": "## 发生了什么\n\nSakana AI首席执行官David Ha在接受TechCrunch采访时表示，公司筹备中的基础模型Sawara，目标是增强日本制造业和工业体系的竞争力。由于Sakana与日本政府机构存在合作，加上日本对海外AI依赖的担忧，这一项目受到关注。\n\nHa称，Sakana计划在2027年训练小型和大型两个版本，其中小模型将重点服务本地部署。他认为，在网络安全等敏感场景中，政府客户可能要求模型具备可审计性、可定制能力，并让数据留在本地，因此仅依靠海外模型并不够。\n\nSakana已与日本防卫省签署研究合同，探索利用AI分析和整合多来源信息；公司也与总务省合作开展虚假信息检测。Ha承认，日本自研模型不会消除对美国或中国技术的依赖，但能够为公共机构提供一个国内替代方案。\n\n## 为什么重要\n\n这表明基础模型正在从纯商业软件转变为产业政策的一部分。日本的目标未必是冲击全球模型排行榜，而是让制造企业和政府部门能够在本地部署、检查系统，并根据行业需求进行调整。\n\n对于不希望关键基础设施完全依赖单一海外供应商的中等国家而言，这种路径可能越来越常见。但执行仍是最大悬念：Sawara尚未发布，最终性能、成本和生态支持都无法确认。\n\n目前，Sakana提供的是一种战略选择，而不是一款完成品。它能否建立真正的影响力，取决于能否把政府客户的要求转化为服务日本全球化制造业的生产系统。",
-      "date_published": "2026-11-28T14:00:00.000Z",
-      "date_modified": "2026-11-29T01:00:06.365Z",
-      "tags": [
-        "产业",
-        "政策",
-        "模型"
-      ],
-      "authors": [
-        {
-          "name": "Uncle Cat AI Radar AI Newsroom",
-          "url": "https://mmlong818.github.io/ai-pulse/about.html"
-        }
-      ],
-      "language": "zh-CN",
-      "_ai_pulse": {
-        "canonical_en": "https://mmlong818.github.io/ai-pulse/articles/sakana-sawara-domestic-ai.html",
-        "canonical_zh": "https://mmlong818.github.io/ai-pulse/zh/articles/sakana-sawara-domestic-ai.html",
-        "source_published_at": "2026-11-28T14:00:00.000Z",
-        "site_published_at": "2026-11-29T01:00:06.365Z",
-        "sources": [
-          {
-            "title": "Sakana AI’s CEO says its homegrown models are about more than Japan’s national security",
-            "url": "https://techcrunch.com/2026/11/28/sakana-ais-ceo-says-its-homegrown-models-are-about-more-than-japans-national-security/"
-          }
-        ]
-      }
-    },
-    {
-      "id": "https://mmlong818.github.io/ai-pulse/zh/articles/xing4-285b-open-weights.html",
-      "url": "https://mmlong818.github.io/ai-pulse/zh/articles/xing4-285b-open-weights.html",
-      "title": "中国团队开源2850亿参数模型，训练使用8192张昇腾芯片",
-      "summary": "中国团队公开一款使用8192张昇腾芯片训练的2850亿参数模型，同时发布权重与32页训练手册。",
-      "content_text": "## 发生了什么\n\n据量子位报道，中国团队公开了一款2850亿参数基础模型的权重。该模型使用8192张华为昇腾芯片训练，并同步发布32页训练手册，涉及模型结构、训练系统和部署注意事项。\n\n这款模型属于Xing4系列。该系列近期明显转向代码生成、百万级上下文和长程智能体任务。量子位称，新模型在SuperCLUE 2026年11月发布的两个场景总榜中进入前三，但这些结果来自第三方评测，尚未看到独立审计的完整基准报告。\n\n## 为什么重要\n\n这次发布的价值不只在于参数规模。权重与训练资料同时开放，为中国开发者在国产加速器上训练大型模型提供了更完整的参考。在高端海外GPU获取受限、产业试图降低对CUDA生态依赖的背景下，这类工程经验本身就具有战略价值。\n\n更关键的问题，是中国硬件生态能否稳定支撑前沿规模的开放模型。模型能否以可接受成本部署，训练方法能否迁移到其他昇腾集群，以及长上下文和智能体能力能否在发布方之外复现，都比参数数量更能决定其影响力。\n\n如果这些环节经得住验证，这次发布可能扩大高质量开放权重模型的供给，也会提升华为作为完整算力平台的吸引力。若复现效果有限，32页手册或许会比模型本身更像一份有价值的工程案例。",
-      "date_published": "2026-11-28T14:12:00.000Z",
-      "date_modified": "2026-11-29T01:00:06.365Z",
-      "tags": [
-        "模型",
-        "开源",
-        "产业"
-      ],
-      "authors": [
-        {
-          "name": "Uncle Cat AI Radar AI Newsroom",
-          "url": "https://mmlong818.github.io/ai-pulse/about.html"
-        }
-      ],
-      "language": "zh-CN",
-      "_ai_pulse": {
-        "canonical_en": "https://mmlong818.github.io/ai-pulse/articles/xing4-285b-open-weights.html",
-        "canonical_zh": "https://mmlong818.github.io/ai-pulse/zh/articles/xing4-285b-open-weights.html",
-        "source_published_at": "2026-11-28T14:12:00.000Z",
-        "site_published_at": "2026-11-29T01:00:06.365Z",
-        "sources": [
-          {
-            "title": "刚刚，8192张昇腾训出285B大模型！权重开源，32页训练手册全公开",
-            "url": "https://www.qbitai.com/2026/11/513535.html"
-          }
-        ]
-      }
-    },
-    {
-      "id": "https://mmlong818.github.io/ai-pulse/zh/articles/krea-launches-motion-editor.html",
-      "url": "https://mmlong818.github.io/ai-pulse/zh/articles/krea-launches-motion-editor.html",
-      "title": "Krea上线Motion编辑器，主打可编程AI动态图形",
-      "summary": "Krea推出浏览器端Motion编辑器，将提示词与预设工作流用于生成动态文字、界面动画和动态图表。",
-      "content_text": "## 发生了什么\n\nKrea 于 11 月 26 日推出 Krea Motion，一款基于浏览器的 AI 动态图形编辑器。公司表示，相关工作流现已向所有用户开放，并提供免费试用。\n\nMotion 面向动态文字、界面动画和动态图表等结构化视觉任务。它并非把每次生成都当作一段视频，而是将可复用的动态图形工作流和可编辑的场景逻辑封装在浏览器工具中。对于动态图形制作而言，这一点很关键：此类内容通常需要精确的时间控制、重复布局和稳定几何结构，而传统扩散式视频模型在这些方面往往不够可控。\n\nKrea 的公告尚未公布完整技术规格，包括输出分辨率、片段时长限制、商业授权条款和 API 是否开放。部分第三方报道将其描述为偏代码驱动、可用于自动化创意工作流，但在 Krea 发布更完整文档前，这些细节仍应谨慎看待。\n\n## 为什么重要\n\n这次发布体现了生成式媒体从单张图片或单段视频，转向完整生产系统的趋势。设计师需要的不只是画面好看，还要保留字体、布局和品牌规范，并快速输出多个尺寸版本。对于这类任务，一个结构化动态图形编辑器可能比画质更高但不可预测的视频模型更实用。\n\nMotion 也靠近正在成形的智能体生态。如果其工作流可以被编码智能体调用、修改和串联，它就可能成为自动化广告生产链中的一个模块，而不只是独立创作界面。这会对传统动态图形软件的中低端市场形成压力。\n\n不过，产品仍处于早期阶段。Krea 尚未证明 Motion 能否处理复杂时间轴、专业规模的可编辑场景，以及长期使用的成本。现阶段真正值得观察的，不是它能否立即取代 After Effects，而是 AI 原生动态图形是否会从“生成短片”转向“生成结构化、可编程场景”。\n\n## Uncle Cat 判断\n\n比免费试用更关键的是 Krea 尚未公布 API 和授权细节；在此之前，Motion 仍是有潜力的工作流演示，而非生产基础设施。",
-      "date_published": "2026-11-26T16:30:00.000Z",
-      "date_modified": "2026-11-27T01:00:04.882Z",
-      "tags": [
-        "AIGC",
-        "Agent"
-      ],
-      "authors": [
-        {
-          "name": "Uncle Cat AI Radar AI Newsroom",
-          "url": "https://mmlong818.github.io/ai-pulse/about.html"
-        }
-      ],
-      "language": "zh-CN",
-      "_ai_pulse": {
-        "canonical_en": "https://mmlong818.github.io/ai-pulse/articles/krea-launches-motion-editor.html",
-        "canonical_zh": "https://mmlong818.github.io/ai-pulse/zh/articles/krea-launches-motion-editor.html",
-        "source_published_at": "2026-11-26T16:30:00.000Z",
-        "site_published_at": "2026-11-27T01:00:04.882Z",
-        "sources": [
-          {
-            "title": "Krea Motion: New Motion Editor, Free to Try",
-            "url": "https://www.adgraam.com/blog/krea-motion-editor-features-pricing-access"
-          },
-          {
-            "title": "Krea Motion Lets AI Agents Build Browser Animations From Code",
-            "url": "https://alphasignal.ai/news/krea-motion-lets-ai-agents-build-browser-animations-from-code"
-          },
-          {
-            "title": "Krea AI announcement on X",
-            "url": "https://x.com/krea_ai/status/2125990539933978753"
           }
         ]
       }

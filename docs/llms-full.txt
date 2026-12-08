@@ -133,6 +133,104 @@ Sources:
   - Cognition launches Devin Red Teaming to simulate attacks and fix flaws: https://zeitgraphs.com/stories/cognitions-devin-launches-red-teaming-to-simulate-attacks-and-fix-flaws-f66472113a0f4ee1aaadb8c51872ff75
   - Devin Red Teaming is available today: https://x.com/cognition/status/2129981637647642774
 
+### Alibaba teams launch HappyWan video generation model
+
+- Canonical: https://mmlong818.github.io/ai-pulse/articles/happywan-video-model-launch.html
+- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/happywan-video-model-launch.html
+- Source timestamp: 2026-12-08T02:51:00.000Z
+- Site timestamp: 2026-12-08T13:00:09.599Z
+- Tags: AIGC, Models, Industry
+
+Alibaba’s HappyWan combines multimodal references, 45-second output and low listed pricing in a bid to make complex video production cheaper.
+
+## What launched
+
+Alibaba’s HappyWan has been introduced as the first major model from the combined HappyHorse and Wan video teams. The model is available through LibTV, with HeyGen also promoting access in its Creative Studio. Its headline capability is long-form, multimodal video generation: up to 45 seconds in one output and as many as 70 image, video or audio references.
+
+The launch targets demanding production scenarios rather than short prompt experiments. Demonstrations and product descriptions emphasize multi-character scenes, sustained camera movement, product advertising, dialogue, multilingual speech and continuity across costumes, locations and performers.
+
+## A pricing-led challenge
+
+LibTV lists the model at 0.6 yuan per generated second, roughly one-third of the cited price for Seedance 2.5. That makes a 45-second clip a 27-yuan generation at the listed rate, before any platform promotions or higher-resolution charges. The economic pitch is as important as the visual one: agencies and independent creators can attempt more versions of a commercial or narrative sequence before production budgets become prohibitive.
+
+The early evidence is still mostly platform demonstrations and a hands-on review. Claims that HappyWan is near state of the art are not backed by a standardized public benchmark in the launch materials. Long clips with many references also create obvious evaluation questions around identity drift, physical consistency, audio synchronization and editability.
+
+## Why it matters
+
+The model’s significance lies in combining a difficult capability target with a materially lower listed price. If the 70-reference workflow holds up outside curated examples, it could reduce the cost of previsualization and commercial prototyping. But the release should be judged by repeatable creator workflows and independent tests, not by a handful of polished 45-second showcases.
+
+Chinese title: 阿里两支视频团队合并后首发HappyWan模型
+Chinese summary: HappyWan支持最多70个全模态参考和45秒直出，并以较低单价切入复杂影视与广告视频制作。
+
+Sources:
+  - 阿里视频合体首作给我看爽了！HappyWan实测准SOTA，LibTV联合首发: https://www.qbitai.com/2026/12/515917.html
+  - HeyGen promotes HappyWan in Creative Studio: https://x.com/HeyGen/status/2130134528811540783
+
+### Hugging Face tunes open models for agent runtimes
+
+- Canonical: https://mmlong818.github.io/ai-pulse/articles/hugging-face-harness-adapters.html
+- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/hugging-face-harness-adapters.html
+- Source timestamp: 2026-12-08T13:00:00.000Z
+- Site timestamp: 2026-12-08T13:00:09.599Z
+- Tags: Agents, Open Source, Models
+
+Hugging Face released open LoRA adapters that train models inside real agent harnesses, improving coding success while sharply reducing token use.
+
+## What happened
+
+Hugging Face has released a set of open, lightweight LoRA adapters designed to make open models work better inside agent runtimes. The first release targets Qwen3.8-27B and three widely used harnesses: Pi, OpenCode and Hermes Agent. The base model remains frozen; the adapter is trained through reinforcement learning against the actual runtime, including its tools, context handling and execution loop.
+
+The release includes individual adapters, a combined adapter, GGUF builds, training tasks, interaction traces and a safeagents plugin. Hugging Face says the work is intended to be reproducible rather than a closed product demonstration.
+
+## The numbers—and the caveat
+
+On Terminal-Bench 2.1, the Pi-specific adapter reportedly raised pass@1 from 39% to 55% while cutting average token use from roughly 2.9K to 1.5K per task. On the hardest 51 SWE-bench Pro tasks, the reported score rose from 39.2% to 64.7%. The gains appear to come partly from fewer, more effective tool calls and a higher first-attempt success rate.
+
+Those results should not be read as a universal model upgrade. The comparisons depend heavily on the harness: Pi performs automatic context compression, while OpenCode and Hermes handle history differently. In a separate 300-task AutomationBench evaluation using its own agent loop, the adapters were close to the base model. Hugging Face also warns that the merged adapter benefited from the benchmark setup.
+
+## Why it matters
+
+The release shifts attention from model weights alone to the runtime environment in which an agent actually works. If specialized adapters can be trained cheaply around open models, developers may get a practical path to improving reliability without retraining a frontier model. The unresolved question is portability: a strong Pi adapter may be a poor fit for another harness, making agent optimization more fragmented even as the artifacts become open.
+
+Chinese title: Hugging Face发布面向智能体运行时的开源适配器
+Chinese summary: Hugging Face推出在真实智能体框架内训练的LoRA适配器，提升开源模型编程成功率并显著减少Token消耗。
+
+Sources:
+  - Hugging Face推出Harness适配器，用于将开源模型优化为适用于代理运行时的专用模型: https://www.infoq.cn/article/bNUHmWs1JJWu6iAfz2wA
+  - Hugging Face Hub: https://huggingface.co
+
+### Inco AI uses agents to optimize model inference
+
+- Canonical: https://mmlong818.github.io/ai-pulse/articles/inco-ai-agent-inference.html
+- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/inco-ai-agent-inference.html
+- Source timestamp: 2026-12-08T11:00:00.000Z
+- Site timestamp: 2026-12-08T13:00:09.599Z
+- Tags: Agents, Industry
+
+Inco AI is building agents that search inference code and configurations for speedups, applying automated experimentation to a costly bottleneck.
+
+## The company’s approach
+
+Inco AI is developing an inference-optimization system that uses AI agents to search for faster ways to run models. Instead of relying only on engineers to hand-tune kernels, batching policies and deployment settings, the system assigns agents to inspect code, propose changes, run tests and compare performance.
+
+The idea is to treat inference serving as a continuous engineering search problem. A model can be unchanged while its execution becomes cheaper or faster through better kernel selection, memory management, quantization choices and hardware-specific scheduling. Inco’s pitch is that agents can explore more combinations than a small performance team can evaluate manually.
+
+## Why the timing matters
+
+Inference has become one of the largest operating costs for AI companies as products move from occasional prompts to persistent agents and high-volume generation. The bottleneck is also increasingly fragmented: the best configuration depends on model architecture, sequence length, accelerator type, serving stack and traffic pattern. A general optimization recipe often fails when moved to a different production environment.
+
+Agentic optimization could therefore be useful precisely because it can repeat measurements inside the customer’s own stack. The trade-off is verification. A faster benchmark run may worsen tail latency, reduce output quality, increase memory pressure or create an unstable configuration under real traffic. Any system that edits low-level serving code also needs guardrails around correctness and rollback.
+
+## Why it matters
+
+Inco’s significance is less about another agent product than about applying agents to the machinery beneath AI products. If the system can deliver durable gains on diverse hardware, it could lower the cost of operating models without waiting for a new generation of chips. The open question is whether its improvements survive production conditions, where reliability and predictable latency matter more than a best-case throughput chart.
+
+Chinese title: Inco AI让智能体自动寻找更快的推理方案
+Chinese summary: Inco AI正用智能体搜索推理代码与配置优化，在不更换模型的情况下尝试降低延迟和运行成本。
+
+Sources:
+  - Inco AI wants to speed up AI inference using, you guessed it, AI agents: https://techcrunch.com/2026/12/08/inco-ai-wants-to-speed-up-ai-inference-using-you-guessed-it-ai-agents/
+
 ### Suno proposes a new label for AI-assisted music
 
 - Canonical: https://mmlong818.github.io/ai-pulse/articles/suno-ai-music-label.html
@@ -935,109 +1033,6 @@ Sources:
   - VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs: https://huggingface.co/blog/qvac/visionpsy2-blog
   - VisionPsy2-850M model release: https://huggingface.co/qvac/VisionPsy2-850M
 
-### Amazon develops faster AI chips alongside Nvidia expansion
-
-- Canonical: https://mmlong818.github.io/ai-pulse/articles/amazon-custom-ai-chips.html
-- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/amazon-custom-ai-chips.html
-- Source timestamp: 2026-12-02T12:41:00.000Z
-- Site timestamp: 2026-12-02T13:00:06.698Z
-- Tags: Industry
-
-Amazon is reportedly building faster in-house AI chips while still planning a massive Nvidia processor purchase through 2028.
-
-## What happened
-
-Amazon is developing a new generation of in-house AI chips while continuing to expand its Nvidia hardware commitments, according to reporting published during AWS re:Invent. The company is reportedly planning to add as many as two million Nvidia processors by the end of 2028, even as it works to make its own silicon faster and more competitive.
-
-The strategy reflects a two-track approach. Nvidia remains the dependable source of high-end accelerator capacity, software compatibility and rapid deployment. Amazon’s custom chips, including its Trainium family and related inference hardware, offer the company more control over cost, supply and the design of systems optimized for AWS workloads.
-
-## Why it matters
-
-The important signal is not that Amazon is abandoning Nvidia. It is that hyperscalers increasingly view accelerators as a strategic operating layer rather than a component purchased entirely from one supplier. Custom silicon can be tuned for specific model architectures, data-center configurations and inference patterns, potentially lowering the cost of serving agents that run for long periods.
-
-At the same time, buying millions of Nvidia processors shows how difficult it is to replace the incumbent at scale. Software ecosystems, networking, availability and customer expectations matter alongside raw chip performance. Amazon’s own hardware therefore has to win inside a complete cloud platform, not just in a benchmark.
-
-The development could intensify pressure on accelerator pricing and strengthen AWS’s bargaining position, but the reported performance claims still need independent testing. The durable advantage will belong to whichever platform can combine capacity, software and predictable economics for production AI.
-
-## Uncle Cat take
-
-Two million planned Nvidia chips make Amazon’s custom silicon a hedge, not a replacement; the unanswered question is whether AWS customers will notice the savings.
-
-Chinese title: 亚马逊一边扩大英伟达采购，一边研发更快自研AI芯片
-Chinese summary: 亚马逊据报道将继续大规模采购英伟达处理器，同时加速研发自有芯片，以降低云端AI运行成本。
-
-Sources:
-  - Amazon is building its own faster AI chips while still planning to add two million Nvidia processors by late 2028: https://the-decoder.com/amazon-is-building-its-own-faster-ai-chips-while-still-planning-to-add-two-million-nvidia-processors-by-late-2028/
-  - Amazon announces new AI chips and infrastructure at AWS re:Invent 2026: https://aws.amazon.com/about-aws/whats-new/
-
-### Amazon releases Ergo open-weight model for coding agents
-
-- Canonical: https://mmlong818.github.io/ai-pulse/articles/amazon-ergo-open-weights.html
-- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/amazon-ergo-open-weights.html
-- Source timestamp: 2026-12-01T17:52:00.000Z
-- Site timestamp: 2026-12-02T01:00:05.994Z
-- Tags: Models, Open Source, Agents, Industry
-
-Amazon has released Ergo, an open-weight model aimed at software engineering and agentic workflows, emphasizing speed, cost and self-hosting.
-
-Amazon has released Ergo, a new open-weight model designed for software engineering and agentic workflows. The launch makes Amazon one of the largest cloud companies to place a frontier-oriented coding model directly into the open-weights market.
-
-## What Amazon released
-
-Amazon says Ergo is available under its own open-weights license, allowing users to run, fine-tune, modify and redistribute the model for commercial products subject to an acceptable-use policy. The weights are available for download, while Bedrock offers a managed deployment with zero data retention and infrastructure built on AWS Nitro.
-
-Amazon positions Ergo as a practical model for long-running software tasks rather than a general chatbot. On the company’s reported evaluations, it achieved a 65.4 score on Amazon’s internal AI SWE benchmark, ranking first among the open-weight models tested. It also reported 74.2% on DeepSWE, 31.5% on FrontierSWE v2 and 46.2% on Terminal-Bench 4.0.
-
-The model’s economics are central to the announcement. Amazon says Ergo averaged 14.3 minutes and $1.41 per task on its AI SWE evaluation, making it about 50% faster and 10% cheaper than Kimi K3.1 Pro in the comparison. Those figures come from Amazon’s own testing and should not be treated as an independent industry benchmark.
-
-## Why it matters
-
-Ergo arrives as software agents are moving from code completion toward multi-step execution, where latency, inference cost and deployment control can matter as much as peak benchmark scores. Amazon is also using the release to connect open weights with its broader cloud strategy: customers can self-host the model, use it through Bedrock or access it through Kiro.
-
-The unresolved question is whether Ergo’s reported advantage survives independent testing and messy enterprise codebases. If it does, Amazon will have made open-weight coding agents materially more competitive on operating cost, not merely on headline capability.
-
-Chinese title: 亚马逊发布 Ergo，开放权重主攻编程智能体
-Chinese summary: 亚马逊推出面向软件工程和智能体工作流的开放权重模型 Ergo，重点押注速度、成本与自主部署。
-
-Sources:
-  - Introducing Amazon Ergo: https://www.aboutamazon.com/amazon-ergo
-  - Amazon Ergo: A fast, cost-effective open-weights model: https://www.aboutamazon.com/amazon-ergo
-
-### Google releases CellGemma for drug-response research
-
-- Canonical: https://mmlong818.github.io/ai-pulse/articles/cellgemma-open-biology-model.html
-- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/cellgemma-open-biology-model.html
-- Source timestamp: 2026-12-01T17:01:00.000Z
-- Site timestamp: 2026-12-02T01:00:05.994Z
-- Tags: Research, Models, Open Source
-
-Google DeepMind has released CellGemma, an open model that predicts cellular responses to medicines and helps researchers screen biological experiments.
-
-Google DeepMind has released CellGemma, an open model designed to predict how human cells may respond to medicines. The model is built on Gemma 4 and targets an expensive bottleneck in biomedical research: narrowing down useful experiments before researchers commit laboratory time and resources.
-
-## From language models to cell responses
-
-CellGemma is intended to help scientists estimate cellular responses across genes and small molecules. Google says its research partners used the system to predict more than one million cellular responses spanning nearly 20,000 human genes and 15,000 small molecules.
-
-The model does not replace laboratory validation. Its role is closer to a prioritization layer: researchers can use predictions to identify promising combinations, compare candidate treatments and decide which experiments deserve closer attention. Google has released a model card alongside the announcement, making the system’s intended use and limitations part of the public record.
-
-The release is notable because it applies the Gemma open-model approach to a scientific domain where the value of a prediction depends on biological context, experimental design and reproducibility. A model that performs well on a benchmark may still fail when cell lines, doses or laboratory conditions change.
-
-## Why it matters
-
-Biomedical AI has often been judged by whether it can generate plausible molecules or summarize scientific literature. CellGemma points toward a different role: helping researchers map the response landscape around existing genes and compounds, potentially reducing the number of blind experimental iterations.
-
-That could be useful in early drug discovery, disease research and therapeutic screening, especially for academic groups that cannot afford to test thousands of combinations experimentally. But the model’s impact will depend on whether its predictions improve real experimental hit rates rather than simply produce biologically coherent rankings.
-
-The most important part of the announcement is therefore not the million-response figure. It is the decision to release a specialized model that can be inspected and adapted by researchers, while leaving the decisive step—confirming a treatment in the lab—outside the model’s claims.
-
-Chinese title: Google 发布 CellGemma，预测药物对细胞的影响
-Chinese summary: Google DeepMind 发布开放模型 CellGemma，用于预测细胞对药物的反应，帮助研究人员筛选生物医学实验。
-
-Sources:
-  - CellGemma: Predicting cell responses to help accelerate cancer research: https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/
-  - CellGemma model card: https://deepmind.google/models/model-cards/
-
 ## Recent radar items
 
 ### 2026-12-08
@@ -1058,6 +1053,20 @@ Sources:
 - 2026-12-07T17:05:00Z | X / ElevenLabs | ElevenLabs said NerdWallet used ElevenAgents to reduce insurance-quote callback delays and accelerate first customer contact. | 中文：ElevenLabs称NerdWallet使用ElevenAgents缩短保险报价回拨等待时间，加快首次客户联系。 | https://x.com/ElevenLabs/status/2129985779057426437
 - 2026-12-07T13:00:00Z | SiliconANGLE | Hoid raised $7.8 million to automate AI-model optimization across non-NVIDIA chips with an agentic compiler. | 中文：Hoid融资780万美元，利用智能体编译器自动优化AI模型在非英伟达芯片上的运行。 | https://siliconangle.com/2026/12/07/no-more-manual-tuning-hoid-raises-7-8m-to-automate-ai-model-optimization-for-non-nvidia-chips/
 - 2026-12-07T21:20:00Z | AWS Machine Learning | AWS added training, deployment, and observability capabilities for SageMaker HyperPod EKS through SageMaker Studio. | 中文：AWS通过SageMaker Studio为HyperPod EKS新增训练、部署和可观测能力。 | https://aws.amazon.com/blogs/machine-learning/introducing-training-model-deployment-and-observability-capabilities-for-sagemaker-hyperpod-eks-in-sagemaker-studio/
+- 2026-12-08T12:20:00Z | X / v0 | v0 launched a CMS beta that lets users edit site posts, products, and articles beside the preview, storing content as Markdown. | 中文：v0推出CMS测试版，用户可在预览旁编辑网站文章、商品与帖子，内容以Markdown保存。 | https://x.com/v0/status/2130276389123428529
+- 2026-12-08T12:59:00Z | The Decoder | Researchers are using AI to accelerate anti-aging drug discovery, but biological-age improvements still lack proof of longer human lifespan. | 中文：研究人员正用AI加速抗衰老药物发现，但生物年龄改善仍无法证明人类寿命延长。 | https://the-decoder.com/ai-is-turning-the-search-for-anti-aging-pills-into-a-faster-cheaper-race-though-proof-remains-elusive/
+- 2026-12-08T12:07:00Z | The Decoder | A new analysis says AI systems are raising more money and collecting more signatures than experienced professionals in selected real-world tasks. | 中文：一项新分析称，在部分真实任务中，AI系统筹资和收集签名的表现已超过资深专业人士。 | https://the-decoder.com/ai-systems-raise-more-money-and-collect-more-signatures-than-seasoned-pros/
+- 2026-12-08T09:03:00Z | X / Artificial Analysis | Artificial Analysis reports GPT-6 Astra, GPT-6.1 Terra, and Claude Opus 5.5 each scored 98% on a browser-use benchmark. | 中文：Artificial Analysis报告称，GPT-6 Astra、GPT-6.1 Terra和Claude Opus 5.5在一项浏览器使用基准中均得98%。 | https://x.com/ArtificialAnlys/status/2130226723459567722
+- 2026-12-08T06:30:00Z | X / Meshy | Meshy showcased its Agent Desktop in a user build, illustrating an agent workflow for creating and manipulating 3D assets. | 中文：Meshy展示用户使用Agent Desktop的案例，呈现智能体创建和操作3D资产的工作流。 | https://x.com/MeshyAI/status/2130188125133750647
+- 2026-12-08T05:20:00Z | X / MiniMax | MiniMax said its M4 launch is expanding globally and invited partners to help bring the model to more users. | 中文：MiniMax表示M4发布后正扩大全球覆盖，并邀请合作伙伴帮助模型触达更多用户。 | https://x.com/MiniMax_AI/status/2130170589197611136
+- 2026-12-08T03:57:00Z | X / Kling AI | Kling made Image 4.0 available through Comfy Router with temporary zero-cost generations for experimentation. | 中文：可灵通过Comfy Router提供Image 4.0，暂时允许用户零成本生成内容进行试用。 | https://x.com/Kling_ai/status/2130149782136229923
+- 2026-12-08T02:50:00Z | 量子位 | OmAI released VLX-Decide models for edge physical AI, including 27B and 2B weights aimed at fast multimodal decisions. | 中文：OmAI发布面向端侧物理AI的VLX-Decide模型，提供27B和2B权重以支持快速多模态决策。 | https://www.qbitai.com/2026/12/515914.html
+- 2026-12-08T02:58:00Z | 量子位 | A Qbit report examined how AI could coordinate data-center electricity, computing, cooling, and thermal constraints. | 中文：量子位报道AI如何协同调度数据中心的电力、算力、冷却与热管理约束。 | https://www.qbitai.com/2026/12/515936.html
+- 2026-12-08T05:59:00Z | 量子位 | Qbit reported apparent gray releases of GPT-6.3 and Sonnet 5.6, based on deleted posts, screenshots, and community tests. | 中文：量子位报道GPT-6.3与Sonnet 5.6疑似灰度上线，依据包括删除帖文、截图和社区测试。 | https://www.qbitai.com/2026/12/515954.html
+- 2026-12-08T10:00:00Z | InfoQ 中文 | InfoQ described a private inference stack using adaptive concurrency control, gateway continuation, and tuning agents for enterprise deployments. | 中文：InfoQ介绍企业私有化推理方案，采用自适应并发控制、网关续写和调优智能体。 | https://www.infoq.cn/article/3vfJbjUisl7DJoz25DAI
+- 2026-12-08T12:00:00Z | InfoQ 中文 | KubeRay’s Kubernetes integration can gang-schedule Ray pods so distributed training waits until required accelerators are available together. | 中文：KubeRay可借助Kubernetes成组调度Ray Pod，让分布式训练等待所需加速卡同时就绪。 | https://www.infoq.cn/article/lgTyMLzTRCiI008NNck2
+- 2026-12-08T12:00:00Z | InfoQ 中文 | Kuaishou reported reducing advertising-chatbot bad cases from 35% to 5% through trace-based evaluation and production quality gates. | 中文：快手称通过链路追踪评测和生产质量门禁，将广告私信客服的坏案例率从35%降至5%。 | https://www.infoq.cn/article/6ycU80R9lfFbdBBjsAkH
+- 2026-12-08T03:36:00Z | X / Google Cloud | Google Cloud highlighted Hydrogen and Neon use cases spanning multi-step agents, production code delivery, and code-system defense. | 中文：Google Cloud展示Hydrogen与Neon在多步智能体、生产代码交付和代码系统防护中的应用。 | https://x.com/GoogleCloudTech/status/2130144584823140767
 
 ### 2026-12-07
 

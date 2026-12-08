@@ -1,0 +1,32 @@
+{
+  "slug": "hugging-face-harness-adapters",
+  "title": "Hugging Face tunes open models for agent runtimes",
+  "summary": "Hugging Face released open LoRA adapters that train models inside real agent harnesses, improving coding success while sharply reducing token use.",
+  "body": "## What happened\n\nHugging Face has released a set of open, lightweight LoRA adapters designed to make open models work better inside agent runtimes. The first release targets Qwen3.8-27B and three widely used harnesses: Pi, OpenCode and Hermes Agent. The base model remains frozen; the adapter is trained through reinforcement learning against the actual runtime, including its tools, context handling and execution loop.\n\nThe release includes individual adapters, a combined adapter, GGUF builds, training tasks, interaction traces and a safeagents plugin. Hugging Face says the work is intended to be reproducible rather than a closed product demonstration.\n\n## The numbers—and the caveat\n\nOn Terminal-Bench 2.1, the Pi-specific adapter reportedly raised pass@1 from 39% to 55% while cutting average token use from roughly 2.9K to 1.5K per task. On the hardest 51 SWE-bench Pro tasks, the reported score rose from 39.2% to 64.7%. The gains appear to come partly from fewer, more effective tool calls and a higher first-attempt success rate.\n\nThose results should not be read as a universal model upgrade. The comparisons depend heavily on the harness: Pi performs automatic context compression, while OpenCode and Hermes handle history differently. In a separate 300-task AutomationBench evaluation using its own agent loop, the adapters were close to the base model. Hugging Face also warns that the merged adapter benefited from the benchmark setup.\n\n## Why it matters\n\nThe release shifts attention from model weights alone to the runtime environment in which an agent actually works. If specialized adapters can be trained cheaply around open models, developers may get a practical path to improving reliability without retraining a frontier model. The unresolved question is portability: a strong Pi adapter may be a poor fit for another harness, making agent optimization more fragmented even as the artifacts become open.",
+  "title_zh": "Hugging Face发布面向智能体运行时的开源适配器",
+  "summary_zh": "Hugging Face推出在真实智能体框架内训练的LoRA适配器，提升开源模型编程成功率并显著减少Token消耗。",
+  "body_zh": "## 发生了什么\n\nHugging Face发布了一组面向智能体运行时的轻量级LoRA适配器，目标是让开源模型在具体的Agent框架中工作得更稳定。首批适配器基于Qwen3.8-27B，覆盖Pi、OpenCode和Hermes Agent三套运行环境。训练过程中，基础模型参数保持冻结，强化学习直接针对真实运行时、工具调用、上下文处理和执行循环展开。\n\n此次发布同时提供独立适配器、合并版本、GGUF构建包、训练任务、交互轨迹以及safeagents插件，强调可复现性，而不是只展示一个封闭产品。\n\n## 数据亮眼，但不能横向照搬\n\n在Terminal-Bench 2.1上，面向Pi的适配器据称将pass@1从39%提升至55%，平均每项任务的Token消耗则由约2.9K降至1.5K。在SWE-bench Pro最难的51道任务中，报告得分从39.2%升至64.7%。提升部分来自更少但更有效的工具调用，以及更高的首次尝试成功率。\n\n不过，这并不等于模型本身获得了普遍升级。结果高度依赖Harness：Pi会自动压缩上下文，而OpenCode和Hermes对历史信息的处理方式不同。在使用自身Agent循环的300项AutomationBench测试中，适配器与基础模型的差距就很小。Hugging Face也提醒，合并适配器的表现受到了测试设置影响。\n\n## 为什么重要\n\n这次发布把行业注意力从单纯的模型权重，进一步拉向智能体真正运行的环境。如果围绕开源模型训练专用适配器的成本足够低，开发者就能在不重训前沿模型的情况下提升可靠性。真正悬而未决的是可迁移性：一个在Pi上有效的适配器，可能并不适合另一套Harness，开放的优化工具也可能带来更碎片化的Agent生态。",
+  "tags": [
+    "Agents",
+    "Open Source",
+    "Models"
+  ],
+  "sources": [
+    {
+      "title": "Hugging Face推出Harness适配器，用于将开源模型优化为适用于代理运行时的专用模型",
+      "url": "https://www.infoq.cn/article/bNUHmWs1JJWu6iAfz2wA"
+    },
+    {
+      "title": "Hugging Face Hub",
+      "url": "https://huggingface.co"
+    }
+  ],
+  "featured": true,
+  "featured_reason": "It turns agent-runtime optimization into an open, reproducible layer that could change how developers improve models without retraining them.",
+  "featured_reason_zh": "它把智能体运行时优化变成开放且可复现的一层，可能改变开发者提升模型能力的方式。",
+  "cat_take_zh": "Pi适配器把SWE-bench推到64.7%，但跨Harness迁移仍是硬伤",
+  "cat_take_en": "The Pi adapter reaching 64.7% on SWE-bench is meaningful; portability across harnesses remains the hard limit.",
+  "date": "2026-12-08",
+  "published": "2026-12-08T13:00:00Z",
+  "published_at": "2026-12-08T13:00:09.599Z"
+}
