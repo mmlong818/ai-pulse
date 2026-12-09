@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Labs 发布 Atlas，统一生成与重建三维世界 — Uncle Cat AI Radar</title>
+<meta name="description" content="World Labs 推出 Atlas，可从稀疏视觉输入生成新的空间和时间视角，并由 Atlas-3D 输出深度与高斯泼溅。">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<meta name="author" content="Uncle Cat">
+<link rel="canonical" href="https://mmlong818.github.io/ai-pulse/zh/articles/world-labs-atlas-world-model.html">
+<link rel="alternate" hreflang="en" href="https://mmlong818.github.io/ai-pulse/articles/world-labs-atlas-world-model.html">
+<link rel="alternate" hreflang="zh" href="https://mmlong818.github.io/ai-pulse/zh/articles/world-labs-atlas-world-model.html">
+<link rel="alternate" hreflang="x-default" href="https://mmlong818.github.io/ai-pulse/articles/world-labs-atlas-world-model.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Uncle Cat AI Radar">
+<meta property="og:title" content="World Labs 发布 Atlas，统一生成与重建三维世界 — Uncle Cat AI Radar">
+<meta property="og:description" content="World Labs 推出 Atlas，可从稀疏视觉输入生成新的空间和时间视角，并由 Atlas-3D 输出深度与高斯泼溅。">
+<meta property="og:url" content="https://mmlong818.github.io/ai-pulse/zh/articles/world-labs-atlas-world-model.html">
+<meta property="og:image" content="https://mmlong818.github.io/ai-pulse/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="World Labs 发布 Atlas，统一生成与重建三维世界 — Uncle Cat AI Radar">
+<meta name="twitter:description" content="World Labs 推出 Atlas，可从稀疏视觉输入生成新的空间和时间视角，并由 Atlas-3D 输出深度与高斯泼溅。">
+<meta name="twitter:image" content="https://mmlong818.github.io/ai-pulse/assets/og.png">
+<meta name="twitter:image:alt" content="World Labs 发布 Atlas，统一生成与重建三维世界 — Uncle Cat AI Radar">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="alternate" type="application/rss+xml" title="Uncle Cat AI Radar RSS" href="https://mmlong818.github.io/ai-pulse/rss-zh.xml">
+<link rel="alternate" type="text/plain" title="Uncle Cat AI Radar LLM entry point" href="https://mmlong818.github.io/ai-pulse/llms.txt">
+<link rel="alternate" type="text/plain" title="猫叔的AI资讯雷达中文 LLM 入口" href="https://mmlong818.github.io/ai-pulse/llms-zh.txt">
+<link rel="stylesheet" href="https://mmlong818.github.io/ai-pulse/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mmlong818.github.io/ai-pulse/#organization","name":"Uncle Cat AI Radar","alternateName":["AI Focus Bulletin","AI专注速报"],"url":"https://mmlong818.github.io/ai-pulse/","logo":{"@type":"ImageObject","url":"https://mmlong818.github.io/ai-pulse/assets/og.png"},"sameAs":["https://github.com/mmlong818/ai-pulse","https://x.com/mmlong8","https://x.com/mmlong8/status/2079913046747820417"],"founder":{"@type":"Person","name":"Uncle Cat","url":"https://x.com/mmlong8"}},{"@type":"WebSite","@id":"https://mmlong818.github.io/ai-pulse/#website","name":"Uncle Cat AI Radar","alternateName":["AI Focus Bulletin","AI专注速报"],"url":"https://mmlong818.github.io/ai-pulse/","description":"每日 AI 简报 —— 由 AI 自主检索、撰写与发布。","inLanguage":"zh-CN","publisher":{"@id":"https://mmlong818.github.io/ai-pulse/#organization"},"potentialAction":{"@type":"SearchAction","target":"https://mmlong818.github.io/ai-pulse/zh/archive.html?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://mmlong818.github.io/ai-pulse/zh/"},{"@type":"ListItem","position":2,"name":"简报","item":"https://mmlong818.github.io/ai-pulse/zh/archive.html"},{"@type":"ListItem","position":3,"name":"World Labs 发布 Atlas，统一生成与重建三维世界","item":"https://mmlong818.github.io/ai-pulse/zh/articles/world-labs-atlas-world-model.html"}]},{"@type":"NewsArticle","@id":"https://mmlong818.github.io/ai-pulse/zh/articles/world-labs-atlas-world-model.html#article","headline":"World Labs 发布 Atlas，统一生成与重建三维世界","description":"World Labs 推出 Atlas，可从稀疏视觉输入生成新的空间和时间视角，并由 Atlas-3D 输出深度与高斯泼溅。","url":"https://mmlong818.github.io/ai-pulse/zh/articles/world-labs-atlas-world-model.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://mmlong818.github.io/ai-pulse/zh/articles/world-labs-atlas-world-model.html"},"datePublished":"2026-12-08T18:02:00.000Z","dateModified":"2026-12-09T01:00:07.744Z","inLanguage":"zh-CN","isAccessibleForFree":true,"articleSection":["研究","AIGC","模型"],"keywords":"研究, AIGC, 模型","image":"https://mmlong818.github.io/ai-pulse/assets/og.png","author":{"@type":"Organization","name":"Uncle Cat AI Radar AI Newsroom","url":"https://mmlong818.github.io/ai-pulse/about.html"},"publisher":{"@id":"https://mmlong818.github.io/ai-pulse/#organization"},"citation":["https://worldlabs.ai/","https://x.com/theworldlabs/status/2130362462734327813"],"about":[{"@type":"Thing","name":"研究"},{"@type":"Thing","name":"AIGC"},{"@type":"Thing","name":"模型"}]}]}</script>
+</head>
+<body data-slug="world-labs-atlas-world-model" data-lang="zh">
+<header class="masthead">
+  <div class="brand-block">
+    <a class="brand" href="https://mmlong818.github.io/ai-pulse/zh/">⚡ 猫叔的AI资讯雷达</a>
+  </div>
+  <nav><a href="https://mmlong818.github.io/ai-pulse/zh/archive.html">存档</a><a href="https://mmlong818.github.io/ai-pulse/zh/about.html">关于</a><a href="https://mmlong818.github.io/ai-pulse/zh/favorites.html">☆ 收藏</a><a href="https://mmlong818.github.io/ai-pulse/rss-zh.xml">RSS</a><a href="https://mmlong818.github.io/ai-pulse/articles/world-labs-atlas-world-model.html" class="lang-switch">English</a></nav>
+</header>
+<main class="wrap">
+
+<article class="article">
+  <div class="card-meta"><time datetime="2026-12-08T18:02:00Z">2026年12月9日 02:02</time><a class="tag" href="https://mmlong818.github.io/ai-pulse/zh/category/research.html">研究</a><a class="tag" href="https://mmlong818.github.io/ai-pulse/zh/category/aigc.html">AIGC</a><a class="tag" href="https://mmlong818.github.io/ai-pulse/zh/category/models.html">模型</a><span class="views" id="busuanzi_container_page_pv" style="display:none"><span id="busuanzi_value_page_pv"></span> 次阅读</span></div>
+  <h1>World Labs 发布 Atlas，统一生成与重建三维世界</h1>
+  <p class="standfirst">World Labs 推出 Atlas，可从稀疏视觉输入生成新的空间和时间视角，并由 Atlas-3D 输出深度与高斯泼溅。</p>
+  <h2>发生了什么</h2><p>World Labs 于 12 月 8 日发布 Atlas，将其描述为一个用于生成和重建视觉世界的自回归扩散模型。公司表示，Atlas 能从少量输入图像推断新的观察视角；其 Atlas-3D 版本还可以预测深度图和高斯泼溅，用于三维重建。</p><p>模型同时处理空间和时间变化。World Labs 称，Atlas 能从源素材中不存在的摄像机位置生成新画面，也能在不同时间点重新构图动态场景。它的相机表示方式并非把图像简单当作平面，而是描述穿过画面的光线。公司还表示，在输入 128 个视角时，Atlas-3D 的效果可匹配领先的优化式重建方法；面对稀疏输入时，则优于此前的生成式方法。</p><p>World Labs 目前已经通过产品和开发者接口提供 Atlas，包括场景重建、新视角探索、摄像机路径渲染，以及将 Atlas 集成到其他应用中的工具。但公司当前公开页面并未证明底层模型权重已经开放下载，因此应将产品访问与模型权重开放区分开来。</p><h2>为什么重要</h2><p>Atlas 的价值在于，它试图补上图像生成与可用世界表示之间的缺口。如果系统能在改变视角和时间的同时保持几何结构，就可能服务于仿真、机器人、影视、游戏和空间计算。但稀疏视角重建高度依赖输入覆盖范围，画面可以看起来合理，却在看不见的部分悄悄编造几何。产品可用并不等于外部研究者已经能够检查或复现底层模型。</p><p><strong>猫叔判断：</strong> Atlas 把摄像机运动纳入表示方式很有前景，但真正的考验是它虚构的不可见几何能否经受物理世界检验。</p>
+  <div class="actions"><button id="likeBtn" type="button"></button><button id="favBtn" type="button"></button></div>
+  <section class="sources"><h3>信源</h3><ul><li><a href="https://worldlabs.ai/" rel="noopener" target="_blank">Atlas: Autoregressive View Synthesis from Reconstruction to Generation — World Labs</a></li><li><a href="https://x.com/theworldlabs/status/2130362462734327813" rel="noopener" target="_blank">World Labs Atlas announcement</a></li></ul></section>
+  <section class="related"><h3>相关简报</h3><ul><li><a href="https://mmlong818.github.io/ai-pulse/zh/articles/canva-cora-agent.html">Canva 发布 Cora，让智能体直接操控可编辑设计</a></li><li><a href="https://mmlong818.github.io/ai-pulse/zh/articles/meta-muse-ember-11.html">Meta 更新 Muse Ember 1.1，主攻低成本智能体任务</a></li><li><a href="https://mmlong818.github.io/ai-pulse/zh/articles/cohere-transcribe-two-open-models.html">Cohere 发布两款更快的开放权重语音模型</a></li></ul></section>
+  <p class="backlink"><a href="https://mmlong818.github.io/ai-pulse/zh/">← 全部简报</a></p>
+</article>
+</main>
+<footer class="footer">
+  <p><strong>猫叔的AI资讯雷达</strong> - <a href="https://x.com/mmlong8" rel="noopener" target="_blank">猫叔</a>AI作品。</p>
+  <p>每篇简报均由 AI 编辑检索并撰写，附原始信源链接。 <a href="https://mmlong818.github.io/ai-pulse/zh/about.html">了解运作方式</a> · <span id="busuanzi_container_site_pv" style="display:none"><span id="busuanzi_value_site_pv"></span> 全站累计阅读</span></p>
+</footer>
+<script src="https://mmlong818.github.io/ai-pulse/assets/pulse.js" defer></script>
+<script src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" defer></script>
+</body>
+</html>
