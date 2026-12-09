@@ -1,128 +1,153 @@
-这是「猫叔的AI资讯雷达」12月8日晚报。
+这是「猫叔的AI资讯雷达」12月9日晚报。
 
 本期由 AI 自动检索、筛选、撰写并附原始信源；时间口径按北京时间晚报窗口归档。
 
-**今晚重点**：Hugging Face推出在真实智能体框架内训练的LoRA适配器，提升开源模型编程成功率并显著减少Token消耗。
+**今晚重点**：MiniMax发布MIT开源编程智能体框架，称其效果仅落后Claude Code不到0.6个百分点，但原始Token用量减少57%。
 
 ## 深度简报目录
 
-- Hugging Face发布面向智能体运行时的开源适配器
-- Inco AI让智能体自动寻找更快的推理方案
-- 阿里两支视频团队合并后首发HappyWan模型
+- MiniMax Code称智能体基准用量减少57%
+- 腾讯混元推出更快的智能低模生成模型
+- 昆仑万维发布全音频一体化模型SkyAudio
+- Sakana AI发布可由智能体自动编写的模拟器
 
 ## 快讯预览
 
-- InfoQ介绍企业私有化推理方案，采用自适应并发控制、网关续写和调优智能体。
-- Artificial Analysis报告称，GPT-6 Astra、GPT-6.1 Terra和Claude Opus 5.5在一项浏览器使用基准中均得98%。
-- Meshy展示用户使用Agent Desktop的案例，呈现智能体创建和操作3D资产的工作流。
-- 量子位报道GPT-6.3与Sonnet 5.6疑似灰度上线，依据包括删除帖文、截图和社区测试。
-- MiniMax表示M4发布后正扩大全球覆盖，并邀请合作伙伴帮助模型触达更多用户。
-- 可灵通过Comfy Router提供Image 4.0，暂时允许用户零成本生成内容进行试用。
-- Google Cloud展示Hydrogen与Neon在多步智能体、生产代码交付和代码系统防护中的应用。
-- 量子位报道AI如何协同调度数据中心的电力、算力、冷却与热管理约束。
-- OmAI发布面向端侧物理AI的VLX-Decide模型，提供27B和2B权重以支持快速多模态决策。
-- Tripo通过fal开放H3.5文本转3D、图像转3D和多视图转3D能力。
+- Meshy展示Z-Axis Awards作品，参赛者创作了多种鲜艳手绘风格的游戏世界。
+- 量子位报道，AI for Science应用正越来越需要传统超算与智能算力协同运行。
+- 微软CEO表示，仅把人才塞进数据中心并不能建立前沿经济体。
+- Cloudflare开源Kitesurf浏览器引擎，专为AI智能体设计。
+- SACR发现，责任不清和浅层安全检查让企业在应对AI驱动攻击时落后数周。
+- Artificial Analysis评测显示，Nanbeige4.3-3B以279分位列小型模型Progress Index第一。
+- Manus登上澳大利亚和新西兰App Store榜首后，为新用户提供72小时10万免费额度。
+- 微软研究院称，其共有175篇论文入选NeurIPS 2026，覆盖能力、效率与可信AI。
+- Berkeley Sky与Arena团队发布HarnessTax，评估编码智能体框架选择如何影响成本和任务成功率。
 
-## 1. Hugging Face发布面向智能体运行时的开源适配器
+## 1. MiniMax Code称智能体基准用量减少57%
 
-Hugging Face推出在真实智能体框架内训练的LoRA适配器，提升开源模型编程成功率并显著减少Token消耗。
+MiniMax发布MIT开源编程智能体框架，称其效果仅落后Claude Code不到0.6个百分点，但原始Token用量减少57%。
 
-### 发生了什么
+MiniMax发布了采用MIT许可证的MiniMax Code编程智能体框架。公司称，在测试任务中，该框架取得了接近Claude Code的成绩，同时原始Token用量减少57%。
 
-Hugging Face发布了一组面向智能体运行时的轻量级LoRA适配器，目标是让开源模型在具体的Agent框架中工作得更稳定。首批适配器基于Qwen3.8-27B，覆盖Pi、OpenCode和Hermes Agent三套运行环境。训练过程中，基础模型参数保持冻结，强化学习直接针对真实运行时、工具调用、上下文处理和执行循环展开。
+### 它改变了什么
 
-此次发布同时提供独立适配器、合并版本、GGUF构建包、训练任务、交互轨迹以及safeagents插件，强调可复现性，而不是只展示一个封闭产品。
+MiniMax Code的重点不只是换用更强模型，而是重做智能体的工具调用层。MiniMax表示，系统使用BM25搜索工具名称、描述和参数，仅在需要时加载工具架构；同时利用稳定提示前缀复用缓存，将多次浏览器操作合并到同一轮，并把网页快照压缩为可操作元素。
 
-### 数据亮眼，但不能横向照搬
+在公司公布的对比中，MiniMax Code比Claude Code少使用57.1%的原始Token，得分为57.59%，Claude Code为58.18%，两者差距不到0.6个百分点。测试覆盖编程和代码仓库任务，并比较了多个智能体框架。
 
-在Terminal-Bench 2.1上，面向Pi的适配器据称将pass@1从39%提升至55%，平均每项任务的Token消耗则由约2.9K降至1.5K。在SWE-bench Pro最难的51道任务中，报告得分从39.2%升至64.7%。提升部分来自更少但更有效的工具调用，以及更高的首次尝试成功率。
-
-不过，这并不等于模型本身获得了普遍升级。结果高度依赖Harness：Pi会自动压缩上下文，而OpenCode和Hermes对历史信息的处理方式不同。在使用自身Agent循环的300项AutomationBench测试中，适配器与基础模型的差距就很小。Hugging Face也提醒，合并适配器的表现受到了测试设置影响。
+该项目已按MIT许可证开源，开发团队可以检查实现方式，也可以据此搭建自己的编程工作流。项目README将其定位为质量与效率之间的帕累托前沿，并没有宣称在所有任务上全面领先。
 
 ### 为什么重要
 
-这次发布把行业注意力从单纯的模型权重，进一步拉向智能体真正运行的环境。如果围绕开源模型训练专用适配器的成本足够低，开发者就能在不重训前沿模型的情况下提升可靠性。真正悬而未决的是可迁移性：一个在Pi上有效的适配器，可能并不适合另一套Harness，开放的优化工具也可能带来更碎片化的Agent生态。
+随着编程智能体进入日常开发，成本越来越多地来自编排开销：重复发送工具说明、携带过长浏览器上下文，以及破坏缓存命中的提示词，都可能在真正完成工作前消耗大量Token。MiniMax的结果说明，改进控制流程有机会在不升级底层模型的情况下带来明显节省。
+
+这项对比仍有边界。原始Token数量不等于最终账单，因为缓存输入的计价方式可能不同；而少量基准任务也无法证明其在大型真实代码库中普遍胜出。不过，一个把优化策略公开出来的开源实现，为开发者降低智能体浪费提供了可直接研究的样本。真正值得关注的，是编程智能体的竞争开始从模型参数延伸到框架设计、缓存利用和上下文管理。
 
 **原始信源**
 
-- [Hugging Face推出Harness适配器，用于将开源模型优化为适用于代理运行时的专用模型](https://www.infoq.cn/article/bNUHmWs1JJWu6iAfz2wA)
-- [Hugging Face Hub](https://huggingface.co)
+- [MiniMax Code README](https://github.com/MiniMax-AI/minimax-code/blob/main/README.md)
+- [MiniMax announcement on X](https://x.com/MiniMax_AI/status/2130561610251149464)
 
-原文链接：[Hugging Face发布面向智能体运行时的开源适配器｜猫叔的AI资讯雷达](https://mmlong818.github.io/ai-pulse/zh/articles/hugging-face-harness-adapters.html)
+原文链接：[MiniMax Code称智能体基准用量减少57%｜猫叔的AI资讯雷达](https://mmlong818.github.io/ai-pulse/zh/articles/minimax-code-cuts-agent-token-use.html)
 
 ---
 
-## 2. Inco AI让智能体自动寻找更快的推理方案
+## 2. 腾讯混元推出更快的智能低模生成模型
 
-Inco AI正用智能体搜索推理代码与配置优化，在不更换模型的情况下尝试降低延迟和运行成本。
+腾讯混元发布Hy3D PolyGen 3.0及Flash版，面向生产级低模拓扑生成，最快据称15秒完成结果。
 
-### 公司在做什么
+腾讯混元发布Hy3D PolyGen 3.0智能拓扑模型，面向将图像或其他3D输入转换为可用于生产的低模网格，并同步推出旗舰版和更快的Flash版本。
 
-Inco AI正在开发一套利用AI智能体优化模型推理的系统。与完全依赖工程师手动调试内核、批处理策略和部署参数不同，该系统让智能体检查代码、提出修改方案、运行测试并比较性能。
+### 拓扑成为核心卖点
 
-它把推理服务看成一个持续搜索的工程问题：模型权重不变，也可以通过更好的内核选择、内存管理、量化方案和硬件调度，让执行更快、更便宜。Inco的判断是，智能体能够探索比小型性能工程团队更多的参数组合。
+生成式3D系统已经能够制作外观合理的高模对象，但将这些结果转换成可用资产，仍然需要大量人工。艺术家通常要重新整理拓扑、控制面数，并为动画、游戏或实时渲染准备几何结构。Hy3D PolyGen 3.0针对的正是这一步，可生成原生四边面的中低模，并允许用户设定面数。
 
-### 为什么现在值得关注
+腾讯表示，该模型支持最高4K空间精度和最多6万个面，Flash版最快可在15秒内生成结果。相关能力已接入混元3D Studio，可处理图像或高模输入。
 
-随着产品从偶发问答转向持续运行的Agent和大规模生成，推理已经成为AI公司的主要运营成本之一。这个问题还高度碎片化：最佳配置取决于模型结构、序列长度、加速器类型、服务栈和流量模式。一套通用优化方案，换到另一套生产环境后往往就会失效。
-
-因此，智能体优化的价值可能在于直接在客户自己的技术栈中反复测量。不过，验证会成为关键难点。一次更快的基准测试可能带来更差的尾部延迟、更高的内存压力、输出质量下降，或者在真实流量下出现不稳定。任何能够修改底层服务代码的系统，也都需要完善的正确性检查和回滚机制。
+这些参数描述的是产品目标范围，并不等于独立验证后的质量结论。真正关键的是，模型在关节、薄结构等复杂区域能否保持干净拓扑，UV和材质在转换后是否完整，以及艺术家需要手工修复的比例有多高。
 
 ### 为什么重要
 
-Inco的意义不只是又推出一个Agent产品，而是尝试让智能体进入AI产品背后的基础设施。如果它能在不同硬件和服务环境中持续带来有效提升，企业就可能在等待新芯片之前降低模型运营成本。真正需要观察的是，优化结果能否经受生产环境考验，因为真实业务更看重稳定性和可预测延迟，而不是一张峰值吞吐量图表。
+低模生成不如文生3D演示夺目，却更接近游戏制作、电商展示和互动内容的实际成本。一套可靠的自动拓扑流程，可能减少从AI生成形体到制作团队真正可用资产之间最昂贵的瓶颈。
+
+腾讯同时面对Tripo、Meshy等开源和商业3D系统的竞争。Hy3D PolyGen 3.0的价值不在于又生成了一个好看的网格，而在于能否减少清理时间。Flash版确实提高了迭代速度，但仍需观察这种速度是否以几何质量下降为代价，最终把工作重新推回艺术家手中。
 
 **原始信源**
 
-- [Inco AI wants to speed up AI inference using, you guessed it, AI agents](https://techcrunch.com/2026/12/08/inco-ai-wants-to-speed-up-ai-inference-using-you-guessed-it-ai-agents/)
+- [Tencent Hunyuan announcement on X](https://x.com/TencentHunyuan/status/2130603359417541069)
+- [IT之家: Tencent Hunyuan releases Hy3D PolyGen 3.0](https://www.ithome.com/1/039/165.htm)
 
-原文链接：[Inco AI让智能体自动寻找更快的推理方案｜猫叔的AI资讯雷达](https://mmlong818.github.io/ai-pulse/zh/articles/inco-ai-agent-inference.html)
+原文链接：[腾讯混元推出更快的智能低模生成模型｜猫叔的AI资讯雷达](https://mmlong818.github.io/ai-pulse/zh/articles/hunyuan-polygen-3-low-poly.html)
 
 ---
 
-## 3. 阿里两支视频团队合并后首发HappyWan模型
+## 3. 昆仑万维发布全音频一体化模型SkyAudio
 
-HappyWan支持最多70个全模态参考和45秒直出，并以较低单价切入复杂影视与广告视频制作。
+昆仑万维发布SkyAudio，称其在单一模型中整合语音、音乐、音效的理解、生成与编辑能力。
 
-### 新模型亮相
+昆仑万维发布SkyAudio，称该模型整合了音频理解、生成和编辑能力，可覆盖语音、音乐、音效以及更广泛的音频制作流程。
 
-阿里旗下HappyHorse与Wan视频团队合并后，推出了首款大型模型HappyWan。模型目前通过LibTV提供服务，HeyGen也在其Creative Studio中推广接入。它的核心卖点是长时长、多模态参考视频生成：单次最长输出45秒，可同时使用最多70张图片、视频或音频作为参考。
+### 覆盖完整音频链路
 
-产品定位并不是简单的短提示词生成，而是更复杂的制作场景。官方和平台展示重点包括多人场景、连续运镜、品牌广告、对白、多语言语音，以及人物服装、场景和表演状态的持续一致性。
+目前不少生成式音频产品仍将工作拆给多个系统：一个模型负责语音识别，另一个生成音乐，第三个处理编辑或音效。SkyAudio的设计目标，是让同一个模型理解已有音频，再根据文字和其他输入完成创作或修改，从而把这些步骤合并起来。
 
-### 价格成为竞争焦点
+这一发布对亚洲AI市场具有代表性。它来自昆仑万维的Skywork团队，切入的是一个相较文本、图像和视频关注度更低的生成式AI方向。如果统一模型能够稳定工作，开发者就不必拼接多个API，便可构建配音、声音设计、音乐编辑和互动媒体应用。
 
-LibTV给出的刊例价为每秒0.6元，约为报道中Seedance 2.5价格的三分之一。按这一价格计算，一条45秒视频的基础生成成本约为27元，未计入促销活动和更高分辨率可能产生的额外费用。它的竞争力不只在画面效果，也在于让广告公司和独立创作者有余地反复试错，不必每次生成都承担过高成本。
-
-但目前证据主要来自平台演示和实测文章，发布材料没有提供标准化公开基准来证明其“准SOTA”说法。长视频、多人参考也带来明显的评测难题，包括人物身份漂移、物理连续性、音画同步和后期可编辑性。
+目前公开报道主要介绍了产品方向和整体能力，尚未提供完整技术报告、统一基准成绩，以及许可和商业开放方式的详细信息。因此，“全球首个全音频一体化模型”等表述，更适合作为发布方定位，而不是已经得到独立验证的行业事实。
 
 ### 为什么重要
 
-HappyWan值得关注的地方，是把较难的复杂视频能力与明显更低的标价放在了一起。如果70个参考素材的工作流能在真实项目中稳定运行，它可能降低广告样片和影视预演的制作成本。不过，判断模型成色仍要看可重复的创作流程和独立测试，而不是少数经过挑选的45秒成片。
+音频生成的产品难点不只是生成一段听起来不错的片段，还包括保持时间结构、说话人身份、音乐连续性和后续可编辑性。如果一个模型确实能在同一工作流中完成理解和编辑，创作与修改之间的摩擦会明显降低。
+
+眼下需要观察的是，当用户在语音、音乐和音效之间切换时，SkyAudio能否维持一致质量，而不是只在某一类任务上表现突出。如果统一接口背后有足够强的控制能力，昆仑万维可能在创作者工具和本地化媒体制作中获得优势；如果没有，这次发布也可能只是把若干熟悉的专用能力包装到了一起。
 
 **原始信源**
 
-- [阿里视频合体首作给我看爽了！HappyWan实测准SOTA，LibTV联合首发](https://www.qbitai.com/2026/12/515917.html)
-- [HeyGen promotes HappyWan in Creative Studio](https://x.com/HeyGen/status/2130134528811540783)
+- [Qbit: Kunlun Wanwei launches SkyAudio](https://www.qbitai.com/2026/12/516116.html)
+- [Newspim: Kunlun unveils SkyAudio](https://www.newspim.com/news/view/20261209001014)
 
-原文链接：[阿里两支视频团队合并后首发HappyWan模型｜猫叔的AI资讯雷达](https://mmlong818.github.io/ai-pulse/zh/articles/happywan-video-model-launch.html)
+原文链接：[昆仑万维发布全音频一体化模型SkyAudio｜猫叔的AI资讯雷达](https://mmlong818.github.io/ai-pulse/zh/articles/skyaudio-unifies-audio-generation.html)
+
+---
+
+## 4. Sakana AI发布可由智能体自动编写的模拟器
+
+Sakana AI推出AutoSim，利用智能体从数据搜索模拟程序，并返回包含方程和参数的可执行代码。
+
+Sakana AI推出AutoSim研究系统，利用智能体根据数据生成可执行模拟器。系统会搜索候选模拟程序，并返回描述观测过程所用的代码、方程和参数。
+
+### 从拟合模型到编写程序
+
+传统科学建模通常要求研究人员选择模型家族、定义方程、估计参数，再对结果进行验证。AutoSim则把其中一部分工作放进智能体搜索循环：它不只输出预测结果或黑箱拟合模型，而是尝试生成能够复现相关动态过程的可运行程序。
+
+Sakana将AutoSim定位为研究项目，而非已经成熟的通用科学平台。公告强调了可执行输出和可解释组成部分，但目前的信息并不能证明它总能找到正确的因果机制，也无法证明它在不同学科中持续优于专家设计的模拟器。
+
+### 为什么重要
+
+当研究人员需要测试干预措施、探索反事实情境，或生成更多训练数据时，模拟器往往比一次性预测更有用。如果智能体能稳定地从观测数据中推断出紧凑程序，科学、工程和机器人领域构建专用模拟环境的人工成本可能下降。
+
+真正难点仍是验证。一个程序即使能够匹配已有数据，也可能因为观测稀疏或存在多种解释而写入错误机制。AutoSim的价值取决于：它生成的方程在新条件下是否稳定，领域专家能否审计其中假设。眼下最值得关注的，不是它已经取代科学建模，而是智能体开始从分析数据进一步走向生成可复用的科学工具，而验证仍然承担最关键的工作。
+
+**原始信源**
+
+- [Sakana AI introduces AutoSim](https://x.com/SakanaAILabs/status/2130530540944289939)
+
+原文链接：[Sakana AI发布可由智能体自动编写的模拟器｜猫叔的AI资讯雷达](https://mmlong818.github.io/ai-pulse/zh/articles/sakana-autosim-writes-simulators.html)
 
 ## 一句话快讯
-- InfoQ介绍企业私有化推理方案，采用自适应并发控制、网关续写和调优智能体。（[InfoQ 中文](https://www.infoq.cn/article/3vfJbjUisl7DJoz25DAI)）
-- Artificial Analysis报告称，GPT-6 Astra、GPT-6.1 Terra和Claude Opus 5.5在一项浏览器使用基准中均得98%。（[X / Artificial Analysis](https://x.com/ArtificialAnlys/status/2130226723459567722)）
-- Meshy展示用户使用Agent Desktop的案例，呈现智能体创建和操作3D资产的工作流。（[X / Meshy](https://x.com/MeshyAI/status/2130188125133750647)）
-- 量子位报道GPT-6.3与Sonnet 5.6疑似灰度上线，依据包括删除帖文、截图和社区测试。（[量子位](https://www.qbitai.com/2026/12/515954.html)）
-- MiniMax表示M4发布后正扩大全球覆盖，并邀请合作伙伴帮助模型触达更多用户。（[X / MiniMax](https://x.com/MiniMax_AI/status/2130170589197611136)）
-- 可灵通过Comfy Router提供Image 4.0，暂时允许用户零成本生成内容进行试用。（[X / Kling AI](https://x.com/Kling_ai/status/2130149782136229923)）
-- Google Cloud展示Hydrogen与Neon在多步智能体、生产代码交付和代码系统防护中的应用。（[X / Google Cloud](https://x.com/GoogleCloudTech/status/2130144584823140767)）
-- 量子位报道AI如何协同调度数据中心的电力、算力、冷却与热管理约束。（[量子位](https://www.qbitai.com/2026/12/515936.html)）
-- OmAI发布面向端侧物理AI的VLX-Decide模型，提供27B和2B权重以支持快速多模态决策。（[量子位](https://www.qbitai.com/2026/12/515914.html)）
-- Tripo通过fal开放H3.5文本转3D、图像转3D和多视图转3D能力。（[X / Tripo AI](https://x.com/tripoai/status/2130094133381599250)）
-- AI员工初创公司Viktor成立十个月后融资1亿美元，估值达到20亿美元。（[SiliconANGLE](https://siliconangle.com/2026/12/07/ai-employee-startup-viktor-bags-100m-in-fresh-funding/)）
+- Meshy展示Z-Axis Awards作品，参赛者创作了多种鲜艳手绘风格的游戏世界。（[X @MeshyAI](https://x.com/MeshyAI/status/2130610915553030323)）
+- 量子位报道，AI for Science应用正越来越需要传统超算与智能算力协同运行。（[量子位](https://www.qbitai.com/2026/12/516191.html)）
+- 微软CEO表示，仅把人才塞进数据中心并不能建立前沿经济体。（[量子位](https://www.qbitai.com/2026/12/516185.html)）
+- Cloudflare开源Kitesurf浏览器引擎，专为AI智能体设计。（[InfoQ中文](https://www.infoq.cn/article/X9zGk2th5TVrLs90qAMN)）
+- SACR发现，责任不清和浅层安全检查让企业在应对AI驱动攻击时落后数周。（[The Decoder](https://the-decoder.com/unclear-ownership-and-superficial-security-checks-leave-companies-weeks-behind-ai-driven-attackers-sacr-finds/)）
+- Artificial Analysis评测显示，Nanbeige4.3-3B以279分位列小型模型Progress Index第一。（[X @ArtificialAnlys](https://x.com/ArtificialAnlys/status/2130592733727424870)）
+- Manus登上澳大利亚和新西兰App Store榜首后，为新用户提供72小时10万免费额度。（[X @ManusAI](https://x.com/ManusAI/status/2130556545406763101)）
+- 微软研究院称，其共有175篇论文入选NeurIPS 2026，覆盖能力、效率与可信AI。（[X @MSFTResearch](https://x.com/MSFTResearch/status/2130476999412007181)）
+- Berkeley Sky与Arena团队发布HarnessTax，评估编码智能体框架选择如何影响成本和任务成功率。（[X @arena](https://x.com/arena/status/2130472194019147776)）
 
 ---
 
-完整日报：[12月8日晚报网页](https://mmlong818.github.io/ai-pulse/zh/day/2026-12-08.html)
+完整日报：[12月9日晚报网页](https://mmlong818.github.io/ai-pulse/zh/day/2026-12-09.html)
 
 历史存档：[猫叔的AI资讯雷达存档](https://mmlong818.github.io/ai-pulse/zh/archive.html)
 

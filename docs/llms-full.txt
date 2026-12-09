@@ -79,6 +79,39 @@ Sources:
   - Nano Banana 3 — Google DeepMind: https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/
   - Nano Banana 3 Model Card — Google DeepMind: https://deepmind.google/models/model-cards/nano-banana-3/
 
+### Tencent Hunyuan launches faster AI low-poly model
+
+- Canonical: https://mmlong818.github.io/ai-pulse/articles/hunyuan-polygen-3-low-poly.html
+- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/hunyuan-polygen-3-low-poly.html
+- Source timestamp: 2026-12-09T10:00:00.000Z
+- Site timestamp: 2026-12-09T13:00:10.015Z
+- Tags: AIGC, Models, Industry
+
+Tencent Hunyuan’s Hy3D PolyGen 3.0 generates artist-grade low-poly meshes, with a Flash version reportedly producing results in as little as 15 seconds.
+
+Tencent Hunyuan has launched Hy3D PolyGen 3.0, an intelligent-topology model designed to turn images or other 3D inputs into production-oriented low-poly meshes. The company released both a flagship version and a faster Flash variant.
+
+## Topology becomes the product
+
+Generative 3D systems have improved at producing visually plausible high-poly objects, but converting those outputs into usable assets remains labor-intensive. Artists often need to rebuild topology, control polygon density, and prepare geometry for animation, games, or real-time rendering. Hy3D PolyGen 3.0 is aimed at that downstream step, producing native quad-based low- and mid-poly meshes with user-defined face counts.
+
+Tencent’s announcement says the model supports up to 4K spatial precision and as many as 60,000 faces, while the Flash version can generate a result in as little as 15 seconds. The company has made the capability available through Hunyuan 3D Studio, including workflows for image or high-poly input.
+
+These specifications describe the product’s intended operating range rather than independent proof of quality. The critical variables are whether topology remains clean around joints and thin structures, whether UVs and materials survive conversion, and how often an artist must repair the result manually.
+
+## Why it matters
+
+Low-poly generation is less visually dramatic than text-to-3D demos, but it is closer to the economics of game production, e-commerce visualization, and interactive content. A reliable retopology step could remove one of the most expensive bottlenecks between an AI-generated shape and an asset that a production team can actually use.
+
+Tencent is also competing in a crowded field that includes Tripo, Meshy, and other open and commercial 3D systems. Hy3D PolyGen 3.0 matters if its topology output reduces cleanup time, not merely because it creates another attractive mesh. The Flash release makes iteration faster; the unresolved question is whether speed comes with geometry compromises that shift work back to artists.
+
+Chinese title: 腾讯混元推出更快的智能低模生成模型
+Chinese summary: 腾讯混元发布Hy3D PolyGen 3.0及Flash版，面向生产级低模拓扑生成，最快据称15秒完成结果。
+
+Sources:
+  - Tencent Hunyuan announcement on X: https://x.com/TencentHunyuan/status/2130603359417541069
+  - IT之家: Tencent Hunyuan releases Hy3D PolyGen 3.0: https://www.ithome.com/1/039/165.htm
+
 ### Meta updates Muse Ember 1.1 for cheaper agent workloads
 
 - Canonical: https://mmlong818.github.io/ai-pulse/articles/meta-muse-ember-11.html
@@ -109,6 +142,102 @@ Chinese summary: Meta 更新小型模型 Muse Ember 1.1，在编程和智能体�
 Sources:
   - Muse Ember 1.1: Pushing the Intelligence-Efficiency Frontier — Meta: https://research.meta.ai/blog/muse-ember-1-1
   - Build for everyday coding and agent workflows with Muse Ember 1.1 — Meta: https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1
+
+### MiniMax Code cuts agent token use by 57% in benchmark
+
+- Canonical: https://mmlong818.github.io/ai-pulse/articles/minimax-code-cuts-agent-token-use.html
+- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/minimax-code-cuts-agent-token-use.html
+- Source timestamp: 2026-12-09T07:14:00.000Z
+- Site timestamp: 2026-12-09T13:00:10.015Z
+- Tags: Agents, Open Source, Industry
+
+MiniMax says its open-source coding harness matches Claude Code within 0.6 points while using 57% fewer raw tokens across tested tasks.
+
+MiniMax has released MiniMax Code, an MIT-licensed coding-agent harness that the company says reaches nearly the same benchmark quality as Claude Code while consuming 57% fewer raw tokens.
+
+## What changed
+
+The system changes the agent layer rather than relying only on a stronger underlying model. MiniMax says it uses BM25 search to retrieve relevant tools, loads tool schemas only when needed, preserves stable prompt prefixes for cache reuse, batches browser actions, and reduces page snapshots to actionable elements.
+
+In the company’s comparison, MiniMax Code used 57.1% fewer raw tokens than Claude Code while scoring 57.59% versus Claude Code’s 58.18%, a gap of less than 0.6 percentage points. The benchmark covered coding and repository tasks across several harnesses.
+
+The project is available under the MIT license, making the implementation inspectable and adaptable for teams building their own coding workflows. Its README positions the system on a quality-efficiency frontier rather than claiming universal superiority.
+
+## Why it matters
+
+Agent economics are increasingly shaped by orchestration overhead: repeated tool descriptions, excessive browser context, and prompts that defeat caching can consume large quantities of tokens before useful work begins. MiniMax’s result suggests that better control flow may deliver material savings without requiring a frontier-model upgrade.
+
+The comparison still has limits. Raw token counts do not equal final cost when cached input is priced differently, and two benchmark tasks cannot establish broad superiority across real repositories. Even so, an open implementation that exposes the optimization choices gives developers a practical reference for reducing agent waste. The important development is therefore not the headline percentage alone, but the shift of coding-agent competition toward harness design, caching, and context discipline.
+
+Chinese title: MiniMax Code称智能体基准用量减少57%
+Chinese summary: MiniMax发布MIT开源编程智能体框架，称其效果仅落后Claude Code不到0.6个百分点，但原始Token用量减少57%。
+
+Sources:
+  - MiniMax Code README: https://github.com/MiniMax-AI/minimax-code/blob/main/README.md
+  - MiniMax announcement on X: https://x.com/MiniMax_AI/status/2130561610251149464
+
+### Sakana AI introduces agents that write simulators
+
+- Canonical: https://mmlong818.github.io/ai-pulse/articles/sakana-autosim-writes-simulators.html
+- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/sakana-autosim-writes-simulators.html
+- Source timestamp: 2026-12-09T05:10:00.000Z
+- Site timestamp: 2026-12-09T13:00:10.015Z
+- Tags: Research, Agents
+
+Sakana AI’s AutoSim searches over simulation programs and returns executable code with equations and parameters derived from observed data.
+
+Sakana AI has introduced AutoSim, a research system that uses agents to generate executable simulators from data. The project searches over candidate simulation programs and returns code together with the equations and parameters used to describe the observed process.
+
+## From fitting models to writing programs
+
+Traditional scientific modeling usually requires researchers to choose a model family, define equations, estimate parameters, and validate the result. AutoSim shifts part of that process into an agentic search loop. Rather than producing only a prediction or a fitted black-box model, it aims to return a runnable program that can reproduce the relevant dynamics.
+
+The system is presented as a research introduction, not as a finished general-purpose scientific platform. Sakana’s announcement emphasizes executable outputs and interpretable components, but the available announcement does not establish that AutoSim consistently discovers the correct causal mechanism or outperforms expert-designed simulators across disciplines.
+
+## Why it matters
+
+A simulator can be more useful than a single forecast when researchers need to test interventions, explore counterfactuals, or generate additional training data. If agents can reliably infer compact programs from observations, the approach could reduce the manual effort required to build domain-specific simulation environments for science, engineering, and robotics.
+
+The unresolved issue is validation. A program can match the data while encoding the wrong mechanism, especially when observations are sparse or multiple explanations fit equally well. AutoSim’s significance therefore depends on whether its equations remain stable under new conditions and whether domain experts can audit the generated assumptions. The immediate contribution is a credible demonstration of agents moving from data analysis toward scientific artifact creation, with verification still doing the hard work.
+
+Chinese title: Sakana AI发布可由智能体自动编写的模拟器
+Chinese summary: Sakana AI推出AutoSim，利用智能体从数据搜索模拟程序，并返回包含方程和参数的可执行代码。
+
+Sources:
+  - Sakana AI introduces AutoSim: https://x.com/SakanaAILabs/status/2130530540944289939
+
+### Kunlun Wanwei unveils unified SkyAudio model
+
+- Canonical: https://mmlong818.github.io/ai-pulse/articles/skyaudio-unifies-audio-generation.html
+- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/skyaudio-unifies-audio-generation.html
+- Source timestamp: 2026-12-09T08:26:00.000Z
+- Site timestamp: 2026-12-09T13:00:10.015Z
+- Tags: AIGC, Models, Industry
+
+Kunlun Wanwei says SkyAudio combines audio understanding, generation, and editing across speech, music, and sound effects in one model.
+
+Kunlun Wanwei has released SkyAudio, which it describes as an integrated audio model covering understanding, generation, and editing. The company presents it as a single system for speech, music, sound effects, and broader audio-production workflows.
+
+## One model across the audio chain
+
+Many current generative-audio products divide the workflow among separate systems: one model transcribes speech, another produces music, and a third handles editing or sound effects. SkyAudio’s stated design aims to collapse those steps into one model that can interpret existing audio and then create or modify material from text and other inputs.
+
+The release is significant for the Asian AI cycle because it comes from Kunlun Wanwei’s Skywork group and targets a part of generative AI that has received less attention than text, image, and video. A unified model could make it easier to build dubbing, sound-design, music-editing, and interactive-media applications without stitching together several APIs.
+
+Public reporting around the launch describes the product direction and its broad capabilities, but does not yet provide a full technical report, standardized benchmark results, or detailed evidence about licensing and commercial availability. Claims about being the first integrated model should therefore be treated as positioning rather than an independently established industry fact.
+
+## Why it matters
+
+Audio generation has a harder product problem than simply making an impressive clip: systems must preserve timing, speaker identity, musical structure, and editability across a long sequence. A model that genuinely handles understanding and editing in the same workflow could reduce the friction between creation and revision.
+
+The immediate question is whether SkyAudio can maintain quality when users move between speech, music, and effects, rather than excelling at only one category. If its unified interface is backed by strong controllability, Kunlun could gain leverage in creator tools and localized media production. If not, the release may remain a convenient wrapper around familiar task-specific capabilities.
+
+Chinese title: 昆仑万维发布全音频一体化模型SkyAudio
+Chinese summary: 昆仑万维发布SkyAudio，称其在单一模型中整合语音、音乐、音效的理解、生成与编辑能力。
+
+Sources:
+  - Qbit: Kunlun Wanwei launches SkyAudio: https://www.qbitai.com/2026/12/516116.html
+  - Newspim: Kunlun unveils SkyAudio: https://www.newspim.com/news/view/20261209001014
 
 ### World Labs reveals Atlas for reconstructing dynamic 3D worlds
 
@@ -290,7 +419,7 @@ Sources:
 - Canonical: https://mmlong818.github.io/ai-pulse/articles/hugging-face-harness-adapters.html
 - Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/hugging-face-harness-adapters.html
 - Source timestamp: 2026-12-08T13:00:00.000Z
-- Site timestamp: 2026-12-08T13:00:09.599Z
+- Site timestamp: 2026-12-08T01:00:09.599Z
 - Tags: Agents, Open Source, Models
 
 Hugging Face released open LoRA adapters that train models inside real agent harnesses, improving coding success while sharply reducing token use.
@@ -303,7 +432,7 @@ The release includes individual adapters, a combined adapter, GGUF builds, train
 
 ## The numbers—and the caveat
 
-On Terminal-Bench 2.1, the Pi-specific adapter reportedly raised pass@1 from 39% to 55% while cutting average token use from roughly 2.9K to 1.5K per task. On the hardest 51 SWE-bench Pro tasks, the reported score rose from 39.2% to 64.7%. The gains appear to come partly from fewer, more effective tool calls and a higher first-attempt success rate.
+On Terminal-Bench 2.1, the Pi-specific adapter reportedly raised pass@1 from 39% to 55% while cutting average token use from roughly 2.9K to 1.5K per task. On the hardest 51 SWE-bench Pro tasks, the reported score rose from 40.0% to 64.0%. The gains appear to come partly from fewer, more effective tool calls and a higher first-attempt success rate.
 
 Those results should not be read as a universal model upgrade. The comparisons depend heavily on the harness: Pi performs automatic context compression, while OpenCode and Hermes handle history differently. In a separate 300-task AutomationBench evaluation using its own agent loop, the adapters were close to the base model. Hugging Face also warns that the merged adapter benefited from the benchmark setup.
 
@@ -883,135 +1012,6 @@ Sources:
   - Cognition at $78B: Building and Securing the World’s Software: https://cognition.com/blog/cognition-at-78b
   - Cognition raises over $3B at a $78B valuation: https://thenextweb.com/news/cognition-3b-round-78b-valuation-devin
 
-### Google releases MedGemma 2 for clinical tool use
-
-- Canonical: https://mmlong818.github.io/ai-pulse/articles/google-medgemma-2-clinical-agents.html
-- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/google-medgemma-2-clinical-agents.html
-- Source timestamp: 2026-12-03T17:11:00.000Z
-- Site timestamp: 2026-12-04T01:00:06.770Z
-- Tags: Models, Research, Open Source, Agents
-
-Google’s open medical model adds native tool calling, grounding and clinical workflow support in two sizes for servers and edge devices.
-
-Google has released MedGemma 2, an open multimodal model designed for developers building healthcare applications with clinical oversight. The model is built on Gemma 4 and is available in two configurations: a 26-billion-parameter mixture-of-experts model that activates about 4 billion parameters per token, and an effective 4-billion-parameter version aimed at more constrained environments.
-
-## From answers to workflows
-
-The significant change is that MedGemma 2 is not positioned only as a medical question-answering model. Google has added native tool-calling and grounding capabilities so developers can connect it to electronic health records, medical literature, terminology services, drug-interaction databases and institutional guidelines. The model can generate SQL or FHIR queries, interpret returned patient information, write calculation code for sandboxed execution and cite supplied clinical references.
-
-Google reports relative gains over Gemma 4 across several internal or partner evaluations. On MedAgentBench, accuracy improved by 6% for the larger model and 9% for the smaller one. On AgentEHR, the larger model improved F1 by 31% relative to its Gemma 4 baseline, while the smaller model achieved more than 2.5 times the prior F1 score. On a verified clinical-calculation benchmark, the reported relative gains were 10% and 56% respectively.
-
-## Why it matters
-
-The release matters because open medical AI is moving closer to systems that can retrieve, calculate and verify rather than simply generate plausible prose. Google says the first MedGemma generation has already been downloaded more than 10 million times and has produced over 1,000 derivative models, giving this release an unusually large developer base. The unresolved issue is clinical validation: benchmark improvements do not establish safety in real patient care, and every deployment still needs local data governance, clinician review and regulatory controls.
-
-Chinese title: 谷歌发布 MedGemma 2，面向临床工具调用
-Chinese summary: 谷歌开源医疗模型 MedGemma 2 新增原生工具调用、知识 grounding 与临床工作流能力，并提供服务器和端侧两种规格。
-
-Sources:
-  - Introducing MedGemma 2: Our most capable open model for health AI developers: https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/
-  - MedGemma 2 model announcement on Google DeepMind: https://deepmind.google/discover/blog/
-
-### Google launches Pillowfort for AI-assisted game creation
-
-- Canonical: https://mmlong818.github.io/ai-pulse/articles/google-pillowfort-ai-game-canvas.html
-- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/google-pillowfort-ai-game-canvas.html
-- Source timestamp: 2026-12-03T23:08:00.000Z
-- Site timestamp: 2026-12-04T01:00:06.770Z
-- Tags: AIGC, Agents, Industry
-
-Google Labs’ Pillowfort lets creators build, edit, playtest and share 2D and 3D games through a Gemini-powered browser canvas.
-
-Google Labs has launched Pillowfort, an experimental browser-based canvas for creating, modifying and sharing playable 2D and 3D games. The tool uses the Gemini 4 model family to handle project setup, code generation and asset creation while allowing users to intervene directly on the canvas.
-
-## Creation happens inside the game
-
-Pillowfort is designed around iterative co-creation rather than a prompt that produces a finished demo. Users can begin with a written concept, upload a sketch or remix an existing community project. During playtesting, they can pause the game, circle an area, sketch a change or pin a comment on the screen, then describe the desired adjustment conversationally.
-
-Google says uploaded assets are not used to train its models. Projects can be shared through hosted links, remixed by other users and exported as ZIP files. The launch includes showcase projects from Google Labs, ustwo studios and plai. Direct publishing to Google’s Playground is planned for a later release, so the current product is primarily a creation and sharing environment rather than a full commercial distribution channel.
-
-The rollout is initially limited to users aged 18 and older in the United States, India, Japan, Mexico, Nigeria, Pakistan and the Philippines, with a waitlist elsewhere.
-
-## Why it matters
-
-Pillowfort is significant because it gives generative AI a more concrete medium than a chat window: a live, editable game state where mechanics, pacing and visual assets can be inspected together. That structure may make AI assistance more useful to creators who need to direct interactions and feel, not just request code.
-
-It also exposes the next bottleneck. Generating a playable prototype is becoming easier; maintaining coherent systems, performance, authorship and a production-ready content pipeline remains much harder. Google’s decision to launch through an experimental Labs product and postpone direct Playground publishing shows that the company is still testing where AI-generated games fit between toys, creator tools and a real distribution platform.
-
-Chinese title: 谷歌推出 Pillowfort，用 AI 协作制作 2D 与 3D 游戏
-Chinese summary: Google Labs 发布 Pillowfort 浏览器画布，支持用 Gemini 创建、修改、试玩和分享 2D、3D 游戏。
-
-Sources:
-  - Create 2D and 3D games with Google Labs' Pillowfort: https://blog.google/innovation-and-ai/models-and-research/google-labs/try-pillowfort/
-  - Google has a new game-making tool for co-creation with AI: https://www.theverge.com/tech/1049659/google-pillowfort-labs-ai-experiment-gaming
-
-### Mistral previews Crashtral for vehicle crash simulation
-
-- Canonical: https://mmlong818.github.io/ai-pulse/articles/mistral-crashtral-physics-model.html
-- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/mistral-crashtral-physics-model.html
-- Source timestamp: 2026-12-03T14:02:00.000Z
-- Site timestamp: 2026-12-04T01:00:06.770Z
-- Tags: Models, Research, Industry
-
-Mistral’s Crashtral predicts full-vehicle crash deformation in seconds, applying foundation-model scaling ideas to industrial physics simulation.
-
-Mistral AI has introduced Crashtral, a physics foundation model that predicts how a vehicle structure deforms during a frontal crash. The model belongs to Mistral’s Forged family of specialized industrial systems and is being offered as an early preview. Mistral says open weights are planned for January 2027, so this announcement is not an open-weight release.
-
-## A model for engineering iteration
-
-Crash simulation is traditionally expensive because engineers rely on detailed numerical solvers and high-fidelity physical validation. Mistral says Crashtral can predict a vehicle’s full crash trajectory in seconds and achieve millimeter-scale accuracy in its evaluations. The company also claims the model can transfer learned crash physics from one vehicle to another and across simulation fidelities.
-
-The research is built around two hypotheses: that a single pretrained model can generalize across different vehicle structures in a way analogous to language-model generalization across tasks, and that performance improves with scale according to trends resembling scaling laws in language models. Mistral says its results support both hypotheses.
-
-The company expects automakers and other industrial users to evaluate the system on their own crash data. After the planned open-weight release, customers will be able to fine-tune it through Mistral Forge while keeping proprietary data under their control. Mistral says ten industrial leaders in automotive, aerospace, semiconductors and manufacturing chose it as a sovereign-AI engineering partner during 2026, although it did not name all of them in the announcement.
-
-## Why it matters
-
-Crashtral is important because it tests whether foundation-model economics can move from language and images into engineering workloads where the output is constrained by physical laws and expensive simulations. If the model can reliably narrow design searches before high-fidelity simulation, it could increase the number of vehicle concepts engineers can explore.
-
-The caution is equally concrete: an early preview cannot replace certified crash testing, and the model’s promised open weights are still weeks away. The value of Crashtral will depend less on a compelling seconds-versus-hours comparison than on how well it handles new vehicle geometries, rare failure modes and safety-critical decisions outside its training distribution.
-
-Chinese title: Mistral 预览 Crashtral，用基础模型加速汽车碰撞仿真
-Chinese summary: Mistral 发布 Crashtral 早期预览，可在数秒内预测整车碰撞变形，尝试把基础模型扩展到工业物理仿真。
-
-Sources:
-  - Introducing Mistral Crash Dynamics (Crashtral): https://mistral.ai/news/mistral-crash-dynamics/
-  - Crashtral: A Foundation Model for Full-Vehicle Crash Simulation: https://arxiv.org/abs/2612.04257
-
-### AWS Brings Claude and OpenAI Models On-Premises
-
-- Canonical: https://mmlong818.github.io/ai-pulse/articles/aws-on-prem-frontier-models.html
-- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/aws-on-prem-frontier-models.html
-- Source timestamp: 2026-12-02T18:25:00.000Z
-- Site timestamp: 2026-12-03T01:00:06.563Z
-- Tags: Industry, Agents, Policy
-
-AWS AI Factories let regulated customers run Claude and OpenAI models inside their own data centers through Bedrock APIs and managed infrastructure.
-
-## What happened
-
-AWS announced that its AI Factories can now deliver Anthropic Claude and OpenAI models inside customer-owned data centers. The models are accessed through familiar Amazon Bedrock APIs, while AWS deploys and operates the dedicated compute, networking, storage and security stack.
-
-The launch targets organizations that cannot send sensitive prompts or outputs to a conventional public cloud because of regulatory, contractual or national-sovereignty requirements. AWS says the environment can support reasoning, coding and agentic workloads, with model availability varying by geography.
-
-## Why it matters
-
-This changes the deployment boundary for two of the most important proprietary model families. Customers no longer have to choose between keeping inference local and using only open-weight models, or accepting public-cloud processing in exchange for access to frontier capabilities.
-
-AWS says its Nitro-based design prevents operator access to customer data, including by AWS personnel and model providers. That claim will matter more than the marketing label: buyers will need to validate hardware isolation, update procedures, logging, incident response and the precise data flows for each model.
-
-The arrangement also strengthens AWS’s position as the control plane for enterprise AI. Anthropic and OpenAI retain proprietary models, but AWS owns the deployment layer, APIs and much of the operational relationship. The trade-off is that “on-premises” does not mean customer-managed software; customers receive a managed AWS environment placed in their facilities.
-
-For banks, pharmaceutical companies, governments and industrial firms, that distinction could decide whether frontier models become eligible for production use. It also raises a competitive question for other clouds: can they offer comparable local deployment without weakening their economics or control over model access?
-
-Chinese title: AWS将Claude与OpenAI模型带入客户自有数据中心
-Chinese summary: AWS AI Factories允许受监管企业通过Bedrock接口，在自有数据中心运行Claude和OpenAI模型及其托管基础设施。
-
-Sources:
-  - AWS AI Factories now bring Anthropic and OpenAI models to customers’ own data centers: https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/
-  - New ways to build with Claude on AWS: https://claude.com/resources/articles/new-ways-to-build-with-claude-on-aws
-  - AWS and OpenAI partner to help enterprises scale AI securely: https://www.aboutamazon.com/news/aws/aws-openai-partnership-enterprise-ai
-
 ## Recent radar items
 
 ### 2026-12-09
@@ -1034,6 +1034,21 @@ Sources:
 - 2026-12-08T19:15:00Z | Anthropic | Anthropic said Claude Fable 5.2 helped astronomers identify an unusually bright candidate in archival NASA telescope images. | 中文：Anthropic 称 Claude Fable 5.2 帮助天文学家从 NASA 望远镜档案图像中发现异常明亮候选天体。 | https://x.com/AnthropicAI/status/2130380794904317956
 - 2026-12-08T21:06:00Z | Gemini App | Google introduced artist-created visual styles in Gemini, allowing users to save, reuse, and share custom creative directions. | 中文：Google 在 Gemini 中推出艺术家创作的视觉风格，用户可保存、复用并分享定制创作方向。 | https://x.com/GeminiApp/status/2130408817766944946
 - 2026-12-08T21:36:00Z | AWS Machine Learning | AWS published Odyssey’s approach to real-time world-model inference on Amazon EC2 P6-B200 instances. | 中文：AWS 发布 Odyssey 在 Amazon EC2 P6-B200 实例上实现实时世界模型推理的方法。 | https://aws.amazon.com/blogs/machine-learning/odysseys-path-to-real-time-world-model-inference-on-amazon-ec2-p6-b200/
+- 2026-12-09T12:00:00Z | TechCrunch | Reflection Robotics introduced a model designed to perform electronics manufacturing tasks in a single pass. | 中文：Reflection Robotics推出面向电子制造一次完成任务的新模型。 | https://techcrunch.com/2026/12/09/reflection-robotics-new-model-aims-to-one-shot-electronics-manufacturing/
+- 2026-12-09T12:00:00Z | The Verge | New York Governor Kathy Hochul said AI helped her office complete more than 500 government reforms. | 中文：纽约州州长霍楚尔称，AI已帮助其办公室完成500多项改革。 | https://www.theverge.com/ai-artificial-intelligence/1052708/new-york-governor-kathy-hochul-ai-reforms
+- 2026-12-09T11:34:00Z | MarkTechPost | Google released Gemini 4 Live and Live Translate, reporting voice latency as low as 0.39 seconds. | 中文：Google发布Gemini 4 Live和实时翻译，称语音延迟最低可达0.39秒。 | https://www.marktechpost.com/2026/12/09/google-gemini-4-live-and-live-translate-release/
+- 2026-12-09T12:00:00Z | InfoQ中文 | AWS launched Context, a free shared graph intended to provide business agents with reusable organizational context. | 中文：AWS上线Context，为业务智能体提供免费的可复用组织知识图谱。 | https://www.infoq.cn/article/zcQEV2AMxuQefvR7BEdX
+- 2026-12-09T11:31:00Z | InfoQ中文 | Amazon Bedrock AgentCore added preview features for optimizing agent quality across evaluation and production workflows. | 中文：Amazon Bedrock AgentCore新增代理质量优化功能，目前处于预览阶段。 | https://www.infoq.cn/article/ruCp5dFRECoLSTqSI3d9
+- 2026-12-09T11:31:00Z | InfoQ中文 | Amazon Bedrock AgentCore Identity launched identity and security controls for deploying AI agents at scale. | 中文：Amazon Bedrock AgentCore Identity上线，为规模化部署AI智能体提供身份与安全控制。 | https://www.infoq.cn/article/CaeqbkGbTJ8qbeHOBdeI
+- 2026-12-09T10:00:00Z | InfoQ中文 | Cloudflare open-sourced Kitesurf, a browser engine built for AI agents. | 中文：Cloudflare开源Kitesurf浏览器引擎，专为AI智能体设计。 | https://www.infoq.cn/article/X9zGk2th5TVrLs90qAMN
+- 2026-12-09T10:30:00Z | X @MeshyAI | Meshy highlighted Z-Axis Awards projects featuring vivid, hand-painted game worlds created by entrants. | 中文：Meshy展示Z-Axis Awards作品，参赛者创作了多种鲜艳手绘风格的游戏世界。 | https://x.com/MeshyAI/status/2130610915553030323
+- 2026-12-09T09:17:00Z | X @ArtificialAnlys | Artificial Analysis ranked Nanbeige4.3-3B first among tiny models on its Progress Index with a score of 279. | 中文：Artificial Analysis评测显示，Nanbeige4.3-3B以279分位列小型模型Progress Index第一。 | https://x.com/ArtificialAnlys/status/2130592733727424870
+- 2026-12-09T06:53:00Z | X @ManusAI | Manus offered new users in Australia and New Zealand 100,000 free credits for 72 hours after reaching App Store’s top position. | 中文：Manus登上澳大利亚和新西兰App Store榜首后，为新用户提供72小时10万免费额度。 | https://x.com/ManusAI/status/2130556545406763101
+- 2026-12-09T09:49:00Z | The Decoder | SACR found that unclear ownership and shallow security checks leave companies weeks behind AI-driven attackers. | 中文：SACR发现，责任不清和浅层安全检查让企业在应对AI驱动攻击时落后数周。 | https://the-decoder.com/unclear-ownership-and-superficial-security-checks-leave-companies-weeks-behind-ai-driven-attackers-sacr-finds/
+- 2026-12-09T10:24:00Z | 量子位 | Qbit reported that AI4S applications increasingly require traditional supercomputing and intelligent computing to operate together. | 中文：量子位报道，AI for Science应用正越来越需要传统超算与智能算力协同运行。 | https://www.qbitai.com/2026/12/516191.html
+- 2026-12-09T10:02:00Z | 量子位 | Microsoft’s CEO argued that filling data centers with talent alone cannot create a frontier economy. | 中文：微软CEO表示，仅把人才塞进数据中心并不能建立前沿经济体。 | https://www.qbitai.com/2026/12/516185.html
+- 2026-12-09T01:18:00Z | X @arena | A Berkeley Sky and Arena team released HarnessTax, measuring how coding-agent harness choices affect cost and task success. | 中文：Berkeley Sky与Arena团队发布HarnessTax，评估编码智能体框架选择如何影响成本和任务成功率。 | https://x.com/arena/status/2130472194019147776
+- 2026-12-09T01:37:00Z | X @MSFTResearch | Microsoft Research said it had 175 accepted NeurIPS 2026 papers spanning AI capability, efficiency, and trustworthiness. | 中文：微软研究院称，其共有175篇论文入选NeurIPS 2026，覆盖能力、效率与可信AI。 | https://x.com/MSFTResearch/status/2130476999412007181
 
 ### 2026-12-08
 
