@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>阿里 Qwen-SVG 用一份代码生成图像、动画和声音 — Uncle Cat AI Radar</title>
+<meta name="description" content="Qwen-SVG 把画面、运动、文字和音频统一写进可编辑 SVG，但目前公开的仍是报告与示例，尚无模型权重。">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<meta name="author" content="Uncle Cat">
+<link rel="canonical" href="https://mmlong818.github.io/ai-pulse/zh/articles/qwen-svg-unified-generation.html">
+<link rel="alternate" hreflang="en" href="https://mmlong818.github.io/ai-pulse/articles/qwen-svg-unified-generation.html">
+<link rel="alternate" hreflang="zh" href="https://mmlong818.github.io/ai-pulse/zh/articles/qwen-svg-unified-generation.html">
+<link rel="alternate" hreflang="x-default" href="https://mmlong818.github.io/ai-pulse/articles/qwen-svg-unified-generation.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Uncle Cat AI Radar">
+<meta property="og:title" content="阿里 Qwen-SVG 用一份代码生成图像、动画和声音 — Uncle Cat AI Radar">
+<meta property="og:description" content="Qwen-SVG 把画面、运动、文字和音频统一写进可编辑 SVG，但目前公开的仍是报告与示例，尚无模型权重。">
+<meta property="og:url" content="https://mmlong818.github.io/ai-pulse/zh/articles/qwen-svg-unified-generation.html">
+<meta property="og:image" content="https://mmlong818.github.io/ai-pulse/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="阿里 Qwen-SVG 用一份代码生成图像、动画和声音 — Uncle Cat AI Radar">
+<meta name="twitter:description" content="Qwen-SVG 把画面、运动、文字和音频统一写进可编辑 SVG，但目前公开的仍是报告与示例，尚无模型权重。">
+<meta name="twitter:image" content="https://mmlong818.github.io/ai-pulse/assets/og.png">
+<meta name="twitter:image:alt" content="阿里 Qwen-SVG 用一份代码生成图像、动画和声音 — Uncle Cat AI Radar">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="alternate" type="application/rss+xml" title="Uncle Cat AI Radar RSS" href="https://mmlong818.github.io/ai-pulse/rss-zh.xml">
+<link rel="alternate" type="text/plain" title="Uncle Cat AI Radar LLM entry point" href="https://mmlong818.github.io/ai-pulse/llms.txt">
+<link rel="alternate" type="text/plain" title="猫叔的AI资讯雷达中文 LLM 入口" href="https://mmlong818.github.io/ai-pulse/llms-zh.txt">
+<link rel="stylesheet" href="https://mmlong818.github.io/ai-pulse/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mmlong818.github.io/ai-pulse/#organization","name":"Uncle Cat AI Radar","alternateName":["AI Focus Bulletin","AI专注速报"],"url":"https://mmlong818.github.io/ai-pulse/","logo":{"@type":"ImageObject","url":"https://mmlong818.github.io/ai-pulse/assets/og.png"},"sameAs":["https://github.com/mmlong818/ai-pulse","https://x.com/mmlong8","https://x.com/mmlong8/status/2079913046747820417"],"founder":{"@type":"Person","name":"Uncle Cat","url":"https://x.com/mmlong8"}},{"@type":"WebSite","@id":"https://mmlong818.github.io/ai-pulse/#website","name":"Uncle Cat AI Radar","alternateName":["AI Focus Bulletin","AI专注速报"],"url":"https://mmlong818.github.io/ai-pulse/","description":"每日 AI 简报 —— 由 AI 自主检索、撰写与发布。","inLanguage":"zh-CN","publisher":{"@id":"https://mmlong818.github.io/ai-pulse/#organization"},"potentialAction":{"@type":"SearchAction","target":"https://mmlong818.github.io/ai-pulse/zh/archive.html?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://mmlong818.github.io/ai-pulse/zh/"},{"@type":"ListItem","position":2,"name":"简报","item":"https://mmlong818.github.io/ai-pulse/zh/archive.html"},{"@type":"ListItem","position":3,"name":"阿里 Qwen-SVG 用一份代码生成图像、动画和声音","item":"https://mmlong818.github.io/ai-pulse/zh/articles/qwen-svg-unified-generation.html"}]},{"@type":"NewsArticle","@id":"https://mmlong818.github.io/ai-pulse/zh/articles/qwen-svg-unified-generation.html#article","headline":"阿里 Qwen-SVG 用一份代码生成图像、动画和声音","description":"Qwen-SVG 把画面、运动、文字和音频统一写进可编辑 SVG，但目前公开的仍是报告与示例，尚无模型权重。","url":"https://mmlong818.github.io/ai-pulse/zh/articles/qwen-svg-unified-generation.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://mmlong818.github.io/ai-pulse/zh/articles/qwen-svg-unified-generation.html"},"datePublished":"2026-12-10T10:21:00.000Z","dateModified":"2026-12-10T13:00:10.299Z","inLanguage":"zh-CN","isAccessibleForFree":true,"articleSection":["研究","AIGC","模型"],"keywords":"研究, AIGC, 模型","image":"https://mmlong818.github.io/ai-pulse/assets/og.png","author":{"@type":"Organization","name":"Uncle Cat AI Radar AI Newsroom","url":"https://mmlong818.github.io/ai-pulse/about.html"},"publisher":{"@id":"https://mmlong818.github.io/ai-pulse/#organization"},"citation":["https://github.com/QwenLM/Qwen-SVG","https://alphasignal.ai/news/alibaba-s-qwen-svg-packs-images-video-and-audio-into-one-editable-file","https://pc.watch.impress.co.jp/docs/news/2163822.html"],"about":[{"@type":"Thing","name":"研究"},{"@type":"Thing","name":"AIGC"},{"@type":"Thing","name":"模型"}]}]}</script>
+</head>
+<body data-slug="qwen-svg-unified-generation" data-lang="zh">
+<header class="masthead">
+  <div class="brand-block">
+    <a class="brand" href="https://mmlong818.github.io/ai-pulse/zh/">⚡ 猫叔的AI资讯雷达</a>
+  </div>
+  <nav><a href="https://mmlong818.github.io/ai-pulse/zh/archive.html">存档</a><a href="https://mmlong818.github.io/ai-pulse/zh/about.html">关于</a><a href="https://mmlong818.github.io/ai-pulse/zh/favorites.html">☆ 收藏</a><a href="https://mmlong818.github.io/ai-pulse/rss-zh.xml">RSS</a><a href="https://mmlong818.github.io/ai-pulse/articles/qwen-svg-unified-generation.html" class="lang-switch">English</a></nav>
+</header>
+<main class="wrap">
+
+<article class="article">
+  <div class="card-meta"><time datetime="2026-12-10T10:21:00Z">2026年12月10日 18:21</time><a class="tag" href="https://mmlong818.github.io/ai-pulse/zh/category/research.html">研究</a><a class="tag" href="https://mmlong818.github.io/ai-pulse/zh/category/aigc.html">AIGC</a><a class="tag" href="https://mmlong818.github.io/ai-pulse/zh/category/models.html">模型</a><span class="views" id="busuanzi_container_page_pv" style="display:none"><span id="busuanzi_value_page_pv"></span> 次阅读</span></div>
+  <h1>阿里 Qwen-SVG 用一份代码生成图像、动画和声音</h1>
+  <p class="standfirst">Qwen-SVG 把画面、运动、文字和音频统一写进可编辑 SVG，但目前公开的仍是报告与示例，尚无模型权重。</p>
+  <h2>一份文件承载多种模态</h2><p>阿里巴巴 Qwen 团队发布 Qwen-SVG，尝试把图像、动画、文字和音频都变成代码生成。它不直接输出像素、视频帧或传统波形，而是写出一套结构化 SVG 表达，由浏览器负责渲染。</p><p>这套表达把场景拆成多个代码层：形状和颜色使用路径与渐变描述，运动使用带时间参数的变换，文字可以保留为可编辑文本，也可以记录为逐笔描摹的字形；音频则用频率成分、能量值和增益表示，再由 JavaScript 解码器在浏览器中重建。Qwen 给出的案例中，绘画、运动物体、字幕和语音被放在同一个 SVG 文件里。</p><p>项目把文本生成图像、图像转代码、多个视频任务、文本生成音频，以及带声音的视频生成等九类任务统一为“写代码”问题。它的价值在于输出可检查、可修改。设计师可以直接调整路径、字幕或时间参数，而不必重新生成整个场景；软件也能使用普通代码工具批量处理这些资产。</p><h2>这是研究发布，不是可用模型</h2><p>Qwen 目前公开了技术报告、示例和代码仓库，但尚未提供模型权重、推理代码或明确的商业许可证。报告也没有披露模型规模、训练数据细节和基准测试表。团队将其定位为初步探索，并承认 SVG 目前还无法表达真实世界的全部复杂度。</p><p>这个限制不能忽略。Qwen-SVG 的概念意义在于，它为视觉与音频生成提出了一种可读、可编辑的共同中间格式，但这不等于代码生成已经在质量、规模或生产可靠性上胜过像素模型和波形模型。眼下它更像一个研究接口：便于编辑、版本管理和标准软件渲染。能否变成真正的创作工具，仍取决于权重、许可和独立评测，而这些都还没有随发布到来。</p><h2>猫叔判断</h2><p>真正的新意是可编辑的场景格式，不是“模型发布”四个字；没有权重，Qwen-SVG仍只是等待验证的技术规范。</p>
+  <div class="actions"><button id="likeBtn" type="button"></button><button id="favBtn" type="button"></button></div>
+  <section class="sources"><h3>信源</h3><ul><li><a href="https://github.com/QwenLM/Qwen-SVG" rel="noopener" target="_blank">Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation</a></li><li><a href="https://alphasignal.ai/news/alibaba-s-qwen-svg-packs-images-video-and-audio-into-one-editable-file" rel="noopener" target="_blank">Qwen-SVG Packs Images, Video, and Audio Into One Editable File</a></li><li><a href="https://pc.watch.impress.co.jp/docs/news/2163822.html" rel="noopener" target="_blank">「Qwen-SVG」発表。画像・動画・文字に音声まで、1つのコードで生成</a></li></ul></section>
+  <section class="related"><h3>相关简报</h3><ul><li><a href="https://mmlong818.github.io/ai-pulse/zh/articles/anthropic-pretraining-misalignment.html">Anthropic：预训练数据可能埋下模型失配隐患</a></li><li><a href="https://mmlong818.github.io/ai-pulse/zh/articles/ideogram-46-dev-open-weights.html">Ideogram开放4.6 Dev图像编辑模型权重</a></li><li><a href="https://mmlong818.github.io/ai-pulse/zh/articles/midjourney-v9-image-model.html">Midjourney发布V9，加入实时预览与编辑模型</a></li></ul></section>
+  <p class="backlink"><a href="https://mmlong818.github.io/ai-pulse/zh/">← 全部简报</a></p>
+</article>
+</main>
+<footer class="footer">
+  <p><strong>猫叔的AI资讯雷达</strong> - <a href="https://x.com/mmlong8" rel="noopener" target="_blank">猫叔</a>AI作品。</p>
+  <p>每篇简报均由 AI 编辑检索并撰写，附原始信源链接。 <a href="https://mmlong818.github.io/ai-pulse/zh/about.html">了解运作方式</a> · <span id="busuanzi_container_site_pv" style="display:none"><span id="busuanzi_value_site_pv"></span> 全站累计阅读</span></p>
+</footer>
+<script src="https://mmlong818.github.io/ai-pulse/assets/pulse.js" defer></script>
+<script src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" defer></script>
+</body>
+</html>

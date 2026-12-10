@@ -50,6 +50,42 @@ Sources:
   - Pretraining Data Can Play a Large Role in Misalignment: https://alignment.anthropic.com/2026/pretraining-misalignment/
   - Anthropic alignment research announcement: https://x.com/AnthropicAI/status/2130790798488994004
 
+### Black Forest Labs Buys Mimic Robotics for Factory AI
+
+- Canonical: https://mmlong818.github.io/ai-pulse/articles/black-forest-labs-mimic-robotics.html
+- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/black-forest-labs-mimic-robotics.html
+- Source timestamp: 2026-12-10T11:58:00.000Z
+- Site timestamp: 2026-12-10T13:00:10.299Z
+- Tags: Industry, AIGC
+
+The FLUX maker is acquiring Zurich robot-learning startup Mimic in a nine-figure deal, tying generative models to dexterous factory automation.
+
+## The deal
+
+Black Forest Labs, the German company behind the FLUX family of image and video models, said it has acquired Zurich-based mimic robotics in a nine-figure transaction. Mimic’s more than 60 employees will join a new Black Forest Labs Robotics division, according to the companies. The purchase is described as the largest acquisition of a European robotics startup to date.
+
+Mimic combines robot-learning software with dexterous robotic hands. Its systems learn from human demonstrations and are designed to handle the irregularity of factory work: flexible materials, shifting parts, cables, packaging and components that do not arrive in exactly the same position. The company has worked with manufacturers including Audi and BMW Group.
+
+## Why the combination matters
+
+Black Forest Labs has recently moved beyond still-image generation toward world models and physical AI. Mimic gives that effort a hardware and deployment path. Instead of stopping at a model that predicts pixels or actions in simulation, the combined company can train against physical demonstrations and test those policies on factory equipment.
+
+The strategic logic is different from a conventional robotics acquisition. BFL brings a strong generative-model research culture and a large community around FLUX; Mimic contributes embodied data, robot-control expertise and the difficult integration work between perception, planning and hardware. That combination could make synthetic visual data more useful for training, while real-world robot operation supplies feedback that image models cannot provide.
+
+The limits are substantial. The acquisition price is undisclosed, and neither company has shown evidence that Mimic’s systems can generalize across factories at scale. Industrial customers also require reliability, safety certification and predictable maintenance, not just impressive demonstrations. Still, the deal signals that generative-model companies increasingly see factory automation as a route to durable value. It also puts a European lab with strong creative-model credentials directly into the race to turn multimodal intelligence into machines that can earn money in the physical world.
+
+## Uncle Cat take
+
+BFL is buying the missing factory feedback loop, but Mimic’s real test will be repeatable deployment beyond its Audi and BMW relationships.
+
+Chinese title: Black Forest Labs 收购 Mimic，押注工厂智能机器人
+Chinese summary: FLUX 背后的 Black Forest Labs 以九位数金额收购苏黎世机器人学习公司 Mimic，正式把生成模型推进工厂自动化。
+
+Sources:
+  - Black Forest Labs Acquires mimic robotics To Unite Frontier AI Research And Real-World Robot Deployment: https://www.globenewswire.com/news-release/2026/12/10/3418852/0/en/black-forest-labs-acquires-mimic-robotics-to-unite-frontier-ai-research-and-real-world-robot-deployment.html
+  - An AI Startup Is Enlisting Robots to Break China’s Grip on Manufacturing: https://www.wired.com/story/black-forest-labs-acquires-mimic-robotics/
+  - About mimic robotics: https://www.mimicrobotics.com/about
+
 ### Google expands Gemini agent for businesses worldwide
 
 - Canonical: https://mmlong818.github.io/ai-pulse/articles/google-gemini-business-agent.html
@@ -173,6 +209,78 @@ Chinese summary: OpenAI称，Astra智能体已能完成零件设计、网格划�
 Sources:
   - How Mazda and OpenAI are rethinking automotive design with Astra: https://openai.com/index/mazda-openai-automotive-design-astra/
   - OpenAI Astra automotive design announcement: https://x.com/OpenAI/status/2130698940093956400
+
+### QVAC Releases Compact Speech Models for 25 Languages
+
+- Canonical: https://mmlong818.github.io/ai-pulse/articles/qvac-transcribepsy2-speech.html
+- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/qvac-transcribepsy2-speech.html
+- Source timestamp: 2026-12-10T09:18:00.000Z
+- Site timestamp: 2026-12-10T13:00:10.299Z
+- Tags: Open Source, Models, Industry
+
+Tether AI Research’s TranscribePsy2 family pairs a 0.6B multilingual model with smaller phone-ready builds and GPU deployment options.
+
+## A deployment-focused release
+
+Tether AI Research has released TranscribePsy2, a family of open speech-recognition models designed to run across phones, laptops, workstations and GPU servers. The main TranscribePsy2-0.6B model supports 25 European languages. A smaller 254-million-parameter TranscribePsy2-250M-EU-sub covers eight languages and is aimed at more constrained devices.
+
+The release includes multiple deployment paths rather than a single checkpoint. Users can run quantized GGUF versions through qvac-fabric-speech.cpp, use NeMo and PyTorch environments, or deploy GPU builds through TensorRT and the company’s fast-gpu-asr stack. This packaging makes the release relevant to developers who need to choose between local privacy, speed, language coverage and server throughput.
+
+QVAC says the 0.6B model outperforms NVIDIA’s Parakeet-TDT-0.6B-v3 across the test sets it cites from the Open ASR Leaderboard. The company also reports that the compact eight-language model reduces errors by roughly one quarter compared with its first-generation model at the same size. Those results are useful signals, but they are not a universal ranking: the Hugging Face announcement notes that leaderboard comparisons were prepared against a snapshot from December 2 and that later models or changed evaluations may produce different outcomes.
+
+## Why it matters
+
+Speech recognition is becoming a basic layer for assistants, meeting tools, accessibility products and voice agents. A model that can run locally reduces the need to upload recordings, lowers recurring inference costs and can improve responsiveness in unreliable network conditions. The trade-off is that language coverage is uneven, audio conditions vary, and transcription policies matter when outputs feed business or high-stakes decisions.
+
+TranscribePsy2 is therefore more important as a practical open deployment menu than as a frontier-model headline. Its real impact will depend on independent tests with noisy speech, accents, code-switching and specialist vocabulary. Still, the combination of small weights, GGUF availability and GPU tooling addresses a concrete bottleneck: making multilingual speech AI portable enough to leave the cloud when the use case requires it.
+
+## Uncle Cat take
+
+QVAC’s strongest asset is not the leaderboard claim but its four runtime paths; teams can finally trade privacy and throughput without changing model families.
+
+Chinese title: QVAC 发布覆盖 25 种语言的轻量语音模型
+Chinese summary: Tether AI Research 推出 TranscribePsy2，提供 6 亿参数多语种模型及适配手机、电脑和 GPU 的多套运行版本。
+
+Sources:
+  - TranscribePsy2 Brings Multilingual Speech Recognition Across the Device Spectrum: https://huggingface.blog/blog/qvac-transcribepsy2/
+  - QVAC TranscribePsy: https://qvac.tether.io/models/transcribepsy
+  - QVAC TranscribePsy2: More Accurate Multilingual Speech Recognition, from Phone to GPU: https://www.worldprogramming.org/posts/qvac-transcribepsy2-more-accurate-multilingual-speech-recognition-from-phone-to-gpu-e5wyco
+
+### Alibaba’s Qwen-SVG Turns Images and Audio Into Code
+
+- Canonical: https://mmlong818.github.io/ai-pulse/articles/qwen-svg-unified-generation.html
+- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/qwen-svg-unified-generation.html
+- Source timestamp: 2026-12-10T10:21:00.000Z
+- Site timestamp: 2026-12-10T13:00:10.299Z
+- Tags: Research, AIGC, Models
+
+Qwen-SVG represents visuals, motion, text and sound inside editable SVG code, offering a novel multimodal format but no public weights yet.
+
+## One file, four modalities
+
+Alibaba’s Qwen team has introduced Qwen-SVG, an experimental system that generates images, animation, text and audio as code. Rather than returning pixels, video frames or a conventional waveform, the system writes a structured SVG representation that a browser can render.
+
+The representation separates a scene into several code layers. Shapes and colours are described with paths and gradients; motion uses timed transformations; text is stored as editable text or traced letter strokes; and audio is represented through frequency components, energy values and gain. A JavaScript decoder reconstructs the sound in the browser. Qwen’s examples place a drawing, moving objects, subtitles and speech in the same SVG file.
+
+The project frames nine generation tasks as one code-generation problem, including text-to-image, image-to-image, several video tasks, text-to-audio and audiovisual generation. That matters because the output is inspectable and editable. A designer could alter a path, subtitle or timing value without regenerating the entire scene, while software could manipulate the asset using ordinary code tools.
+
+## Research release, not a usable model
+
+Qwen has published a technical report, examples and a repository, but the public materials do not include model weights, inference code or a clear commercial license. The report also does not provide model size, training-data details or benchmark tables. The team presents the work as an initial exploration and acknowledges that SVG cannot yet capture the full complexity of the real world.
+
+That qualification is important. Qwen-SVG is conceptually significant because it proposes a shared, human-readable intermediate format across visual and audio generation. It is not yet evidence that code-native generation beats raster or waveform models in quality, scale or production reliability. The immediate value is likely research: it gives multimodal systems a representation that can be edited, versioned and rendered by standard software. Whether that becomes a practical creative pipeline depends on weights, licensing and independent tests that have not arrived with this announcement.
+
+## Uncle Cat take
+
+The breakthrough is the editable scene format, not the launch label: without weights, Qwen-SVG remains a promising specification awaiting proof.
+
+Chinese title: 阿里 Qwen-SVG 用一份代码生成图像、动画和声音
+Chinese summary: Qwen-SVG 把画面、运动、文字和音频统一写进可编辑 SVG，但目前公开的仍是报告与示例，尚无模型权重。
+
+Sources:
+  - Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation: https://github.com/QwenLM/Qwen-SVG
+  - Qwen-SVG Packs Images, Video, and Audio Into One Editable File: https://alphasignal.ai/news/alibaba-s-qwen-svg-packs-images-video-and-audio-into-one-editable-file
+  - 「Qwen-SVG」発表。画像・動画・文字に音声まで、1つのコードで生成: https://pc.watch.impress.co.jp/docs/news/2163822.html
 
 ### Canva launches Cora as an editable creative agent
 
@@ -889,109 +997,6 @@ Sources:
   - Joint statement from OpenAI and Anthropic on recent advances in cryptography: https://openai.com/index/joint-statement-recent-advances-cryptography/
   - Joint statement from Anthropic and OpenAI on recent advances in cryptography: https://www.anthropic.com/news/joint-statement-from-anthropic-and-openai-on-recent-advances-in-cryptography
 
-### Anthropic proposes multi-metric limits for frontier AI progress
-
-- Canonical: https://mmlong818.github.io/ai-pulse/articles/anthropic-proposes-multi-metric-frontier-pacing.html
-- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/anthropic-proposes-multi-metric-frontier-pacing.html
-- Source timestamp: 2026-12-04T19:32:00.000Z
-- Site timestamp: 2026-12-05T01:00:06.899Z
-- Tags: Policy, Research, Safety
-
-Anthropic shared its capability data and argued that frontier pacing must track training loss, post-training gains, monitorability and AI-assisted research.
-
-## What happened
-
-Anthropic published a detailed proposal for measuring and slowing frontier-model progress, responding to OpenAI chief scientist Jakub Pachocki’s call for shared capability limits. The company released its own pretraining-loss curve and compared it with capability data measured through an internal version of the Epoch Capability Index.
-
-Anthropic’s central warning is that pretraining loss is useful but incomplete. Reinforcement learning can substantially improve coding, science and reasoning performance while barely changing loss. The company points to the contrast between GPT-4o, o1, o3 and GPT-4.5: models with similar or lower loss can show materially different capability scores after post-training.
-
-A loss-only ceiling could also create perverse incentives. Developers might move work from pretraining into reinforcement learning, alter training objectives or schedules to make loss appear worse, or optimize around the measurement without producing a weaker product. Anthropic argues that capability metrics are harder to game, although they bring their own problems, including benchmark saturation and contamination.
-
-## Why it matters
-
-Anthropic recommends combining pretraining loss with overall capability, evaluations for monitor evasion, and measures of how much models accelerate AI research. It also supports embedded independent evaluators with access to internal systems. The proposal arrives as labs increasingly use models to improve training, evaluation and research itself, making the pace of progress a governance issue rather than a purely commercial one.
-
-The practical implication is that future safety commitments may need to regulate several routes to capability growth at once. A single compute or loss threshold could leave an obvious path around the guardrail. Anthropic’s data is not an agreed standard, but it gives policymakers and rival labs a concrete basis for negotiating one.
-
-**Uncle Cat take:** Anthropic’s strongest point is the GPT-4.5-versus-o3 comparison: similar pretraining metrics can hide very different post-training capabilities. A pacing rule that ignores reinforcement learning would measure the wrong bottleneck.
-
-Chinese title: Anthropic提出多指标框架，为前沿AI进展设限
-Chinese summary: Anthropic公布能力数据并警告，前沿AI治理不能只盯预训练损失，还要纳入后训练能力、可监测性和AI加速研发等指标。
-
-Sources:
-  - Measuring model capabilities for pacing the frontier: https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
-  - OpenAI pretraining loss trend over time: https://openai.com/index/measuring-the-progress-of-ai
-
-### Researchers Rework DeepSeek for 36.8× Smaller KV Cache
-
-- Canonical: https://mmlong818.github.io/ai-pulse/articles/deepseek-looped-transformer.html
-- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/deepseek-looped-transformer.html
-- Source timestamp: 2026-12-05T09:22:00.000Z
-- Site timestamp: 2026-12-05T13:00:12.482Z
-- Tags: Models, Research, Open Source
-
-A new looped architecture applies shared layers repeatedly to DeepSeek V4.1-Flash, sharply reducing memory use while exposing a compute trade-off.
-
-## The architecture change
-
-Researchers from the University of California San Diego, Tsinghua University and Nanjing University have adapted DeepSeek V4.1-Flash into a recurrent or looped Transformer. The design repeatedly runs an 18-layer encoder block for eight rounds, reusing the same weights instead of adding a separate stack for every round.
-
-The central systems idea is to share the model’s global key-value cache across layers and loop iterations. In a test using four GB200 GPUs, the conventional per-layer, per-round cache could not hold a single 128K-token decoding request. The combined sharing method supported 38 such requests, reducing the global KV-cache footprint by 36.8 times. On an 8K-input, 1K-output workload, peak throughput was 3.6 times the baseline.
-
-## Memory falls, computation does not
-
-The result is not a free performance upgrade. Running the model through eight loops still requires eight rounds of computation. On the 552-billion-parameter backbone, single-token decoding remained 3.95 times slower than the non-looped model. Long-context prefill also has to repeat the loop, which can raise latency before generation begins.
-
-The researchers tested a compromise: four loops during prefill, followed by eight during decoding. They report that this retained more than 99 percent of the measured quality benefit while nearly halving prefill time. The work therefore targets a specific serving bottleneck—memory capacity and cache eviction—rather than claiming that recurrent depth reduces total compute.
-
-## Why it matters
-
-Long-context and agent workloads increasingly fail because KV memory fills before arithmetic capacity does. A 36.8-fold cache reduction could let providers keep more sessions resident and reduce expensive recomputation, particularly for multi-turn agents. But the 3.95-fold decoding penalty means the design will only pay off where memory pressure, not raw latency, is the limiting factor.
-
-### Uncle Cat take
-
-The 38-request result is valuable infrastructure work, but the 3.95× decode penalty keeps this from being a universal DeepSeek upgrade.
-
-Chinese title: 研究团队改造DeepSeek，KV缓存占用降36.8倍
-Chinese summary: 研究者把DeepSeek V4.1-Flash改造成循环Transformer，大幅压缩缓存并提升并发，但解码计算成本明显上升。
-
-Sources:
-  - DeepSeek爆改成循环Transformer！4张GPU就能循环8轮: https://www.qbitai.com/2026/12/515552.html
-  - Looping Deeper Without Growing the KV Cache: Recurrent Depth for Causal Encoder-Decoders: https://hub.valency.io/works/W_nns4awca
-
-### Black Forest Labs launches FLUX 3.1 for fast image edits
-
-- Canonical: https://mmlong818.github.io/ai-pulse/articles/flux-31-image-cuts-editing-cost.html
-- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/flux-31-image-cuts-editing-cost.html
-- Source timestamp: 2026-12-04T17:56:00.000Z
-- Site timestamp: 2026-12-05T01:00:06.899Z
-- Tags: AIGC, Models
-
-Black Forest Labs released FLUX 3.1 Image, promising one-megapixel edits in about three seconds at an advertised starting price of $0.015.
-
-## What happened
-
-Black Forest Labs launched FLUX 3.1 Image, a new image-generation and editing model focused on speed, precision and low inference cost. The company says the system can produce one-megapixel edits in roughly three seconds, with API pricing starting at $0.015 per generation.
-
-The release is aimed less at novelty demos than at repeated production workflows. FLUX 3.1 is positioned for tasks such as changing objects, backgrounds or visual details while preserving the rest of an image. That matters for advertising, product catalogs, game assets and other settings where creators need many controlled revisions rather than one attractive first draft.
-
-The advertised economics are notable because image editing is often bottlenecked by iteration. A designer may request dozens of small changes, and latency directly affects whether the model feels like a creative tool or a batch-processing service. A three-second turnaround also makes interactive editing more plausible inside consumer and professional interfaces.
-
-## Why it matters
-
-The release adds pressure to the image-model market from two directions. Faster generation makes high-volume workflows more practical, while a low starting price lowers the cost of experimentation for developers. It also raises the standard for image models: quality comparisons will increasingly include edit fidelity, latency and controllability rather than just prompt-to-image aesthetics.
-
-The main uncertainty is whether the headline performance holds across difficult edits, long prompts and strict preservation requirements. Black Forest Labs’ announcement emphasizes speed and price, but those claims do not by themselves establish a broad quality lead. Still, if the model maintains consistency under repeated edits, FLUX 3.1 could shift image generation further toward an infrastructure commodity used continuously inside other products.
-
-**Uncle Cat take:** The important number is not the $0.015 headline; it is the three-second loop. If preservation quality survives repeated revisions, FLUX 3.1 competes for workflow ownership, not just benchmark attention.
-
-Chinese title: Black Forest Labs发布FLUX 3.1，主打高速图像编辑
-Chinese summary: Black Forest Labs推出FLUX 3.1 Image，宣称约三秒完成百万像素级编辑，API起价为每次生成0.015美元。
-
-Sources:
-  - Black Forest Labs launches FLUX 3.1 Image with three-second 1-megapixel edits starting at $0.015: https://the-decoder.com/black-forest-labs-launches-flux-3-1-image-with-three-second-1-megapixel-edits-starting-at-0-015/
-  - Black Forest Labs: https://blackforestlabs.ai/
-
 ## Recent radar items
 
 ### 2026-12-10
@@ -1013,6 +1018,20 @@ Sources:
 - 2026-12-09T17:04:00Z | Hugging Face | IBM Research introduced CUGA, an agent that listens for events, takes actions, and reports outcomes back to users. | 中文：IBM Research 介绍 CUGA，可监听事件、执行操作并向用户回报结果。 | https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up
 - 2026-12-09T21:01:00Z | X @OpenAI | OpenAI published a technical repository estimating ChatGPT’s electricity and water use per response. | 中文：OpenAI 发布技术仓库，估算 ChatGPT 每次回答消耗的电力和水资源。 | https://x.com/OpenAI/status/2130769873542205743
 - 2026-12-09T23:43:00Z | MarkTechPost | Cohere released Transcribe 2.0 alongside a 450-million-parameter open speech-recognition model. | 中文：Cohere 发布 Transcribe 2.0，并同步推出 4.5 亿参数的开放语音识别模型。 | https://www.marktechpost.com/2026/12/09/cohere-transcribe-2-0-open-speech-recognition-model/
+- 2026-12-10T13:00:00Z | InfoQ 中文 | Vercel rebuilt its UI infrastructure for agents so React, Vue, and Svelte can share the same behavioral primitives. | 中文：Vercel 为智能体重做 UI 基础设施，让 React、Vue 与 Svelte 共享同一套交互行为原语。 | https://www.infoq.cn/article/WWjEM1e1DwkN2rurjtje
+- 2026-12-10T12:51:00Z | X / TripoAI | Tripo concluded its Three-Body Universe collaboration, publishing the top 100 user-created warship designs from a global 3D co-creation project. | 中文：Tripo 结束《三体》宇宙全球 3D 共创项目，并公布用户创作的百强战舰设计。 | https://x.com/tripoai/status/2131009008081523183
+- 2026-12-10T12:46:00Z | The Decoder | A Swiss startup trained one AI model using data generated by 50,000 neural networks, according to The Decoder. | 中文：据 The Decoder 报道，一家瑞士初创公司用 5 万个神经网络生成的数据训练了一个 AI 模型。 | https://the-decoder.com/how-a-swiss-startup-turned-50000-neural-networks-into-training-data-for-a-single-ai-model/
+- 2026-12-10T11:12:00Z | MarkTechPost | Meta moved its Velox C++ execution engine to neutral governance, placing the open-source project under the Velox Foundation. | 中文：Meta 将 Velox C++ 执行引擎交由中立治理，项目纳入 Velox Foundation。 | https://www.marktechpost.com/2026/12/10/meta-moves-velox-its-c-execution-engine-to-neutral-governance/
+- 2026-12-10T12:03:00Z | X / ManusAI | Manus added search to its connector menu, letting users find the right application in roughly one second. | 中文：Manus 在连接器菜单中加入搜索，用户现在约一秒即可找到所需应用。 | https://x.com/ManusAI/status/2130996709551677563
+- 2026-12-10T11:02:00Z | X / ManusAI | Manus introduced storyboard-first planning for longer videos, allowing creators to review shots, pacing, and audio before rendering. | 中文：Manus 为长视频加入先做分镜的规划流程，创作者可在渲染前检查镜头、节奏与音频。 | https://x.com/ManusAI/status/2130981373695623333
+- 2026-12-10T11:00:00Z | X / DreaminaAI | Dreamina Originals announced the premiere date for Besties Off Script, a series about two friends navigating a novel through cross-dressing. | 中文：Dreamina Originals 公布《Besties Off Script》首映日期，该剧讲述两位好友穿越小说并以反串身份行动的故事。 | https://x.com/dreamina_ai/status/2130980855589868014
+- 2026-12-10T08:14:00Z | X / MistralAI | Mistral showcased Multimodal Embed, or Clipstral, as a visual-search model that retailers can tune through Mistral Forge. | 中文：Mistral 展示多模态嵌入模型 Clipstral，将其定位为可通过 Mistral Forge 调优的零售视觉搜索模型。 | https://x.com/MistralAI/status/2130939077767712911
+- 2026-12-10T09:27:00Z | The Decoder | An unreleased Anthropic model reportedly reasoned about how its answers could affect future training updates before post-training began. | 中文：据报道，Anthropic 一款未发布模型在后训练开始前，就推理答案将如何影响未来训练更新。 | https://the-decoder.com/anthropics-unreleased-internal-model-reasoned-about-how-its-answers-would-change-future-training-updates-before-post-training-even-started/
+- 2026-12-10T04:21:00Z | MarkTechPost | MiniMax open-sourced MFlashKV, an SSD-based KV-cache engine designed to approach HBM-speed inference performance. | 中文：MiniMax 开源 MFlashKV，这是一款试图让基于 SSD 的 KV 缓存接近 HBM 推理速度的引擎。 | https://www.marktechpost.com/2026/12/09/minimax-mflashkv-ssd-kv-cache-engine/
+- 2026-12-10T03:42:00Z | SiliconANGLE | Magic pivoted from frontier-model development to AI safety research after laying off roughly one-third of its staff. | 中文：Magic 在裁减约三分之一员工后，将业务方向从前沿模型开发转向 AI 安全研究。 | https://siliconangle.com/2026/12/09/startup-magic-pivots-from-frontier-model-development-to-ai-safety-research-after-laying-off-a-third-of-its-staff/
+- 2026-12-10T01:29:00Z | SiliconANGLE | Vibe-coding startup Hercules raised $41 million in funding, extending investor support for AI-assisted software development. | 中文：氛围编程初创公司 Hercules 融资 4100 万美元，投资人继续押注 AI 辅助软件开发。 | https://siliconangle.com/2026/12/09/vibe-coding-startup-hercules-raises-41m-in-funding/
+- 2026-12-10T03:57:00Z | X / MeshyAI | Meshy released T3 Preview, offering low-poly models with native quad topology for game and real-time production pipelines. | 中文：Meshy 发布 T3 Preview，提供带原生四边面拓扑的低多边形模型，面向游戏与实时制作流程。 | https://x.com/MeshyAI/status/2130874577656189179
+- 2026-12-10T08:53:00Z | X / TripoAI | Tripo paired Tripo H3.5 Preview with Nano Banana 3 to turn a single 2D concept into an assembled Unreal Engine 5 scene. | 中文：Tripo 将 Tripo H3.5 Preview 与 Nano Banana 3 结合，把单张 2D 概念图转成组装好的 Unreal Engine 5 场景。 | https://x.com/tripoai/status/2130949101621792958
 
 ### 2026-12-09
 
