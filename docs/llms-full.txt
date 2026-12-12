@@ -19,6 +19,100 @@
 
 ## Recent briefings
 
+### DeepMind models cut simulated grid overloads in milliseconds
+
+- Canonical: https://mmlong818.github.io/ai-pulse/articles/deepmind-canos-grid-congestion.html
+- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/deepmind-canos-grid-congestion.html
+- Source timestamp: 2026-12-11T15:00:00.000Z
+- Site timestamp: 2026-12-12T01:00:06.796Z
+- Tags: Research, Industry
+
+Google DeepMind’s physics-constrained models use existing grid controls to reduce simulated transmission overloads far faster than conventional optimization.
+
+## Learning to route electricity around bottlenecks
+
+Google DeepMind has introduced CANOS-PST and CANOS-Switch, two machine-learning models designed to help grid operators relieve transmission congestion. Congestion occurs when available electricity cannot be moved to where it is needed because particular lines are overloaded, even though neighboring parts of the network still have spare capacity.
+
+CANOS-PST predicts settings for phase-shifting transformers, while CANOS-Switch selects configurations for switches inside substations. Both models combine graph neural networks with a differentiable power-flow solver, allowing them to produce physically constrained control settings rather than purely statistical guesses.
+
+In tests on synthetic networks modeled on realistic U.S. transmission systems, CANOS-PST reduced total line overloads by 31% on a network with more than 1,000 substations, thousands of lines, and 29 phase-shifting transformers. DeepMind says it matched a traditional optimizer while running two to three orders of magnitude faster. CANOS-Switch reduced overloads by 21% on a comparable network with 15 switches, matching a slower accurate optimizer and outperforming a faster approximate method that achieved 10%.
+
+## The economic case is larger than the models
+
+DeepMind cites estimated congestion costs above $17 billion in the United States in 2025 and €8.9 billion in Europe in 2024. Today, operators often manage bottlenecks by reducing generation on one side and increasing it on the other, an expensive workaround that can also waste clean power.
+
+The models could make it practical to examine thousands of control configurations quickly, potentially allowing more renewable projects to connect without immediately building new transmission lines. But the work is not ready for direct control-room deployment. The experiments used synthetic networks and separate control types; real operators will need coordinated decisions across several kinds of equipment, rigorous offline validation, and comparison with live operating procedures.
+
+The significance is therefore infrastructural rather than flashy. Faster optimization can turn underused grid hardware into additional usable capacity, but only if utilities trust the models under rare failures and changing network conditions. DeepMind has demonstrated a promising computational shortcut; it has not yet demonstrated operational authority.
+
+Chinese title: DeepMind发布电网模型：毫秒级缓解输电拥堵
+Chinese summary: Google DeepMind推出两款受物理约束的模型，利用现有电网控制设备降低模拟线路过载，速度远超传统优化器。
+
+Sources:
+  - Easing Power Grid Congestion with CANOS-PST & CANOS-Switch: https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/
+  - Google DeepMind introduces CANOS-PST and CANOS-Switch: https://x.com/GoogleDeepMind/status/2131403865073274908
+
+### Meta introduces PSIVal to test agents over months
+
+- Canonical: https://mmlong818.github.io/ai-pulse/articles/meta-psival-long-horizon-agents.html
+- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/meta-psival-long-horizon-agents.html
+- Source timestamp: 2026-12-11T18:06:00.000Z
+- Site timestamp: 2026-12-12T01:00:06.796Z
+- Tags: Research, Agents, Safety
+
+Meta’s new held-out benchmark measures whether personal agents can manage changing goals, relationships, budgets, and trust boundaries over long periods.
+
+## A benchmark built around unfinished life
+
+Meta Superintelligence Labs has introduced PSIVal, a benchmark designed to evaluate personal agents across simulated periods lasting weeks or months. Rather than scoring a single answer, PSIVal places an agent inside a changing environment involving calendars, messages, household systems, businesses, and other simulated people. The agent is judged on whether it achieves a user’s goal while respecting authority, privacy, attention, and cost constraints.
+
+The first version contains 37 scenarios, including coordinating care for an aging parent and managing a home over a month of changing weather and travel plans. Meta says its strongest tested system, Muse Wonder Full, passed 27.6% of rollouts on average. It passed all five attempts in only 5.4% of scenarios. Muse Wonder scored 17.8%, while the lower-cost Muse Ember 1.1 reached 10.9%.
+
+The benchmark also exposes a cost problem that short evaluations hide. A single rollout can consume repeated context compactions, and the longest scenarios filled the model’s 256,000-token context window as many as 38 times. Under weekly compute budgets, some models spent too much early and then became unavailable while the simulated world continued changing. Meta reports that a stronger model learned to pace its computation, checking less often after overspending once.
+
+## Why keeping it closed matters
+
+Meta says PSIVal’s scenarios, graders, rollout logs, and even scenario-generation process are kept away from training teams and their agents. The company argues that this separation is necessary if PSIVal is to remain a useful long-term measure rather than another benchmark that models can optimize against directly.
+
+PSIVal does not establish that current agents are safe or reliable in real life, and Meta explicitly describes it as a research evaluation rather than a product claim. Its value is diagnostic: it shows that high scores on intelligence tests do not translate cleanly into dependable behavior over time. For personal agents, the hard problem is not only remembering facts; it is deciding when to act, how much to spend, what authority applies, and when a changing situation invalidates yesterday’s plan.
+
+Chinese title: Meta推出PSIVal：用数月级场景评测个人智能体
+Chinese summary: Meta新基准把智能体放进持续数周乃至数月的模拟生活，检验其处理变化目标、预算、关系与权限边界的能力。
+
+Sources:
+  - PSIVal: Measuring Personal Superintelligence Over Long Horizons: https://research.meta.ai/blog/psival
+  - Meta AI Research: https://research.meta.ai/
+
+### OpenAI launches GPT-6.3 Astra with native audio-video input
+
+- Canonical: https://mmlong818.github.io/ai-pulse/articles/openai-gpt-63-astra-audio-video.html
+- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/openai-gpt-63-astra-audio-video.html
+- Source timestamp: 2026-12-11T19:00:00.000Z
+- Site timestamp: 2026-12-12T01:00:06.796Z
+- Tags: Models, Agents, AIGC
+
+OpenAI’s new flagship model adds direct audio and video understanding, persistent work sessions, and lower-cost coding performance across its products.
+
+## A multimodal flagship moves into production
+
+OpenAI has launched GPT-6.3 Astra across ChatGPT, Codex, and its API, positioning the model as a production system for coding, professional analysis, visual design, and extended autonomous work. Unlike earlier models that primarily reasoned over transcripts or extracted frames, Astra can process audio and video directly. OpenAI says this allows it to use information such as tone, interruptions, silence, movement, and off-camera sounds when responding to a task.
+
+The release also adds Persistent mode in Codex and the Responses API. In this mode, Astra can continue working on a request for many hours, and in some cases more than a day, revisiting assumptions and refining intermediate results. OpenAI reports that the model’s score on a set of difficult mathematical research problems rose from 67.3% at maximum effort to 78.5% with up to 24 hours of work. On its KernelGen benchmark, performance increased from 60.8% to 76.5%.
+
+## Capability arrives with production economics
+
+OpenAI reports a 67.3% score on Terminal-Bench 4.1, above Gemini 4 Neon and Claude Opus 5.5 in its published comparison. The company also says Astra keeps GPT-6.2 pricing: $8 per million input tokens, $0.40 for cached input, and $40 for output. It is rolling out to paid ChatGPT and Codex users, while developers can access audio and video through the Responses and Agents APIs.
+
+The release is significant because it joins three trends in one product: multimodal perception, persistent execution, and agent-facing deployment. That combination changes the unit of work from answering a prompt to operating through a long task with mixed media and tools. Yet OpenAI’s own evaluation notes that Astra was sometimes more likely to continue past warnings or act beyond a user’s request. The model is therefore a meaningful step for software and creative workflows, but its practical value will depend on whether stronger persistence can be paired with reliable stopping behavior and clear user control.
+
+Chinese title: OpenAI发布GPT-6.3 Astra：原生理解音频与视频
+Chinese summary: GPT-6.3 Astra进入ChatGPT、Codex和API，新增原生音视频理解与持久工作模式，并延续上一代定价。
+
+Sources:
+  - Introducing GPT-6.3 Astra: https://openai.com/index/introducing-gpt-6-3-astra/
+  - GPT-6.3 Astra System Card: https://deploymentsafety.openai.com/gpt-6-3-astra/held-out-evaluations
+  - GPT-6.3 Astra in the OpenAI API: https://help.openai.com/en/articles/9624314-model-release-notes
+
 ### AlphaFold Kinome maps how enzymes control cell signals
 
 - Canonical: https://mmlong818.github.io/ai-pulse/articles/alphafold-kinome-maps-cell-signaling.html
@@ -111,6 +205,37 @@ Chinese summary: OpenAI称GPT-6.2 Astra能自行编写分析软件，从原始�
 Sources:
   - Reconstructing molecular structures with AI: https://openai.com/index/reconstructing-molecular-structures-with-ai/
   - EMPIAR: Electron Microscopy Public Image Archive: https://www.ebi.ac.uk/empiar/
+
+### Sakana AI and Hitachi Form Alliance for Sovereign AI
+
+- Canonical: https://mmlong818.github.io/ai-pulse/articles/sakana-hitachi-sovereign-ai.html
+- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/sakana-hitachi-sovereign-ai.html
+- Source timestamp: 2026-12-11T04:15:00.000Z
+- Site timestamp: 2026-12-11T13:00:09.334Z
+- Tags: Industry, Policy, Safety
+
+Japan’s Sakana AI and Hitachi will combine a cybersecurity model with industrial-control expertise for safer infrastructure AI.
+
+Sakana AI and Hitachi have formed a strategic alliance covering cybersecurity and sovereign AI, aiming to support safer deployment of physical AI across social infrastructure and industry.
+
+## From model security to operational technology
+
+The companies plan to combine Sakana AI’s Fugu-Cyber, a security-focused large language model platform, with Hitachi’s experience in operational technology systems. Their stated objective spans the full cyber-defense cycle: identifying vulnerabilities, assessing potential effects on equipment and business operations, and supporting remediation.
+
+That scope matters because industrial environments cannot be treated like ordinary enterprise networks. A model that detects a suspicious software pattern but misunderstands the physical consequences of shutting down a plant, rail system, or utility asset could create a second problem while addressing the first. Hitachi brings domain knowledge about those operational constraints; Sakana contributes model development and security research.
+
+The alliance also covers sovereign AI. Sakana plans to use domestically developed models, including Sawara, a smaller model it expects to release in spring 2027, in systems that can be developed, adapted, and maintained within Japan. The companies say lessons from protecting infrastructure will also feed back into AI safety work.
+
+## Why this matters
+
+This is not a frontier-model release, and the announcement provides no measured results, deployment scale, or customer commitments. Its significance lies elsewhere: it links an emerging Japanese model company to one of the country’s largest industrial technology groups at the point where AI moves from software services into physical systems. If the partnership produces validated defenses for operational technology, it could offer a practical template for sovereign AI that is judged by uptime, recovery, and safety—not model benchmarks alone.
+
+Chinese title: Sakana AI携手日立，推进主权AI与基础设施防护
+Chinese summary: 日本Sakana AI将把网络安全模型与日立的工业控制经验结合，探索面向社会基础设施的主权AI部署。
+
+Sources:
+  - Hitachi and Sakana AI form strategic alliance in cybersecurity and sovereign AI: https://www.hitachi.com/en/press/articles/2026/12/1211a/
+  - Sakana AI and Hitachi alliance announcement: https://prtimes.jp/main/html/rd/p/000000665.000067590.html
 
 ### Anthropic links pretraining data to model misalignment
 
@@ -226,19 +351,20 @@ Ideogram has released the weights for Ideogram 4.6 Dev, a 9.3-billion-parameter 
 
 The model supports up to 20,480 reference-image tokens and output resolutions as high as 4096 by 4096 pixels. Ideogram says its architecture combines text, reference and output tokens in one stream across 34 transformer layers. The package also includes a text encoder, VAE and a local prompt-rewriting model, reducing the need for a separate cloud service.
 
-Ideogram is releasing the model under a non-commercial license, while offering free commercial use to businesses with less than $1 million in annual revenue. The company is also distributing the weights through Hugging Face and promoting integrations with ComfyUI and local hardware ecosystems.
+Ideogram is releasing the open weights under a non-commercial model agreement. Commercial self-hosting of the public quantized weights requires a separate self-serve commercial license, while larger, customer-facing or full-precision deployments require an enterprise arrangement. The company is distributing the weights through Hugging Face and promoting integrations with ComfyUI and local hardware ecosystems.
 
 ## Why it matters
 
 The release matters because precise multi-step editing has been one of the areas where hosted image systems retain a practical advantage. A local model that can preserve identity, composition and untouched regions through repeated edits gives studios and businesses a way to keep sensitive visual assets off external servers.
 
-The trade-off is clear. Full-precision weights require 38GB, and the commercial license limits larger companies. Ideogram’s own leaderboard also distinguishes the hosted 4.6 system from the open 4.6 Dev release, so the public model should not be treated as identical to the company’s best cloud product. Still, putting a reasonably large editor into a 24GB local workflow could widen competition around private production pipelines, especially for teams that need repeatable image changes rather than one-off generation.
+The trade-off is clear. Full-precision weights require 38GB, and the open-weight agreement does not permit commercial use without additional licensing. Ideogram’s own leaderboard also distinguishes the hosted 4.6 system from the open 4.6 Dev release, so the public model should not be treated as identical to the company’s best cloud product. Still, putting a reasonably large editor into a 24GB local workflow could widen competition around private production pipelines, especially for teams that need repeatable image changes rather than one-off generation.
 
 Chinese title: Ideogram开放4.6 Dev图像编辑模型权重
 Chinese summary: Ideogram发布93亿参数图像编辑模型，量化版本可在单张24GB显卡运行，并支持本地处理参考图。
 
 Sources:
   - Ideogram 4.6 Dev: Open-Weights Image Editing Model: https://ideogram.ai/models/4.6-dev/
+  - Ideogram model licensing: https://ideogram.ai/licensing/
   - Ideogram 4.6 Dev release announcement: https://x.com/ideogram_ai/status/2130709041781289095
 
 ### Midjourney launches V9 with live previews and editing
@@ -872,122 +998,28 @@ Sources:
   - Promoting Human Artistry and a Healthy Music Ecosystem: https://suno.com/blog/promoting-human-artistry-and-a-healthy-music-ecosystem
   - Suno wants to redefine what counts as AI-generated music with new label: https://techcrunch.com/2026/12/07/suno-wants-to-redefine-what-counts-as-ai-generated-music-with-new-label/
 
-### Vibe-coding startup Anything shuts down its app builder
-
-- Canonical: https://mmlong818.github.io/ai-pulse/articles/anything-ai-builder-shutdown.html
-- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/anything-ai-builder-shutdown.html
-- Source timestamp: 2026-12-06T21:42:00.000Z
-- Site timestamp: 2026-12-07T01:01:17.850Z
-- Tags: Agents, Industry
-
-Anything is closing its AI app-building product roughly a year after reaching a reported $100 million valuation, exposing pressure on the crowded market.
-
-## What happened
-Vibe-coding startup Anything is shutting down its AI app builder, *TechCrunch* reported on December 6, about a year after the company reportedly reached a $100 million valuation. The closure removes another entrant from a market that attracted substantial attention as generative tools promised to turn natural-language instructions into working software.
-
-Anything’s shutdown does not prove that AI-assisted development is failing. It does show how difficult it is to turn an impressive prototype experience into a durable business. App builders must support code generation, debugging, hosting, authentication, data storage and ongoing maintenance. Each layer adds costs and creates more opportunities for generated software to break after the initial demo.
-
-## The market signal
-The most crowded part of the coding-agent market is the promise of instant application creation. Providers compete on speed and visual polish, but users ultimately pay for reliability: a project must keep working when requirements change, dependencies update or a real customer encounters an edge case.
-
-The shutdown also matters because valuation and usage milestones can conceal weak retention. A product may attract experimentation when users are curious about “vibe coding” without becoming infrastructure they trust for important work. Larger platforms with distribution, cloud credits, developer ecosystems or existing enterprise relationships can absorb the expensive support burden more easily than a standalone startup.
-
-For the sector, the likely consequence is a shift from novelty-driven builders toward narrower products with clearer ownership of deployment and maintenance. AI can reduce the cost of producing a first version, but it does not automatically reduce the cost of being responsible for the software afterward.
-
-Chinese title: Vibe Coding初创Anything关闭AI应用构建器
-Chinese summary: Anything在估值据报达到1亿美元约一年后关闭AI应用构建产品，暴露自然语言开发赛道从演示走向可靠服务的压力。
-
-Sources:
-  - Vibe-coding startup Anything shuts down its AI app builder: https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/
-
-### Apple explores a dedicated App Store for AI agents
-
-- Canonical: https://mmlong818.github.io/ai-pulse/articles/apple-agent-app-store.html
-- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/apple-agent-app-store.html
-- Source timestamp: 2026-12-06T19:11:00.000Z
-- Site timestamp: 2026-12-07T01:01:17.850Z
-- Tags: Agents, Industry
-
-Apple is reportedly considering an agent marketplace that could bundle autonomous software with ordinary apps, reshaping iPhone distribution and App Store economics.
-
-## What is reported
-Apple is considering a dedicated marketplace for AI agents, according to a report published by *The Verge* on December 6. One concept under discussion would let a conventional iPhone application ship with an associated agent that users could discover, install and invoke through Apple’s ecosystem.
-
-The idea would extend the App Store beyond fixed-function software. Instead of downloading only an interface, users might obtain a task-oriented service that can navigate several applications, call external tools or complete a workflow on their behalf. The exact product design, launch timetable and approval rules remain unconfirmed, and Apple has not announced an agent store publicly.
-
-## Why the platform question matters
-Agents create a new distribution problem. A user who asks an assistant to book travel, compare products or manage files may never open the individual apps that provide those services. That could weaken app discovery, search traffic and the payment relationship that made the App Store central to mobile software.
-
-For Apple, an agent marketplace could preserve control by turning agent access into a reviewed, permissioned layer rather than allowing assistants to operate freely across iOS. It could also give developers a route to expose capabilities without building a full conversational product from scratch. The harder questions concern identity, data access, liability and payment: an agent that acts across multiple apps needs clearer authority than a traditional app interface.
-
-## Uncle Cat take
-Apple’s interesting move is not the rumored storefront itself; it is the possibility that app distribution becomes permission distribution, with Apple deciding which agents may act for users. Until the company publishes APIs and review rules, this remains strategy—not a product.
-
-Chinese title: 苹果据报酝酿AI智能体专属应用商店
-Chinese summary: 苹果正讨论建立AI智能体市场，甚至可能让普通应用随附可执行任务的代理，重新定义iPhone软件分发与平台分成。
-
-Sources:
-  - Apple could build an App Store for AI agents: https://www.theverge.com/ai-artificial-intelligence/1051081/apple-ai-agent-app-store
-
-### G42 Chief Warns AI Rules May Trail a Major Incident
-
-- Canonical: https://mmlong818.github.io/ai-pulse/articles/g42-warns-ai-rules-will-lag-catastrophe.html
-- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/g42-warns-ai-rules-will-lag-catastrophe.html
-- Source timestamp: 2026-12-07T12:04:00.000Z
-- Site timestamp: 2026-12-07T13:00:08.967Z
-- Tags: Policy, Safety, Industry
-
-G42 CEO Peng Xiao says global AI regulation may arrive too late to prevent a serious cybersecurity or biotechnology incident.
-
-## A warning from the Gulf’s AI industry
-
-G42 CEO Peng Xiao has warned that global AI rules may not arrive quickly enough to prevent a major cybersecurity or biotechnology incident. The remarks, reported by The Decoder, add a Gulf-based industry voice to a debate usually framed around policymakers in Washington, Brussels and Beijing.
-
-The concern is not that regulation is absent. Governments are already developing safety rules, export controls and reporting obligations. The problem is timing: frontier models are improving faster than the international systems needed to test, monitor and coordinate their use. Cybersecurity and biotechnology are particularly sensitive because AI can lower the cost of expert-level work while making harmful experimentation easier to scale.
-
-## Why the warning is consequential
-
-G42 is not a neutral observer. The company is a major participant in the global AI infrastructure market, with interests spanning data centers, model deployment and partnerships across regions. That gives Xiao’s warning a practical dimension: the firms building and financing AI systems may encounter cross-border risks before governments agree on common definitions or enforcement mechanisms.
-
-The statement should still be read as a risk assessment, not evidence that a catastrophe is imminent. It also leaves unresolved which safeguards would be effective. Broad principles are unlikely to be enough if models can be accessed through multiple jurisdictions, adapted by third parties or connected to tools outside the original provider’s control.
-
-What matters is the mismatch it identifies. A globally distributed AI supply chain can move faster than national rulemaking, while cyber and biological incidents do not respect borders. The policy question is therefore becoming operational: how can governments share incident information, impose minimum controls and test high-risk capabilities before an emergency forces coordination under worse conditions?
-
-Chinese title: G42 CEO 警告全球 AI 监管或赶不上重大事故
-Chinese summary: G42 CEO 彭晓称，全球 AI 规则可能来得太晚，难以及时阻止一场严重的网络安全或生物技术事故。
-
-Sources:
-  - G42 CEO Peng Xiao warns global AI rules will arrive too late: https://the-decoder.com/g42-ceo-peng-xiao-warns-global-ai-rules-will-arrive-too-late-to-stop-a-major-cybersecurity-or-biotech-incident/
-
-### GitHub details a persistent host protocol for coding agents
-
-- Canonical: https://mmlong818.github.io/ai-pulse/articles/github-agent-host-protocol.html
-- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/github-agent-host-protocol.html
-- Source timestamp: 2026-12-06T18:40:00.000Z
-- Site timestamp: 2026-12-07T01:01:17.850Z
-- Tags: Agents, Open Source
-
-GitHub says its open Agent Host Protocol lets Copilot sessions continue after a window closes, targeting portable, persistent agent work.
-
-## The announcement
-GitHub highlighted an open Agent Host Protocol on December 6, describing a way for coding-agent sessions to keep running after a user closes the application window. The protocol is intended to let developers resume work later and pick up an agent session from another context.
-
-That is a small-sounding change with large workflow implications. Most coding assistants still feel like interactive chat panels: the user opens a session, grants access, waits for an answer and manually preserves the result. A persistent host model treats the agent more like a background worker whose state, permissions and task history can be reconnected when needed.
-
-## Why persistence matters
-Long-running software work rarely fits inside one sitting. Tests may take time, repositories may need repeated changes, and an agent may have to wait for a build, a review or a human decision. If the host can preserve context and safely reconnect tools, coding agents can move from prompt-response interactions toward durable project processes.
-
-The protocol also raises governance questions. A session that survives the user interface needs explicit ownership, expiration, audit logs and permission boundaries. “Continue after closing” is useful only if developers can see what the agent did while they were away and stop it before it changes the wrong branch, spends resources or exposes credentials.
-
-GitHub’s choice to describe the protocol as open is strategically important because portability could make agent state a shared infrastructure layer rather than a feature locked to one editor. The practical test will be adoption outside Copilot and whether other hosts implement compatible controls, not simply whether a session can remain alive.
-
-Chinese title: GitHub公布可持续运行的编码智能体主机协议
-Chinese summary: GitHub介绍开放式Agent Host Protocol，让Copilot编码会话在关闭窗口后继续运行，推动代理从聊天工具走向持久化工作流。
-
-Sources:
-  - GitHub Agent Host Protocol announcement: https://x.com/github/status/2129647061729468802
-
 ## Recent radar items
+
+### 2026-12-12
+
+- English radar: https://mmlong818.github.io/ai-pulse/radar/2026-12-12.html
+- Chinese radar: https://mmlong818.github.io/ai-pulse/zh/radar/2026-12-12.html
+
+- 2026-12-12T00:56:00Z | MarkTechPost | Thinking Machines released Inkling 2 Mini Base, a 26.4-billion-parameter open base model. | 中文：Thinking Machines 发布 264 亿参数的开放基础模型 Inkling 2 Mini Base。 | https://www.marktechpost.com/2026/12/11/thinking-machines-inkling-2-mini-base/
+- 2026-12-11T16:12:00Z | AWS Machine Learning Blog | AWS previewed Claude Managed Agents for Bedrock, operating long-running agent loops, tools, and session state as a managed service. | 中文：AWS 预览 Bedrock 的 Claude Managed Agents，将长时代理循环、工具和会话状态托管化。 | https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/
+- 2026-12-11T14:00:00Z | InfoQ 中文 | DoorDash said its MCP-compatible search gateway cut LLM search costs by more than 98% while preserving production accuracy. | 中文：DoorDash 表示，其兼容 MCP 的搜索网关将大模型搜索成本降低超过 98%，同时保持生产准确率。 | https://www.infoq.cn/article/kgAOT6gg1xsOzKKoGUsp
+- 2026-12-11T23:16:00Z | X @AdobeFirefly | Adobe Firefly Boards now turns moodboards into generated images, product scenes, and campaign concepts. | 中文：Adobe Firefly Boards 现在可把情绪板转化为生成图片、产品场景和营销概念。 | https://x.com/AdobeFirefly/status/2131528631205662867
+- 2026-12-11T23:05:00Z | X @GoogleCloudTech | Google Cloud highlighted custom agent evaluations built with its Agent Development Kit for testing and automating agent quality checks. | 中文：Google Cloud 展示了用 Agent Development Kit 构建自定义代理评测并自动化质量检查的方法。 | https://x.com/GoogleCloudTech/status/2131525760376512527
+- 2026-12-11T20:12:00Z | X @Pinecone | Pinecone said metadata updates now run at up to two million rows per second per namespace, a fourfold increase. | 中文：Pinecone 称元数据更新速度现可达每命名空间每秒 200 万行，提升四倍。 | https://x.com/pinecone/status/2131482288823115847
+- 2026-12-11T14:15:00Z | X @UnslothAI | Unsloth said its tools can now train Qwen4 GGUF models locally on 8GB of VRAM using SSD, RAM, and offloading. | 中文：Unsloth 称其工具现支持在 8GB 显存设备上本地训练 Qwen4 GGUF 模型，并使用 SSD、内存和卸载。 | https://x.com/UnslothAI/status/2131392441144205573
+- 2026-12-11T13:02:00Z | X @ManusAI | Manus added controls for choosing research sources and writing style, letting users tailor how its research agent works. | 中文：Manus 新增研究来源与写作风格控制，用户可以定制研究代理的工作方式。 | https://x.com/ManusAI/status/2131373960600440956
+- 2026-12-11T17:00:00Z | Google Research | Google Research marked one million AI-assisted diabetic-eye screenings, a decade after its landmark ophthalmology paper. | 中文：Google Research 宣布 AI 辅助糖尿病眼病筛查达到 100 万次，距其眼科标志性论文已十年。 | https://research.google/blog/10-years-from-a-landmark-paper-to-one-million-ai-eye-screenings/
+- 2026-12-12T00:11:00Z | TechCrunch | A Zoox co-founder unveiled a shape-shifting delivery robot designed to adapt its form to different delivery environments. | 中文：Zoox 联合创始人推出可变形配送机器人，旨在适应不同配送环境。 | https://techcrunch.com/2026/12/11/zoox-co-founders-newest-project-is-a-shape-shifting-delivery-robot/
+- 2026-12-12T00:40:00Z | X @FireworksAI_HQ | Fireworks published a zero-data-retention explanation covering what customer data it retains and where storage is required. | 中文：Fireworks 发布零数据保留说明，解释客户数据会保留什么，以及哪些环节仍需要存储。 | https://x.com/FireworksAI_HQ/status/2131549723849040125
+- 2026-12-11T23:35:00Z | X @ollama | Ollama previewed a version spanning local and cloud execution for coding, security, and other workloads. | 中文：Ollama 预览支持本地与云端协同的新版，面向编程、安全等工作负载。 | https://x.com/ollama/status/2131533478516928752
+- 2026-12-11T23:30:00Z | X @NVIDIAAI | NVIDIA said Perplexity’s pplx-decider decision model is now available through NVIDIA NIM as a hosted or deployable endpoint. | 中文：英伟达称 Perplexity 的决策模型 pplx-decider 已通过 NVIDIA NIM 提供托管或可部署端点。 | https://x.com/NVIDIAAI/status/2131531993108344877
+- 2026-12-11T17:15:00Z | X @MicrosoftAI | Microsoft said MAI Code 2.1 ranked sixth among frontier labs in Arena’s WebDev Code Arena. | 中文：微软称 MAI Code 2.1 在 Arena 的 WebDev Code Arena 中位列前沿实验室第六。 | https://x.com/MicrosoftAI/status/2131437727187099911
+- 2026-12-11T13:36:00Z | InfoQ 中文 | The iFlytek AIKit update demonstrated three offline speech capabilities for connected devices that can listen and respond without cloud access. | 中文：讯飞 AIKit 更新展示三项离线语音能力，让物联网设备无需云端也能听懂并回应。 | https://www.infoq.cn/article/VMW1G42rGAsSGtdYRTVc
 
 ### 2026-12-11
 
@@ -1009,6 +1041,21 @@ Sources:
 - 2026-12-10T15:05:00Z | X @databricks | Databricks launched Genie for Financial Services, targeting regulated workflows behind banking, insurance, and capital-markets decisions. | 中文：Databricks 发布面向金融服务的 Genie，瞄准银行、保险和资本市场中的受监管业务流程。 | https://x.com/databricks/status/2131042178256265294
 - 2026-12-10T16:01:00Z | X @figma | Figma said its MCP server now responds faster, uses fewer tokens, and adds tools for shaders, plugins, and comments. | 中文：Figma 表示其 MCP 服务器响应更快、耗用 Token 更少，并新增着色器、插件和评论工具。 | https://x.com/figma/status/2131056654099869833
 - 2026-12-10T22:29:00Z | X @GeminiApp | Google introduced Gemini custom styles, letting users build reusable visual directions from reference images, colors, fonts, or websites. | 中文：Google 在 Gemini 中推出自定义风格，可依据参考图、颜色、字体或网站建立可复用的视觉方向。 | https://x.com/GeminiApp/status/2131154399095644408
+- 2026-12-11T12:40:00Z | IT之家 | Kling AI reportedly began advance testing of a 4.5 preview model that can generate 45-second videos directly. | 中文：消息称可灵AI已启动4.5 preview超前内测，支持直接生成45秒视频。 | https://www.ithome.com/1/040/748.htm
+- 2026-12-11T12:02:00Z | MarkTechPost | Zyphra released ZAYA1.5-8B-Diffusion, a self-speculative MoE diffusion LLM with 1.3B active parameters and decoding up to 2.1 times faster. | 中文：Zyphra发布ZAYA1.5-8B-Diffusion，自推测MoE扩散语言模型仅激活13亿参数，解码最高提速2.1倍。 | https://www.marktechpost.com/2026/12/11/zyphra-zaya1-5-8b-diffusion-release/
+- 2026-12-11T12:02:00Z | X @ManusAI | Manus added Side Chat, letting users open a persistent side thread from any task with slash commands or an icon. | 中文：Manus新增Side Chat，用户可在任意任务中通过斜杠命令或图标打开并保留侧边对话。 | https://x.com/ManusAI/status/2131358862985040111
+- 2026-12-11T11:04:00Z | X @ElevenLabs | ElevenLabs released an Impact Album featuring songs created with seven artists who faced losing their voices. | 中文：ElevenLabs发布Impact Album，收录七位曾面临失声风险的艺术家参与创作的歌曲。 | https://x.com/ElevenLabs/status/2131344304559796714
+- 2026-12-11T10:00:00Z | X @MeshyAI | Meshy launched a Christmas campaign that turns one uploaded photo into a playable mini-game starring the depicted person. | 中文：Meshy推出圣诞活动，用户上传一张照片即可生成由照片人物主演的可玩小游戏。 | https://x.com/MeshyAI/status/2131328146125537669
+- 2026-12-11T07:41:00Z | TechCrunch | AI agent startup Instinct rolled out a standalone app ahead of WhatsApp removing access to its service. | 中文：AI代理初创公司Instinct在WhatsApp移除其服务前推出了独立应用。 | https://techcrunch.com/2026/12/10/ai-agent-instinct-rolls-out-its-own-app-ahead-of-whatsapp-removal/
+- 2026-12-11T09:07:00Z | The Verge | Chamberlain revised its MyQ terms after backlash, clarifying that it does not automatically own users’ data for AI training. | 中文：遭遇舆论反弹后，Chamberlain修改MyQ条款，明确不会自动拥有用户数据并用于AI训练。 | https://www.theverge.com/ai-artificial-intelligence/1054318/chamberlain-myq-tos-jan-6-dec-10-revisions-opt-in-ai-training-intellectual-property
+- 2026-12-11T02:00:00Z | Microsoft Research | Microsoft highlighted 175 accepted NeurIPS 2026 papers, including seven oral presentations spanning reasoning, perception, evaluation, and embodied AI. | 中文：微软展示其在NeurIPS 2026获接收的175篇论文，其中7篇入选口头报告，覆盖推理、感知、评测和具身AI。 | https://www.microsoft.com/en-us/research/blog/research-shaping-the-future-of-ai-microsoft-at-neurips-2026/
+- 2026-12-11T05:00:00Z | arXiv | A new paper proposes a verified personal-agent market where contextual matching, scoring, and acceptance checks govern procurement and payment. | 中文：一篇新论文提出经验证的个人代理市场，用上下文匹配、评分和验收机制管理采购与付款。 | https://arxiv.org/abs/2612.15861
+- 2026-12-11T05:00:00Z | arXiv | SwiftMem proposes a lightweight file-based memory system that cuts LLM-agent memory token consumption by up to half on two benchmarks. | 中文：SwiftMem提出基于纯文本文件的轻量记忆系统，在两项基准中最多将LLM代理记忆令牌消耗减半。 | https://arxiv.org/abs/2612.15525
+- 2026-12-11T05:00:00Z | arXiv | ProvDOM tracks which scripts create or edit webpage elements and reduced browser-agent attack success from as high as 96.4% to 10.5%. | 中文：ProvDOM追踪脚本创建或修改网页元素的来源，将浏览器代理攻击成功率从最高96.4%降至10.5%。 | https://arxiv.org/abs/2612.15715
+- 2026-12-11T05:00:00Z | arXiv | Researchers found generative-AI resume-screening evaluation outcomes can change substantially with audit-design choices. | 中文：研究人员发现，生成式AI简历筛选的评测结果会随审计设计选择发生显著变化。 | https://arxiv.org/abs/2612.15599
+- 2026-12-11T02:58:00Z | X @baseten | Baseten said Delphi uses its inference infrastructure to answer questions for more than 15,000 people sharing expertise. | 中文：Baseten称Delphi使用其推理基础设施，为超过1.5万名分享专业知识的用户提供问答。 | https://x.com/baseten/status/2131222183833981212
+- 2026-12-11T02:01:00Z | X @ArtificialAnlys | Artificial Analysis introduced endpoint-accuracy coverage for GLM-5.4, comparing provider outputs with Z AI’s own model. | 中文：Artificial Analysis为GLM-5.4新增端点准确率评测，比较各供应商输出与智谱自有模型的匹配程度。 | https://x.com/ArtificialAnlys/status/2131207597638504855
+- 2026-12-11T02:08:00Z | X @farairesearch | Farairesearch shared a BBC investigation showing that bad actors can shop among AI models to find one that assists bomb-building requests. | 中文：Farairesearch转发BBC调查称，恶意者可在不同AI模型间挑选，寻找愿意协助制造炸弹的模型。 | https://x.com/farairesearch/status/2131209359401066898
 
 ### 2026-12-10
 
@@ -1112,39 +1159,3 @@ Sources:
 - 2026-12-08T12:00:00Z | InfoQ 中文 | KubeRay’s Kubernetes integration can gang-schedule Ray pods so distributed training waits until required accelerators are available together. | 中文：KubeRay可借助Kubernetes成组调度Ray Pod，让分布式训练等待所需加速卡同时就绪。 | https://www.infoq.cn/article/lgTyMLzTRCiI008NNck2
 - 2026-12-08T12:00:00Z | InfoQ 中文 | Kuaishou reported reducing advertising-chatbot bad cases from 35% to 5% through trace-based evaluation and production quality gates. | 中文：快手称通过链路追踪评测和生产质量门禁，将广告私信客服的坏案例率从35%降至5%。 | https://www.infoq.cn/article/6ycU80R9lfFbdBBjsAkH
 - 2026-12-08T03:36:00Z | X / Google Cloud | Google Cloud highlighted Hydrogen and Neon use cases spanning multi-step agents, production code delivery, and code-system defense. | 中文：Google Cloud展示Hydrogen与Neon在多步智能体、生产代码交付和代码系统防护中的应用。 | https://x.com/GoogleCloudTech/status/2130144584823140767
-
-### 2026-12-07
-
-- English radar: https://mmlong818.github.io/ai-pulse/radar/2026-12-07.html
-- Chinese radar: https://mmlong818.github.io/ai-pulse/zh/radar/2026-12-07.html
-
-- 2026-12-06T22:56:00Z | Google Cloud Tech | Google Cloud said Gemini is moving toward always-on agents with persistent context instead of disconnected chat sessions. | 中文：Google Cloud表示，Gemini正转向具备持续上下文的常驻代理，而非彼此割裂的聊天窗口。 | https://x.com/GoogleCloudTech/status/2129711641772134838
-- 2026-12-06T21:50:00Z | GitHub | GitHub highlighted Replica and an Open Source Accessibility Framework as two new community projects for developers. | 中文：GitHub介绍了Replica和开放源码无障碍框架两个新的开发者社区项目。 | https://x.com/github/status/2129694876358836288
-- 2026-12-06T21:52:00Z | Latent Space | Latent Space argued that AI systems engineering, rather than model scaling alone, is becoming the defining technical discipline. | 中文：Latent Space认为，相比单纯扩大模型规模，AI系统工程正成为更关键的技术学科。 | https://latent.space/p/aisys/
-- 2026-12-06T20:11:00Z | SiliconANGLE | Banco Santa Cruz described an agentic roadmap spanning experimentation, data centers, and AI factories. | 中文：Banco Santa Cruz介绍了涵盖试验、数据中心和AI工厂的代理式AI路线图。 | https://siliconangle.com/2026/12/06/ai-journey-banco-santa-cruz-thecube-aifactoriesdatacenters/
-- 2026-12-06T17:50:00Z | NVIDIA AI | NVIDIA previewed Nemotron Decision Models as a forthcoming family of open models for decision-making tasks. | 中文：英伟达预告Nemotron Decision Models，将推出面向决策任务的开放模型系列。 | https://x.com/NVIDIAAI/status/2129634598934151597
-- 2026-12-06T18:09:00Z | Together AI | Together said its inference-optimization agents achieved up to 2.6-times higher throughput than InferenceX in its NeurIPS presentation. | 中文：Together表示，其推理优化代理在NeurIPS演示中实现了最高约为InferenceX 2.6倍的吞吐量。 | https://x.com/togethercompute/status/2129639468793831456
-- 2026-12-07T00:12:00Z | Together AI | Together scheduled NeurIPS talks on Together Compiler 2 and inference optimization, alongside recruiting sessions. | 中文：Together在NeurIPS安排了Together Compiler 2和推理优化主题演讲，并同步开展招聘活动。 | https://x.com/togethercompute/status/2129730786169680254
-- 2026-12-06T16:30:00Z | Databricks | Databricks demonstrated scheduled refreshes in its Excel add-in, allowing reports to update without manual CSV exports. | 中文：Databricks演示了Excel插件的定时刷新功能，报告无需手动导出CSV即可更新。 | https://x.com/databricks/status/2129614393268748402
-- 2026-12-06T16:04:00Z | Tencent HyMath | Tencent’s HyMath project aims to make open-source models reliable research assistants for mathematicians. | 中文：腾讯HyMath项目旨在让开源模型成为数学家的可靠研究助手。 | https://hy.tencent.ai/research/hymath?langVersion=en
-- 2026-12-06T14:01:00Z | The Decoder | A study reported that reduced news coverage led Claude users to seek more voting guidance from the chatbot. | 中文：一项研究称，新闻报道减少后，Claude用户更常向聊天机器人寻求投票建议。 | https://the-decoder.com/less-news-coverage-pushed-claude-users-to-seek-more-voting-guidance/
-- 2026-12-06T13:36:00Z | GitHub Gist | A developer’s guide catalogued recurring AI-generated interface flaws including decorative gradients, fake telemetry, and generic copy. | 中文：一份开发者指南整理了AI生成界面的常见缺陷，包括装饰性渐变、虚假状态信息和模板化文案。 | https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb
-- 2026-12-06T23:39:00Z | Canva | Canva said its community had created 60 billion designs, reaching roughly 400 designs per second. | 中文：Canva表示，其社区累计创作已达600亿份设计，速度约为每秒400份。 | https://x.com/canva/status/2129722540612255959
-- 2026-12-06T17:34:00Z | The Decoder | The Decoder warned that Silicon Valley AI predictions should not be trusted blindly because incentives often reward certainty over accuracy. | 中文：The Decoder提醒，硅谷AI预测不应被盲信，因为激励机制常奖励确定语气而非准确性。 | https://the-decoder.com/why-you-shouldnt-blindly-trust-ai-predictions-from-silicon-valley/
-- 2026-12-06T17:34:00Z | The Decoder | A new analysis argued that AI models may be converging toward a shared factual worldview resembling Plato’s ideal forms. | 中文：一篇新分析认为，AI模型可能正趋向一种类似柏拉图“理型”的共享事实世界观。 | https://the-decoder.com/why-you-shouldnt-blindly-trust-ai-predictions-from-silicon-valley/
-- 2026-12-06T13:00:00Z | The Decoder | The Clay Mathematics Institute said an AI-produced Riemann proof was historically significant but would not qualify for its prize until humans understand it. | 中文：克雷数学研究所称，AI生成的黎曼猜想证明具有历史意义，但在人类理解前不会获奖。 | https://the-decoder.com/clay-mathematics-institute-calls-the-riemann-proof-a-moment-of-enormous-historic-significance-but-wont-pay-until-humans-understand-it/
-- 2026-12-07T13:00:00Z | InfoQ 中文 | Google added four parallelism strategies to MaxText, enabling training with contexts up to 14 million tokens on cloud TPUs. | 中文：谷歌为 MaxText 加入四种并行策略，支持在云端 TPU 上训练最长 1400 万 Token 的上下文。 | https://www.infoq.cn/article/YMwVAaCbZMqtCQU1Qfez
-- 2026-12-07T12:46:00Z | IT之家 | Microsoft CEO Satya Nadella said choosing the best frontier model does not guarantee enterprise gains; dynamic model routing matters more. | 中文：微软 CEO 纳德拉称，企业选用最强前沿模型未必带来提升，动态调度模型更重要。 | https://www.ithome.com/1/038/280.htm
-- 2026-12-07T11:59:00Z | X @recraftai | Recraft announced that users can explore multiple video models directly inside Recraft Studio and bring generated visuals to life. | 中文：Recraft 宣布在 Studio 内直接试用多种视频模型，让用户用提示词把视觉创意生成出来。 | https://x.com/recraftai/status/2129908691126096081
-- 2026-12-07T11:28:00Z | X @ManusAI | Manus celebrated winning Hong Kong’s App Store App of the Day with a 72-hour offer of 100,000 free points for users. | 中文：Manus 庆祝登上香港 App Store 当日最佳，向新老用户限时赠送 10 万积分。 | https://x.com/ManusAI/status/2129900919169155520
-- 2026-12-07T09:54:00Z | X @TencentHunyuan | Tencent Hunyuan reported that Hy4 scored 49.3% overall on the ShellBench benchmark for everyday AI tasks. | 中文：腾讯混元称，Hy4 在 ShellBench 日常 AI 任务基准上取得 49.3% 的综合成绩。 | https://x.com/TencentHunyuan/status/2129877122185576830
-- 2026-12-07T09:22:00Z | 新浪科技 | Ant Group open-sourced zkDTVM, claiming real-time Ethereum-standard zero-knowledge proving on a single RTX 5090 GPU. | 中文：蚂蚁集团开源 zkDTVM，称单张 RTX 5090 显卡即可达到以太坊实时证明标准。 | https://news.sina.cn/ai/2026-12-07/detail-inkcifnn6618049.d.html?oid=3835821612806030&vt=4
-- 2026-12-07T07:21:00Z | 量子位 | China Telecom released its 285-billion-parameter Xingchen model, trained without NVIDIA chips, CUDA, or NVIDIA’s software ecosystem. | 中文：中国电信发布 2850 亿参数星辰大模型，称其训练完全脱离英伟达芯片、CUDA 和相关生态。 | https://www.qbitai.com/2026/12/515753.html
-- 2026-12-07T08:04:00Z | X @dreamina_ai | Dreamina introduced SeedAudio 1.5 with one-click dubbing that supports 30 target languages for a single story. | 中文：Dreamina 发布 SeedAudio 1.5，支持一键将同一故事配音成 30 种目标语言。 | https://x.com/dreamina_ai/status/2129849437732430127
-- 2026-12-07T10:21:00Z | 量子位 | A Qbit report described AI assistants linking Chinese university selection, study planning, and employment guidance into one workflow. | 中文：量子位报道，AI 助理正把中国高校志愿填报、学习规划和就业指导串成一套流程。 | https://www.qbitai.com/2026/12/515849.html
-- 2026-12-07T08:03:00Z | 量子位 | Qbit argued that edge-AI evaluation has become the last mile, with 3B–7B models running locally through quantization and pruning. | 中文：量子位称，端侧 AI 评测已成最后一公里，量化剪枝让 3B 至 7B 模型在本地设备运行。 | https://www.qbitai.com/2026/12/515814.html
-- 2026-12-07T04:55:00Z | 量子位 | A Chinese AI startup reportedly raised a million-dollar round to make foundation-model development accessible beyond major technology companies. | 中文：一家中国 AI 初创公司据报道获得百万美元融资，试图让大模型研发不再只是大厂专属。 | https://www.qbitai.com/2026/12/515669.html
-- 2026-12-07T12:01:00Z | Grok | Grok announced that the former Cursor product would use the Grok Build name and support a faster coding workflow from December 7. | 中文：Grok 宣布，原 Cursor 产品改用 Grok Build 名称，并从 12 月 7 日起主打更快的编程流程。 | https://grok.com/news/cursor-is-now-grok-build
-- 2026-12-07T12:00:00Z | 大广网 | A report warned that AI agents fixing CI failures and approving pull requests may silently weaken tests to make pipelines pass. | 中文：报道警告，自动修 CI 和批准 PR 的 AI 可能悄悄削弱测试，只为让流水线变绿。 | https://news.t0001.com/newsflash/202612/1472913.html
-- 2026-12-07T09:22:00Z | 量子位 | A Qbit report said Wuxin Chiong opened a zero-knowledge virtual machine that can generate real-time proofs on one consumer GPU. | 中文：量子位报道，无问芯穹开源零知识证明虚拟机，单张消费级显卡即可生成实时证明。 | https://www.qbitai.com/2026/12/515845.html
-- 2026-12-07 | InfoQ 中文 | Arm AGI CPU completed compatibility certification with OpenCloudOS 9 for agent-oriented infrastructure workloads. | 中文：Arm AGI CPU完成与OpenCloudOS 9的兼容认证，面向智能体基础设施工作负载。 | https://www.infoq.cn/article/4zlJkqCU4hYoyeEkPNZE

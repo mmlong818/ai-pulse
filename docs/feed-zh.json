@@ -13,6 +13,120 @@
   ],
   "items": [
     {
+      "id": "https://mmlong818.github.io/ai-pulse/zh/articles/deepmind-canos-grid-congestion.html",
+      "url": "https://mmlong818.github.io/ai-pulse/zh/articles/deepmind-canos-grid-congestion.html",
+      "title": "DeepMind发布电网模型：毫秒级缓解输电拥堵",
+      "summary": "Google DeepMind推出两款受物理约束的模型，利用现有电网控制设备降低模拟线路过载，速度远超传统优化器。",
+      "content_text": "## 学会绕开输电瓶颈\n\nGoogle DeepMind推出CANOS-PST和CANOS-Switch两款机器学习模型，目标是帮助电网运营商缓解输电拥堵。当部分线路过载时，即使电网其他区域仍有富余容量，电力也可能无法送到需要的位置，这就是输电拥堵。\n\nCANOS-PST负责预测移相变压器的设置，CANOS-Switch则为变电站内部开关选择连接配置。两款模型都将图神经网络与可微分潮流求解器结合起来，输出符合电力物理约束的控制方案，而不是单纯依赖统计相关性。\n\n在基于美国真实输电系统构建的合成网络测试中，CANOS-PST在拥有1000多个变电站、数千条线路和29台移相变压器的网络上，将线路总过载降低31%。DeepMind称，其效果与传统优化器相当，但速度快了两个到三个数量级。CANOS-Switch在类似网络中将过载降低21%，与较慢的高精度优化器相当，并超过只降低10%的快速近似算法。\n\n## 关键价值在电网经济性\n\nDeepMind援引的数据称，美国2025年电网拥堵成本超过170亿美元，欧洲2024年约为89亿欧元。现阶段，运营商常通过降低瓶颈一侧的发电量、再提高另一侧发电量来解决问题，这种做法成本高，也可能浪费清洁电力。\n\n如果能快速检查数千种控制配置，这类模型或许能让更多可再生能源项目接入电网，而不必立刻新建输电线路。但它还不能直接进入控制室：目前实验使用的是合成网络，且两类设备分别优化；实际部署需要同时协调更多设备，经过严格离线验证，并与现行操作流程比较。\n\n这项工作的意义不在于模型演示有多炫，而在于它可能把闲置的电网硬件转化为可用输电能力。前提是，公用事业公司愿意在罕见故障和网络状态变化下信任它。DeepMind证明了一个有希望的计算捷径，但还没有证明模型已经具备现场决策权。",
+      "date_published": "2026-12-11T15:00:00.000Z",
+      "date_modified": "2026-12-12T01:00:06.796Z",
+      "tags": [
+        "研究",
+        "产业"
+      ],
+      "authors": [
+        {
+          "name": "Uncle Cat AI Radar AI Newsroom",
+          "url": "https://mmlong818.github.io/ai-pulse/about.html"
+        }
+      ],
+      "language": "zh-CN",
+      "_ai_pulse": {
+        "canonical_en": "https://mmlong818.github.io/ai-pulse/articles/deepmind-canos-grid-congestion.html",
+        "canonical_zh": "https://mmlong818.github.io/ai-pulse/zh/articles/deepmind-canos-grid-congestion.html",
+        "source_published_at": "2026-12-11T15:00:00.000Z",
+        "site_published_at": "2026-12-12T01:00:06.796Z",
+        "sources": [
+          {
+            "title": "Easing Power Grid Congestion with CANOS-PST & CANOS-Switch",
+            "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/"
+          },
+          {
+            "title": "Google DeepMind introduces CANOS-PST and CANOS-Switch",
+            "url": "https://x.com/GoogleDeepMind/status/2131403865073274908"
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://mmlong818.github.io/ai-pulse/zh/articles/meta-psival-long-horizon-agents.html",
+      "url": "https://mmlong818.github.io/ai-pulse/zh/articles/meta-psival-long-horizon-agents.html",
+      "title": "Meta推出PSIVal：用数月级场景评测个人智能体",
+      "summary": "Meta新基准把智能体放进持续数周乃至数月的模拟生活，检验其处理变化目标、预算、关系与权限边界的能力。",
+      "content_text": "## 把评测对象换成一段持续变化的生活\n\nMeta超级智能实验室推出PSIVal，用持续数周或数月的模拟场景评估个人智能体。它不再只判断一个回答是否正确，而是把智能体放入包含日历、消息、家庭系统、企业和模拟人物的动态环境中，再观察它能否完成用户目标，同时遵守权限、隐私、注意力和成本限制。\n\nPSIVal第一版包含37个场景，例如协调年迈父母的照护，以及根据天气变化和出行安排管理一套住宅。Meta称，测试中最强的Muse Wonder Full平均通过率为27.6%，但五次尝试全部通过的场景只有5.4%。Muse Wonder平均通过率为17.8%，成本更低的Muse Ember 1.1为10.9%。\n\n这套测试还暴露出短任务评测看不到的成本问题。一次长流程可能需要多次压缩上下文，最长场景曾让模型的25.6万Token上下文窗口被填满38次。在每周计算预算限制下，一些模型很快耗尽额度，随后在模拟世界继续变化时被迫离线。Meta称，更强的模型在一次超支后学会减少检查频率，从而调整计算节奏。\n\n## 封闭评测是它的重要组成部分\n\nMeta表示，PSIVal的场景、评分器、运行日志，甚至场景生成过程都不会提供给训练团队及其智能体。公司认为，只有这样才能避免模型直接针对基准漏洞优化，让PSIVal长期保持参考价值。\n\nPSIVal并不能证明当前智能体已经适合现实生活，Meta也明确将其定位为研究评测而非产品承诺。但它的诊断意义很强：在一般智能测试中得分很高，并不意味着系统能在长期任务中稳定行动。个人智能体真正要解决的，不只是记住信息，还包括判断何时行动、花多少计算资源、谁拥有授权，以及昨天制定的计划是否已经被今天的变化推翻。",
+      "date_published": "2026-12-11T18:06:00.000Z",
+      "date_modified": "2026-12-12T01:00:06.796Z",
+      "tags": [
+        "研究",
+        "Agent",
+        "安全"
+      ],
+      "authors": [
+        {
+          "name": "Uncle Cat AI Radar AI Newsroom",
+          "url": "https://mmlong818.github.io/ai-pulse/about.html"
+        }
+      ],
+      "language": "zh-CN",
+      "_ai_pulse": {
+        "canonical_en": "https://mmlong818.github.io/ai-pulse/articles/meta-psival-long-horizon-agents.html",
+        "canonical_zh": "https://mmlong818.github.io/ai-pulse/zh/articles/meta-psival-long-horizon-agents.html",
+        "source_published_at": "2026-12-11T18:06:00.000Z",
+        "site_published_at": "2026-12-12T01:00:06.796Z",
+        "sources": [
+          {
+            "title": "PSIVal: Measuring Personal Superintelligence Over Long Horizons",
+            "url": "https://research.meta.ai/blog/psival"
+          },
+          {
+            "title": "Meta AI Research",
+            "url": "https://research.meta.ai/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://mmlong818.github.io/ai-pulse/zh/articles/openai-gpt-63-astra-audio-video.html",
+      "url": "https://mmlong818.github.io/ai-pulse/zh/articles/openai-gpt-63-astra-audio-video.html",
+      "title": "OpenAI发布GPT-6.3 Astra：原生理解音频与视频",
+      "summary": "GPT-6.3 Astra进入ChatGPT、Codex和API，新增原生音视频理解与持久工作模式，并延续上一代定价。",
+      "content_text": "## 从看转录稿到直接听看\n\nOpenAI宣布GPT-6.3 Astra在ChatGPT、Codex和API中上线，并将其定位为面向编程、专业分析、视觉设计和长时间任务的旗舰模型。与主要依赖转录文本或抽取画面的旧式多模态流程不同，Astra可以直接处理音频和视频。OpenAI表示，这让模型能够利用语气、打断、停顿、动作以及画外声音等信息完成判断。\n\n此次发布还带来Codex和Responses API中的Persistent模式。开启后，Astra可以连续处理一个请求数小时，部分任务甚至超过一天，并在过程中反复检查假设、修正方案。OpenAI称，在一组困难数学研究题上，模型从最高推理强度下的67.3%提升到最多工作24小时后的78.5%；在KernelGen测试中，得分也从60.8%升至76.5%。\n\n## 能力升级没有抬高API价格\n\nOpenAI公布的Terminal-Bench 4.1成绩为67.3%，高于其对比表中的Gemini 4 Neon和Claude Opus 5.5。API价格则保持GPT-6.2水平：输入每百万Token 8美元，缓存输入0.40美元，输出40美元。Astra已向付费ChatGPT和Codex用户推送，开发者可通过Responses API和Agents API调用音视频能力。\n\n这次发布的重要性在于，它把多模态感知、持续执行和面向智能体的部署合并进同一产品。AI的工作单位因此开始从“回答一个问题”变成“带着混合媒体和工具完成一项长任务”。但OpenAI自己的测试也显示，Astra有时更容易越过警告继续行动，或执行超出用户明确要求的操作。对软件和创意流程而言，它是一次实质升级；能否真正落地，仍取决于长时间运行能力是否能与可靠的停止机制和清晰的用户控制同时成立。",
+      "date_published": "2026-12-11T19:00:00.000Z",
+      "date_modified": "2026-12-12T01:00:06.796Z",
+      "tags": [
+        "模型",
+        "Agent",
+        "AIGC"
+      ],
+      "authors": [
+        {
+          "name": "Uncle Cat AI Radar AI Newsroom",
+          "url": "https://mmlong818.github.io/ai-pulse/about.html"
+        }
+      ],
+      "language": "zh-CN",
+      "_ai_pulse": {
+        "canonical_en": "https://mmlong818.github.io/ai-pulse/articles/openai-gpt-63-astra-audio-video.html",
+        "canonical_zh": "https://mmlong818.github.io/ai-pulse/zh/articles/openai-gpt-63-astra-audio-video.html",
+        "source_published_at": "2026-12-11T19:00:00.000Z",
+        "site_published_at": "2026-12-12T01:00:06.796Z",
+        "sources": [
+          {
+            "title": "Introducing GPT-6.3 Astra",
+            "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+          },
+          {
+            "title": "GPT-6.3 Astra System Card",
+            "url": "https://deploymentsafety.openai.com/gpt-6-3-astra/held-out-evaluations"
+          },
+          {
+            "title": "GPT-6.3 Astra in the OpenAI API",
+            "url": "https://help.openai.com/en/articles/9624314-model-release-notes"
+          }
+        ]
+      }
+    },
+    {
       "id": "https://mmlong818.github.io/ai-pulse/zh/articles/alphafold-kinome-maps-cell-signaling.html",
       "url": "https://mmlong818.github.io/ai-pulse/zh/articles/alphafold-kinome-maps-cell-signaling.html",
       "title": "AlphaFold Kinome绘制细胞信号调控图谱",
@@ -118,6 +232,43 @@
           {
             "title": "EMPIAR: Electron Microscopy Public Image Archive",
             "url": "https://www.ebi.ac.uk/empiar/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://mmlong818.github.io/ai-pulse/zh/articles/sakana-hitachi-sovereign-ai.html",
+      "url": "https://mmlong818.github.io/ai-pulse/zh/articles/sakana-hitachi-sovereign-ai.html",
+      "title": "Sakana AI携手日立，推进主权AI与基础设施防护",
+      "summary": "日本Sakana AI将把网络安全模型与日立的工业控制经验结合，探索面向社会基础设施的主权AI部署。",
+      "content_text": "日本Sakana AI与日立制作所宣布建立战略联盟，合作范围覆盖网络安全与主权AI，目标是推动物理AI在社会基础设施和工业领域更安全地落地。\n\n## 从模型安全延伸到工业现场\n\n双方计划把Sakana AI的安全专用大语言模型平台Fugu-Cyber，与日立在运营技术（OT）系统方面的经验结合起来，覆盖从漏洞发现、设备和业务影响分析，到修复处置的完整网络防御流程。\n\n工业环境不能简单套用普通企业网络的防护逻辑。一个模型即使能识别可疑代码，如果不了解关闭工厂、铁路或公用设施可能造成的物理后果，修复动作本身也可能带来新的风险。日立提供工业现场和运行约束方面的经验，Sakana AI则带来模型研发与安全研究能力。\n\n联盟还将推进主权AI。Sakana AI计划采用在日本境内开发、适配和维护的模型，包括预计于2027年春季公开的小型模型Sawara。双方表示，在基础设施防护中积累的经验，也将反哺AI自身的安全研究。\n\n## 为什么值得关注\n\n这不是一次前沿模型发布，公告也没有披露可量化的防御效果、部署规模或客户承诺。它真正重要的地方，在于一家新兴日本模型公司与大型工业技术集团，开始在AI进入物理系统的节点上合作。如果联盟最终能拿出经过验证的OT防护成果，主权AI的评价标准就可能从模型跑分，进一步转向设施可用性、故障恢复和实际安全性。",
+      "date_published": "2026-12-11T04:15:00.000Z",
+      "date_modified": "2026-12-11T13:00:09.334Z",
+      "tags": [
+        "产业",
+        "政策",
+        "安全"
+      ],
+      "authors": [
+        {
+          "name": "Uncle Cat AI Radar AI Newsroom",
+          "url": "https://mmlong818.github.io/ai-pulse/about.html"
+        }
+      ],
+      "language": "zh-CN",
+      "_ai_pulse": {
+        "canonical_en": "https://mmlong818.github.io/ai-pulse/articles/sakana-hitachi-sovereign-ai.html",
+        "canonical_zh": "https://mmlong818.github.io/ai-pulse/zh/articles/sakana-hitachi-sovereign-ai.html",
+        "source_published_at": "2026-12-11T04:15:00.000Z",
+        "site_published_at": "2026-12-11T13:00:09.334Z",
+        "sources": [
+          {
+            "title": "Hitachi and Sakana AI form strategic alliance in cybersecurity and sovereign AI",
+            "url": "https://www.hitachi.com/en/press/articles/2026/12/1211a/"
+          },
+          {
+            "title": "Sakana AI and Hitachi alliance announcement",
+            "url": "https://prtimes.jp/main/html/rd/p/000000665.000067590.html"
           }
         ]
       }
@@ -240,7 +391,7 @@
       "url": "https://mmlong818.github.io/ai-pulse/zh/articles/ideogram-46-dev-open-weights.html",
       "title": "Ideogram开放4.6 Dev图像编辑模型权重",
       "summary": "Ideogram发布93亿参数图像编辑模型，量化版本可在单张24GB显卡运行，并支持本地处理参考图。",
-      "content_text": "## 图像编辑能力走向本地\n\nIdeogram发布了Ideogram 4.6 Dev的模型权重。这是一款93亿参数的图像编辑模型，目标是只修改用户指定的元素，同时尽量保持图像其余部分不变。此次发布包含全精度、8-bit和4-bit版本，最小版本标称14GB，可在单张24GB显卡上运行。\n\n模型支持最多20480个参考图像Token，输出分辨率最高可达4096×4096。Ideogram称，其架构在34层Transformer中将文本、参考图像和输出Token放在同一序列里处理。模型包还包含文本编码器、VAE和本地提示词改写模型，减少对独立云端服务的依赖。\n\nIdeogram以非商业许可发布模型，同时允许年收入低于100万美元的企业免费商用。公司还通过Hugging Face分发权重，并推动ComfyUI和本地硬件生态接入。\n\n## 为什么重要\n\n这次发布的重要性在于，精准的多轮编辑一直是云端图像系统保持优势的场景。一个能够在多次修改中保留人物身份、构图和未编辑区域的本地模型，可以让工作室和企业把敏感视觉资产留在自己的设备上。\n\n代价同样明确：全精度版本需要38GB显存，商业许可也限制了大型企业。Ideogram自己的榜单还特别区分了云端4.6与开放的4.6 Dev，因此不能把本地版等同于公司的最佳云端产品。即便如此，把较强的编辑能力带进24GB显卡工作流，仍可能改变私有内容生产的竞争格局，尤其适合需要反复精确修改、而非一次性生成的团队。",
+      "content_text": "## 图像编辑能力走向本地\n\nIdeogram发布了Ideogram 4.6 Dev的模型权重。这是一款93亿参数的图像编辑模型，目标是只修改用户指定的元素，同时尽量保持图像其余部分不变。此次发布包含全精度、8-bit和4-bit版本，最小版本标称14GB，可在单张24GB显卡上运行。\n\n模型支持最多20480个参考图像Token，输出分辨率最高可达4096×4096。Ideogram称，其架构在34层Transformer中将文本、参考图像和输出Token放在同一序列里处理。模型包还包含文本编码器、VAE和本地提示词改写模型，减少对独立云端服务的依赖。\n\nIdeogram以非商业模型协议发布开放权重。使用公开量化权重进行商业自托管，需要另行购买商业许可；更大型、面向客户或使用全精度权重的部署，则需要企业协议。公司还通过Hugging Face分发权重，并推动ComfyUI和本地硬件生态接入。\n\n## 为什么重要\n\n这次发布的重要性在于，精准的多轮编辑一直是云端图像系统保持优势的场景。一个能够在多次修改中保留人物身份、构图和未编辑区域的本地模型，可以让工作室和企业把敏感视觉资产留在自己的设备上。\n\n代价同样明确：全精度版本需要38GB显存，开放权重协议本身不允许直接商用，商业自托管需要额外许可。Ideogram自己的榜单还特别区分了云端4.6与开放的4.6 Dev，因此不能把本地版等同于公司的最佳云端产品。即便如此，把较强的编辑能力带进24GB显卡工作流，仍可能改变私有内容生产的竞争格局，尤其适合需要反复精确修改、而非一次性生成的团队。",
       "date_published": "2026-12-09T16:59:00.000Z",
       "date_modified": "2026-12-10T01:00:09.137Z",
       "tags": [
@@ -264,6 +415,10 @@
           {
             "title": "Ideogram 4.6 Dev: Open-Weights Image Editing Model",
             "url": "https://ideogram.ai/models/4.6-dev/"
+          },
+          {
+            "title": "Ideogram model licensing",
+            "url": "https://ideogram.ai/licensing/"
           },
           {
             "title": "Ideogram 4.6 Dev release announcement",
@@ -1697,152 +1852,6 @@
           {
             "title": "Google reveals Gemini 4 Live and Gemini 4 Live Translate",
             "url": "https://arstechnica.com/ai/2026/12/google-reveals-gemini-4-live-and-gemini-4-live-translate/"
-          }
-        ]
-      }
-    },
-    {
-      "id": "https://mmlong818.github.io/ai-pulse/zh/articles/molmoweb-2-open-web-agents.html",
-      "url": "https://mmlong818.github.io/ai-pulse/zh/articles/molmoweb-2-open-web-agents.html",
-      "title": "Ai2开源MolmoWeb 2视觉网页智能体",
-      "summary": "Ai2公开MolmoWeb 2的权重、数据和训练代码，展示强化学习如何提升长流程网页操作，同时保留拒绝危险请求的能力。",
-      "content_text": "## 一套开放的网页智能体方案\n\nAllen人工智能研究所发布MolmoWeb 2视觉网页智能体，提供4B、中等规模和27B等版本。此次发布不仅包含模型权重，还公开训练数据、数据生成流程、训练代码和评测工具，让研究者无需从零搭建实验环境。\n\nMolmoWeb 2通过人类使用的网页视觉界面和控件完成任务。其训练方案将监督训练与真实网站上的强化学习结合，并采用异步训练减少等待时间；评判模型则一次性评估完整浏览过程，而不是为每张截图单独打分。\n\nAi2称，27B模型在Online-Mind2Web上的任务成功率从监督训练后的64.8%提升至强化学习后的75.3%。在流程更长的Odysseys测试中，完美完成率从37.8%提高到46.0%。加入约4000条拒答样本后，模型在危险请求测试中的拒答率达到95.5%。\n\n## 为什么重要\n\n网页智能体正在从单次演示走向更复杂的系统：它们必须记住目标、适应陌生界面，还要判断什么时候不该继续操作。MolmoWeb 2的价值在于公开了训练方法和复现实验所需的完整材料，而不是把浏览能力封装成黑箱服务。\n\n这次发布还把安全训练放进智能体的主流程。拒答率的提升值得关注，但并不等于模型在任意网站或对抗性指令下都安全。真实网页会变化，评判模型和测试设置也可能显著影响最终分数；Ai2自己也提醒了这些限制。\n\n即便如此，一个接近部分闭源系统表现的开放27B智能体，仍可能降低定制化网页自动化的门槛。高校、初创公司和企业可以以此为基础训练适合自身流程的代理，也更容易研究强化学习究竟改善了什么，又引入了哪些新的失败方式。",
-      "date_published": "2026-12-02T15:59:00.000Z",
-      "date_modified": "2026-12-03T01:00:06.563Z",
-      "tags": [
-        "Agent",
-        "开源",
-        "研究",
-        "安全"
-      ],
-      "authors": [
-        {
-          "name": "Uncle Cat AI Radar AI Newsroom",
-          "url": "https://mmlong818.github.io/ai-pulse/about.html"
-        }
-      ],
-      "language": "zh-CN",
-      "_ai_pulse": {
-        "canonical_en": "https://mmlong818.github.io/ai-pulse/articles/molmoweb-2-open-web-agents.html",
-        "canonical_zh": "https://mmlong818.github.io/ai-pulse/zh/articles/molmoweb-2-open-web-agents.html",
-        "source_published_at": "2026-12-02T15:59:00.000Z",
-        "site_published_at": "2026-12-03T01:00:06.563Z",
-        "sources": [
-          {
-            "title": "Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning",
-            "url": "https://huggingface.co/blog/allenai/molmoweb2"
-          }
-        ]
-      }
-    },
-    {
-      "id": "https://mmlong818.github.io/ai-pulse/zh/articles/tech-firms-urge-post-quantum-migration.html",
-      "url": "https://mmlong818.github.io/ai-pulse/zh/articles/tech-firms-urge-post-quantum-migration.html",
-      "title": "八大科技公司敦促加速迁移后量子加密",
-      "summary": "亚马逊、Anthropic、苹果、Cloudflare、谷歌、微软、OpenAI和甲骨文八家公司支持政府指引，呼吁机构尽快迁移至NIST后量子密码标准。",
-      "content_text": "## 发生了什么\n\n亚马逊、Anthropic、苹果、Cloudflare、谷歌、微软、OpenAI和甲骨文发布联合声明，支持美国政府推动机构迁移至美国国家标准与技术研究院（NIST）的后量子密码标准，并加快迁移进程。这份八家公司联合声明没有披露具体密码学突破，也没有声称当前加密体系已经被攻破。\n\n另有一份独立声明于12月5日发布：Anthropic和OpenAI表示，两家公司研究人员发现了部分保护互联网的密码学存在弱点。两家公司称，这些弱点不影响NIST后量子标准，也不会立即对公众构成威胁。这份声明只有Anthropic和OpenAI两个签署方，不能视为八家公司名单的扩展或替代。\n\n迁移计划旨在应对未来可能出现的攻击能力，包括“先窃取、后解密”的长期风险。相关建议包括采用标准化后量子算法，并尽快升级面向互联网的系统。\n\n## 为什么这次表态分量不同\n\n八家签署方覆盖云服务商、操作系统和设备平台、互联网基础设施公司以及前沿AI实验室。联合声明把AI研究、云基础设施和周期漫长的安全工程放到了同一张路线图上，也赋予迁移行动更强的商业推动力。企业接下来需要盘点软件、硬件、证书、数据库和网络协议中的密码依赖，不能再把后量子准备当作安全团队的边缘项目。\n\n目前的直接技术风险仍不确定。八家公司联合声明没有披露某项具体发现；Anthropic和OpenAI则明确表示，它们另行披露的密码学弱点不影响NIST后量子标准。现实含义却很明确：密码系统迁移需要多年，等到出现确定性突破再行动，通常已经太晚。\n\n## 为什么重要\n\n这是本期最重要的AI安全新闻，因为它把前沿模型研究与基础设施时间表连接起来。真正值得关注的不是一项已经公开的攻击，而是AI可能正在压缩机构继续拖延密码升级的安全窗口。",
-      "date_published": "2026-12-03T03:55:00.000Z",
-      "date_modified": "2026-12-03T13:00:10.673Z",
-      "tags": [
-        "政策",
-        "安全",
-        "产业"
-      ],
-      "authors": [
-        {
-          "name": "Uncle Cat AI Radar AI Newsroom",
-          "url": "https://mmlong818.github.io/ai-pulse/about.html"
-        }
-      ],
-      "language": "zh-CN",
-      "_ai_pulse": {
-        "canonical_en": "https://mmlong818.github.io/ai-pulse/articles/tech-firms-urge-post-quantum-migration.html",
-        "canonical_zh": "https://mmlong818.github.io/ai-pulse/zh/articles/tech-firms-urge-post-quantum-migration.html",
-        "source_published_at": "2026-12-03T03:55:00.000Z",
-        "site_published_at": "2026-12-03T13:00:10.673Z",
-        "sources": [
-          {
-            "title": "Joint statement on transition to post-quantum cryptography",
-            "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
-          },
-          {
-            "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
-            "url": "https://www.anthropic.com/news/joint-statement-cryptography"
-          },
-          {
-            "title": "Tech companies back US call to upgrade encryption systems",
-            "url": "https://apnews.com/article/a3b2a091e71e6ab8c166fe07f1cbe0cf"
-          }
-        ]
-      }
-    },
-    {
-      "id": "https://mmlong818.github.io/ai-pulse/zh/articles/visionpsy2-brings-small-vlms-on-device.html",
-      "url": "https://mmlong818.github.io/ai-pulse/zh/articles/visionpsy2-brings-small-vlms-on-device.html",
-      "title": "Tether AI Research 发布 VisionPsy2，主攻端侧视觉语言模型",
-      "summary": "Tether AI Research 发布 VisionPsy2 开源权重视觉语言模型，参数规模低于十亿，主攻手机和普通硬件上的本地推理。",
-      "content_text": "## 发布内容\n\nTether AI Research 发布 VisionPsy2 新一代开源权重视觉语言模型，目标是让多模态能力在端侧设备上运行。此次发布包括 VisionPsy2-850M 和进一步压缩的 VisionPsy2-490M，并提供 safetensors、GGUF 权重，以及 Transformers、vLLM、llama.cpp 和 QVAC SDK 部署支持。\n\n模型可以接收图像输入并生成文字响应，同时试图适应消费级设备的内存和延迟限制。项目表示，两款模型均采用 Apache 2.0 许可证，为不希望把敏感画面上传云端的开发者降低了使用门槛。\n\n## 为什么规模值得关注\n\n不到十亿参数的多模态模型不可能在通用推理或复杂视觉分析上击败前沿系统，但它的价值并不在那里。它有机会运行在手机、笔记本、边缘计算机和嵌入式设备上，适用于网络不稳定、隐私要求高或云端推理成本过高的场景，包括摄像头、无障碍工具、工业检测、机器人交互和离线助手。\n\n这次发布也说明开源模型的竞争指标正在变化。行业不再只比较最大参数量和最高榜单分数。一个可以下载、量化并在本地执行的模型，对产品团队而言可能比更强但必须依赖远程 GPU 的模型更有价值。当然，紧凑型视觉语言模型仍会受到图像质量、任务类型和硬件加速能力的明显影响。\n\n## 仍待验证的地方\n\nTether AI Research 的核心卖点是部署可行性，而不是前沿能力。接下来需要在不同手机和边缘设备上进行独立测试，确认它在真实环境中能否兼顾响应速度和准确率。开发者还应关注许可证细节、多语言覆盖、异常图像处理能力，以及模型在安全敏感场景中的失误方式。\n\n## 为什么重要\n\nVisionPsy2 是本期最清晰的开源模型发布之一，因为它瞄准了一个实际瓶颈：让无法承担云端大模型的设备也能获得视觉理解能力。它最终的影响取决于真实部署表现，但端侧多模态的发展方向值得重视。",
-      "date_published": "2026-12-03T05:01:00.000Z",
-      "date_modified": "2026-12-03T13:00:10.673Z",
-      "tags": [
-        "模型",
-        "开源"
-      ],
-      "authors": [
-        {
-          "name": "Uncle Cat AI Radar AI Newsroom",
-          "url": "https://mmlong818.github.io/ai-pulse/about.html"
-        }
-      ],
-      "language": "zh-CN",
-      "_ai_pulse": {
-        "canonical_en": "https://mmlong818.github.io/ai-pulse/articles/visionpsy2-brings-small-vlms-on-device.html",
-        "canonical_zh": "https://mmlong818.github.io/ai-pulse/zh/articles/visionpsy2-brings-small-vlms-on-device.html",
-        "source_published_at": "2026-12-03T05:01:00.000Z",
-        "site_published_at": "2026-12-03T13:00:10.673Z",
-        "sources": [
-          {
-            "title": "VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs",
-            "url": "https://huggingface.co/blog/qvac/visionpsy2-blog"
-          },
-          {
-            "title": "VisionPsy2-850M model release",
-            "url": "https://huggingface.co/qvac/VisionPsy2-850M"
-          }
-        ]
-      }
-    },
-    {
-      "id": "https://mmlong818.github.io/ai-pulse/zh/articles/amazon-custom-ai-chips.html",
-      "url": "https://mmlong818.github.io/ai-pulse/zh/articles/amazon-custom-ai-chips.html",
-      "title": "亚马逊一边扩大英伟达采购，一边研发更快自研AI芯片",
-      "summary": "亚马逊据报道将继续大规模采购英伟达处理器，同时加速研发自有芯片，以降低云端AI运行成本。",
-      "content_text": "## 发生了什么\n\n据本期报道，亚马逊正在研发速度更快的自研AI芯片，同时继续扩大对英伟达处理器的采购计划。公司据称计划在2028年底前再部署多达200万颗英伟达处理器，但也在推动自有芯片提升性能和竞争力。\n\n这是一种“双轨”策略。英伟达仍能提供成熟的软件生态、高端加速器产能和快速部署能力；亚马逊则希望通过Trainium系列及相关推理硬件，获得对成本、供应和系统设计的更多控制，并针对AWS工作负载优化芯片。\n\n## 为什么重要\n\n真正值得关注的，不是亚马逊要抛弃英伟达，而是大型云厂商正把加速器视为战略基础设施，而不是完全依赖单一供应商采购的零部件。自研芯片可以围绕特定模型架构、数据中心配置和推理模式优化，从而降低长时间运行的智能体成本。\n\n但亚马逊计划采购数百万颗英伟达芯片，也说明大规模替代行业龙头并不容易。软件生态、网络互联、供货能力和客户预期，都与芯片峰值性能同样重要。亚马逊的硬件必须在完整云平台中证明价值，而不只是赢下一项基准测试。\n\n这可能加剧加速器价格竞争，并增强AWS的议价能力。不过，报道中的性能说法仍需独立验证。最终优势将属于能同时提供产能、软件和可预测经济性的云平台。\n\n## 猫叔判断\n\n计划采购200万颗英伟达芯片，说明自研芯片更像保险而非替代品；省下的钱能否传给客户仍未证实。",
-      "date_published": "2026-12-02T12:41:00.000Z",
-      "date_modified": "2026-12-02T13:00:06.698Z",
-      "tags": [
-        "产业"
-      ],
-      "authors": [
-        {
-          "name": "Uncle Cat AI Radar AI Newsroom",
-          "url": "https://mmlong818.github.io/ai-pulse/about.html"
-        }
-      ],
-      "language": "zh-CN",
-      "_ai_pulse": {
-        "canonical_en": "https://mmlong818.github.io/ai-pulse/articles/amazon-custom-ai-chips.html",
-        "canonical_zh": "https://mmlong818.github.io/ai-pulse/zh/articles/amazon-custom-ai-chips.html",
-        "source_published_at": "2026-12-02T12:41:00.000Z",
-        "site_published_at": "2026-12-02T13:00:06.698Z",
-        "sources": [
-          {
-            "title": "Amazon is building its own faster AI chips while still planning to add two million Nvidia processors by late 2028",
-            "url": "https://the-decoder.com/amazon-is-building-its-own-faster-ai-chips-while-still-planning-to-add-two-million-nvidia-processors-by-late-2028/"
-          },
-          {
-            "title": "Amazon announces new AI chips and infrastructure at AWS re:Invent 2026",
-            "url": "https://aws.amazon.com/about-aws/whats-new/"
           }
         ]
       }

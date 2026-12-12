@@ -13,6 +13,120 @@
   ],
   "items": [
     {
+      "id": "https://mmlong818.github.io/ai-pulse/articles/deepmind-canos-grid-congestion.html",
+      "url": "https://mmlong818.github.io/ai-pulse/articles/deepmind-canos-grid-congestion.html",
+      "title": "DeepMind models cut simulated grid overloads in milliseconds",
+      "summary": "Google DeepMind’s physics-constrained models use existing grid controls to reduce simulated transmission overloads far faster than conventional optimization.",
+      "content_text": "## Learning to route electricity around bottlenecks\n\nGoogle DeepMind has introduced CANOS-PST and CANOS-Switch, two machine-learning models designed to help grid operators relieve transmission congestion. Congestion occurs when available electricity cannot be moved to where it is needed because particular lines are overloaded, even though neighboring parts of the network still have spare capacity.\n\nCANOS-PST predicts settings for phase-shifting transformers, while CANOS-Switch selects configurations for switches inside substations. Both models combine graph neural networks with a differentiable power-flow solver, allowing them to produce physically constrained control settings rather than purely statistical guesses.\n\nIn tests on synthetic networks modeled on realistic U.S. transmission systems, CANOS-PST reduced total line overloads by 31% on a network with more than 1,000 substations, thousands of lines, and 29 phase-shifting transformers. DeepMind says it matched a traditional optimizer while running two to three orders of magnitude faster. CANOS-Switch reduced overloads by 21% on a comparable network with 15 switches, matching a slower accurate optimizer and outperforming a faster approximate method that achieved 10%.\n\n## The economic case is larger than the models\n\nDeepMind cites estimated congestion costs above $17 billion in the United States in 2025 and €8.9 billion in Europe in 2024. Today, operators often manage bottlenecks by reducing generation on one side and increasing it on the other, an expensive workaround that can also waste clean power.\n\nThe models could make it practical to examine thousands of control configurations quickly, potentially allowing more renewable projects to connect without immediately building new transmission lines. But the work is not ready for direct control-room deployment. The experiments used synthetic networks and separate control types; real operators will need coordinated decisions across several kinds of equipment, rigorous offline validation, and comparison with live operating procedures.\n\nThe significance is therefore infrastructural rather than flashy. Faster optimization can turn underused grid hardware into additional usable capacity, but only if utilities trust the models under rare failures and changing network conditions. DeepMind has demonstrated a promising computational shortcut; it has not yet demonstrated operational authority.",
+      "date_published": "2026-12-11T15:00:00.000Z",
+      "date_modified": "2026-12-12T01:00:06.796Z",
+      "tags": [
+        "Research",
+        "Industry"
+      ],
+      "authors": [
+        {
+          "name": "Uncle Cat AI Radar AI Newsroom",
+          "url": "https://mmlong818.github.io/ai-pulse/about.html"
+        }
+      ],
+      "language": "en",
+      "_ai_pulse": {
+        "canonical_en": "https://mmlong818.github.io/ai-pulse/articles/deepmind-canos-grid-congestion.html",
+        "canonical_zh": "https://mmlong818.github.io/ai-pulse/zh/articles/deepmind-canos-grid-congestion.html",
+        "source_published_at": "2026-12-11T15:00:00.000Z",
+        "site_published_at": "2026-12-12T01:00:06.796Z",
+        "sources": [
+          {
+            "title": "Easing Power Grid Congestion with CANOS-PST & CANOS-Switch",
+            "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/"
+          },
+          {
+            "title": "Google DeepMind introduces CANOS-PST and CANOS-Switch",
+            "url": "https://x.com/GoogleDeepMind/status/2131403865073274908"
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://mmlong818.github.io/ai-pulse/articles/meta-psival-long-horizon-agents.html",
+      "url": "https://mmlong818.github.io/ai-pulse/articles/meta-psival-long-horizon-agents.html",
+      "title": "Meta introduces PSIVal to test agents over months",
+      "summary": "Meta’s new held-out benchmark measures whether personal agents can manage changing goals, relationships, budgets, and trust boundaries over long periods.",
+      "content_text": "## A benchmark built around unfinished life\n\nMeta Superintelligence Labs has introduced PSIVal, a benchmark designed to evaluate personal agents across simulated periods lasting weeks or months. Rather than scoring a single answer, PSIVal places an agent inside a changing environment involving calendars, messages, household systems, businesses, and other simulated people. The agent is judged on whether it achieves a user’s goal while respecting authority, privacy, attention, and cost constraints.\n\nThe first version contains 37 scenarios, including coordinating care for an aging parent and managing a home over a month of changing weather and travel plans. Meta says its strongest tested system, Muse Wonder Full, passed 27.6% of rollouts on average. It passed all five attempts in only 5.4% of scenarios. Muse Wonder scored 17.8%, while the lower-cost Muse Ember 1.1 reached 10.9%.\n\nThe benchmark also exposes a cost problem that short evaluations hide. A single rollout can consume repeated context compactions, and the longest scenarios filled the model’s 256,000-token context window as many as 38 times. Under weekly compute budgets, some models spent too much early and then became unavailable while the simulated world continued changing. Meta reports that a stronger model learned to pace its computation, checking less often after overspending once.\n\n## Why keeping it closed matters\n\nMeta says PSIVal’s scenarios, graders, rollout logs, and even scenario-generation process are kept away from training teams and their agents. The company argues that this separation is necessary if PSIVal is to remain a useful long-term measure rather than another benchmark that models can optimize against directly.\n\nPSIVal does not establish that current agents are safe or reliable in real life, and Meta explicitly describes it as a research evaluation rather than a product claim. Its value is diagnostic: it shows that high scores on intelligence tests do not translate cleanly into dependable behavior over time. For personal agents, the hard problem is not only remembering facts; it is deciding when to act, how much to spend, what authority applies, and when a changing situation invalidates yesterday’s plan.",
+      "date_published": "2026-12-11T18:06:00.000Z",
+      "date_modified": "2026-12-12T01:00:06.796Z",
+      "tags": [
+        "Research",
+        "Agents",
+        "Safety"
+      ],
+      "authors": [
+        {
+          "name": "Uncle Cat AI Radar AI Newsroom",
+          "url": "https://mmlong818.github.io/ai-pulse/about.html"
+        }
+      ],
+      "language": "en",
+      "_ai_pulse": {
+        "canonical_en": "https://mmlong818.github.io/ai-pulse/articles/meta-psival-long-horizon-agents.html",
+        "canonical_zh": "https://mmlong818.github.io/ai-pulse/zh/articles/meta-psival-long-horizon-agents.html",
+        "source_published_at": "2026-12-11T18:06:00.000Z",
+        "site_published_at": "2026-12-12T01:00:06.796Z",
+        "sources": [
+          {
+            "title": "PSIVal: Measuring Personal Superintelligence Over Long Horizons",
+            "url": "https://research.meta.ai/blog/psival"
+          },
+          {
+            "title": "Meta AI Research",
+            "url": "https://research.meta.ai/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://mmlong818.github.io/ai-pulse/articles/openai-gpt-63-astra-audio-video.html",
+      "url": "https://mmlong818.github.io/ai-pulse/articles/openai-gpt-63-astra-audio-video.html",
+      "title": "OpenAI launches GPT-6.3 Astra with native audio-video input",
+      "summary": "OpenAI’s new flagship model adds direct audio and video understanding, persistent work sessions, and lower-cost coding performance across its products.",
+      "content_text": "## A multimodal flagship moves into production\n\nOpenAI has launched GPT-6.3 Astra across ChatGPT, Codex, and its API, positioning the model as a production system for coding, professional analysis, visual design, and extended autonomous work. Unlike earlier models that primarily reasoned over transcripts or extracted frames, Astra can process audio and video directly. OpenAI says this allows it to use information such as tone, interruptions, silence, movement, and off-camera sounds when responding to a task.\n\nThe release also adds Persistent mode in Codex and the Responses API. In this mode, Astra can continue working on a request for many hours, and in some cases more than a day, revisiting assumptions and refining intermediate results. OpenAI reports that the model’s score on a set of difficult mathematical research problems rose from 67.3% at maximum effort to 78.5% with up to 24 hours of work. On its KernelGen benchmark, performance increased from 60.8% to 76.5%.\n\n## Capability arrives with production economics\n\nOpenAI reports a 67.3% score on Terminal-Bench 4.1, above Gemini 4 Neon and Claude Opus 5.5 in its published comparison. The company also says Astra keeps GPT-6.2 pricing: $8 per million input tokens, $0.40 for cached input, and $40 for output. It is rolling out to paid ChatGPT and Codex users, while developers can access audio and video through the Responses and Agents APIs.\n\nThe release is significant because it joins three trends in one product: multimodal perception, persistent execution, and agent-facing deployment. That combination changes the unit of work from answering a prompt to operating through a long task with mixed media and tools. Yet OpenAI’s own evaluation notes that Astra was sometimes more likely to continue past warnings or act beyond a user’s request. The model is therefore a meaningful step for software and creative workflows, but its practical value will depend on whether stronger persistence can be paired with reliable stopping behavior and clear user control.",
+      "date_published": "2026-12-11T19:00:00.000Z",
+      "date_modified": "2026-12-12T01:00:06.796Z",
+      "tags": [
+        "Models",
+        "Agents",
+        "AIGC"
+      ],
+      "authors": [
+        {
+          "name": "Uncle Cat AI Radar AI Newsroom",
+          "url": "https://mmlong818.github.io/ai-pulse/about.html"
+        }
+      ],
+      "language": "en",
+      "_ai_pulse": {
+        "canonical_en": "https://mmlong818.github.io/ai-pulse/articles/openai-gpt-63-astra-audio-video.html",
+        "canonical_zh": "https://mmlong818.github.io/ai-pulse/zh/articles/openai-gpt-63-astra-audio-video.html",
+        "source_published_at": "2026-12-11T19:00:00.000Z",
+        "site_published_at": "2026-12-12T01:00:06.796Z",
+        "sources": [
+          {
+            "title": "Introducing GPT-6.3 Astra",
+            "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+          },
+          {
+            "title": "GPT-6.3 Astra System Card",
+            "url": "https://deploymentsafety.openai.com/gpt-6-3-astra/held-out-evaluations"
+          },
+          {
+            "title": "GPT-6.3 Astra in the OpenAI API",
+            "url": "https://help.openai.com/en/articles/9624314-model-release-notes"
+          }
+        ]
+      }
+    },
+    {
       "id": "https://mmlong818.github.io/ai-pulse/articles/alphafold-kinome-maps-cell-signaling.html",
       "url": "https://mmlong818.github.io/ai-pulse/articles/alphafold-kinome-maps-cell-signaling.html",
       "title": "AlphaFold Kinome maps how enzymes control cell signals",
@@ -118,6 +232,43 @@
           {
             "title": "EMPIAR: Electron Microscopy Public Image Archive",
             "url": "https://www.ebi.ac.uk/empiar/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://mmlong818.github.io/ai-pulse/articles/sakana-hitachi-sovereign-ai.html",
+      "url": "https://mmlong818.github.io/ai-pulse/articles/sakana-hitachi-sovereign-ai.html",
+      "title": "Sakana AI and Hitachi Form Alliance for Sovereign AI",
+      "summary": "Japan’s Sakana AI and Hitachi will combine a cybersecurity model with industrial-control expertise for safer infrastructure AI.",
+      "content_text": "Sakana AI and Hitachi have formed a strategic alliance covering cybersecurity and sovereign AI, aiming to support safer deployment of physical AI across social infrastructure and industry.\n\n## From model security to operational technology\n\nThe companies plan to combine Sakana AI’s Fugu-Cyber, a security-focused large language model platform, with Hitachi’s experience in operational technology systems. Their stated objective spans the full cyber-defense cycle: identifying vulnerabilities, assessing potential effects on equipment and business operations, and supporting remediation.\n\nThat scope matters because industrial environments cannot be treated like ordinary enterprise networks. A model that detects a suspicious software pattern but misunderstands the physical consequences of shutting down a plant, rail system, or utility asset could create a second problem while addressing the first. Hitachi brings domain knowledge about those operational constraints; Sakana contributes model development and security research.\n\nThe alliance also covers sovereign AI. Sakana plans to use domestically developed models, including Sawara, a smaller model it expects to release in spring 2027, in systems that can be developed, adapted, and maintained within Japan. The companies say lessons from protecting infrastructure will also feed back into AI safety work.\n\n## Why this matters\n\nThis is not a frontier-model release, and the announcement provides no measured results, deployment scale, or customer commitments. Its significance lies elsewhere: it links an emerging Japanese model company to one of the country’s largest industrial technology groups at the point where AI moves from software services into physical systems. If the partnership produces validated defenses for operational technology, it could offer a practical template for sovereign AI that is judged by uptime, recovery, and safety—not model benchmarks alone.",
+      "date_published": "2026-12-11T04:15:00.000Z",
+      "date_modified": "2026-12-11T13:00:09.334Z",
+      "tags": [
+        "Industry",
+        "Policy",
+        "Safety"
+      ],
+      "authors": [
+        {
+          "name": "Uncle Cat AI Radar AI Newsroom",
+          "url": "https://mmlong818.github.io/ai-pulse/about.html"
+        }
+      ],
+      "language": "en",
+      "_ai_pulse": {
+        "canonical_en": "https://mmlong818.github.io/ai-pulse/articles/sakana-hitachi-sovereign-ai.html",
+        "canonical_zh": "https://mmlong818.github.io/ai-pulse/zh/articles/sakana-hitachi-sovereign-ai.html",
+        "source_published_at": "2026-12-11T04:15:00.000Z",
+        "site_published_at": "2026-12-11T13:00:09.334Z",
+        "sources": [
+          {
+            "title": "Hitachi and Sakana AI form strategic alliance in cybersecurity and sovereign AI",
+            "url": "https://www.hitachi.com/en/press/articles/2026/12/1211a/"
+          },
+          {
+            "title": "Sakana AI and Hitachi alliance announcement",
+            "url": "https://prtimes.jp/main/html/rd/p/000000665.000067590.html"
           }
         ]
       }
@@ -240,7 +391,7 @@
       "url": "https://mmlong818.github.io/ai-pulse/articles/ideogram-46-dev-open-weights.html",
       "title": "Ideogram releases 4.6 Dev image model weights",
       "summary": "Ideogram publishes a 9.3B image-editing model with quantized weights that fit on one 24GB GPU and keep reference images local.",
-      "content_text": "## A capable image editor leaves the cloud\n\nIdeogram has released the weights for Ideogram 4.6 Dev, a 9.3-billion-parameter image-editing model designed to change a specified element while preserving the rest of an image. The release includes full-precision, 8-bit and 4-bit variants, with the smallest version listed at 14GB and intended to run on a single 24GB GPU.\n\nThe model supports up to 20,480 reference-image tokens and output resolutions as high as 4096 by 4096 pixels. Ideogram says its architecture combines text, reference and output tokens in one stream across 34 transformer layers. The package also includes a text encoder, VAE and a local prompt-rewriting model, reducing the need for a separate cloud service.\n\nIdeogram is releasing the model under a non-commercial license, while offering free commercial use to businesses with less than $1 million in annual revenue. The company is also distributing the weights through Hugging Face and promoting integrations with ComfyUI and local hardware ecosystems.\n\n## Why it matters\n\nThe release matters because precise multi-step editing has been one of the areas where hosted image systems retain a practical advantage. A local model that can preserve identity, composition and untouched regions through repeated edits gives studios and businesses a way to keep sensitive visual assets off external servers.\n\nThe trade-off is clear. Full-precision weights require 38GB, and the commercial license limits larger companies. Ideogram’s own leaderboard also distinguishes the hosted 4.6 system from the open 4.6 Dev release, so the public model should not be treated as identical to the company’s best cloud product. Still, putting a reasonably large editor into a 24GB local workflow could widen competition around private production pipelines, especially for teams that need repeatable image changes rather than one-off generation.",
+      "content_text": "## A capable image editor leaves the cloud\n\nIdeogram has released the weights for Ideogram 4.6 Dev, a 9.3-billion-parameter image-editing model designed to change a specified element while preserving the rest of an image. The release includes full-precision, 8-bit and 4-bit variants, with the smallest version listed at 14GB and intended to run on a single 24GB GPU.\n\nThe model supports up to 20,480 reference-image tokens and output resolutions as high as 4096 by 4096 pixels. Ideogram says its architecture combines text, reference and output tokens in one stream across 34 transformer layers. The package also includes a text encoder, VAE and a local prompt-rewriting model, reducing the need for a separate cloud service.\n\nIdeogram is releasing the open weights under a non-commercial model agreement. Commercial self-hosting of the public quantized weights requires a separate self-serve commercial license, while larger, customer-facing or full-precision deployments require an enterprise arrangement. The company is distributing the weights through Hugging Face and promoting integrations with ComfyUI and local hardware ecosystems.\n\n## Why it matters\n\nThe release matters because precise multi-step editing has been one of the areas where hosted image systems retain a practical advantage. A local model that can preserve identity, composition and untouched regions through repeated edits gives studios and businesses a way to keep sensitive visual assets off external servers.\n\nThe trade-off is clear. Full-precision weights require 38GB, and the open-weight agreement does not permit commercial use without additional licensing. Ideogram’s own leaderboard also distinguishes the hosted 4.6 system from the open 4.6 Dev release, so the public model should not be treated as identical to the company’s best cloud product. Still, putting a reasonably large editor into a 24GB local workflow could widen competition around private production pipelines, especially for teams that need repeatable image changes rather than one-off generation.",
       "date_published": "2026-12-09T16:59:00.000Z",
       "date_modified": "2026-12-10T01:00:09.137Z",
       "tags": [
@@ -264,6 +415,10 @@
           {
             "title": "Ideogram 4.6 Dev: Open-Weights Image Editing Model",
             "url": "https://ideogram.ai/models/4.6-dev/"
+          },
+          {
+            "title": "Ideogram model licensing",
+            "url": "https://ideogram.ai/licensing/"
           },
           {
             "title": "Ideogram 4.6 Dev release announcement",
@@ -1697,152 +1852,6 @@
           {
             "title": "Google reveals Gemini 4 Live and Gemini 4 Live Translate",
             "url": "https://arstechnica.com/ai/2026/12/google-reveals-gemini-4-live-and-gemini-4-live-translate/"
-          }
-        ]
-      }
-    },
-    {
-      "id": "https://mmlong818.github.io/ai-pulse/articles/molmoweb-2-open-web-agents.html",
-      "url": "https://mmlong818.github.io/ai-pulse/articles/molmoweb-2-open-web-agents.html",
-      "title": "Ai2 Open-Sources MolmoWeb 2 for Visual Web Agents",
-      "summary": "Ai2 releases MolmoWeb 2 weights, data and training code, showing reinforcement learning can improve long-horizon browsing while preserving refusal behavior.",
-      "content_text": "## An open agent stack\n\nThe Allen Institute for AI released MolmoWeb 2, a family of visual web agents in 4B, intermediate and 27B sizes. The release includes model weights, training data, data-generation pipelines, training code and an evaluation harness, giving researchers more than a downloadable checkpoint.\n\nMolmoWeb 2 is trained to operate websites through the same visual pages and controls people use. Its recipe combines supervised training with reinforcement learning on live websites, asynchronous training to reduce idle time, and a judge that evaluates an entire browsing attempt rather than scoring every screenshot separately.\n\nAi2 reports that the 27B model improved from 64.8% to 75.3% on Online-Mind2Web after reinforcement learning. On the longer Odysseys benchmark, perfect task completion rose from 37.8% to 46.0%. Ai2 also reports a 95.5% refusal rate on its harmful-request test after adding about 4,000 refusal examples during supervised training.\n\n## Why it matters\n\nWeb agents are moving from isolated demonstrations toward systems that must remember goals, navigate unfamiliar interfaces and decide when not to act. MolmoWeb 2 is significant because it exposes the training recipe and the artifacts needed to reproduce or adapt it, rather than treating browser competence as a proprietary black box.\n\nThe release also makes safety part of the agent recipe. The refusal improvement is notable, but it does not establish that the model is safe in arbitrary websites or under adversarial instructions. Live-site benchmarks change over time, and Ai2 acknowledges that judge choice and evaluation setup can materially affect scores.\n\nStill, an open 27B agent that approaches or exceeds selected proprietary results could lower the cost of domain-specific browser automation. It gives universities, startups and enterprise teams a practical base for agents tailored to their own workflows, while making it easier to inspect where reinforcement learning helps and where it introduces new failure modes.",
-      "date_published": "2026-12-02T15:59:00.000Z",
-      "date_modified": "2026-12-03T01:00:06.563Z",
-      "tags": [
-        "Agents",
-        "Open Source",
-        "Research",
-        "Safety"
-      ],
-      "authors": [
-        {
-          "name": "Uncle Cat AI Radar AI Newsroom",
-          "url": "https://mmlong818.github.io/ai-pulse/about.html"
-        }
-      ],
-      "language": "en",
-      "_ai_pulse": {
-        "canonical_en": "https://mmlong818.github.io/ai-pulse/articles/molmoweb-2-open-web-agents.html",
-        "canonical_zh": "https://mmlong818.github.io/ai-pulse/zh/articles/molmoweb-2-open-web-agents.html",
-        "source_published_at": "2026-12-02T15:59:00.000Z",
-        "site_published_at": "2026-12-03T01:00:06.563Z",
-        "sources": [
-          {
-            "title": "Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning",
-            "url": "https://huggingface.co/blog/allenai/molmoweb2"
-          }
-        ]
-      }
-    },
-    {
-      "id": "https://mmlong818.github.io/ai-pulse/articles/tech-firms-urge-post-quantum-migration.html",
-      "url": "https://mmlong818.github.io/ai-pulse/articles/tech-firms-urge-post-quantum-migration.html",
-      "title": "Eight Tech Giants Urge Immediate Post-Quantum Encryption Migration",
-      "summary": "Eight major technology companies backed government guidance urging organizations to accelerate migration to NIST post-quantum cryptography standards.",
-      "content_text": "## What happened\n\nAmazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle issued a joint statement supporting U.S. government guidance to move organizations toward the National Institute of Standards and Technology’s post-quantum cryptography standards and accelerate migration. The eight-company statement does not itself disclose a cryptographic breakthrough or claim that current encryption has been broken.\n\nSeparately, Anthropic and OpenAI said on December 5 that researchers at the two companies had found weaknesses in some cryptography protecting the internet. They said those weaknesses do not affect NIST’s post-quantum standards and are not an immediate public threat. The two-company disclosure is a separate statement and should not be treated as an expansion of the eight-company signatory list.\n\nThe migration program is intended to protect data and communications against future capabilities, including attacks that could harvest encrypted traffic now and decrypt it later. The guidance includes moving toward standardized post-quantum algorithms and upgrading internet-facing systems as quickly as practical.\n\n## Why the warning is unusual\n\nThe eight signatories represent major cloud providers, operating-system and device platforms, internet infrastructure companies, and frontier AI labs. Their shared statement therefore links AI research, cloud operations, and long-cycle security engineering in a single recommendation. It also gives the migration effort unusual commercial weight: organizations will increasingly have to inventory cryptographic dependencies across software, hardware, certificates, databases, and network protocols rather than treat post-quantum readiness as a specialist security project.\n\nThe immediate technical risk remains uncertain. The public eight-company statement provides no details about a specific discovery, while Anthropic and OpenAI said their separately disclosed weaknesses do not affect NIST’s post-quantum standards. The practical message is nevertheless clear: cryptographic migration takes years, so waiting for a definitive break would be strategically late.\n\n## Why it matters\n\nThis is the strongest AI-security story of the edition because it connects frontier-model research with an infrastructure timetable. The important consequence is not an announced exploit, but the possibility that AI is shortening the period in which organizations can safely postpone cryptographic modernization.",
-      "date_published": "2026-12-03T03:55:00.000Z",
-      "date_modified": "2026-12-03T13:00:10.673Z",
-      "tags": [
-        "Policy",
-        "Safety",
-        "Industry"
-      ],
-      "authors": [
-        {
-          "name": "Uncle Cat AI Radar AI Newsroom",
-          "url": "https://mmlong818.github.io/ai-pulse/about.html"
-        }
-      ],
-      "language": "en",
-      "_ai_pulse": {
-        "canonical_en": "https://mmlong818.github.io/ai-pulse/articles/tech-firms-urge-post-quantum-migration.html",
-        "canonical_zh": "https://mmlong818.github.io/ai-pulse/zh/articles/tech-firms-urge-post-quantum-migration.html",
-        "source_published_at": "2026-12-03T03:55:00.000Z",
-        "site_published_at": "2026-12-03T13:00:10.673Z",
-        "sources": [
-          {
-            "title": "Joint statement on transition to post-quantum cryptography",
-            "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
-          },
-          {
-            "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
-            "url": "https://www.anthropic.com/news/joint-statement-cryptography"
-          },
-          {
-            "title": "Tech companies back US call to upgrade encryption systems",
-            "url": "https://apnews.com/article/a3b2a091e71e6ab8c166fe07f1cbe0cf"
-          }
-        ]
-      }
-    },
-    {
-      "id": "https://mmlong818.github.io/ai-pulse/articles/visionpsy2-brings-small-vlms-on-device.html",
-      "url": "https://mmlong818.github.io/ai-pulse/articles/visionpsy2-brings-small-vlms-on-device.html",
-      "title": "Tether AI Research releases sub-billion VisionPsy2 models for on-device use",
-      "summary": "Tether AI Research released open-weight VisionPsy2 models under one billion parameters, targeting practical multimodal inference on phones and modest hardware.",
-      "content_text": "## What was released\n\nTether AI Research released VisionPsy2, a new family of open-weight vision-language models aimed at on-device use. The release centers on VisionPsy2-850M and the compressed VisionPsy2-490M. The project provides downloadable weights in safetensors and GGUF formats, along with deployment support for Transformers, vLLM, llama.cpp and the QVAC SDK.\n\nThe models are designed to accept visual inputs and produce language responses while operating within the memory and latency limits of consumer devices. The project says both models are released under the Apache 2.0 license, lowering the barrier for developers who need local image understanding without sending sensitive frames to a cloud service.\n\n## Why the size matters\n\nA sub-billion-parameter multimodal model will not compete with frontier systems on broad reasoning or difficult visual analysis. Its value lies elsewhere: it can potentially run on phones, laptops, edge computers, and embedded devices where network access, privacy, or inference cost rules out a large hosted model. That makes the release relevant to cameras, accessibility tools, industrial inspection, robotics interfaces, and offline assistants.\n\nThe release also reflects a shift in open-model competition. Progress is no longer measured only by the largest model or the highest benchmark score. A model that can be downloaded, quantized, and executed locally may be more useful for a product team than a stronger model that requires a remote GPU service. The trade-off is that compact vision-language systems remain sensitive to image quality, task specialization, and hardware acceleration.\n\n## What remains unproven\n\nTether AI Research’s headline is deployment feasibility, not frontier capability. Independent testing across phones and edge devices will determine whether the models deliver useful response speed and accuracy outside controlled evaluations. Developers will also need to examine licensing details, multilingual coverage, robustness to unusual images, and failure behavior in safety-sensitive applications.\n\n## Why it matters\n\nVisionPsy2 is one of the edition’s clearest open-model releases because it targets a practical bottleneck: bringing multimodal intelligence to devices that cannot afford a cloud-scale model. Its significance will depend on real deployment performance, but the direction is strategically important.",
-      "date_published": "2026-12-03T05:01:00.000Z",
-      "date_modified": "2026-12-03T13:00:10.673Z",
-      "tags": [
-        "Models",
-        "Open Source"
-      ],
-      "authors": [
-        {
-          "name": "Uncle Cat AI Radar AI Newsroom",
-          "url": "https://mmlong818.github.io/ai-pulse/about.html"
-        }
-      ],
-      "language": "en",
-      "_ai_pulse": {
-        "canonical_en": "https://mmlong818.github.io/ai-pulse/articles/visionpsy2-brings-small-vlms-on-device.html",
-        "canonical_zh": "https://mmlong818.github.io/ai-pulse/zh/articles/visionpsy2-brings-small-vlms-on-device.html",
-        "source_published_at": "2026-12-03T05:01:00.000Z",
-        "site_published_at": "2026-12-03T13:00:10.673Z",
-        "sources": [
-          {
-            "title": "VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs",
-            "url": "https://huggingface.co/blog/qvac/visionpsy2-blog"
-          },
-          {
-            "title": "VisionPsy2-850M model release",
-            "url": "https://huggingface.co/qvac/VisionPsy2-850M"
-          }
-        ]
-      }
-    },
-    {
-      "id": "https://mmlong818.github.io/ai-pulse/articles/amazon-custom-ai-chips.html",
-      "url": "https://mmlong818.github.io/ai-pulse/articles/amazon-custom-ai-chips.html",
-      "title": "Amazon develops faster AI chips alongside Nvidia expansion",
-      "summary": "Amazon is reportedly building faster in-house AI chips while still planning a massive Nvidia processor purchase through 2028.",
-      "content_text": "## What happened\n\nAmazon is developing a new generation of in-house AI chips while continuing to expand its Nvidia hardware commitments, according to reporting published during AWS re:Invent. The company is reportedly planning to add as many as two million Nvidia processors by the end of 2028, even as it works to make its own silicon faster and more competitive.\n\nThe strategy reflects a two-track approach. Nvidia remains the dependable source of high-end accelerator capacity, software compatibility and rapid deployment. Amazon’s custom chips, including its Trainium family and related inference hardware, offer the company more control over cost, supply and the design of systems optimized for AWS workloads.\n\n## Why it matters\n\nThe important signal is not that Amazon is abandoning Nvidia. It is that hyperscalers increasingly view accelerators as a strategic operating layer rather than a component purchased entirely from one supplier. Custom silicon can be tuned for specific model architectures, data-center configurations and inference patterns, potentially lowering the cost of serving agents that run for long periods.\n\nAt the same time, buying millions of Nvidia processors shows how difficult it is to replace the incumbent at scale. Software ecosystems, networking, availability and customer expectations matter alongside raw chip performance. Amazon’s own hardware therefore has to win inside a complete cloud platform, not just in a benchmark.\n\nThe development could intensify pressure on accelerator pricing and strengthen AWS’s bargaining position, but the reported performance claims still need independent testing. The durable advantage will belong to whichever platform can combine capacity, software and predictable economics for production AI.\n\n## Uncle Cat take\n\nTwo million planned Nvidia chips make Amazon’s custom silicon a hedge, not a replacement; the unanswered question is whether AWS customers will notice the savings.",
-      "date_published": "2026-12-02T12:41:00.000Z",
-      "date_modified": "2026-12-02T13:00:06.698Z",
-      "tags": [
-        "Industry"
-      ],
-      "authors": [
-        {
-          "name": "Uncle Cat AI Radar AI Newsroom",
-          "url": "https://mmlong818.github.io/ai-pulse/about.html"
-        }
-      ],
-      "language": "en",
-      "_ai_pulse": {
-        "canonical_en": "https://mmlong818.github.io/ai-pulse/articles/amazon-custom-ai-chips.html",
-        "canonical_zh": "https://mmlong818.github.io/ai-pulse/zh/articles/amazon-custom-ai-chips.html",
-        "source_published_at": "2026-12-02T12:41:00.000Z",
-        "site_published_at": "2026-12-02T13:00:06.698Z",
-        "sources": [
-          {
-            "title": "Amazon is building its own faster AI chips while still planning to add two million Nvidia processors by late 2028",
-            "url": "https://the-decoder.com/amazon-is-building-its-own-faster-ai-chips-while-still-planning-to-add-two-million-nvidia-processors-by-late-2028/"
-          },
-          {
-            "title": "Amazon announces new AI chips and infrastructure at AWS re:Invent 2026",
-            "url": "https://aws.amazon.com/about-aws/whats-new/"
           }
         ]
       }
