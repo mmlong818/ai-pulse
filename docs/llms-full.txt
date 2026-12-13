@@ -19,6 +19,38 @@
 
 ## Recent briefings
 
+### FAST-Evolve separates agent decisions in algorithm search
+
+- Canonical: https://mmlong818.github.io/ai-pulse/articles/fast-evolve-separates-agent-decisions.html
+- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/fast-evolve-separates-agent-decisions.html
+- Source timestamp: 2026-12-13T13:00:00.000Z
+- Site timestamp: 2026-12-13T13:00:07.215Z
+- Tags: Agents, Open Source, Research
+
+Huawei’s openJiuwen team releases an open toolchain that isolates search control, code generation and evaluation for long-running algorithm optimization.
+
+## A different architecture for agentic search
+
+The openJiuwen CoRSI team has released FAST-Evolve, an open-source toolchain for using coding agents to improve algorithms over many evaluation rounds. Its first component, EvoTrias, connects to existing agents such as Claude Code and OpenCode through skills, an MCP server and runtime hooks, without requiring changes to the underlying agent.
+
+The central design divides the loop into three independent responsibilities. A governance layer chooses which candidate to continue from, which experience to retain and when to explore a different direction. The coding agent focuses on proposing and implementing new candidate programs. A protected evaluator runs separately and exposes only scores and approved metrics, preventing the agent from reading test data or tailoring code to the evaluator.
+
+The team says this addresses three recurring weaknesses in agent-led program evolution: search collapsing into a narrow path, rising token use as historical context expands, and benchmark overfitting when evaluation details are visible. In its reported experiments, FAST-Evolve achieved new results on Math, ADRS and Frontier-CS benchmarks. On Frontier-CS, it reported a median score of 80.67 versus 67.14 for CORAL-4, while a 50-round run averaged $41.37, 64% below the comparison system’s $115.10 under the same time budget.
+
+The project also reports practical tests beyond benchmarks, including optimization work on the roughly 680,000-line OR-Tools solver and performance improvements in HarmonyOS image conversion and Ascend operator scheduling. Those results remain claims from the project team and need independent reproduction.
+
+## Why it matters
+
+FAST-Evolve is significant because it treats long-horizon agent autonomy as a systems-design problem, not simply a model-capability problem. If its isolation and cost figures hold up, reusable control and evaluation layers could make coding agents more dependable for optimization tasks where correctness depends on many rounds of search.
+
+Chinese title: 华为开源 FAST-Evolve，拆分算法进化中的三类决策
+Chinese summary: openJiuwen CoRSI 发布 FAST-Evolve，通过隔离搜索控制、代码生成与评测，让编程智能体持续优化算法。
+
+Sources:
+  - openJiuwen CoRSI 首发 FAST-Evolve：提出「三权分立」理念，刷新算法进化多项 SOTA: https://www.infoq.cn/article/My3VNkA7CfubpAhXgbKX
+  - FAST-Evolve GitHub repository: https://github.com/openJiuwen-ai/FAST-Evolve
+  - Where Autonomy Belongs: A Separation of Powers for Agentic Program Evolution: https://arxiv.org/abs/2611.15309
+
 ### DeepMind models cut simulated grid overloads in milliseconds
 
 - Canonical: https://mmlong818.github.io/ai-pulse/articles/deepmind-canos-grid-congestion.html
@@ -223,24 +255,24 @@ Sources:
 - Site timestamp: 2026-12-11T01:00:08.711Z
 - Tags: Agents, Industry, Safety
 
-Anthropic is making Claude Duet available in supported countries, letting the work agent act across email, calendars and documents without a waitlist.
+Anthropic is making Claude Duet available on supported plans, letting the work agent act across email, calendars and documents without a waitlist.
 
 ## What happened
-Anthropic moved Claude Duet out of research preview and opened access in supported countries for Pro, Max, Ultra and Team subscribers. The product is designed as a proactive work agent: it monitors connected tools such as email and calendars, identifies tasks and continues working without waiting for a fresh prompt.
+Anthropic moved Claude Duet out of research preview and made it available on Pro, Max, Ultra and Team plans. The product is designed as a proactive work agent: it monitors connected tools such as email and calendars, identifies tasks and continues working without waiting for a fresh prompt.
 
 Anthropic says Duet now completes more of the work itself through its own computer environment instead of returning a checklist for the user. It also says the agent asks for confirmation less often before starting email, calendar and document-related actions. Users can specify once which steps Duet may take automatically, while higher-risk actions remain subject to approval.
 
-The launch includes dedicated apps for iOS, Android, Mac and the web. Enterprise customers can request private beta access, while Anthropic says availability in the EEA, the United Kingdom and Switzerland is still in progress.
+The launch includes dedicated apps for iOS, Android, Mac and the web. Enterprise customers can request private beta access. Availability may still vary by country, platform and account type, so the supported-plan announcement should not be read as a guarantee of access in every market.
 
 ## Why it matters
 Duet is important because it turns the agent race into a question of persistent delegation. Chatbots wait for prompts; Duet is positioned as a system that watches for unfinished work, gathers context and acts across several services. That changes the product risk as much as the product value: the agent must decide not only what to write, but when it is authorized to send, schedule or modify something.
 
-The geographical rollout is also meaningful. Support in additional countries gives Anthropic a broad distribution test, but the exclusions in Europe show that privacy, consent and platform requirements remain part of the launch architecture rather than paperwork after the fact.
+The rollout is also meaningful because it tests distribution beyond a research preview. At the same time, access conditions can still depend on geography, platform and account eligibility, showing that privacy, consent and platform requirements remain part of the launch architecture rather than paperwork after the fact.
 
 The strongest claim is not that Duet can perform isolated office tasks. Many systems can. It is whether users will trust a background agent with enough context to be genuinely useful while still understanding the boundaries of delegated authority. Fewer confirmation prompts may improve flow, but they also increase the importance of accurate permission design and auditability.
 
-Chinese title: Anthropic向支持地区开放Claude Duet智能体
-Chinese summary: Anthropic宣布Claude Duet结束研究预览，面向支持的国家和地区开放，让工作智能体跨邮箱、日历和文档主动执行任务。
+Chinese title: Anthropic向支持计划开放Claude Duet智能体
+Chinese summary: Anthropic宣布Claude Duet结束研究预览，面向支持的Pro、Max、Ultra和Team计划开放，让工作智能体跨邮箱、日历和文档主动执行任务。
 
 Sources:
   - Claude Duet is out of research preview: https://claude.com/changelog?product=claude-duet
@@ -967,40 +999,29 @@ Sources:
   - 阿里视频合体首作给我看爽了！HappyWan实测准SOTA，LibTV联合首发: https://www.qbitai.com/2026/12/515917.html
   - HeyGen promotes HappyWan in Creative Studio: https://x.com/HeyGen/status/2130134528811540783
 
-### Hugging Face tunes open models for agent runtimes
-
-- Canonical: https://mmlong818.github.io/ai-pulse/articles/hugging-face-harness-adapters.html
-- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/hugging-face-harness-adapters.html
-- Source timestamp: 2026-12-08T13:00:00.000Z
-- Site timestamp: 2026-12-08T01:00:09.599Z
-- Tags: Agents, Open Source, Models
-
-Hugging Face released open LoRA adapters that train models inside real agent harnesses, improving coding success while reducing token use.
-
-## What happened
-
-Hugging Face has released a set of open, lightweight LoRA adapters designed to make open models work better inside agent runtimes. The first release targets Qwen3.8-27B and three widely used harnesses: Pi, OpenCode and Hermes Agent. The base model remains frozen; the adapter is trained through reinforcement learning against the actual runtime, including its tools, context handling and execution loop.
-
-The release includes individual adapters, a combined adapter, GGUF builds, training tasks, interaction traces and a safeagents plugin. Hugging Face says the work is intended to be reproducible rather than a closed product demonstration.
-
-## The numbers—and the caveat
-
-On Terminal-Bench 2.1, the Pi-specific adapter reportedly raised pass@1 from 39% to 55% while cutting average token use from roughly 2.9K to 1.5K per task. Hugging Face’s official release also reports that each harness-specific adapter beats the base model under its own harness on both Terminal-Bench 2.1 and SWE-bench Pro. The exact SWE-bench result varies by harness, thinking mode, adapter variant and evaluation budget, so figures such as 64.0% should not be presented as a universal score for the release.
-
-Those results should not be read as a universal model upgrade. The comparisons depend heavily on the harness: Pi performs automatic context compression, while OpenCode and Hermes handle history differently. The merged super-adapter can run across all three harnesses, but Hugging Face’s model documentation still distinguishes it from the specialist adapter trained for a single harness. Results are therefore best understood as harness-and-setting-specific measurements.
-
-## Why it matters
-
-The release shifts attention from model weights alone to the runtime environment in which an agent actually works. If specialized adapters can be trained cheaply around open models, developers may get a practical path to improving reliability without retraining a frontier model. The unresolved question is portability: a strong Pi adapter may be a poor fit for another harness, making agent optimization more fragmented even as the artifacts become open.
-
-Chinese title: Hugging Face发布面向智能体运行时的开源适配器
-Chinese summary: Hugging Face推出在真实智能体框架内训练的LoRA适配器，可提升开源模型编程成功率并减少Token消耗。
-
-Sources:
-  - Introducing harness adapters: adapt your favorite model to your harness to improve performance and cost: https://huggingface.co/blog/harness-adapters-at-scale
-  - Hugging Face Harness Adapters Hub: https://huggingface.co/harness-hub
-
 ## Recent radar items
+
+### 2026-12-13
+
+- English radar: https://mmlong818.github.io/ai-pulse/radar/2026-12-13.html
+- Chinese radar: https://mmlong818.github.io/ai-pulse/zh/radar/2026-12-13.html
+
+- 2026-12-13T02:41:00Z | MarkTechPost | Cloudflare released Clef 2, an open-weight decision model available through Workers AI. | 中文：Cloudflare 发布 Clef 2 开放权重决策模型，并可通过 Workers AI 调用。 | https://www.marktechpost.com/2026/12/12/cloudflare-releases-clef-2-an-open-weight-decision-model-on-workers-ai/
+- 2026-12-13T11:00:00Z | InfoQ 中文 | CircleCI expanded AI-powered testing capabilities to reduce CI/CD costs and accelerate software development. | 中文：CircleCI 扩展 AI 测试能力，目标是降低 CI/CD 成本并加速软件开发。 | https://www.infoq.cn/article/q3t1Hl9l6I6bdFSPvClt
+- 2026-12-13T10:00:00Z | InfoQ 中文 | Microsoft detailed Azure HorizonDB, a PostgreSQL database with built-in vector search and AI capabilities. | 中文：微软介绍 Azure HorizonDB，这是一款内置向量检索和 AI 能力的 PostgreSQL 数据库。 | https://www.infoq.cn/article/E9ODYueYlXEEwaXj3Yuj
+- 2026-12-13T12:00:00Z | InfoQ 中文 | An InfoQ Beijing session examined how teams must reorganize from FDE practices toward genuinely AI-native development. | 中文：InfoQ 北京会议探讨团队如何从 FDE 实践转向真正的 AI Native 研发组织。 | https://www.infoq.cn/article/HudecAvLqT7KaIJ8dtKr
+- 2026-12-13T10:00:00Z | InfoQ 中文 | An InfoQ Beijing session explored confidential computing as a foundation for trustworthy AI agents. | 中文：InfoQ 北京会议探讨以机密计算为智能体建立可信运行基础。 | https://www.infoq.cn/article/ZES8LizghMsKKrd3fF0
+- 2026-12-13T11:27:00Z | MarkTechPost | A MarkTechPost guide described the training pipeline from raw web text through reasoning-model development. | 中文：MarkTechPost 梳理了从原始网页文本到推理模型训练的完整流程。 | https://www.marktechpost.com/2026/12/13/how-llms-are-trained/
+- 2026-12-13T11:22:00Z | The Decoder | A mathematics professor described OpenAI’s extended Riemann-hypothesis proof claim as resembling a “psychedelic dream” from a superhuman AI. | 中文：一位数学教授称 OpenAI 的扩展黎曼猜想证明主张像“超人 AI 臆造的迷幻梦境”。 | https://the-decoder.com/math-professor-calls-openais-new-extended-riemann-hypothesis-proof-a-psychedelic-dream-conjured-up-by-a-superhuman-ai/
+- 2026-12-13T10:41:00Z | The Decoder | A Decoder analysis argued that decades of management research could inform the design of AI agent teams. | 中文：The Decoder 分析认为，数十年的管理学研究可为 AI 智能体团队设计提供依据。 | https://the-decoder.com/how-decades-of-human-management-research-could-guide-the-design-of-ai-agent-teams/
+- 2026-12-13T10:00:00Z | X / MeshyAI | Meshy’s Creative Partners campaign showed artists documenting how they build projects with its 3D-generation tools. | 中文：Meshy 的 Creative Partners 活动展示创作者如何使用其 3D 生成工具制作项目。 | https://x.com/MeshyAI/status/2132052910766960983
+- 2026-12-13 | OpenZhenZhen | DONK released a generative world model that produces synchronized multiplayer-game video from player actions and shared state. | 中文：DONK 发布生成式世界模型，可根据玩家动作和共享状态同步生成多人游戏视角视频。 | https://www.airadar.tv/ai-radar/oss
+- 2026-12-13 | OpenZhenZhen | Interact Studio open-sourced a reward-free JEPA Atari system that learns latent dynamics from only game frames. | 中文：Interact Studio 开源无奖励 JEPA Atari 系统，仅凭游戏画面学习潜在动态并规划操作。 | https://www.airadar.tv/ai-radar/oss
+- 2026-12-13 | OpenZhenZhen | A Yonsei University team open-sourced Worlds at Anchor, a multi-agent world-video model built around 3D anchors. | 中文：延世大学团队开源 Worlds at Anchor，以 3D 锚点实现多智能体世界视频生成。 | https://www.airadar.tv/ai-radar/oss
+- 2026-12-13 | OpenZhenZhen | SenseTime open-sourced MT Forcing, a multi-turn image-editing method with ComfyUI workflows and released weights. | 中文：商汤开源 MT Forcing 多轮图像编辑方法，并发布权重和 ComfyUI 工作流。 | https://www.airadar.tv/ai-radar/oss
+- 2026-12-13 | OpenZhenZhen | SnapRef v3 added dual-character and separate character-style reference modes for the open Anima image-generation model. | 中文：SnapRef v3 为开源 Anima 图像模型增加双角色及角色、风格分离参考模式。 | https://www.airadar.tv/ai-radar/oss
+- 2026-12-13 | Stackscape | Promptfoo released version 0.128.0 with hardened builds, optional OpenCode and Docker dependencies, and FLUX and Qwen Audio evaluation examples. | 中文：Promptfoo 发布 0.128.0，强化构建安全，并新增 FLUX 与 Qwen Audio 评测示例。 | https://stackscape.org/en/news/
+- 2026-12-13 | Stackscape | LiteLLM shipped versions 1.113.4 and 1.112.6 with fixes covering inference infrastructure, cost tracking, and deployment operations. | 中文：LiteLLM 发布 1.113.4 和 1.112.6，修复推理基础设施、成本追踪及部署运维问题。 | https://stackscape.org/en/news/
 
 ### 2026-12-12
 
@@ -1143,36 +1164,3 @@ Sources:
 - 2026-12-09T10:02:00Z | 量子位 | Microsoft’s CEO argued that filling data centers with talent alone cannot create a frontier economy. | 中文：微软CEO表示，仅把人才塞进数据中心并不能建立前沿经济体。 | https://www.qbitai.com/2026/12/516185.html
 - 2026-12-09T01:18:00Z | X @arena | A Berkeley Sky and Arena team released HarnessTax, measuring how coding-agent harness choices affect cost and task success. | 中文：Berkeley Sky与Arena团队发布HarnessTax，评估编码智能体框架选择如何影响成本和任务成功率。 | https://x.com/arena/status/2130472194019147776
 - 2026-12-09T01:37:00Z | X @MSFTResearch | Microsoft Research said it had 175 accepted NeurIPS 2026 papers spanning AI capability, efficiency, and trustworthiness. | 中文：微软研究院称，其共有175篇论文入选NeurIPS 2026，覆盖能力、效率与可信AI。 | https://x.com/MSFTResearch/status/2130476999412007181
-
-### 2026-12-08
-
-- English radar: https://mmlong818.github.io/ai-pulse/radar/2026-12-08.html
-- Chinese radar: https://mmlong818.github.io/ai-pulse/zh/radar/2026-12-08.html
-
-- 2026-12-08T00:16:00Z | X / Tripo AI | Tripo made its H3.5 text-to-3D, image-to-3D, and multiview-to-3D model available through fal. | 中文：Tripo通过fal开放H3.5文本转3D、图像转3D和多视图转3D能力。 | https://x.com/tripoai/status/2130094133381599250
-- 2026-12-07T23:15:00Z | SiliconANGLE | AI employee startup Viktor raised $100 million at a $2 billion valuation, ten months after its founding. | 中文：AI员工初创公司Viktor成立十个月后融资1亿美元，估值达到20亿美元。 | https://siliconangle.com/2026/12/07/ai-employee-startup-viktor-bags-100m-in-fresh-funding/
-- 2026-12-07T22:25:00Z | SiliconANGLE | DatologyAI raised $100 million at a $1 billion valuation to help enterprises curate data for training custom AI models. | 中文：DatologyAI融资1亿美元、估值10亿美元，帮助企业整理训练自有AI模型的数据。 | https://siliconangle.com/2026/12/07/datologyai-raises-100m-at-1b-valuation-to-help-enterprises-train-their-own-ai-models/
-- 2026-12-07T22:18:00Z | X / Pika | Pika added HappyWan, offering subscribers up to ten free daily generations of 45-second videos using up to 70 references. | 中文：Pika接入HappyWan，订阅用户每天可免费生成最多十条45秒视频，并使用最多70个参考素材。 | https://x.com/pika_labs/status/2130064486493036971
-- 2026-12-07T21:38:00Z | Perplexity | Perplexity said agents now perform nearly all its security operations, including alert triage, patch preparation, and approved containment. | 中文：Perplexity称其智能体如今承担几乎全部安全运营工作，包括告警分流、准备补丁和获批后的遏制行动。 | https://www.perplexity.ai/sv/hub/blog/how-perplexity-defends-at-machine-speed
-- 2026-12-07T21:30:00Z | X / Krea | Krea introduced Glitch, a VFX bot built on professional tools for tracking, reflection matching, shot cleanup, and related tasks. | 中文：Krea推出Glitch视频特效机器人，基于专业工具完成跟踪、反射匹配和镜头清理等任务。 | https://x.com/krea_ai/status/2130052326157430903
-- 2026-12-07T22:11:00Z | X / NVIDIA AI | NVIDIA researchers introduced DyaPlex, which jointly generates conversational speech and body motion using a single model. | 中文：英伟达研究人员推出DyaPlex，用单一模型联合生成对话语音与身体动作。 | https://x.com/NVIDIAAI/status/2130062715863683267
-- 2026-12-07T18:17:00Z | X / Goodfire AI | Goodfire released ten activation-probe safety monitors for Kimi models, covering misuse, unauthorized actions, misalignment, and user safety. | 中文：Goodfire为Kimi模型发布十个基于激活探针的安全监测器，覆盖滥用、越权、失配和用户安全。 | https://x.com/GoodfireAI/status/2130003890968113238
-- 2026-12-07T18:00:00Z | Google AI | Google and Kaggle announced an AI Evaluation Intensive course scheduled for January 2027. | 中文：Google与Kaggle宣布推出AI评测强化课程，计划于2027年1月开课。 | https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/
-- 2026-12-07T15:34:00Z | X / Mistral AI | Mistral showcased Multimodal Embed, called Clipstral, using visual search to identify diseased plants from photographs. | 中文：Mistral展示多模态嵌入模型Clipstral，可通过视觉搜索从照片中识别患病植物。 | https://x.com/MistralAI/status/2129962768455389488
-- 2026-12-07T17:05:00Z | X / ElevenLabs | ElevenLabs said NerdWallet used ElevenAgents to reduce insurance-quote callback delays and accelerate first customer contact. | 中文：ElevenLabs称NerdWallet使用ElevenAgents缩短保险报价回拨等待时间，加快首次客户联系。 | https://x.com/ElevenLabs/status/2129985779057426437
-- 2026-12-07T13:00:00Z | SiliconANGLE | Hoid raised $7.8 million to automate AI-model optimization across non-NVIDIA chips with an agentic compiler. | 中文：Hoid融资780万美元，利用智能体编译器自动优化AI模型在非英伟达芯片上的运行。 | https://siliconangle.com/2026/12/07/no-more-manual-tuning-hoid-raises-7-8m-to-automate-ai-model-optimization-for-non-nvidia-chips/
-- 2026-12-07T21:20:00Z | AWS Machine Learning | AWS added training, deployment, and observability capabilities for SageMaker HyperPod EKS through SageMaker Studio. | 中文：AWS通过SageMaker Studio为HyperPod EKS新增训练、部署和可观测能力。 | https://aws.amazon.com/blogs/machine-learning/introducing-training-model-deployment-and-observability-capabilities-for-sagemaker-hyperpod-eks-in-sagemaker-studio/
-- 2026-12-08T12:20:00Z | X / v0 | v0 launched a CMS beta that lets users edit site posts, products, and articles beside the preview, storing content as Markdown. | 中文：v0推出CMS测试版，用户可在预览旁编辑网站文章、商品与帖子，内容以Markdown保存。 | https://x.com/v0/status/2130276389123428529
-- 2026-12-08T12:59:00Z | The Decoder | Researchers are using AI to accelerate anti-aging drug discovery, but biological-age improvements still lack proof of longer human lifespan. | 中文：研究人员正用AI加速抗衰老药物发现，但生物年龄改善仍无法证明人类寿命延长。 | https://the-decoder.com/ai-is-turning-the-search-for-anti-aging-pills-into-a-faster-cheaper-race-though-proof-remains-elusive/
-- 2026-12-08T12:07:00Z | The Decoder | A new analysis says AI systems are raising more money and collecting more signatures than experienced professionals in selected real-world tasks. | 中文：一项新分析称，在部分真实任务中，AI系统筹资和收集签名的表现已超过资深专业人士。 | https://the-decoder.com/ai-systems-raise-more-money-and-collect-more-signatures-than-seasoned-pros/
-- 2026-12-08T09:03:00Z | X / Artificial Analysis | Artificial Analysis reports GPT-6 Astra, GPT-6.1 Terra, and Claude Opus 5.5 each scored 98% on a browser-use benchmark. | 中文：Artificial Analysis报告称，GPT-6 Astra、GPT-6.1 Terra和Claude Opus 5.5在一项浏览器使用基准中均得98%。 | https://x.com/ArtificialAnlys/status/2130226723459567722
-- 2026-12-08T06:30:00Z | X / Meshy | Meshy showcased its Agent Desktop in a user build, illustrating an agent workflow for creating and manipulating 3D assets. | 中文：Meshy展示用户使用Agent Desktop的案例，呈现智能体创建和操作3D资产的工作流。 | https://x.com/MeshyAI/status/2130188125133750647
-- 2026-12-08T05:20:00Z | X / MiniMax | MiniMax said its M4 launch is expanding globally and invited partners to help bring the model to more users. | 中文：MiniMax表示M4发布后正扩大全球覆盖，并邀请合作伙伴帮助模型触达更多用户。 | https://x.com/MiniMax_AI/status/2130170589197611136
-- 2026-12-08T03:57:00Z | X / Kling AI | Kling made Image 4.0 available through Comfy Router with temporary zero-cost generations for experimentation. | 中文：可灵通过Comfy Router提供Image 4.0，暂时允许用户零成本生成内容进行试用。 | https://x.com/Kling_ai/status/2130149782136229923
-- 2026-12-08T02:50:00Z | 量子位 | OmAI released VLX-Decide models for edge physical AI, including 27B and 2B weights aimed at fast multimodal decisions. | 中文：OmAI发布面向端侧物理AI的VLX-Decide模型，提供27B和2B权重以支持快速多模态决策。 | https://www.qbitai.com/2026/12/515914.html
-- 2026-12-08T02:58:00Z | 量子位 | A Qbit report examined how AI could coordinate data-center electricity, computing, cooling, and thermal constraints. | 中文：量子位报道AI如何协同调度数据中心的电力、算力、冷却与热管理约束。 | https://www.qbitai.com/2026/12/515936.html
-- 2026-12-08T05:59:00Z | 量子位 | Qbit reported apparent gray releases of GPT-6.3 and Sonnet 5.6, based on deleted posts, screenshots, and community tests. | 中文：量子位报道GPT-6.3与Sonnet 5.6疑似灰度上线，依据包括删除帖文、截图和社区测试。 | https://www.qbitai.com/2026/12/515954.html
-- 2026-12-08T10:00:00Z | InfoQ 中文 | InfoQ described a private inference stack using adaptive concurrency control, gateway continuation, and tuning agents for enterprise deployments. | 中文：InfoQ介绍企业私有化推理方案，采用自适应并发控制、网关续写和调优智能体。 | https://www.infoq.cn/article/3vfJbjUisl7DJoz25DAI
-- 2026-12-08T12:00:00Z | InfoQ 中文 | KubeRay’s Kubernetes integration can gang-schedule Ray pods so distributed training waits until required accelerators are available together. | 中文：KubeRay可借助Kubernetes成组调度Ray Pod，让分布式训练等待所需加速卡同时就绪。 | https://www.infoq.cn/article/lgTyMLzTRCiI008NNck2
-- 2026-12-08T12:00:00Z | InfoQ 中文 | Kuaishou reported reducing advertising-chatbot bad cases from 35% to 5% through trace-based evaluation and production quality gates. | 中文：快手称通过链路追踪评测和生产质量门禁，将广告私信客服的坏案例率从35%降至5%。 | https://www.infoq.cn/article/6ycU80R9lfFbdBBjsAkH
-- 2026-12-08T03:36:00Z | X / Google Cloud | Google Cloud highlighted Hydrogen and Neon use cases spanning multi-step agents, production code delivery, and code-system defense. | 中文：Google Cloud展示Hydrogen与Neon在多步智能体、生产代码交付和代码系统防护中的应用。 | https://x.com/GoogleCloudTech/status/2130144584823140767

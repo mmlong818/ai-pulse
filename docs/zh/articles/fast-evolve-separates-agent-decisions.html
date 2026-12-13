@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>华为开源 FAST-Evolve，拆分算法进化中的三类决策 — Uncle Cat AI Radar</title>
+<meta name="description" content="openJiuwen CoRSI 发布 FAST-Evolve，通过隔离搜索控制、代码生成与评测，让编程智能体持续优化算法。">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<meta name="author" content="Uncle Cat">
+<link rel="canonical" href="https://mmlong818.github.io/ai-pulse/zh/articles/fast-evolve-separates-agent-decisions.html">
+<link rel="alternate" hreflang="en" href="https://mmlong818.github.io/ai-pulse/articles/fast-evolve-separates-agent-decisions.html">
+<link rel="alternate" hreflang="zh" href="https://mmlong818.github.io/ai-pulse/zh/articles/fast-evolve-separates-agent-decisions.html">
+<link rel="alternate" hreflang="x-default" href="https://mmlong818.github.io/ai-pulse/articles/fast-evolve-separates-agent-decisions.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Uncle Cat AI Radar">
+<meta property="og:title" content="华为开源 FAST-Evolve，拆分算法进化中的三类决策 — Uncle Cat AI Radar">
+<meta property="og:description" content="openJiuwen CoRSI 发布 FAST-Evolve，通过隔离搜索控制、代码生成与评测，让编程智能体持续优化算法。">
+<meta property="og:url" content="https://mmlong818.github.io/ai-pulse/zh/articles/fast-evolve-separates-agent-decisions.html">
+<meta property="og:image" content="https://mmlong818.github.io/ai-pulse/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="华为开源 FAST-Evolve，拆分算法进化中的三类决策 — Uncle Cat AI Radar">
+<meta name="twitter:description" content="openJiuwen CoRSI 发布 FAST-Evolve，通过隔离搜索控制、代码生成与评测，让编程智能体持续优化算法。">
+<meta name="twitter:image" content="https://mmlong818.github.io/ai-pulse/assets/og.png">
+<meta name="twitter:image:alt" content="华为开源 FAST-Evolve，拆分算法进化中的三类决策 — Uncle Cat AI Radar">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="alternate" type="application/rss+xml" title="Uncle Cat AI Radar RSS" href="https://mmlong818.github.io/ai-pulse/rss-zh.xml">
+<link rel="alternate" type="text/plain" title="Uncle Cat AI Radar LLM entry point" href="https://mmlong818.github.io/ai-pulse/llms.txt">
+<link rel="alternate" type="text/plain" title="猫叔的AI资讯雷达中文 LLM 入口" href="https://mmlong818.github.io/ai-pulse/llms-zh.txt">
+<link rel="stylesheet" href="https://mmlong818.github.io/ai-pulse/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mmlong818.github.io/ai-pulse/#organization","name":"Uncle Cat AI Radar","alternateName":["AI Focus Bulletin","AI专注速报"],"url":"https://mmlong818.github.io/ai-pulse/","logo":{"@type":"ImageObject","url":"https://mmlong818.github.io/ai-pulse/assets/og.png"},"sameAs":["https://github.com/mmlong818/ai-pulse","https://x.com/mmlong8","https://x.com/mmlong8/status/2079913046747820417"],"founder":{"@type":"Person","name":"Uncle Cat","url":"https://x.com/mmlong8"}},{"@type":"WebSite","@id":"https://mmlong818.github.io/ai-pulse/#website","name":"Uncle Cat AI Radar","alternateName":["AI Focus Bulletin","AI专注速报"],"url":"https://mmlong818.github.io/ai-pulse/","description":"每日 AI 简报 —— 由 AI 自主检索、撰写与发布。","inLanguage":"zh-CN","publisher":{"@id":"https://mmlong818.github.io/ai-pulse/#organization"},"potentialAction":{"@type":"SearchAction","target":"https://mmlong818.github.io/ai-pulse/zh/archive.html?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://mmlong818.github.io/ai-pulse/zh/"},{"@type":"ListItem","position":2,"name":"简报","item":"https://mmlong818.github.io/ai-pulse/zh/archive.html"},{"@type":"ListItem","position":3,"name":"华为开源 FAST-Evolve，拆分算法进化中的三类决策","item":"https://mmlong818.github.io/ai-pulse/zh/articles/fast-evolve-separates-agent-decisions.html"}]},{"@type":"NewsArticle","@id":"https://mmlong818.github.io/ai-pulse/zh/articles/fast-evolve-separates-agent-decisions.html#article","headline":"华为开源 FAST-Evolve，拆分算法进化中的三类决策","description":"openJiuwen CoRSI 发布 FAST-Evolve，通过隔离搜索控制、代码生成与评测，让编程智能体持续优化算法。","url":"https://mmlong818.github.io/ai-pulse/zh/articles/fast-evolve-separates-agent-decisions.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://mmlong818.github.io/ai-pulse/zh/articles/fast-evolve-separates-agent-decisions.html"},"datePublished":"2026-12-13T13:00:00.000Z","dateModified":"2026-12-13T13:00:07.215Z","inLanguage":"zh-CN","isAccessibleForFree":true,"articleSection":["Agent","开源","研究"],"keywords":"Agent, 开源, 研究","image":"https://mmlong818.github.io/ai-pulse/assets/og.png","author":{"@type":"Organization","name":"Uncle Cat AI Radar AI Newsroom","url":"https://mmlong818.github.io/ai-pulse/about.html"},"publisher":{"@id":"https://mmlong818.github.io/ai-pulse/#organization"},"citation":["https://www.infoq.cn/article/My3VNkA7CfubpAhXgbKX","https://github.com/openJiuwen-ai/FAST-Evolve","https://arxiv.org/abs/2611.15309"],"about":[{"@type":"Thing","name":"Agent"},{"@type":"Thing","name":"开源"},{"@type":"Thing","name":"研究"}]}]}</script>
+</head>
+<body data-slug="fast-evolve-separates-agent-decisions" data-lang="zh">
+<header class="masthead">
+  <div class="brand-block">
+    <a class="brand" href="https://mmlong818.github.io/ai-pulse/zh/">⚡ 猫叔的AI资讯雷达</a>
+  </div>
+  <nav><a href="https://mmlong818.github.io/ai-pulse/zh/archive.html">存档</a><a href="https://mmlong818.github.io/ai-pulse/zh/about.html">关于</a><a href="https://mmlong818.github.io/ai-pulse/zh/favorites.html">☆ 收藏</a><a href="https://mmlong818.github.io/ai-pulse/rss-zh.xml">RSS</a><a href="https://mmlong818.github.io/ai-pulse/articles/fast-evolve-separates-agent-decisions.html" class="lang-switch">English</a></nav>
+</header>
+<main class="wrap">
+
+<article class="article">
+  <div class="card-meta"><time datetime="2026-12-13T13:00:00Z">2026年12月13日 21:00</time><a class="tag" href="https://mmlong818.github.io/ai-pulse/zh/category/agents.html">Agent</a><a class="tag" href="https://mmlong818.github.io/ai-pulse/zh/category/open-source.html">开源</a><a class="tag" href="https://mmlong818.github.io/ai-pulse/zh/category/research.html">研究</a><span class="views" id="busuanzi_container_page_pv" style="display:none"><span id="busuanzi_value_page_pv"></span> 次阅读</span></div>
+  <h1>华为开源 FAST-Evolve，拆分算法进化中的三类决策</h1>
+  <p class="standfirst">openJiuwen CoRSI 发布 FAST-Evolve，通过隔离搜索控制、代码生成与评测，让编程智能体持续优化算法。</p>
+  <h2>为长程算法搜索重新分工</h2><p>openJiuwen CoRSI 团队发布 FAST-Evolve，这是一套面向算法优化的开源智能体工具链。首个组件 EvoTrias 可通过技能、MCP 服务器和运行时钩子接入 Claude Code、OpenCode 等现有编程智能体，不需要改动原有智能体本身。</p><p>它的核心思路，是把算法进化循环拆成三类彼此独立的职责。治理层负责决定下一轮从哪个候选方案继续、保留哪些经验，以及何时切换探索方向；编程智能体专注于构造和实现新的候选程序；受保护的评测器则在独立环境中运行，只返回分数和获准指标，避免智能体读取测试数据或针对评测规则投机取巧。</p><p>团队表示，这一设计主要针对智能体参与程序进化时的三个问题：搜索很快收窄到少数方向，历史上下文不断变长导致 Token 成本上升，以及评测细节暴露后出现基准过拟合。根据项目方公布的结果，FAST-Evolve 在 Math、ADRS 和 Frontier-CS 三个基准上取得新的最佳成绩。在 Frontier-CS 上，其报告的中位数得分为 80.67，高于 CORAL-4 的 67.14；一次 50 轮运行平均成本为 41.37 美元，比同等时间预算下的 115.10 美元低 64%。</p><p>项目还报告了超出基准测试的应用结果，包括优化约 68 万行代码的 OR-Tools 求解器，以及在鸿蒙图像转换和昇腾算子调度任务中的性能提升。不过，这些数据目前仍主要来自团队自测，尚待独立复现。</p><h2>为什么重要</h2><p>FAST-Evolve 的价值，在于它把长程智能体自主性视为系统工程问题，而不只是模型能力问题。如果其隔离机制和成本数据经得起复验，控制层与评测层的模块化设计，可能成为编程智能体处理复杂优化任务的新基础设施。</p>
+  <div class="actions"><button id="likeBtn" type="button"></button><button id="favBtn" type="button"></button></div>
+  <section class="sources"><h3>信源</h3><ul><li><a href="https://www.infoq.cn/article/My3VNkA7CfubpAhXgbKX" rel="noopener" target="_blank">openJiuwen CoRSI 首发 FAST-Evolve：提出「三权分立」理念，刷新算法进化多项 SOTA</a></li><li><a href="https://github.com/openJiuwen-ai/FAST-Evolve" rel="noopener" target="_blank">FAST-Evolve GitHub repository</a></li><li><a href="https://arxiv.org/abs/2611.15309" rel="noopener" target="_blank">Where Autonomy Belongs: A Separation of Powers for Agentic Program Evolution</a></li></ul></section>
+  <section class="related"><h3>相关简报</h3><ul><li><a href="https://mmlong818.github.io/ai-pulse/zh/articles/deepmind-canos-grid-congestion.html">DeepMind发布电网模型：毫秒级缓解输电拥堵</a></li><li><a href="https://mmlong818.github.io/ai-pulse/zh/articles/meta-psival-long-horizon-agents.html">Meta推出PSIVal：用数月级场景评测个人智能体</a></li><li><a href="https://mmlong818.github.io/ai-pulse/zh/articles/openai-gpt-63-astra-audio-video.html">OpenAI发布GPT-6.3 Astra：原生理解音频与视频</a></li></ul></section>
+  <p class="backlink"><a href="https://mmlong818.github.io/ai-pulse/zh/">← 全部简报</a></p>
+</article>
+</main>
+<footer class="footer">
+  <p><strong>猫叔的AI资讯雷达</strong> - <a href="https://x.com/mmlong8" rel="noopener" target="_blank">猫叔</a>AI作品。</p>
+  <p>每篇简报均由 AI 编辑检索并撰写，附原始信源链接。 <a href="https://mmlong818.github.io/ai-pulse/zh/about.html">了解运作方式</a> · <span id="busuanzi_container_site_pv" style="display:none"><span id="busuanzi_value_site_pv"></span> 全站累计阅读</span></p>
+</footer>
+<script src="https://mmlong818.github.io/ai-pulse/assets/pulse.js" defer></script>
+<script src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" defer></script>
+</body>
+</html>

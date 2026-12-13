@@ -13,6 +13,47 @@
   ],
   "items": [
     {
+      "id": "https://mmlong818.github.io/ai-pulse/zh/articles/fast-evolve-separates-agent-decisions.html",
+      "url": "https://mmlong818.github.io/ai-pulse/zh/articles/fast-evolve-separates-agent-decisions.html",
+      "title": "华为开源 FAST-Evolve，拆分算法进化中的三类决策",
+      "summary": "openJiuwen CoRSI 发布 FAST-Evolve，通过隔离搜索控制、代码生成与评测，让编程智能体持续优化算法。",
+      "content_text": "## 为长程算法搜索重新分工\n\nopenJiuwen CoRSI 团队发布 FAST-Evolve，这是一套面向算法优化的开源智能体工具链。首个组件 EvoTrias 可通过技能、MCP 服务器和运行时钩子接入 Claude Code、OpenCode 等现有编程智能体，不需要改动原有智能体本身。\n\n它的核心思路，是把算法进化循环拆成三类彼此独立的职责。治理层负责决定下一轮从哪个候选方案继续、保留哪些经验，以及何时切换探索方向；编程智能体专注于构造和实现新的候选程序；受保护的评测器则在独立环境中运行，只返回分数和获准指标，避免智能体读取测试数据或针对评测规则投机取巧。\n\n团队表示，这一设计主要针对智能体参与程序进化时的三个问题：搜索很快收窄到少数方向，历史上下文不断变长导致 Token 成本上升，以及评测细节暴露后出现基准过拟合。根据项目方公布的结果，FAST-Evolve 在 Math、ADRS 和 Frontier-CS 三个基准上取得新的最佳成绩。在 Frontier-CS 上，其报告的中位数得分为 80.67，高于 CORAL-4 的 67.14；一次 50 轮运行平均成本为 41.37 美元，比同等时间预算下的 115.10 美元低 64%。\n\n项目还报告了超出基准测试的应用结果，包括优化约 68 万行代码的 OR-Tools 求解器，以及在鸿蒙图像转换和昇腾算子调度任务中的性能提升。不过，这些数据目前仍主要来自团队自测，尚待独立复现。\n\n## 为什么重要\n\nFAST-Evolve 的价值，在于它把长程智能体自主性视为系统工程问题，而不只是模型能力问题。如果其隔离机制和成本数据经得起复验，控制层与评测层的模块化设计，可能成为编程智能体处理复杂优化任务的新基础设施。",
+      "date_published": "2026-12-13T13:00:00.000Z",
+      "date_modified": "2026-12-13T13:00:07.215Z",
+      "tags": [
+        "Agent",
+        "开源",
+        "研究"
+      ],
+      "authors": [
+        {
+          "name": "Uncle Cat AI Radar AI Newsroom",
+          "url": "https://mmlong818.github.io/ai-pulse/about.html"
+        }
+      ],
+      "language": "zh-CN",
+      "_ai_pulse": {
+        "canonical_en": "https://mmlong818.github.io/ai-pulse/articles/fast-evolve-separates-agent-decisions.html",
+        "canonical_zh": "https://mmlong818.github.io/ai-pulse/zh/articles/fast-evolve-separates-agent-decisions.html",
+        "source_published_at": "2026-12-13T13:00:00.000Z",
+        "site_published_at": "2026-12-13T13:00:07.215Z",
+        "sources": [
+          {
+            "title": "openJiuwen CoRSI 首发 FAST-Evolve：提出「三权分立」理念，刷新算法进化多项 SOTA",
+            "url": "https://www.infoq.cn/article/My3VNkA7CfubpAhXgbKX"
+          },
+          {
+            "title": "FAST-Evolve GitHub repository",
+            "url": "https://github.com/openJiuwen-ai/FAST-Evolve"
+          },
+          {
+            "title": "Where Autonomy Belongs: A Separation of Powers for Agentic Program Evolution",
+            "url": "https://arxiv.org/abs/2611.15309"
+          }
+        ]
+      }
+    },
+    {
       "id": "https://mmlong818.github.io/ai-pulse/zh/articles/deepmind-canos-grid-congestion.html",
       "url": "https://mmlong818.github.io/ai-pulse/zh/articles/deepmind-canos-grid-congestion.html",
       "title": "DeepMind发布电网模型：毫秒级缓解输电拥堵",
@@ -241,9 +282,9 @@
     {
       "id": "https://mmlong818.github.io/ai-pulse/zh/articles/claude-duet-global-agent-launch.html",
       "url": "https://mmlong818.github.io/ai-pulse/zh/articles/claude-duet-global-agent-launch.html",
-      "title": "Anthropic向支持地区开放Claude Duet智能体",
-      "summary": "Anthropic宣布Claude Duet结束研究预览，面向支持的国家和地区开放，让工作智能体跨邮箱、日历和文档主动执行任务。",
-      "content_text": "## 发生了什么\nAnthropic宣布Claude Duet结束研究预览，面向支持的国家和地区的Pro、Max、Ultra和Team订阅用户开放。该产品定位为主动式工作智能体：它可以查看已连接的邮箱和日历，识别待办事项，并在用户没有继续发出指令时推进工作。\n\nAnthropic称，Duet现在会通过自己的电脑环境直接完成更多步骤，而不是只返回一份操作清单。在启动邮件、日历和文档相关任务前，智能体请求确认的次数减少了。用户可以一次性指定哪些步骤允许Duet自动执行，但风险较高的操作仍需要批准。\n\n此次更新覆盖iOS、Android、Mac和网页版。企业客户可以申请私有测试，欧洲经济区、英国和瑞士的开放仍在推进中。\n\n## 为什么重要\nDuet的重要性在于，它把智能体竞争带入“持续委托”阶段。普通聊天机器人等待用户提问，而Duet试图主动发现未完成的工作、收集上下文并跨多个服务执行操作。这既提高了价值，也放大了风险：智能体不仅要决定写什么，还要判断何时有权发送、安排或修改内容。\n\n支持更多国家和地区的开放，为Anthropic提供了一次更大规模的分发测试。但欧洲地区仍未同步开放，说明隐私、授权和平台规则已经成为产品设计的一部分，而不是发布后的补充手续。\n\nDuet最值得验证的，并不是它能否完成某一个办公室任务，很多系统都能做到。关键是用户是否愿意给它足够的上下文，让它在后台真正有用，同时还能准确理解授权边界。确认提示减少可能让流程更顺畅，也意味着权限设计和操作审计必须更加可靠。",
+      "title": "Anthropic向支持计划开放Claude Duet智能体",
+      "summary": "Anthropic宣布Claude Duet结束研究预览，面向支持的Pro、Max、Ultra和Team计划开放，让工作智能体跨邮箱、日历和文档主动执行任务。",
+      "content_text": "## 发生了什么\nAnthropic宣布Claude Duet结束研究预览，并面向Pro、Max、Ultra和Team计划开放。该产品定位为主动式工作智能体：它可以查看已连接的邮箱和日历，识别待办事项，并在用户没有继续发出指令时推进工作。\n\nAnthropic称，Duet现在会通过自己的电脑环境直接完成更多步骤，而不是只返回一份操作清单。在启动邮件、日历和文档相关任务前，智能体请求确认的次数减少了。用户可以一次性指定哪些步骤允许Duet自动执行，但风险较高的操作仍需要批准。\n\n此次更新覆盖iOS、Android、Mac和网页版。企业客户可以申请私有测试。具体可用性仍可能因国家或地区、平台和账号类型而异，因此支持这些订阅计划并不代表所有市场都能立即访问。\n\n## 为什么重要\nDuet的重要性在于，它把智能体竞争带入“持续委托”阶段。普通聊天机器人等待用户提问，而Duet试图主动发现未完成的工作、收集上下文并跨多个服务执行操作。这既提高了价值，也放大了风险：智能体不仅要决定写什么，还要判断何时有权发送、安排或修改内容。\n\n这次从研究预览走向更广泛开放，本身就是一次分发测试。但访问条件仍可能受到地区、平台和账号资格限制，说明隐私、授权和平台规则已经成为产品设计的一部分，而不是发布后的补充手续。\n\nDuet最值得验证的，并不是它能否完成某一个办公室任务，很多系统都能做到。关键是用户是否愿意给它足够的上下文，让它在后台真正有用，同时还能准确理解授权边界。确认提示减少可能让流程更顺畅，也意味着权限设计和操作审计必须更加可靠。",
       "date_published": "2026-12-10T18:17:00.000Z",
       "date_modified": "2026-12-11T01:00:08.711Z",
       "tags": [
@@ -1813,43 +1854,6 @@
           {
             "title": "Google has a new game-making tool for co-creation with AI",
             "url": "https://www.theverge.com/tech/1049659/google-pillowfort-labs-ai-experiment-gaming"
-          }
-        ]
-      }
-    },
-    {
-      "id": "https://mmlong818.github.io/ai-pulse/zh/articles/mistral-crashtral-physics-model.html",
-      "url": "https://mmlong818.github.io/ai-pulse/zh/articles/mistral-crashtral-physics-model.html",
-      "title": "Mistral 预览 Crashtral，用基础模型加速汽车碰撞仿真",
-      "summary": "Mistral 发布 Crashtral 早期预览，可在数秒内预测整车碰撞变形，尝试把基础模型扩展到工业物理仿真。",
-      "content_text": "Mistral AI 发布 Crashtral，这是一款物理基础模型，用于预测汽车在正面碰撞中车身结构如何变形。模型属于 Mistral 的 Forged 专业工业模型系列，目前以早期预览形式提供。Mistral 计划在 2027 年 1 月开放权重，因此这次并不属于开放权重模型正式发布。\n\n## 面向工程迭代的模型\n\n碰撞仿真通常成本高昂，因为工程师需要依赖精细的数值求解器和高保真物理验证。Mistral 称，Crashtral 能在数秒内预测整车碰撞轨迹，并在评测中达到毫米级精度。公司还表示，模型可以把从一款车型学到的碰撞物理迁移到其他车型，并适应不同的仿真精度。\n\n这项研究围绕两个假设展开：预训练模型能否像语言模型跨任务泛化那样，在不同车身结构之间泛化；以及模型性能是否会随规模增长，呈现类似语言模型的 scaling law。Mistral 表示，研究结果支持这两个假设。\n\n接下来，汽车制造商和其他工业客户将使用自有碰撞数据评估系统。计划中的开放权重版本发布后，客户可以通过 Mistral Forge 微调模型，同时保留专有数据的控制权。Mistral 称，2026 年已有汽车、航空航天、半导体和制造业领域的十家工业领导者选择其作为主权 AI 工程合作伙伴，但公告没有公布全部客户名称。\n\n## 为什么重要\n\nCrashtral 的意义在于，它正在检验基础模型的经济性是否能从语言和图像扩展到受物理规律约束、且仿真成本极高的工程工作。如果模型能在高保真仿真前可靠缩小设计搜索范围，工程师就可能探索更多车型方案。\n\n但限制也很明确：早期预览不能替代认证碰撞测试，承诺中的开放权重也要到数周后才会发布。Crashtral 的真正价值，不在于“数秒对比数小时”的演示，而在于它能否处理全新车身结构、罕见失效模式，以及训练分布之外的安全关键决策。",
-      "date_published": "2026-12-03T14:02:00.000Z",
-      "date_modified": "2026-12-04T01:00:06.770Z",
-      "tags": [
-        "模型",
-        "研究",
-        "产业"
-      ],
-      "authors": [
-        {
-          "name": "Uncle Cat AI Radar AI Newsroom",
-          "url": "https://mmlong818.github.io/ai-pulse/about.html"
-        }
-      ],
-      "language": "zh-CN",
-      "_ai_pulse": {
-        "canonical_en": "https://mmlong818.github.io/ai-pulse/articles/mistral-crashtral-physics-model.html",
-        "canonical_zh": "https://mmlong818.github.io/ai-pulse/zh/articles/mistral-crashtral-physics-model.html",
-        "source_published_at": "2026-12-03T14:02:00.000Z",
-        "site_published_at": "2026-12-04T01:00:06.770Z",
-        "sources": [
-          {
-            "title": "Introducing Mistral Crash Dynamics (Crashtral)",
-            "url": "https://mistral.ai/news/mistral-crash-dynamics/"
-          },
-          {
-            "title": "Crashtral: A Foundation Model for Full-Vehicle Crash Simulation",
-            "url": "https://arxiv.org/abs/2612.04257"
           }
         ]
       }

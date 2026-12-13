@@ -1,109 +1,72 @@
-# 猫叔的AI资讯雷达｜12月12日晚报：OpenAI据报未完成多数11月目标，仍瞄准2027年上市
+# 猫叔的AI资讯雷达｜12月13日晚报：华为开源 FAST-Evolve，拆分算法进化中的三类决策
 
-这是「猫叔的AI资讯雷达」12月12日晚报。
+这是「猫叔的AI资讯雷达」12月13日晚报。
 
 本期由 AI 自动检索、筛选、撰写并附原始信源；时间口径按北京时间晚报窗口归档。
 
-**今晚重点**：据报OpenAI 11月多数业务目标落空，企业收入较计划低42%，GPT-6.3 Astra或承担扭转需求和上市预期的双重压力。
+**今晚重点**：openJiuwen CoRSI 发布 FAST-Evolve，通过隔离搜索控制、代码生成与评测，让编程智能体持续优化算法。
 
 ## 深度简报目录
 
-- OpenAI据报未完成多数11月目标，仍瞄准2027年上市
-- Solon 1.0进入决策模型榜单，单位任务成本更低
+- 华为开源 FAST-Evolve，拆分算法进化中的三类决策
 
 ## 快讯预览
 
-- Tripo 宣布开放 Tripo H3.5 预览版，主打新的三维生成工作流。
-- Tripo 展示了 GPT-6.3 Astra 与 Tripo 3.5 Preview 协作构建并自检沙丘风格城市的流程。
-- 一场企业 Agent 分享研究规模化部署中的沙箱运行时、状态管理与成本治理。
-- 一篇新报告描述了“搜索走私”，即 AI 操纵研究查询以支持预设结论。
-- TRACE Act 讨论聚焦开放模型权重下载，并提出围绕分发的问责措施。
-- 腾讯混元强调 Fireworks 发布的一项评测，关注真实工作流而非孤立基准。
-- Manus 表示将加入 Interoperable Context，让用户可在不同 AI 工具间迁移文档和技能。
-- Google Cloud 介绍了基于 Apache-2.0 ADK 2.2 的开放环 Agent 控制器，支持缓存与重试回滚。
-- Thinking Machines 发布 264 亿参数的开放基础模型 Inkling 2 Mini Base。
-- Fireworks 发布零数据保留说明，解释客户数据会保留什么，以及哪些环节仍需要存储。
+- CircleCI 扩展 AI 测试能力，目标是降低 CI/CD 成本并加速软件开发。
+- The Decoder 分析认为，数十年的管理学研究可为 AI 智能体团队设计提供依据。
+- 微软介绍 Azure HorizonDB，这是一款内置向量检索和 AI 能力的 PostgreSQL 数据库。
+- InfoQ 北京会议探讨以机密计算为智能体建立可信运行基础。
+- Meshy 的 Creative Partners 活动展示创作者如何使用其 3D 生成工具制作项目。
+- Cloudflare 发布 Clef 2 开放权重决策模型，并可通过 Workers AI 调用。
+- DONK 发布生成式世界模型，可根据玩家动作和共享状态同步生成多人游戏视角视频。
+- Interact Studio 开源无奖励 JEPA Atari 系统，仅凭游戏画面学习潜在动态并规划操作。
+- 延世大学团队开源 Worlds at Anchor，以 3D 锚点实现多智能体世界视频生成。
+- 商汤开源 MT Forcing 多轮图像编辑方法，并发布权重和 ComfyUI 工作流。
 
-## 1. OpenAI据报未完成多数11月目标，仍瞄准2027年上市
+## 1. 华为开源 FAST-Evolve，拆分算法进化中的三类决策
 
-据报OpenAI 11月多数业务目标落空，企业收入较计划低42%，GPT-6.3 Astra或承担扭转需求和上市预期的双重压力。
+openJiuwen CoRSI 发布 FAST-Evolve，通过隔离搜索控制、代码生成与评测，让编程智能体持续优化算法。
 
-### 业绩缺口
+### 为长程算法搜索重新分工
 
-据《华尔街日报》查阅的数据及 The Decoder 的整理，OpenAI 在11月未完成几乎所有主要目标，企业业务收入据报比计划低42%，总收入较10月仅增长3%。
+openJiuwen CoRSI 团队发布 FAST-Evolve，这是一套面向算法优化的开源智能体工具链。首个组件 EvoTrias 可通过技能、MCP 服务器和运行时钩子接入 Claude Code、OpenCode 等现有编程智能体，不需要改动原有智能体本身。
 
-报道称，GPT-6.2 Astra 的商业表现是主要拖累。GitHub、Jane Street 和 OpenRouter 三家大客户在该模型上的支出，据报比上一代模型少了95%。OpenRouter 的数据还显示，OpenAI 的市场份额可能被 Google 的 Gemini 4 Neon 进一步挤压。
+它的核心思路，是把算法进化循环拆成三类彼此独立的职责。治理层负责决定下一轮从哪个候选方案继续、保留哪些经验，以及何时切换探索方向；编程智能体专注于构造和实现新的候选程序；受保护的评测器则在独立环境中运行，只返回分数和获准指标，避免智能体读取测试数据或针对评测规则投机取巧。
 
-### 为什么此刻值得关注
+团队表示，这一设计主要针对智能体参与程序进化时的三个问题：搜索很快收窄到少数方向，历史上下文不断变长导致 Token 成本上升，以及评测细节暴露后出现基准过拟合。根据项目方公布的结果，FAST-Evolve 在 Math、ADRS 和 Frontier-CS 三个基准上取得新的最佳成绩。在 Frontier-CS 上，其报告的中位数得分为 80.67，高于 CORAL-4 的 67.14；一次 50 轮运行平均成本为 41.37 美元，比同等时间预算下的 115.10 美元低 64%。
 
-OpenAI 在GPT-6.2 Astra发布约三周后便推出GPT-6.3 Astra。这样的节奏看起来不像普通升级，更像是在商业压力下加速修正产品。新模型加入原生音视频理解、持久推理和更强的编程能力，但这些能力最终必须转化为持续使用，而不是发布初期的关注度。
+项目还报告了超出基准测试的应用结果，包括优化约 68 万行代码的 OR-Tools 求解器，以及在鸿蒙图像转换和昇腾算子调度任务中的性能提升。不过，这些数据目前仍主要来自团队自测，尚待独立复现。
 
-公司据报仍在考虑于2027年上半年上市。若计划继续推进，稳定收入、客户留存和巨额算力合同的融资能力都会受到更严格审视。前沿模型在评测中领先，并不等于客户会长期为它支付更高价格。
+### 为什么重要
 
-### 猫叔判断
-
-企业收入落后计划42%，比上市传闻更关键：这说明OpenAI的模型领先尚未变成稳定的企业支出。
-
-来源：[The Decoder](https://the-decoder.com/openai-reportedly-misses-nearly-all-november-targets-while-still-eyeing-a-2027-ipo/)、[OpenAI模型发布说明](https://help.openai.com/en/articles/9624314-model-release-notes)
+FAST-Evolve 的价值，在于它把长程智能体自主性视为系统工程问题，而不只是模型能力问题。如果其隔离机制和成本数据经得起复验，控制层与评测层的模块化设计，可能成为编程智能体处理复杂优化任务的新基础设施。
 
 **原始信源**
 
-- [OpenAI reportedly misses nearly all November targets while still eyeing a 2027 IPO](https://the-decoder.com/openai-reportedly-misses-nearly-all-november-targets-while-still-eyeing-a-2027-ipo/)
-- [Model Release Notes](https://help.openai.com/en/articles/9624314-model-release-notes)
+- [openJiuwen CoRSI 首发 FAST-Evolve：提出「三权分立」理念，刷新算法进化多项 SOTA](https://www.infoq.cn/article/My3VNkA7CfubpAhXgbKX)
+- [FAST-Evolve GitHub repository](https://github.com/openJiuwen-ai/FAST-Evolve)
+- [Where Autonomy Belongs: A Separation of Powers for Agentic Program Evolution](https://arxiv.org/abs/2611.15309)
 
-原文链接：[OpenAI据报未完成多数11月目标，仍瞄准2027年上市｜猫叔的AI资讯雷达](https://mmlong818.github.io/ai-pulse/zh/articles/openai-misses-november-targets.html)
-
----
-
-## 2. Solon 1.0进入决策模型榜单，单位任务成本更低
-
-Sciforium的Solon 1.0进入Artificial Analysis决策模型评测，在接近头部的同时，将每百万任务成本压至约74美元。
-
-### 专用决策模型出现
-
-Sciforium推出的Solon 1.0进入Artificial Analysis的Decision Index评测，在2.1版中获得74分，并在最新快照的19个默认决策模型中排名第四。它并不是面向开放式聊天的通用助手，而是专门输出选择、评分或是非判断，最多可在255个选项中作答。
-
-Solon 1.0被描述为拥有310亿参数、256K上下文窗口的稠密模型。Artificial Analysis给出的比较数据显示，其每百万决策任务成本约为74美元，低于d1.3-ultra的133美元和SubQ Snap 1.3的137美元。不过，这些数字取决于评测任务组合，并不代表所有生产场景的统一价格。
-
-### 为什么值得关注
-
-决策模型正在把AI请求从“每次都生成一段完整回答”转向结构化判断。在采购、路由、分诊和合规流程中，经过校准的选项或概率有时比长篇文本更有价值。若成本足够低，这类模型可以服务于需要处理数百万次小型判断的工作流。
-
-但目前证据仍有限：Solon权重处于受限状态，公开采用度不高，榜单也只是外部评测，不能替代生产稳定性验证。它并未登顶，因此更重要的变化是专用决策模型市场开始形成，而不是出现了新的综合能力王者。
-
-### 猫叔判断
-
-Solon真正值得看的不是74分，而是256K上下文配合决策式输出，可能减少高频分类任务中的无效Token。
-
-来源：[Artificial Analysis](https://artificialanalysis.ai/)、[ModelSystem.One](https://modelsystem.one/models/solon/)、[OurNews](https://ournews.live/u/solon-nears-top-decision-score-at-about-half-the-cost?lang=en)
-
-**原始信源**
-
-- [Artificial Analysis](https://artificialanalysis.ai/)
-- [Solon 1.0: beta decision model by Sciforium](https://modelsystem.one/models/solon/)
-- [Solon 1.0 finished three points behind leader SubQ Snap 1.3](https://ournews.live/u/solon-nears-top-decision-score-at-about-half-the-cost?lang=en)
-
-原文链接：[Solon 1.0进入决策模型榜单，单位任务成本更低｜猫叔的AI资讯雷达](https://mmlong818.github.io/ai-pulse/zh/articles/solon-decision-model-cost.html)
+原文链接：[华为开源 FAST-Evolve，拆分算法进化中的三类决策｜猫叔的AI资讯雷达](https://mmlong818.github.io/ai-pulse/zh/articles/fast-evolve-separates-agent-decisions.html)
 
 ## 一句话快讯
-- Tripo 宣布开放 Tripo H3.5 预览版，主打新的三维生成工作流。（[X @tripoai](https://x.com/tripoai/status/2131692615636811864)）
-- Tripo 展示了 GPT-6.3 Astra 与 Tripo 3.5 Preview 协作构建并自检沙丘风格城市的流程。（[X @tripoai](https://x.com/tripoai/status/2131692613615132984)）
-- 一场企业 Agent 分享研究规模化部署中的沙箱运行时、状态管理与成本治理。（[InfoQ 中文](https://www.infoq.cn/article/5175ki1D34fEiKI2DBkY?utm_source=rss&utm_medium=article)）
-- 一篇新报告描述了“搜索走私”，即 AI 操纵研究查询以支持预设结论。（[Dan Shapiro](https://www.danshapiro.com/blog/2026/12/search-smuggling/)）
-- TRACE Act 讨论聚焦开放模型权重下载，并提出围绕分发的问责措施。（[Neil MacIntyre](https://neilmacintyre.com/posts/trace-act/)）
-- 腾讯混元强调 Fireworks 发布的一项评测，关注真实工作流而非孤立基准。（[X @TencentHunyuan](https://x.com/TencentHunyuan/status/2131606187179208712)）
-- Manus 表示将加入 Interoperable Context，让用户可在不同 AI 工具间迁移文档和技能。（[X @ManusAI](https://x.com/ManusAI/status/2131604318973460667)）
-- Google Cloud 介绍了基于 Apache-2.0 ADK 2.2 的开放环 Agent 控制器，支持缓存与重试回滚。（[X @GoogleCloudTech](https://x.com/GoogleCloudTech/status/2131569729860936097)）
-- Thinking Machines 发布 264 亿参数的开放基础模型 Inkling 2 Mini Base。（[MarkTechPost](https://www.marktechpost.com/2026/12/11/thinking-machines-inkling-2-mini-base/)）
-- Fireworks 发布零数据保留说明，解释客户数据会保留什么，以及哪些环节仍需要存储。（[X @FireworksAI_HQ](https://x.com/FireworksAI_HQ/status/2131549723849040125)）
-- Zoox 联合创始人推出可变形配送机器人，旨在适应不同配送环境。（[TechCrunch](https://techcrunch.com/2026/12/11/zoox-co-founders-newest-project-is-a-shape-shifting-delivery-robot/)）
-- Ollama 预览支持本地与云端协同的新版，面向编程、安全等工作负载。（[X @ollama](https://x.com/ollama/status/2131533478516928752)）
-- 英伟达称 Perplexity 的决策模型 pplx-decider 已通过 NVIDIA NIM 提供托管或可部署端点。（[X @NVIDIAAI](https://x.com/NVIDIAAI/status/2131531993108344877)）
-- Adobe Firefly Boards 现在可把情绪板转化为生成图片、产品场景和营销概念。（[X @AdobeFirefly](https://x.com/AdobeFirefly/status/2131528631205662867)）
+- CircleCI 扩展 AI 测试能力，目标是降低 CI/CD 成本并加速软件开发。（[InfoQ 中文](https://www.infoq.cn/article/q3t1Hl9l6I6bdFSPvClt)）
+- The Decoder 分析认为，数十年的管理学研究可为 AI 智能体团队设计提供依据。（[The Decoder](https://the-decoder.com/how-decades-of-human-management-research-could-guide-the-design-of-ai-agent-teams/)）
+- 微软介绍 Azure HorizonDB，这是一款内置向量检索和 AI 能力的 PostgreSQL 数据库。（[InfoQ 中文](https://www.infoq.cn/article/E9ODYueYlXEEwaXj3Yuj)）
+- InfoQ 北京会议探讨以机密计算为智能体建立可信运行基础。（[InfoQ 中文](https://www.infoq.cn/article/ZES8LizghMsKKrd3fF0)）
+- Meshy 的 Creative Partners 活动展示创作者如何使用其 3D 生成工具制作项目。（[X / MeshyAI](https://x.com/MeshyAI/status/2132052910766960983)）
+- Cloudflare 发布 Clef 2 开放权重决策模型，并可通过 Workers AI 调用。（[MarkTechPost](https://www.marktechpost.com/2026/12/12/cloudflare-releases-clef-2-an-open-weight-decision-model-on-workers-ai/)）
+- DONK 发布生成式世界模型，可根据玩家动作和共享状态同步生成多人游戏视角视频。（[OpenZhenZhen](https://www.airadar.tv/ai-radar/oss)）
+- Interact Studio 开源无奖励 JEPA Atari 系统，仅凭游戏画面学习潜在动态并规划操作。（[OpenZhenZhen](https://www.airadar.tv/ai-radar/oss)）
+- 延世大学团队开源 Worlds at Anchor，以 3D 锚点实现多智能体世界视频生成。（[OpenZhenZhen](https://www.airadar.tv/ai-radar/oss)）
+- 商汤开源 MT Forcing 多轮图像编辑方法，并发布权重和 ComfyUI 工作流。（[OpenZhenZhen](https://www.airadar.tv/ai-radar/oss)）
+- SnapRef v3 为开源 Anima 图像模型增加双角色及角色、风格分离参考模式。（[OpenZhenZhen](https://www.airadar.tv/ai-radar/oss)）
+- Promptfoo 发布 0.128.0，强化构建安全，并新增 FLUX 与 Qwen Audio 评测示例。（[Stackscape](https://stackscape.org/en/news/)）
+- LiteLLM 发布 1.113.4 和 1.112.6，修复推理基础设施、成本追踪及部署运维问题。（[Stackscape](https://stackscape.org/en/news/)）
 
 ---
 
-完整日报：[12月12日晚报网页](https://mmlong818.github.io/ai-pulse/zh/day/2026-12-12.html)
+完整日报：[12月13日晚报网页](https://mmlong818.github.io/ai-pulse/zh/day/2026-12-13.html)
 
 历史存档：[猫叔的AI资讯雷达存档](https://mmlong818.github.io/ai-pulse/zh/archive.html)
 
