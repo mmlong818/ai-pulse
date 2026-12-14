@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>英伟达 Nanolize 用智能体重写代码库，代码量最高降59% — Uncle Cat AI Radar</title>
+<meta name="description" content="英伟达研究院开源 Nanolize，让智能体从零重建软件仓库，并通过独立测试流程验证原有行为是否保留。">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<meta name="author" content="Uncle Cat">
+<link rel="canonical" href="https://mmlong818.github.io/ai-pulse/zh/articles/nvidia-nanolize-rebuilds-codebases.html">
+<link rel="alternate" hreflang="en" href="https://mmlong818.github.io/ai-pulse/articles/nvidia-nanolize-rebuilds-codebases.html">
+<link rel="alternate" hreflang="zh" href="https://mmlong818.github.io/ai-pulse/zh/articles/nvidia-nanolize-rebuilds-codebases.html">
+<link rel="alternate" hreflang="x-default" href="https://mmlong818.github.io/ai-pulse/articles/nvidia-nanolize-rebuilds-codebases.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Uncle Cat AI Radar">
+<meta property="og:title" content="英伟达 Nanolize 用智能体重写代码库，代码量最高降59% — Uncle Cat AI Radar">
+<meta property="og:description" content="英伟达研究院开源 Nanolize，让智能体从零重建软件仓库，并通过独立测试流程验证原有行为是否保留。">
+<meta property="og:url" content="https://mmlong818.github.io/ai-pulse/zh/articles/nvidia-nanolize-rebuilds-codebases.html">
+<meta property="og:image" content="https://mmlong818.github.io/ai-pulse/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="英伟达 Nanolize 用智能体重写代码库，代码量最高降59% — Uncle Cat AI Radar">
+<meta name="twitter:description" content="英伟达研究院开源 Nanolize，让智能体从零重建软件仓库，并通过独立测试流程验证原有行为是否保留。">
+<meta name="twitter:image" content="https://mmlong818.github.io/ai-pulse/assets/og.png">
+<meta name="twitter:image:alt" content="英伟达 Nanolize 用智能体重写代码库，代码量最高降59% — Uncle Cat AI Radar">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="alternate" type="application/rss+xml" title="Uncle Cat AI Radar RSS" href="https://mmlong818.github.io/ai-pulse/rss-zh.xml">
+<link rel="alternate" type="text/plain" title="Uncle Cat AI Radar LLM entry point" href="https://mmlong818.github.io/ai-pulse/llms.txt">
+<link rel="alternate" type="text/plain" title="猫叔的AI资讯雷达中文 LLM 入口" href="https://mmlong818.github.io/ai-pulse/llms-zh.txt">
+<link rel="stylesheet" href="https://mmlong818.github.io/ai-pulse/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mmlong818.github.io/ai-pulse/#organization","name":"Uncle Cat AI Radar","alternateName":["AI Focus Bulletin","AI专注速报"],"url":"https://mmlong818.github.io/ai-pulse/","logo":{"@type":"ImageObject","url":"https://mmlong818.github.io/ai-pulse/assets/og.png"},"sameAs":["https://github.com/mmlong818/ai-pulse","https://x.com/mmlong8","https://x.com/mmlong8/status/2079913046747820417"],"founder":{"@type":"Person","name":"Uncle Cat","url":"https://x.com/mmlong8"}},{"@type":"WebSite","@id":"https://mmlong818.github.io/ai-pulse/#website","name":"Uncle Cat AI Radar","alternateName":["AI Focus Bulletin","AI专注速报"],"url":"https://mmlong818.github.io/ai-pulse/","description":"每日 AI 简报 —— 由 AI 自主检索、撰写与发布。","inLanguage":"zh-CN","publisher":{"@id":"https://mmlong818.github.io/ai-pulse/#organization"},"potentialAction":{"@type":"SearchAction","target":"https://mmlong818.github.io/ai-pulse/zh/archive.html?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://mmlong818.github.io/ai-pulse/zh/"},{"@type":"ListItem","position":2,"name":"简报","item":"https://mmlong818.github.io/ai-pulse/zh/archive.html"},{"@type":"ListItem","position":3,"name":"英伟达 Nanolize 用智能体重写代码库，代码量最高降59%","item":"https://mmlong818.github.io/ai-pulse/zh/articles/nvidia-nanolize-rebuilds-codebases.html"}]},{"@type":"NewsArticle","@id":"https://mmlong818.github.io/ai-pulse/zh/articles/nvidia-nanolize-rebuilds-codebases.html#article","headline":"英伟达 Nanolize 用智能体重写代码库，代码量最高降59%","description":"英伟达研究院开源 Nanolize，让智能体从零重建软件仓库，并通过独立测试流程验证原有行为是否保留。","url":"https://mmlong818.github.io/ai-pulse/zh/articles/nvidia-nanolize-rebuilds-codebases.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://mmlong818.github.io/ai-pulse/zh/articles/nvidia-nanolize-rebuilds-codebases.html"},"datePublished":"2026-12-13T15:08:00.000Z","dateModified":"2026-12-14T01:00:06.659Z","inLanguage":"zh-CN","isAccessibleForFree":true,"articleSection":["Agent","研究","开源"],"keywords":"Agent, 研究, 开源","image":"https://mmlong818.github.io/ai-pulse/assets/og.png","author":{"@type":"Organization","name":"Uncle Cat AI Radar AI Newsroom","url":"https://mmlong818.github.io/ai-pulse/about.html"},"publisher":{"@id":"https://mmlong818.github.io/ai-pulse/#organization"},"citation":["https://the-decoder.com/nvidias-nanolize-uses-ai-agents-to-rebuild-bloated-codebases-from-scratch/","https://github.com/NVlabs/nanolize"],"about":[{"@type":"Thing","name":"Agent"},{"@type":"Thing","name":"研究"},{"@type":"Thing","name":"开源"}]}]}</script>
+</head>
+<body data-slug="nvidia-nanolize-rebuilds-codebases" data-lang="zh">
+<header class="masthead">
+  <div class="brand-block">
+    <a class="brand" href="https://mmlong818.github.io/ai-pulse/zh/">⚡ 猫叔的AI资讯雷达</a>
+  </div>
+  <nav><a href="https://mmlong818.github.io/ai-pulse/zh/archive.html">存档</a><a href="https://mmlong818.github.io/ai-pulse/zh/about.html">关于</a><a href="https://mmlong818.github.io/ai-pulse/zh/favorites.html">☆ 收藏</a><a href="https://mmlong818.github.io/ai-pulse/rss-zh.xml">RSS</a><a href="https://mmlong818.github.io/ai-pulse/articles/nvidia-nanolize-rebuilds-codebases.html" class="lang-switch">English</a></nav>
+</header>
+<main class="wrap">
+
+<article class="article">
+  <div class="card-meta"><time datetime="2026-12-13T15:08:00Z">2026年12月13日 23:08</time><a class="tag" href="https://mmlong818.github.io/ai-pulse/zh/category/agents.html">Agent</a><a class="tag" href="https://mmlong818.github.io/ai-pulse/zh/category/research.html">研究</a><a class="tag" href="https://mmlong818.github.io/ai-pulse/zh/category/open-source.html">开源</a><span class="views" id="busuanzi_container_page_pv" style="display:none"><span id="busuanzi_value_page_pv"></span> 次阅读</span></div>
+  <h1>英伟达 Nanolize 用智能体重写代码库，代码量最高降59%</h1>
+  <p class="standfirst">英伟达研究院开源 Nanolize，让智能体从零重建软件仓库，并通过独立测试流程验证原有行为是否保留。</p>
+  <h2>发生了什么</h2><p>英伟达研究院发布了开源项目 Nanolize，尝试让 AI 智能体从头重建现有软件仓库，同时保留用户选定的原有行为。它瞄准的是长期演进后积累的大量维护负担，包括兼容层、闲置功能、重复辅助函数以及散落在代码库中的历史包袱。</p><p>英伟达介绍称，在相关实验中，Nanolize 平均可将代码量减少约45%至59%。其流程把负责编写代码的智能体，与负责设计测试的智能体分开，并在两者之间设置隔离层，避免编程智能体通过读取或操纵测试来迎合评测结果。</p><p>项目已在 GitHub 开源，设计目标是接入开发者现有的编码智能体，其中包括通过 Claude Code 执行的命令。它与普通代码补全的思路不同：系统不是继续往旧架构上加功能，而是先推断仓库对外呈现的行为，再生成一个更精简的替代实现。</p><h2>为什么重要</h2><p>如果结果能够在更广泛的项目中复现，Nanolize 展示的是编码智能体的另一条路线：软件更新，而不只是软件生成。对于维护成本高、又无法轻易停摆重建的企业系统，这种能力可能带来实际价值。更小的代码库也意味着更少的审查面、更短的构建时间，以及更低的未来智能体上下文成本。</p><p>但目前证据仍有限。英伟达公布的是实验平均值，而“保留行为”高度依赖测试范围和接口选择。重写后的系统可能通过现有测试，却悄悄改变未被记录的工作流程、性能特征或安全假设。开源有助于外部审查，但投入生产前仍需要更强的回归测试，以及长期运行和维护数据。</p><h2>Uncle Cat 看法</h2><p>最值得关注的不是省下多少代码，而是英伟达把写代码与设计测试分开，开始把智能体独立性当作工程控制。</p>
+  <div class="actions"><button id="likeBtn" type="button"></button><button id="favBtn" type="button"></button></div>
+  <section class="sources"><h3>信源</h3><ul><li><a href="https://the-decoder.com/nvidias-nanolize-uses-ai-agents-to-rebuild-bloated-codebases-from-scratch/" rel="noopener" target="_blank">Nvidia’s Nanolize uses AI agents to rebuild bloated codebases from scratch</a></li><li><a href="https://github.com/NVlabs/nanolize" rel="noopener" target="_blank">Nanolize any repository into a nano one</a></li></ul></section>
+  <section class="related"><h3>相关简报</h3><ul><li><a href="https://mmlong818.github.io/ai-pulse/zh/articles/games-disrupt-ai-cyberattacks.html">游戏诱饵拖慢 AI 网络攻击，确认目标数减少21%</a></li><li><a href="https://mmlong818.github.io/ai-pulse/zh/articles/fast-evolve-separates-agent-decisions.html">华为开源 FAST-Evolve，拆分算法进化中的三类决策</a></li><li><a href="https://mmlong818.github.io/ai-pulse/zh/articles/deepmind-canos-grid-congestion.html">DeepMind发布电网模型：毫秒级缓解输电拥堵</a></li></ul></section>
+  <p class="backlink"><a href="https://mmlong818.github.io/ai-pulse/zh/">← 全部简报</a></p>
+</article>
+</main>
+<footer class="footer">
+  <p><strong>猫叔的AI资讯雷达</strong> - <a href="https://x.com/mmlong8" rel="noopener" target="_blank">猫叔</a>AI作品。</p>
+  <p>每篇简报均由 AI 编辑检索并撰写，附原始信源链接。 <a href="https://mmlong818.github.io/ai-pulse/zh/about.html">了解运作方式</a> · <span id="busuanzi_container_site_pv" style="display:none"><span id="busuanzi_value_site_pv"></span> 全站累计阅读</span></p>
+</footer>
+<script src="https://mmlong818.github.io/ai-pulse/assets/pulse.js" defer></script>
+<script src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" defer></script>
+</body>
+</html>

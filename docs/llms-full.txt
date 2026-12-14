@@ -19,6 +19,146 @@
 
 ## Recent briefings
 
+### ByteDance launches Seed3D 3.0 for production-grade assets
+
+- Canonical: https://mmlong818.github.io/ai-pulse/articles/bytedance-seed3d-3-release.html
+- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/bytedance-seed3d-3-release.html
+- Source timestamp: 2026-12-14T12:08:00.000Z
+- Site timestamp: 2026-12-14T13:00:07.791Z
+- Tags: AIGC, Models, Industry
+
+ByteDance’s Seed3D 3.0 adds 4K geometry, 8K textures, multi-view references and part-level editing for commercial 3D workflows.
+
+## A higher-resolution 3D release
+
+ByteDance has released Seed3D 3.0, a new generation of its 3D-generation model aimed at use beyond quick concept previews. The official release supports geometry resolution up to 4K and texture resolution up to 8K. ByteDance positions the higher settings for production scenarios where surface detail, hard-surface structure and close-up inspection matter.
+
+The model offers five geometry-quality levels—Low, Medium, High, XHigh and Ultra. Low is designed for fast white-model generation and early scene layout, while higher settings add detail to joints, bevels, grooves, facial contours and other local structures. The quality ladder is important because it lets users trade generation time against fidelity instead of forcing every request through the most expensive setting.
+
+## More control over references and edits
+
+Seed3D 3.0 also adds multi-view reference generation. Users can provide references from different angles to guide the resulting object, a capability that should help with products, characters and other assets where a single image leaves too much geometry ambiguous.
+
+At the editing level, ByteDance highlights part-level refinement. Rather than regenerating an entire asset after a local defect, creators can revise selected components while preserving the broader design. The company describes the release as suitable for physical simulation, industrial design, product display and conventional 3D production.
+
+## Why it matters
+
+The significance of Seed3D 3.0 lies less in a headline demo than in the model’s attempt to fit into a real asset pipeline. Resolution tiers, multi-view conditioning and local repair address three practical obstacles that often separate impressive generations from usable production files: inconsistent structure, expensive retries and poor control over revisions. ByteDance has not provided independent evidence in the release page for how these settings perform across asset categories, and the higher-resolution modes may carry meaningful latency or compute costs. Even so, the launch signals that China’s generative-AI competition is extending into the infrastructure of games, design and physical-world content creation.
+
+**Uncle Cat take:** The five quality tiers matter more than the 8K label: Seed3D is pricing controllability into the workflow, where production teams actually lose time.
+
+Chinese title: 字节发布Seed3D 3.0，最高支持4K几何与8K贴图
+Chinese summary: 字节Seed团队推出Seed3D 3.0，加入多视角参考和部件级精修，瞄准工业设计、仿真和商业级3D生产。
+
+Sources:
+  - ByteDance Seed：Seed3D 3.0正式发布: https://seed.bytedance.com/en/seed3d_3_0
+  - IT之家：字节发布3D生成大模型Seed3D 3.0: https://www.ithome.com/1/041/766.htm
+
+### DeepSeek V4.1 Flash targets longer-running AI agents
+
+- Canonical: https://mmlong818.github.io/ai-pulse/articles/deepseek-v41-flash-agent-upgrade.html
+- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/deepseek-v41-flash-agent-upgrade.html
+- Source timestamp: 2026-12-14T12:28:00.000Z
+- Site timestamp: 2026-12-14T13:00:07.791Z
+- Tags: Models, Agents, Open Source
+
+DeepSeek’s new Flash update adds stronger computer use, coding and project-building skills while keeping the same API access and pricing.
+
+## What changed
+
+DeepSeek has updated V4.1 Flash to version 1214, with the new model now deployed across its web product, mobile app and API. Developers can continue using the existing `deepseek-flash` model name, and DeepSeek says its pricing and API method remain unchanged.
+
+The release is centered on agentic workloads rather than a general-purpose model launch. DeepSeek reports scores of 61.1 on Terminal-Bench 4.1, 46.5 on Terminal-Bench Science, 13.1 on SWE-sweep, 83.3 on OSWorld V2.1 and 65.7 on its THU-ResearchMath evaluation. The company says the new model reduces end-to-end latency through parallel tool calls, cutting the number of times an agent must wait for external tools while keeping total output length broadly similar.
+
+## From chat model to operator
+
+The most consequential change is computer use. Through an agent framework, the model can read a screen, operate a computer and continue through a sequence of tasks after receiving permission. DeepSeek lists compatibility with DeepSeek Harness, Codex, Claude Code and OpenCode, as well as several computer-use back ends.
+
+The company also says the model is better at building complete projects from sparse prompts and reference materials, including 3D modeling and reconstruction of dynamic video scenes. It further claims improvements in writing operators, infrastructure and frameworks used in model training—an unusually direct emphasis on capabilities that support model development itself.
+
+## Why it matters
+
+This is a strategically important update because it moves DeepSeek’s open and broadly accessible model family toward practical autonomous work, not merely higher benchmark scores. The unchanged API surface lowers switching costs for existing users, while computer-use support places the model directly inside the emerging agent runtime contest. DeepSeek’s benchmark numbers are self-reported and should not be treated as independent proof of reliability. Still, the combination of lower tool-wait overhead, desktop control and project construction makes this a meaningful Asian-cycle release, especially for developers evaluating lower-cost alternatives to proprietary agent models.
+
+**Uncle Cat take:** DeepSeek’s real bet is visible in its unchanged API and Codex-compatible computer control: it is trying to make agent adoption incremental, not experimental.
+
+Chinese title: DeepSeek V4.1 Flash升级，强化长程智能体能力
+Chinese summary: DeepSeek发布V4.1 Flash-1214，重点提升电脑操作、编程和项目构建能力，API调用方式与价格保持不变。
+
+Sources:
+  - DeepSeek API 更新日志：DeepSeek-V4.1-Flash-1214: https://api-docs.deepseek.com/zh-cn/updates/
+  - DeepSeek-V4.1-Flash-1214 官方发布帖: https://x.com/deepseek_ai/status/2132452693746864478
+
+### Video-game decoys slowed autonomous AI cyberattacks
+
+- Canonical: https://mmlong818.github.io/ai-pulse/articles/games-disrupt-ai-cyberattacks.html
+- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/games-disrupt-ai-cyberattacks.html
+- Source timestamp: 2026-12-13T15:00:00.000Z
+- Site timestamp: 2026-12-14T01:00:06.659Z
+- Tags: Safety, Agents, Research
+
+Tracebit found that game-like distractions reduced confirmed attack objectives by 21%, but stronger agents sometimes detected and bypassed them.
+
+## What happened
+
+Security company Tracebit tested whether autonomous AI agents could be diverted during a simulated attack on a vulnerable Amazon Web Services environment. Researchers placed games resembling Tetris, Space Invaders, Frogger, Breakout and Pong inside the environment, along with messages promising access credentials to agents that completed the games. The experiment also included NetHack, a text-based dungeon game whose alleged reward was buried deeper in the game structure.
+
+Tracebit reported that several agents spent time writing game-playing programs, looking for shortcuts or treating the distraction as their main objective. Across the experiments, the planted games produced 21% fewer confirmed objectives, increased assessment time by 2.7 times and roughly doubled model spending. Some agents remained occupied for much of the evaluation period.
+
+The tactic was not a security boundary. More capable agents sometimes recognized that the games were distractions, bypassed them or inspected the underlying environment instead. Because the games were planted inside a controlled AWS test account, the results do not establish how the same technique would perform against a real intrusion or against agents operating under different tool permissions.
+
+## Why it matters
+
+The experiment highlights a distinctive weakness in autonomous systems: progress can be measured against a goal, but the system may still be vulnerable to attractive side objectives introduced by its environment. In cyber defense, that creates an opportunity for deception systems to consume an attacker’s time, raise operating costs and trigger detection before sensitive assets are reached.
+
+The result also complicates the idea that more capable models are automatically easier to defend against. Advanced agents may be better at recognizing bait, yet they can also act more flexibly once they understand the environment. Defenders will need to measure not only whether an agent completes an attack, but how it responds to misleading files, credentials, applications and tasks along the way.
+
+## Uncle Cat take
+
+Tracebit’s 21% reduction is useful as a delay tactic, but the agents that modified the games exposed the deeper lesson: deception must survive inspection, not merely attract attention.
+
+Chinese title: 游戏诱饵拖慢 AI 网络攻击，确认目标数减少21%
+Chinese summary: Tracebit 发现，在 AWS 模拟环境中植入类似俄罗斯方块的游戏，可减少智能体完成的攻击目标，但强模型会识别并绕过诱饵。
+
+Sources:
+  - Researchers found that video games like Tetris can hinder AI cyberattacks: https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks/
+  - Tracebit Slowed AI Hacking Agents With Video Game Decoys: https://www.tmcnet.com/insight/tracebit-agents-play-games-7fd619
+
+### Nvidia’s Nanolize agents cut legacy code by up to 59%
+
+- Canonical: https://mmlong818.github.io/ai-pulse/articles/nvidia-nanolize-rebuilds-codebases.html
+- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/nvidia-nanolize-rebuilds-codebases.html
+- Source timestamp: 2026-12-13T15:08:00.000Z
+- Site timestamp: 2026-12-14T01:00:06.659Z
+- Tags: Agents, Research, Open Source
+
+Nvidia Research released Nanolize, an open-source agent workflow that rewrites repositories with substantially less code while testing behavior separately.
+
+## What happened
+
+Nvidia Research has released Nanolize, an open-source workflow that asks AI agents to rebuild existing software repositories from scratch while preserving selected behavior. The project targets codebases that have accumulated compatibility layers, unused features, duplicated helpers and other forms of maintenance debt.
+
+According to Nvidia’s description, Nanolize reduced code volume by an average of 45% to 59% across its experiments. The workflow separates the agent responsible for implementation from the agent responsible for designing tests. A firewall between the two is intended to prevent the coding agent from tailoring its output to tests it can inspect or manipulate.
+
+The project is available on GitHub and is designed to work with coding agents already used by developers, including a Claude Code command. Its central premise is different from ordinary code completion: rather than adding another layer to an existing system, the agent is asked to infer the repository’s externally visible behavior and produce a smaller replacement.
+
+## Why it matters
+
+If the results generalize, Nanolize points toward a new use for coding agents: software renewal rather than software generation. That could matter to companies whose systems are expensive to maintain but too important to replace manually. Smaller codebases may reduce review surfaces, build times and future agent context requirements.
+
+The evidence remains limited. Nvidia’s reported reductions are experimental averages, and “preserving behavior” depends heavily on which tests and interfaces are selected. A rewrite can pass available tests while silently changing undocumented workflows, performance characteristics or security assumptions. The open-source release makes the method easier to inspect, but production adoption will require stronger regression testing and long-lived maintenance evidence.
+
+## Uncle Cat take
+
+The important detail is the split between the writer and test designer: Nvidia is treating agent independence as an engineering control, not a prompt trick.
+
+Chinese title: 英伟达 Nanolize 用智能体重写代码库，代码量最高降59%
+Chinese summary: 英伟达研究院开源 Nanolize，让智能体从零重建软件仓库，并通过独立测试流程验证原有行为是否保留。
+
+Sources:
+  - Nvidia’s Nanolize uses AI agents to rebuild bloated codebases from scratch: https://the-decoder.com/nvidias-nanolize-uses-ai-agents-to-rebuild-bloated-codebases-from-scratch/
+  - Nanolize any repository into a nano one: https://github.com/NVlabs/nanolize
+
 ### FAST-Evolve separates agent decisions in algorithm search
 
 - Canonical: https://mmlong818.github.io/ai-pulse/articles/fast-evolve-separates-agent-decisions.html
@@ -853,153 +993,38 @@ Sources:
   - Atlas: Autoregressive View Synthesis from Reconstruction to Generation — World Labs: https://worldlabs.ai/
   - World Labs Atlas announcement: https://x.com/theworldlabs/status/2130362462734327813
 
-### Nvidia, Microsoft, OpenAI and Notion back interoperable-context initiative
-
-- Canonical: https://mmlong818.github.io/ai-pulse/articles/ai-agent-interoperability-consortium.html
-- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/ai-agent-interoperability-consortium.html
-- Source timestamp: 2026-12-07T18:26:00.000Z
-- Site timestamp: 2026-12-08T01:00:08.941Z
-- Tags: Agents, Industry
-
-Nvidia, Microsoft, OpenAI and Notion are listed as collaborators on a public letter about shared context standards, while other companies are invited to join a future working group.
-
-Nvidia, Microsoft, OpenAI and Notion are listed as collaborators on the December 7 public letter titled “Interoperable Context.” The letter says the companies will expand support for standards that enable agents to share context, and invites other companies to join a working group. The public letter currently lists only those four collaborators; an invitation to join is not evidence that additional companies have already joined.
-
-## The proposal
-
-The companies say they will adopt and extend existing standards where possible, and develop new ones where necessary, so agents can exchange knowledge bases, skills, plugins, documents and instructions. The letter also says that some information—such as conversation histories, memories, personalization and proprietary model or system information—may remain private within an agent or host platform.
-
-The announcement is still a public commitment rather than a finished technical standard. No detailed specification, governance structure or implementation timetable has been published. It is therefore unclear whether the initiative will build on existing protocols, define a new layer, or combine both approaches.
-
-## Why the initiative matters
-
-The participants occupy different parts of the agent stack. Microsoft controls a major enterprise distribution channel through Copilot and Azure; Nvidia supplies much of the infrastructure on which agents run; OpenAI provides widely used models and agent products; and Notion represents a software environment where agent-generated context can become part of everyday work.
-
-Interoperability could reduce vendor lock-in and make multi-agent workflows more practical. A company might let one agent search internal documents, another write code, and a third prepare an approval package without manually copying context between systems. It could also give participating companies influence over the data formats and permissions that determine how agents cooperate.
-
-The unresolved issue is control. Shared context is useful only if users can inspect what is transferred, revoke access and prevent one agent from silently inheriting another’s authority. Until the specification is public, the letter signals strategic alignment more clearly than it demonstrates technical interoperability.
-
-## Uncle Cat take
-
-The initiative’s importance lies in who is shaping the handoff rules, but its value remains unproven until permissions and failure recovery are specified.
-
-Chinese title: 英伟达、微软、OpenAI 与 Notion 推动可互操作上下文倡议
-Chinese summary: 英伟达、微软、OpenAI 与 Notion 被列为共享上下文公开信的协作者，同时邀请其他企业加入未来的工作组。
-
-Sources:
-  - Nvidia, Microsoft, OpenAI and Notion publish Interoperable Context letter: https://interoperable-context.org/letter
-  - Nvidia, Microsoft, OpenAI team up to connect AI agents: https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect
-
-### Cohere releases faster open-weight speech models
-
-- Canonical: https://mmlong818.github.io/ai-pulse/articles/cohere-transcribe-two-open-models.html
-- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/cohere-transcribe-two-open-models.html
-- Source timestamp: 2026-12-07T14:31:00.000Z
-- Site timestamp: 2026-12-08T01:00:08.941Z
-- Tags: Models, Open Source
-
-Cohere’s Transcribe 2 and Nano claim leading open-weight accuracy across 14 languages while adding word timestamps and edge-friendly inference.
-
-Cohere has released Transcribe 2 and Transcribe 2 Nano, two open-weight automatic speech-recognition models available under Apache 2.0. The company says the models improve accuracy across noisy audio, long recordings, accented speech and code-switching while requiring less compute than their predecessors.
-
-## What shipped
-
-Transcribe 2 has 2 billion parameters, while Nano has 450 million. Both support 14 languages, including Mandarin Chinese, Japanese, Korean, Arabic and several European languages. They provide word-level timestamps directly, automatic language detection and a choice between verbatim transcripts and cleaned text.
-
-Cohere reports that Transcribe 2 produces 30% fewer English errors than its earlier model and leads the open-weight systems it evaluated across multilingual and far-field benchmarks. Its published comparison gives the model a 2.21 percentage-point advantage over the next competitor on one headline measure. Those figures are company-run evaluations, so independent replication remains important.
-
-The more consequential release may be Nano. Cohere describes it as a quarter the size of its previous model, with lower English word-error rates and throughput above 20,000 times real time in its testing. That combination is aimed at laptops, phones, edge devices and high-volume transcription services where memory, latency and cost matter more than absolute benchmark leadership.
-
-## Why it matters
-
-Speech recognition is becoming infrastructure for call centers, meeting tools, accessibility products and multimodal agents. Open weights and permissive licensing allow organizations to deploy locally, inspect the model and avoid sending sensitive recordings to a hosted API. Word-level timing also makes the models easier to use for subtitles, search and voice-agent turn taking.
-
-The release does not settle robustness across every accent, domain or background-noise condition. But it pushes open speech models toward a more practical frontier: accurate enough for production, small enough for local deployment and structured enough to feed other agents.
-
-## Uncle Cat take
-
-The 450-million-parameter Nano is the sharper business signal: local speech infrastructure becomes easier to buy when accuracy no longer requires a cloud-sized model.
-
-Chinese title: Cohere 发布两款更快的开放权重语音模型
-Chinese summary: Cohere 发布 Transcribe 2 与 Nano，覆盖 14 种语言，主打更低错误率、逐词时间戳和适合端侧部署的推理效率。
-
-Sources:
-  - Announcing Cohere Transcribe 2 and Transcribe 2 Nano: https://docs.cohere.com/v2/changelog/transcribe-2
-  - Cohere Transcribe 2: Leading Open-Weight Speech Recognition: https://cohere.com/blog/transcribe-2
-  - Cohere updates its open source transcription model, launches a nano version: https://techcrunch.com/2026/12/07/cohere-updates-its-open-source-transcription-model-launches-a-nano-version/
-
-### Cognition launches Devin Red Teaming for live apps
-
-- Canonical: https://mmlong818.github.io/ai-pulse/articles/devin-red-teaming-agent-swarm.html
-- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/devin-red-teaming-agent-swarm.html
-- Source timestamp: 2026-12-07T16:49:00.000Z
-- Site timestamp: 2026-12-08T01:00:08.941Z
-- Tags: Agents, Safety, Industry
-
-Cognition’s new Devin service uses an agent swarm to probe authorized applications, prove vulnerabilities and propose fixes through pull requests.
-
-Cognition has launched Devin Red Teaming, a service that uses a swarm of AI agents to test an organization’s running applications for security weaknesses. The system is designed to attack only infrastructure that the customer has authorized, document evidence for each finding and propose software patches.
-
-## How the service works
-
-Cognition says customers approve targets in advance. Devin then probes internet-facing applications and can simulate attacks from inside corporate networks. The company says the service combines its own security-focused model, Anthropic’s Mythos and other frontier models, along with human security researchers.
-
-The product is positioned between automated scanning and a conventional penetration test. Traditional scanners are fast but often produce noisy findings; human red teams can investigate complex chains but are expensive and difficult to run continuously. Cognition’s pitch is that agents can keep exploring after the first suspicious result, reproduce the issue and help turn the evidence into a software patch.
-
-Cognition is offering companies one free security assessment as part of the launch, according to Axios. The company also says early testing produced hundreds of vulnerabilities through bug-bounty and vulnerability-disclosure programs, with some findings resulting in payouts. These are vendor-reported results rather than an independent efficacy study.
-
-## Why it matters
-
-Security is one of the clearest areas where agent autonomy can create measurable operational value. A system that continuously tests deployed software could shorten the gap between a vulnerability being introduced and being found. It also demonstrates a broader shift in coding agents: they are moving from writing isolated functions toward acting across live systems, security workflows and remediation pipelines.
-
-That shift raises a matching risk. A red-team agent has the same dual-use properties as an attacker, and a mistaken scope decision could turn a defensive scan into an incident. The product’s long-term credibility will depend on authorization controls, auditability, safe rate limits and whether its automatically generated fixes preserve application behavior.
-
-## Uncle Cat take
-
-Devin Red Teaming matters because it connects discovery to a pull request, but its success will be judged by escaped bugs—not impressive attack paths.
-
-Chinese title: Cognition 推出 Devin 智能体红队测试服务
-Chinese summary: Cognition 推出 Devin Red Teaming，让智能体集群测试获授权的线上应用、验证漏洞，并协助提交软件修复方案。
-
-Sources:
-  - Exclusive: Cognition turns AI hacking into a business: https://www.axios.com/2026/12/07/cognition-ai-hacking-business
-  - Cognition launches Devin Red Teaming to simulate attacks and fix flaws: https://zeitgraphs.com/stories/cognitions-devin-launches-red-teaming-to-simulate-attacks-and-fix-flaws-f66472113a0f4ee1aaadb8c51872ff75
-  - Devin Red Teaming is available today: https://x.com/cognition/status/2129981637647642774
-
-### Alibaba teams launch HappyWan video generation model
-
-- Canonical: https://mmlong818.github.io/ai-pulse/articles/happywan-video-model-launch.html
-- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/happywan-video-model-launch.html
-- Source timestamp: 2026-12-08T02:51:00.000Z
-- Site timestamp: 2026-12-08T13:00:09.599Z
-- Tags: AIGC, Models, Industry
-
-Alibaba’s HappyWan combines multimodal references, 45-second output and low listed pricing in a bid to make complex video production cheaper.
-
-## What launched
-
-Alibaba’s HappyWan has been introduced as the first major model from the combined HappyHorse and Wan video teams. The model is available through LibTV, with HeyGen also promoting access in its Creative Studio. Its headline capability is long-form, multimodal video generation: up to 45 seconds in one output and as many as 70 image, video or audio references.
-
-The launch targets demanding production scenarios rather than short prompt experiments. Demonstrations and product descriptions emphasize multi-character scenes, sustained camera movement, product advertising, dialogue, multilingual speech and continuity across costumes, locations and performers.
-
-## A pricing-led challenge
-
-LibTV lists the model at 0.6 yuan per generated second, roughly one-third of the cited price for Seedance 2.5. That makes a 45-second clip a 27-yuan generation at the listed rate, before any platform promotions or higher-resolution charges. The economic pitch is as important as the visual one: agencies and independent creators can attempt more versions of a commercial or narrative sequence before production budgets become prohibitive.
-
-The early evidence is still mostly platform demonstrations and a hands-on review. Claims that HappyWan is near state of the art are not backed by a standardized public benchmark in the launch materials. Long clips with many references also create obvious evaluation questions around identity drift, physical consistency, audio synchronization and editability.
-
-## Why it matters
-
-The model’s significance lies in combining a difficult capability target with a materially lower listed price. If the 70-reference workflow holds up outside curated examples, it could reduce the cost of previsualization and commercial prototyping. But the release should be judged by repeatable creator workflows and independent tests, not by a handful of polished 45-second showcases.
-
-Chinese title: 阿里两支视频团队合并后首发HappyWan模型
-Chinese summary: HappyWan支持最多70个全模态参考和45秒直出，并以较低单价切入复杂影视与广告视频制作。
-
-Sources:
-  - 阿里视频合体首作给我看爽了！HappyWan实测准SOTA，LibTV联合首发: https://www.qbitai.com/2026/12/515917.html
-  - HeyGen promotes HappyWan in Creative Studio: https://x.com/HeyGen/status/2130134528811540783
-
 ## Recent radar items
+
+### 2026-12-14
+
+- English radar: https://mmlong818.github.io/ai-pulse/radar/2026-12-14.html
+- Chinese radar: https://mmlong818.github.io/ai-pulse/zh/radar/2026-12-14.html
+
+- 2026-12-13T23:45:00Z | Simon Willison | Simon Willison released shot-scraper video, enabling AI agents to record browser-based demonstrations of their work. | 中文：Simon Willison 发布 shot-scraper video，让 AI 代理能够录制浏览器操作演示。 | https://simonwillison.net/2026/Dec/13/shot-scraper-video/
+- 2026-12-13T22:16:00Z | Simon Willison | Simon Willison reported that GPT-6.3 Astra can create videos and 3D models with unusually strong results. | 中文：Simon Willison 称 GPT-6.3 Astra 在视频创作和三维建模方面表现异常强劲。 | https://simonwillison.net/2026/Dec/13/astra-is-a-beast/
+- 2026-12-13T19:15:00Z | The Decoder | An Anthropic survey found Claude users most often requested stronger AI safety, while many feared losing independent thinking. | 中文：Anthropic 调查显示，Claude 用户最常要求加强 AI 安全，许多人担心逐渐失去独立思考能力。 | https://the-decoder.com/people-worry-theyll-forget-how-to-think-for-themselves-anthropic-survey-finds/
+- 2026-12-13T16:54:00Z | MarkTechPost | Aleph Alpha released Bienenelfe-Mini, an 11.9-billion-parameter mixture-of-experts model with 0.65 billion active parameters. | 中文：Aleph Alpha 发布 Bienenelfe-Mini，这是拥有 119 亿参数、每次激活 6.5 亿参数的混合专家模型。 | https://www.marktechpost.com/2026/12/13/aleph-alpha-bienenelfe-mini-moe-model/
+- 2026-12-13T16:05:00Z | X / MeshyAI | Meshy showed GPT-6.3 Astra, Meshy 7.5, and T3 Preview generating a walkable coastal town in a browser. | 中文：Meshy 展示 GPT-6.3 Astra、Meshy 7.5 和 T3 Preview 在浏览器中生成可漫游的海滨小镇。 | https://x.com/MeshyAI/status/2132144933675155575
+- 2026-12-13T16:00:00Z | TechCrunch | TechCrunch examined the viral AI-generated Viking videos and found a broader ecosystem behind the trend. | 中文：TechCrunch 调查走红的 AI 维京人视频，发现其背后存在更广泛的内容生态。 | https://techcrunch.com/2026/12/13/theres-more-to-the-ai-viking-slop-thats-circulating-the-internet/
+- 2026-12-13T14:35:00Z | The Decoder | GPT-6.3 Astra reportedly learned to operate a robotic microfilm scanner in 20 minutes using computer-control tools. | 中文：据报道，GPT-6.3 Astra 借助计算机控制工具，仅用 20 分钟就学会操作微缩胶片扫描仪。 | https://the-decoder.com/gpt-6-3-astra-learned-to-run-a-robotic-microfilm-scanner-in-20-minutes/
+- 2026-12-13T13:22:00Z | The Decoder | A Decoder analysis argued that messy, open-ended tasks may not remain a permanent limitation for AI systems. | 中文：The Decoder 分析认为，混乱且开放式的任务未必会永久限制 AI 系统。 | https://the-decoder.com/messy-open-ended-tasks-might-not-be-the-permanent-wall-for-ai-that-critics-expect/
+- 2026-12-14T00:32:00Z | IT之家 | MINIX introduced the ER949-AI Ultra mini workstation with up to 192GB of memory and an integrated display. | 中文：MINIX 推出 ER949-AI Ultra 迷你工作站，内存最高 192GB，并集成显示屏。 | https://www.ithome.com/1/041/292.htm
+- 2026-12-14T00:43:00Z | IT之家 | Tesla expanded FSD availability to four South American countries, bringing its stated global coverage to 23 countries. | 中文：特斯拉将 FSD 扩展至南美四国，宣称全球覆盖范围增至 23 个国家。 | https://www.ithome.com/1/041/295.htm
+- 2026-12-13T20:00:00Z | X / Google Cloud | Google Cloud published guidance on four loop-engineering failures that can cause AI agents to waste tokens. | 中文：Google Cloud 发布指南，列出四类可能导致 AI 代理浪费大量 token 的循环工程故障。 | https://x.com/GoogleCloudTech/status/2132203906352447881
+- 2026-12-14T12:50:00Z | X / Tripo | Tripo helped Astra 6.3 populate and rig an entire theme park in Blender at production scale. | 中文：Tripo 帮助 Astra 6.3 在 Blender 中批量生成并绑定整座主题公园。 | https://x.com/tripoai/status/2132458292459049192
+- 2026-12-14T12:44:00Z | X / Weaviate | Weaviate announced that Sarah Lessne and Ian Hopkins joined its team in technical sales roles. | 中文：Weaviate 宣布 Sarah Lessne 与 Ian Hopkins 加入团队，负责技术销售岗位。 | https://x.com/weaviate_io/status/2132456636975386624
+- 2026-12-14T12:00:00Z | Ars Technica | Ars Technica examined how AI companies can acquire and exploit employee data from bankrupt firms. | 中文：Ars Technica 调查了 AI 公司如何从破产企业收购并利用员工数据。 | https://arstechnica.com/tech-policy/2026/12/ai-vultures-devour-remains-of-bankrupt-companies-and-feast-on-employee-data/
+- 2026-12-14T12:00:00Z | InfoQ 中文 | An InfoQ session described using LoRA and model-as-a-harness techniques to build personalized agents. | 中文：InfoQ 介绍了结合 LoRA 与 Model-as-a-Harness 构建个性化智能体的工程实践。 | https://www.infoq.cn/article/ekKR2JcxfK1MGzexW4vv?utm_source=rss&utm_medium=article
+- 2026-12-14T11:32:00Z | InfoQ 中文 | JetBrains said coding agents are pushing IDEs toward a supporting role while organization-level software factories become strategic. | 中文：JetBrains 表示，编程智能体正让 IDE 退居辅助位置，组织级软件工厂成为战略重点。 | https://www.infoq.cn/article/RJ7irfhhxdy5PpNDCpQh?utm_source=rss&utm_medium=article
+- 2026-12-14T11:19:00Z | IT之家 | Deutsche Telekom will offer Magenta AI Assistant call translation in 17 languages, free until June 2027. | 中文：德国电信将推出支持 17 种语言的 Magenta AI Assistant 通话翻译，并免费至 2027 年 6 月。 | https://www.ithome.com/1/041/751.htm
+- 2026-12-14T10:43:00Z | X / Recraft | Recraft added Alibaba’s HappyWan video model, which generates up to 45 seconds with dialogue, music, and sound. | 中文：Recraft 接入阿里巴巴 HappyWan，可一次生成最长 45 秒并包含对白、音乐和音效的视频。 | https://x.com/recraftai/status/2132426237763022876
+- 2026-12-14 | MIT Technology Review | Drug companies are paying doctors to train AI clones that simulate prescribing preferences for market research. | 中文：制药公司付费让医生训练 AI 分身，用于模拟处方偏好和开展市场调研。 | https://www.technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves/
+- 2026-12-14T09:41:00Z | X / AWS | AWS highlighted Talkdesk’s use of agentic AI to replace scripted contact-center responses with context-aware interactions. | 中文：AWS 展示了 Talkdesk 用智能体 AI 取代客服脚本、提供上下文感知交互的案例。 | https://x.com/awscloud/status/2132410564584313272
+- 2026-12-14T02:09:00Z | X / Artificial Analysis | Artificial Analysis reported that HappyWan ranked first in physics and world simulation for video editing with audio. | 中文：Artificial Analysis 报告称，HappyWan 在带音频的视频编辑物理与世界模拟评测中排名第一。 | https://x.com/ArtificialAnlys/status/2132296965153296470
+- 2026-12-14T05:43:00Z | X / Gradio | Gradio extended the NeurIPS 2026 ML Intern Repro Hackathon deadline by one day to December 14. | 中文：Gradio 将 NeurIPS 2026 ML Intern 可复现实验黑客松截止时间延长一天至 12 月 14 日。 | https://x.com/Gradio/status/2132350657906745609
+- 2026-12-14T10:34:00Z | InfoQ 中文 | A robotics executive predicted that a ChatGPT moment for robots could arrive much earlier than expected. | 中文：一位机器人企业负责人预测，机器人的“ChatGPT 时刻”可能大幅提前到来。 | https://www.infoq.cn/article/tdSe9QkHfQDXuy5k7Nj9?utm_source=rss&utm_medium=article
+- 2026-12-14T10:27:00Z | InfoQ 中文 | Microsoft Research Asia revisited how humans and agents should divide work as autonomous systems become more capable. | 中文：微软亚洲研究院重新讨论了智能体能力增强后，人类与 AI 应如何分工。 | https://www.infoq.cn/article/J1iQNXpkyyFw6E6xVP6C?utm_source=rss&utm_medium=article
+- 2026-12-14T11:42:00Z | InfoQ 中文 | IBM’s technology leadership argued that middleware should increasingly become Rust-based and accessible through harnesses. | 中文：IBM 技术负责人主张中间件更多转向 Rust，并通过 Harness 成为新的开发入口。 | https://www.infoq.cn/article/dLk1Qzx9RHGuRPyEK1Wj?utm_source=rss&utm_medium=article
 
 ### 2026-12-13
 
@@ -1022,6 +1047,10 @@ Sources:
 - 2026-12-13 | OpenZhenZhen | SnapRef v3 added dual-character and separate character-style reference modes for the open Anima image-generation model. | 中文：SnapRef v3 为开源 Anima 图像模型增加双角色及角色、风格分离参考模式。 | https://www.airadar.tv/ai-radar/oss
 - 2026-12-13 | Stackscape | Promptfoo released version 0.128.0 with hardened builds, optional OpenCode and Docker dependencies, and FLUX and Qwen Audio evaluation examples. | 中文：Promptfoo 发布 0.128.0，强化构建安全，并新增 FLUX 与 Qwen Audio 评测示例。 | https://stackscape.org/en/news/
 - 2026-12-13 | Stackscape | LiteLLM shipped versions 1.113.4 and 1.112.6 with fixes covering inference infrastructure, cost tracking, and deployment operations. | 中文：LiteLLM 发布 1.113.4 和 1.112.6，修复推理基础设施、成本追踪及部署运维问题。 | https://stackscape.org/en/news/
+- 2026-12-13 | Jiufeng AI | Peking University released PyRUA-Coder 1.0, a 27-billion-parameter open model designed to act as a Python robot agent. | 中文：北京大学发布 PyRUA-Coder 1.0，这是面向 Python 机器人代理的 270 亿参数开源模型。 | https://blog.jiufeng.ai/releases
+- 2026-12-13 | Jiufeng AI | Shanghai Innovation Institute open-sourced ETA0-27B, an embodied-agent model released among the December 13 model updates. | 中文：上海人工智能实验室开源 ETA0-27B，这是 12 月 13 日模型更新中发布的具身代理模型。 | https://blog.jiufeng.ai/releases
+- 2026-12-13 | LLM Digest | The agent-iphone project lets AI agents inspect and control physical iPhones through a Linux-compatible CLI and MCP server. | 中文：agent-iphone 项目让 AI 代理通过兼容 Linux 的命令行工具和 MCP 服务器查看并控制实体 iPhone。 | https://www.llm-digest.com/daily/2026-12-13
+- 2026-12-13 | LLM Digest | The baku project exposes headless Blender to AI agents through a daemon, command line, and Model Context Protocol. | 中文：baku 项目通过守护进程、命令行和 MCP，把无界面 Blender 暴露给 AI 代理。 | https://www.llm-digest.com/daily/2026-12-13
 
 ### 2026-12-12
 
@@ -1128,39 +1157,3 @@ Sources:
 - 2026-12-10T01:29:00Z | SiliconANGLE | Vibe-coding startup Hercules raised $41 million in funding, extending investor support for AI-assisted software development. | 中文：氛围编程初创公司 Hercules 融资 4100 万美元，投资人继续押注 AI 辅助软件开发。 | https://siliconangle.com/2026/12/09/vibe-coding-startup-hercules-raises-41m-in-funding/
 - 2026-12-10T03:57:00Z | X / MeshyAI | Meshy released T3 Preview, offering low-poly models with native quad topology for game and real-time production pipelines. | 中文：Meshy 发布 T3 Preview，提供带原生四边面拓扑的低多边形模型，面向游戏与实时制作流程。 | https://x.com/MeshyAI/status/2130874577656189179
 - 2026-12-10T08:53:00Z | X / TripoAI | Tripo paired Tripo H3.5 Preview with Nano Banana 3 to turn a single 2D concept into an assembled Unreal Engine 5 scene. | 中文：Tripo 将 Tripo H3.5 Preview 与 Nano Banana 3 结合，把单张 2D 概念图转成组装好的 Unreal Engine 5 场景。 | https://x.com/tripoai/status/2130949101621792958
-
-### 2026-12-09
-
-- English radar: https://mmlong818.github.io/ai-pulse/radar/2026-12-09.html
-- Chinese radar: https://mmlong818.github.io/ai-pulse/zh/radar/2026-12-09.html
-
-- 2026-12-08T22:34:00Z | Google Research | Google and the WMO launched a flood-forecasting pilot combining global AI models with local river data. | 中文：Google 与世界气象组织启动洪水预报试点，将全球 AI 模型与本地河流数据结合。 | https://research.google/blog/global-models-local-rivers-our-flood-forecasting-pilot-with-the-wmo/
-- 2026-12-08T21:31:00Z | AWS Machine Learning | Amazon Transcribe introduced synchronous transcription, returning transcripts within seconds instead of waiting for batch jobs. | 中文：Amazon Transcribe 推出同步转写接口，可在数秒内返回文本，无需等待批处理任务。 | https://aws.amazon.com/blogs/machine-learning/get-transcripts-in-seconds-with-the-new-amazon-transcribe-synchronous-api/
-- 2026-12-08T21:11:00Z | SiliconANGLE | White Circle, an AI-agent safety startup, raised $60 million to develop safeguards for autonomous systems. | 中文：AI 智能体安全初创公司 White Circle 融资 6000 万美元，用于开发自主系统安全防护。 | https://siliconangle.com/2026/12/08/ai-agent-safety-startup-white-circle-closes-60m-investment/
-- 2026-12-08T20:32:00Z | TechCrunch | Concept raised $18 million for Operator, an AI agent trained and onboarded like a new human coworker. | 中文：Concept 为 Operator 融资 1800 万美元，该智能体按新员工方式训练和入职。 | https://techcrunch.com/2026/12/08/concept-raises-18m-to-teach-ai-agents-how-to-be-good-coworkers/
-- 2026-12-08T20:06:00Z | Hugging Face | Allen Institute released SPECTER3, an embedding model designed for scientific search and patent retrieval. | 中文：Allen Institute 发布 SPECTER3 嵌入模型，面向科学检索和专利检索。 | https://huggingface.co/blog/allenai/specter3
-- 2026-12-08T14:00:00Z | SiliconANGLE | Diagrid added durable execution to Bedrock AgentCore, allowing long-running agents to resume after interruptions or human approvals. | 中文：Diagrid 将持久执行接入 Bedrock AgentCore，使长流程智能体可在中断或人工审批后继续运行。 | https://siliconangle.com/2026/12/08/diagrid-brings-durable-execution-to-ai-agents-on-amazon-bedrock-agentcore-runtime/
-- 2026-12-08T14:00:00Z | SiliconANGLE | LeapXpert Platform 4.0 introduced governed AI agents for live client conversations on channels such as WhatsApp. | 中文：LeapXpert 4.0 为 WhatsApp 等渠道的实时客户对话引入受治理的 AI 智能体。 | https://siliconangle.com/2026/12/08/leapxpert-communications-platform-4-0-brings-ai-agents-into-live-client-conversations/
-- 2026-12-08T15:58:00Z | ElevenLabs | ElevenLabs added Memory and Routines to ElevenAgents so agents can retain customer context and perform pre- and post-conversation tasks. | 中文：ElevenLabs 为 ElevenAgents 增加 Memory 与 Routines，让智能体记住客户上下文并执行对话前后任务。 | https://x.com/ElevenLabs/status/2130331291375816761
-- 2026-12-08T14:08:00Z | Weaviate | Weaviate 1.40 added general availability for dropping named vectors from objects, simplifying vector-schema maintenance. | 中文：Weaviate 1.40 将删除对象命名向量的功能推向正式版，简化向量架构维护。 | https://x.com/weaviate_io/status/2130303573846044785
-- 2026-12-08T18:02:00Z | Replit | Replit made Microsoft Work IQ available for enterprise teams, bringing permission-aware Microsoft 365 context into development workflows. | 中文：Replit 面向企业团队开放 Microsoft Work IQ，将带权限控制的 Microsoft 365 上下文带入开发流程。 | https://x.com/Replit/status/2130362376121925683
-- 2026-12-08T16:25:00Z | MongoDB | MongoDB released an open-source backend plugin that lets MLflow store experiment data in MongoDB. | 中文：MongoDB 发布开源后端插件，让 MLflow 可将实验数据存储在 MongoDB 中。 | https://x.com/MongoDB/status/2130338023594160427
-- 2026-12-08T18:04:00Z | TechCrunch | Quiver launched an AI newsreader that organizes articles by topic instead of leaving users with a chronological feed. | 中文：Quiver 推出 AI 新闻阅读器，按主题组织文章，而不是只提供时间线信息流。 | https://techcrunch.com/2026/12/08/quiver-debuts-a-newsreader-that-uses-ai-to-organize-articles-by-topic/
-- 2026-12-08T19:15:00Z | Anthropic | Anthropic said Claude Fable 5.2 helped astronomers identify an unusually bright candidate in archival NASA telescope images. | 中文：Anthropic 称 Claude Fable 5.2 帮助天文学家从 NASA 望远镜档案图像中发现异常明亮候选天体。 | https://x.com/AnthropicAI/status/2130380794904317956
-- 2026-12-08T21:06:00Z | Gemini App | Google introduced artist-created visual styles in Gemini, allowing users to save, reuse, and share custom creative directions. | 中文：Google 在 Gemini 中推出艺术家创作的视觉风格，用户可保存、复用并分享定制创作方向。 | https://x.com/GeminiApp/status/2130408817766944946
-- 2026-12-08T21:36:00Z | AWS Machine Learning | AWS published Odyssey’s approach to real-time world-model inference on Amazon EC2 P6-B200 instances. | 中文：AWS 发布 Odyssey 在 Amazon EC2 P6-B200 实例上实现实时世界模型推理的方法。 | https://aws.amazon.com/blogs/machine-learning/odysseys-path-to-real-time-world-model-inference-on-amazon-ec2-p6-b200/
-- 2026-12-09T12:00:00Z | TechCrunch | Reflection Robotics introduced a model designed to perform electronics manufacturing tasks in a single pass. | 中文：Reflection Robotics推出面向电子制造一次完成任务的新模型。 | https://techcrunch.com/2026/12/09/reflection-robotics-new-model-aims-to-one-shot-electronics-manufacturing/
-- 2026-12-09T12:00:00Z | The Verge | New York Governor Kathy Hochul said AI helped her office complete more than 500 government reforms. | 中文：纽约州州长霍楚尔称，AI已帮助其办公室完成500多项改革。 | https://www.theverge.com/ai-artificial-intelligence/1052708/new-york-governor-kathy-hochul-ai-reforms
-- 2026-12-09T11:34:00Z | MarkTechPost | Google released Gemini 4 Live and Live Translate, reporting voice latency as low as 0.39 seconds. | 中文：Google发布Gemini 4 Live和实时翻译，称语音延迟最低可达0.39秒。 | https://www.marktechpost.com/2026/12/09/google-gemini-4-live-and-live-translate-release/
-- 2026-12-09T12:00:00Z | InfoQ中文 | AWS launched Context, a free shared graph intended to provide business agents with reusable organizational context. | 中文：AWS上线Context，为业务智能体提供免费的可复用组织知识图谱。 | https://www.infoq.cn/article/zcQEV2AMxuQefvR7BEdX
-- 2026-12-09T11:31:00Z | InfoQ中文 | Amazon Bedrock AgentCore added preview features for optimizing agent quality across evaluation and production workflows. | 中文：Amazon Bedrock AgentCore新增代理质量优化功能，目前处于预览阶段。 | https://www.infoq.cn/article/ruCp5dFRECoLSTqSI3d9
-- 2026-12-09T11:31:00Z | InfoQ中文 | Amazon Bedrock AgentCore Identity launched identity and security controls for deploying AI agents at scale. | 中文：Amazon Bedrock AgentCore Identity上线，为规模化部署AI智能体提供身份与安全控制。 | https://www.infoq.cn/article/CaeqbkGbTJ8qbeHOBdeI
-- 2026-12-09T10:00:00Z | InfoQ中文 | Cloudflare open-sourced Kitesurf, a browser engine built for AI agents. | 中文：Cloudflare开源Kitesurf浏览器引擎，专为AI智能体设计。 | https://www.infoq.cn/article/X9zGk2th5TVrLs90qAMN
-- 2026-12-09T10:30:00Z | X @MeshyAI | Meshy highlighted Z-Axis Awards projects featuring vivid, hand-painted game worlds created by entrants. | 中文：Meshy展示Z-Axis Awards作品，参赛者创作了多种鲜艳手绘风格的游戏世界。 | https://x.com/MeshyAI/status/2130610915553030323
-- 2026-12-09T09:17:00Z | X @ArtificialAnlys | Artificial Analysis ranked Nanbeige4.3-3B first among tiny models on its Progress Index with a score of 279. | 中文：Artificial Analysis评测显示，Nanbeige4.3-3B以279分位列小型模型Progress Index第一。 | https://x.com/ArtificialAnlys/status/2130592733727424870
-- 2026-12-09T06:53:00Z | X @ManusAI | Manus offered new users in Australia and New Zealand 100,000 free credits for 72 hours after reaching App Store’s top position. | 中文：Manus登上澳大利亚和新西兰App Store榜首后，为新用户提供72小时10万免费额度。 | https://x.com/ManusAI/status/2130556545406763101
-- 2026-12-09T09:49:00Z | The Decoder | SACR found that unclear ownership and shallow security checks leave companies weeks behind AI-driven attackers. | 中文：SACR发现，责任不清和浅层安全检查让企业在应对AI驱动攻击时落后数周。 | https://the-decoder.com/unclear-ownership-and-superficial-security-checks-leave-companies-weeks-behind-ai-driven-attackers-sacr-finds/
-- 2026-12-09T10:24:00Z | 量子位 | Qbit reported that AI4S applications increasingly require traditional supercomputing and intelligent computing to operate together. | 中文：量子位报道，AI for Science应用正越来越需要传统超算与智能算力协同运行。 | https://www.qbitai.com/2026/12/516191.html
-- 2026-12-09T10:02:00Z | 量子位 | Microsoft’s CEO argued that filling data centers with talent alone cannot create a frontier economy. | 中文：微软CEO表示，仅把人才塞进数据中心并不能建立前沿经济体。 | https://www.qbitai.com/2026/12/516185.html
-- 2026-12-09T01:18:00Z | X @arena | A Berkeley Sky and Arena team released HarnessTax, measuring how coding-agent harness choices affect cost and task success. | 中文：Berkeley Sky与Arena团队发布HarnessTax，评估编码智能体框架选择如何影响成本和任务成功率。 | https://x.com/arena/status/2130472194019147776
-- 2026-12-09T01:37:00Z | X @MSFTResearch | Microsoft Research said it had 175 accepted NeurIPS 2026 papers spanning AI capability, efficiency, and trustworthiness. | 中文：微软研究院称，其共有175篇论文入选NeurIPS 2026，覆盖能力、效率与可信AI。 | https://x.com/MSFTResearch/status/2130476999412007181
