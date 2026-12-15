@@ -1,102 +1,107 @@
-这是「猫叔的AI资讯雷达」12月14日晚报。
+这是「猫叔的AI资讯雷达」12月15日晚报。
 
 本期由 AI 自动检索、筛选、撰写并附原始信源；时间口径按北京时间晚报窗口归档。
 
-**今晚重点**：DeepSeek发布V4.1 Flash-1214，重点提升电脑操作、编程和项目构建能力，API调用方式与价格保持不变。
+**今晚重点**：日本 Sakana AI 同时推出 Apache 2.0 开源编程智能体与低成本编排模型，试图把多模型协作带进开发者日常工具链。
 
 ## 深度简报目录
 
-- DeepSeek V4.1 Flash升级，强化长程智能体能力
-- 字节发布Seed3D 3.0，最高支持4K几何与8K贴图
+- Sakana AI 开源编程智能体，发布 Fugu Max v2
+- 腾讯混元推出 Hy3D 3.6 Flash，加速三维生成
+- PixVerse 发布 V7，主攻更快更便宜的视频生产
 
 ## 快讯预览
 
-- Recraft 接入阿里巴巴 HappyWan，可一次生成最长 45 秒并包含对白、音乐和音效的视频。
-- 一位机器人企业负责人预测，机器人的“ChatGPT 时刻”可能大幅提前到来。
-- 微软亚洲研究院重新讨论了智能体能力增强后，人类与 AI 应如何分工。
-- AWS 展示了 Talkdesk 用智能体 AI 取代客服脚本、提供上下文感知交互的案例。
-- Gradio 将 NeurIPS 2026 ML Intern 可复现实验黑客松截止时间延长一天至 12 月 14 日。
-- Artificial Analysis 报告称，HappyWan 在带音频的视频编辑物理与世界模拟评测中排名第一。
-- 特斯拉将 FSD 扩展至南美四国，宣称全球覆盖范围增至 23 个国家。
-- MINIX 推出 ER949-AI Ultra 迷你工作站，内存最高 192GB，并集成显示屏。
-- 制药公司付费让医生训练 AI 分身，用于模拟处方偏好和开展市场调研。
-- Simon Willison 发布 shot-scraper video，让 AI 代理能够录制浏览器操作演示。
+- 一篇新报道指出，机器人学会思考的速度已超过学会可靠运动的速度。
+- Meshy的ThreeRT团队让three.js页面可作为原生桌面应用运行。
+- Google Cloud解释了如何通过单个Python进程训练数千块TPU。
+- Ollama宣布支持NVIDIA Nemotron 3.5 Bolt的更小E2B版本本地运行。
+- Replicate展示了一支完全由文字提示生成的音乐视频。
 
-## 1. DeepSeek V4.1 Flash升级，强化长程智能体能力
+## 1. Sakana AI 开源编程智能体，发布 Fugu Max v2
 
-DeepSeek发布V4.1 Flash-1214，重点提升电脑操作、编程和项目构建能力，API调用方式与价格保持不变。
+日本 Sakana AI 同时推出 Apache 2.0 开源编程智能体与低成本编排模型，试图把多模型协作带进开发者日常工具链。
 
-### 更新了什么
+### 发生了什么
 
-DeepSeek将V4.1 Flash升级为1214版本，并同步部署到网页端、App和API。开发者仍可使用原有的`deepseek-flash`模型名调用，官方表示API方式和价格均不变。
+Sakana AI 发布了开源编程智能体 Sakana Code，同时推出最新编排模型 Fugu Max v2。Sakana Code 采用 Apache 2.0 许可证，目前提供 macOS 桌面应用，以及 macOS 和 Linux 命令行版本。Fugu Max v2 是默认模型，但 Sakana 强调，整个智能体框架可以扩展，并不依赖单一模型供应商。
 
-这次更新的重点不是重新定义通用聊天模型，而是加强智能体任务。DeepSeek公布的成绩包括Terminal-Bench 4.1为61.1、Terminal-Bench Science为46.5、SWE-sweep为13.1、OSWorld V2.1为83.3，以及THU-ResearchMath为65.7。公司称，新模型通过并行工具调用减少等待外部工具的次数，在总输出长度基本接近上一代的情况下，缩短了端到端任务耗时。
-
-### 从回答问题到操作电脑
-
-最值得关注的变化是电脑操作能力。接入智能体框架并获得授权后，模型可以读取屏幕、操作电脑，并连续执行一组任务。DeepSeek列出的兼容环境包括DeepSeek Harness、Codex、Claude Code和OpenCode，同时支持多种Computer Use后端组合。
-
-官方还称，新模型只需较少提示和参考素材，就能从零构建完整项目，覆盖3D建模和视频动态场景重建。它在编写算子、设计训练基础设施和框架方面也有所增强，直接触及模型研发流程本身，这在此次更新中尤其突出。
+这次发布体现了 Sakana 的一个核心判断：智能体表现不只取决于模型本身，也取决于模型周围的软件系统。Fugu Max v2 可以拆分任务、分派子任务、检查中间结果，再整合成最终输出。Sakana 称，Fugu Max v2 在 Terminal-Bench 4.0 中取得 72.2% 的成绩，估算单项任务成本为 1.53 美元；API 价格则为每百万输入 token 1 美元、每百万输出 token 4.50 美元，缓存输入为 0.10 美元。
 
 ### 为什么重要
 
-这次更新的重要性在于，DeepSeek正在把模型竞争从基准分数推向可执行的实际工作。API接口不变，意味着现有用户几乎无需改造系统就能试用新版本；电脑操作支持，则让它直接进入智能体运行环境的竞争。需要注意的是，所列成绩均来自DeepSeek自测，尚不能等同于独立验证的稳定性。不过，工具等待时间下降、桌面控制和项目构建能力同时推进，使其成为本轮亚洲时区值得关注的模型更新。
+真正值得关注的并不是又一个模型分数，而是 Sakana 把智能体“外壳”公开出来。开发者可以检查、修改和复用这套框架；Sakana 也能持续升级编排模型，而不要求用户更换整套工具。对编程智能体市场而言，工作流控制、结果评估和模型切换，正逐渐与单纯的生成质量同等重要。
 
-**猫叔判断：** DeepSeek真正押注的是不变的API和兼容Codex的电脑控制，目标是让智能体迁移变成渐进式升级。
+当然，关键基准主要来自 Sakana 自己，产品目前也集中在 macOS 和 Linux，Fugu Max v2 仍是托管模型而非开放权重模型。但对开源智能体生态来说，日本实验室发布一套 Apache 许可的编程智能体，已经是一个有分量的新增组件。
 
 **原始信源**
 
-- [DeepSeek API 更新日志：DeepSeek-V4.1-Flash-1214](https://api-docs.deepseek.com/zh-cn/updates/)
-- [DeepSeek-V4.1-Flash-1214 官方发布帖](https://x.com/deepseek_ai/status/2132452693746864478)
+- [Sakana Code and Fugu Max v2: Closing the Loop for Evolving Agents](https://sakana.ai/sakana-code-release/)
+- [Sakana AI announces Sakana Code and Fugu Max v2](https://x.com/SakanaAILabs/status/2132652765755359386)
 
-原文链接：[DeepSeek V4.1 Flash升级，强化长程智能体能力｜猫叔的AI资讯雷达](https://mmlong818.github.io/ai-pulse/zh/articles/deepseek-v41-flash-agent-upgrade.html)
+原文链接：[Sakana AI 开源编程智能体，发布 Fugu Max v2｜猫叔的AI资讯雷达](https://mmlong818.github.io/ai-pulse/zh/articles/sakana-code-fugu-max-v2.html)
 
 ---
 
-## 2. 字节发布Seed3D 3.0，最高支持4K几何与8K贴图
+## 2. 腾讯混元推出 Hy3D 3.6 Flash，加速三维生成
 
-字节Seed团队推出Seed3D 3.0，加入多视角参考和部件级精修，瞄准工业设计、仿真和商业级3D生产。
+腾讯混元发布 Hy3D 3.6 Flash，宣称约 20 秒生成几何模型、60 秒完成纹理，瞄准更高频的三维创作迭代。
 
-### 面向生产的高分辨率3D模型
+### 发生了什么
 
-字节发布Seed3D 3.0，新版本不再只强调快速生成概念模型，而是把目标放在更接近实际生产的3D资产流程上。官方介绍称，模型最高支持4K几何分辨率和8K纹理分辨率，适用于需要检查表面细节、硬表面结构和近距离材质表现的场景。
+腾讯混元推出 Hy3D 3.6 Flash，这是 Hy3D 3.6 的高速版本。腾讯称，新模型约 20 秒即可生成几何模型，约 60 秒完成纹理，同时达到接近标准版 Hy3D 3.6 的质量。它的定位不是追求最长离线处理，而是让创作者更快完成多轮尝试。
 
-Seed3D 3.0提供Low、Medium、High、XHigh和Ultra五档几何精度。Low档面向快速生成白模和早期场景布局；更高档位则进一步刻画关节连接、倒角、刻线、面部起伏等局部结构。这样的分档设计可以让用户在生成速度和细节质量之间做选择，而不是每次都承担最高规格的耗时和算力成本。
-
-### 参考更丰富，修改更局部
-
-新版本加入多视角参考生成。用户可以提供同一对象的不同角度参考，以减少单张图片无法表达完整几何结构的问题。这对商品、角色和需要保持形体一致性的资产尤其重要。
-
-在编辑方面，Seed3D 3.0支持部件级精修。出现局部缺陷时，创作者可以只修改指定组件，而不必重新生成整个模型，从而保留整体设计。字节将其应用方向列为物理仿真、工业设计、商品展示和常规3D制作。
+这次发布延续了腾讯把生成式三维技术放进实际内容生产流程的方向。更快的几何和纹理生成，可以帮助游戏美术、设计师和内容创作者从一个粗略提示词快速得到可供评审的资产，而不必长时间等待。Hy3D 3.6 Flash 也被纳入腾讯混元更大的产品生态，为中国及其他地区的开发者提供接入路径。
 
 ### 为什么重要
 
-Seed3D 3.0的价值不只在“8K”这个规格，而在于它试图解决生成式3D进入生产流程时最常见的几个问题：结构不稳定、反复重生成成本高、局部修改难。分级精度、多视角条件和局部修复共同指向更可控的资产制作流程。官方页面尚未给出不同资产类别上的独立评测，高分辨率模式的延迟和算力成本也有待实测。但这次发布说明，中国生成式AI的竞争正在从文本和视频扩展到游戏、工业设计及物理世界内容生产的底层工具。
+三维生成的瓶颈不同于图像生成：资产不仅要看起来像，还要具备可用结构。几何、纹理和整体一致性都必须经得起游戏、动画或虚拟制作流程中的后续处理。因此，高速模型是否有价值，最终取决于生成结果能否顺利进入编辑、重拓扑、绑定和场景组装环节。
 
-**猫叔判断：** 比起8K宣传，五档精度更关键；Seed3D开始把真正消耗制作时间的“可控性”做成产品能力。
+Hy3D 3.6 Flash 的意义，在于直接压缩三维创作中最影响迭代频率的等待时间。如果所谓“接近标准版质量”能覆盖不同类型的输入，创作者就能在确定方案前探索更多概念。真正尚未验证的是，这种质量相当是否意味着可直接投入生产，还是只适合视觉对比。速度数据很明确，但它能带来多少成本变化，仍取决于生成后需要多少人工清理。
 
 **原始信源**
 
-- [ByteDance Seed：Seed3D 3.0正式发布](https://seed.bytedance.com/en/seed3d_3_0)
-- [IT之家：字节发布3D生成大模型Seed3D 3.0](https://www.ithome.com/1/041/766.htm)
+- [腾讯混元 Hy3D 3.6 flash 模型上线：20 秒即可生成几何模型](https://www.ithome.com/1/042/208.htm)
+- [Tencent Hunyuan announces Hy3D 3.6 Flash](https://x.com/TencentHunyuan/status/2132780177939997001)
 
-原文链接：[字节发布Seed3D 3.0，最高支持4K几何与8K贴图｜猫叔的AI资讯雷达](https://mmlong818.github.io/ai-pulse/zh/articles/bytedance-seed3d-3-release.html)
+原文链接：[腾讯混元推出 Hy3D 3.6 Flash，加速三维生成｜猫叔的AI资讯雷达](https://mmlong818.github.io/ai-pulse/zh/articles/hunyuan-hy3d-36-flash.html)
+
+---
+
+## 3. PixVerse 发布 V7，主攻更快更便宜的视频生产
+
+PixVerse 推出 V7，支持最长 60 秒连续镜头，并强化音画控制与生成速度，瞄准商业视频制作工作流。
+
+### 发生了什么
+
+PixVerse 发布新一代旗舰视频模型 V7，目标是商业化视频生产。公司称，V7 单次生成可输出最长 60 秒的连续镜头，速度达到上一代的 5 倍，并能在 100 秒内生成 30 秒视频。它还强调对音频和画面时间关系的精细控制，尤其面向需要同步对白、音乐和音效的制作流程。
+
+PixVerse 的发布材料称，V7 在 Artificial Analysis 的人工偏好评测中，文本生视频排名第一，图生视频并列第一。公司没有把它包装成单纯的视觉演示工具，而是突出可重复输出、生成速度和每段可用素材的成本，试图把产品定位到广告、社交内容和商业预演等场景。
+
+### 为什么重要
+
+AI 视频竞争正在从几秒钟的惊艳片段，转向更长、更可编辑、同时具备音频能力的场景。最长 60 秒并不能解决角色一致性、叙事连贯性和跨镜头稳定性，但它确实能减少拼接与人工修补，让广告和短视频团队在进入后期制作前测试更多版本。
+
+需要保留的疑问是，当前最亮眼的排名主要来自厂商披露，结果会受到评测方法和用户偏好的影响。V7 最终是否重要，要看它能否在多镜头项目中保持连续性，而不只是生成一条好看的样片。不过，PixVerse 正把竞争带向“单位时间能产出多少可用素材”，这比单个演示的视觉冲击更接近真实生产需求。
+
+**原始信源**
+
+- [PixVerse Unveils V7: Frontier AI Video Model With Greater Speed, Precision, and Lower Cost](https://pixverse.ai/en/blog/pixverse-unveils-v7)
+- [PixVerse V7 launches on Dreamina](https://x.com/dreamina_ai/status/2132649342645535009)
+- [PixVerse V7 reaches top positions on Artificial Analysis video leaderboards](https://x.com/ArtificialAnlys/status/2132718895534657562)
+
+原文链接：[PixVerse 发布 V7，主攻更快更便宜的视频生产｜猫叔的AI资讯雷达](https://mmlong818.github.io/ai-pulse/zh/articles/pixverse-v7-video-model.html)
 
 ## 一句话快讯
-- Recraft 接入阿里巴巴 HappyWan，可一次生成最长 45 秒并包含对白、音乐和音效的视频。（[X / Recraft](https://x.com/recraftai/status/2132426237763022876)）
-- 一位机器人企业负责人预测，机器人的“ChatGPT 时刻”可能大幅提前到来。（[InfoQ 中文](https://www.infoq.cn/article/tdSe9QkHfQDXuy5k7Nj9?utm_source=rss&utm_medium=article)）
-- 微软亚洲研究院重新讨论了智能体能力增强后，人类与 AI 应如何分工。（[InfoQ 中文](https://www.infoq.cn/article/J1iQNXpkyyFw6E6xVP6C?utm_source=rss&utm_medium=article)）
-- AWS 展示了 Talkdesk 用智能体 AI 取代客服脚本、提供上下文感知交互的案例。（[X / AWS](https://x.com/awscloud/status/2132410564584313272)）
-- Gradio 将 NeurIPS 2026 ML Intern 可复现实验黑客松截止时间延长一天至 12 月 14 日。（[X / Gradio](https://x.com/Gradio/status/2132350657906745609)）
-- Artificial Analysis 报告称，HappyWan 在带音频的视频编辑物理与世界模拟评测中排名第一。（[X / Artificial Analysis](https://x.com/ArtificialAnlys/status/2132296965153296470)）
-- 特斯拉将 FSD 扩展至南美四国，宣称全球覆盖范围增至 23 个国家。（[IT之家](https://www.ithome.com/1/041/295.htm)）
-- MINIX 推出 ER949-AI Ultra 迷你工作站，内存最高 192GB，并集成显示屏。（[IT之家](https://www.ithome.com/1/041/292.htm)）
-- 制药公司付费让医生训练 AI 分身，用于模拟处方偏好和开展市场调研。（[MIT Technology Review](https://www.technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves/)）
-- Simon Willison 发布 shot-scraper video，让 AI 代理能够录制浏览器操作演示。（[Simon Willison](https://simonwillison.net/2026/Dec/13/shot-scraper-video/)）
+- 一篇新报道指出，机器人学会思考的速度已超过学会可靠运动的速度。（[MIT Technology Review](https://www.technologyreview.com/2026/12/15/1152972/robots-learn-to-move/)）
+- Meshy的ThreeRT团队让three.js页面可作为原生桌面应用运行。（[X / MeshyAI](https://x.com/MeshyAI/status/2132739119428321650)）
+- Google Cloud解释了如何通过单个Python进程训练数千块TPU。（[X / Google Cloud](https://x.com/GoogleCloudTech/status/2132692217512829205)）
+- Ollama宣布支持NVIDIA Nemotron 3.5 Bolt的更小E2B版本本地运行。（[X / Ollama](https://x.com/ollama/status/2132657230143180860)）
+- Replicate展示了一支完全由文字提示生成的音乐视频。（[X / Replicate](https://x.com/replicate/status/2132656355525963938)）
 
 ---
 
-完整日报：[12月14日晚报网页](https://mmlong818.github.io/ai-pulse/zh/day/2026-12-14.html)
+完整日报：[12月15日晚报网页](https://mmlong818.github.io/ai-pulse/zh/day/2026-12-15.html)
 
 历史存档：[猫叔的AI资讯雷达存档](https://mmlong818.github.io/ai-pulse/zh/archive.html)
 
