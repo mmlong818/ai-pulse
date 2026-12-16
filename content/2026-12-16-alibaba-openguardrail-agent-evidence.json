@@ -1,0 +1,32 @@
+{
+  "slug": "alibaba-openguardrail-agent-evidence",
+  "title": "Alibaba open-sources an evidence gate for AI agents",
+  "summary": "Alibaba’s OpenGuardrail checks proposed agent actions against evidence before execution, targeting a security gap left by text-only moderation.",
+  "body": "Alibaba has open-sourced OpenGuardrail, a system that evaluates an AI agent’s proposed action against supporting evidence before allowing the action to proceed. The project is designed for production workflows where an agent may call tools, modify records or trigger external operations.\n\n## Guarding actions, not just answers\n\nMost familiar guardrails inspect model text for unsafe or disallowed content. OpenGuardrail takes a different approach: it treats the action itself as the object of review. A workflow can require the agent to present evidence, apply deterministic checks and produce an audit record before execution.\n\nThe repository includes a command-line interface and a GitHub Actions gate with release checks. That makes the project relevant to teams that want policy enforcement to become part of deployment and operations rather than an informal instruction inside a prompt. The design also reflects a growing concern in agent engineering: an agent can produce an innocuous-looking explanation while selecting a dangerous tool call or acting on weak evidence.\n\nOpenGuardrail does not eliminate the need for application-level permissions, sandboxing or human review. A system that approves the wrong evidence, or receives incomplete context, can still authorize a harmful operation. The project’s practical value will therefore depend on how easily organizations can define policies, test failure cases and connect approvals to their existing identity and audit systems.\n\n## Why it matters\n\nAs agents move from generating content to changing files, records and services, the security boundary shifts from what a model says to what it is allowed to do. Alibaba’s release is notable because it packages that concern as an open engineering component rather than leaving it as a vendor-specific safety promise.\n\n## Uncle Cat take\n\nOpenGuardrail’s important detail is its action-level evidence requirement; adoption will hinge on whether teams can audit denied and approved tool calls, not merely install the repository.",
+  "title_zh": "阿里开源 OpenGuardrail，为智能体执行动作设置证据闸门",
+  "summary_zh": "阿里开源 OpenGuardrail，在智能体执行工具调用前核验证据，试图补上只审查文本留下的安全缺口。",
+  "body_zh": "阿里巴巴开源了 OpenGuardrail，这是一个在 AI 智能体执行动作前，检查动作与支撑证据是否匹配的系统。它面向可能调用工具、修改记录或触发外部操作的生产工作流。\n\n## 审查动作，而不只是答案\n\n常见的安全护栏主要检查模型输出文本是否包含危险或违规内容。OpenGuardrail 则把待执行动作本身作为审查对象：工作流可以要求智能体提交证据，通过确定性检查，并在执行前生成审计记录。\n\n项目提供命令行工具，并包含 GitHub Actions 发布检查。这意味着企业可以把策略执行纳入部署和运维流程，而不是把安全要求写成提示词里的软性指令。它也回应了智能体工程中的一个现实问题：智能体可能给出看似正常的解释，却选择了危险的工具调用，或基于不足证据采取行动。\n\nOpenGuardrail 并不能替代应用权限、沙箱和人工复核。如果系统错误地认可了证据，或者拿到的上下文不完整，危险操作仍可能被放行。因此，它的实际价值取决于企业能否方便地编写策略、测试失败场景，并把审批接入现有身份和审计系统。\n\n## 为什么重要\n\n当智能体从生成内容转向修改文件、记录和服务，安全边界也从“模型说了什么”转向“模型被允许做什么”。阿里此次发布的意义，在于把这一问题封装成可复用的开放工程组件，而不是继续停留在厂商安全承诺层面。\n\n## 猫叔判断\n\nOpenGuardrail 最有价值的是要求动作提交证据；能否审计每次放行与拒绝，比仓库能否顺利安装更重要。",
+  "tags": [
+    "Safety",
+    "Open Source",
+    "Agents"
+  ],
+  "sources": [
+    {
+      "title": "Alibaba Open-Sources OpenGuardrail, an Evidence Gate for AI Agents",
+      "url": "https://www.marktechpost.com/2026/12/15/alibaba-openguardrail-ai-agent-guardrails/"
+    },
+    {
+      "title": "Alibaba repositories",
+      "url": "https://github.com/orgs/alibaba/repositories"
+    }
+  ],
+  "featured": false,
+  "featured_reason": "",
+  "featured_reason_zh": "",
+  "cat_take_zh": "让智能体先交证据再执行，方向正确但策略审计比开源本身更难",
+  "cat_take_en": "Requiring evidence before execution is sound; auditing policy decisions will be harder than releasing the code.",
+  "date": "2026-12-16",
+  "published": "2026-12-16T01:13:00Z",
+  "published_at": "2026-12-16T13:00:05.625Z"
+}

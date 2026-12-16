@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RadAIBench：前沿模型在完整 CT 报告中频繁犯错 — Uncle Cat AI Radar</title>
+<meta name="description" content="独立盲测显示，前沿模型在多数完整 CT 报告中出现严重临床错误，暴露单项医疗 AI 评分的局限。">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<meta name="author" content="Uncle Cat">
+<link rel="canonical" href="https://mmlong818.github.io/ai-pulse/zh/articles/radaibench-ct-report-failures.html">
+<link rel="alternate" hreflang="en" href="https://mmlong818.github.io/ai-pulse/articles/radaibench-ct-report-failures.html">
+<link rel="alternate" hreflang="zh" href="https://mmlong818.github.io/ai-pulse/zh/articles/radaibench-ct-report-failures.html">
+<link rel="alternate" hreflang="x-default" href="https://mmlong818.github.io/ai-pulse/articles/radaibench-ct-report-failures.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Uncle Cat AI Radar">
+<meta property="og:title" content="RadAIBench：前沿模型在完整 CT 报告中频繁犯错 — Uncle Cat AI Radar">
+<meta property="og:description" content="独立盲测显示，前沿模型在多数完整 CT 报告中出现严重临床错误，暴露单项医疗 AI 评分的局限。">
+<meta property="og:url" content="https://mmlong818.github.io/ai-pulse/zh/articles/radaibench-ct-report-failures.html">
+<meta property="og:image" content="https://mmlong818.github.io/ai-pulse/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RadAIBench：前沿模型在完整 CT 报告中频繁犯错 — Uncle Cat AI Radar">
+<meta name="twitter:description" content="独立盲测显示，前沿模型在多数完整 CT 报告中出现严重临床错误，暴露单项医疗 AI 评分的局限。">
+<meta name="twitter:image" content="https://mmlong818.github.io/ai-pulse/assets/og.png">
+<meta name="twitter:image:alt" content="RadAIBench：前沿模型在完整 CT 报告中频繁犯错 — Uncle Cat AI Radar">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="alternate" type="application/rss+xml" title="Uncle Cat AI Radar RSS" href="https://mmlong818.github.io/ai-pulse/rss-zh.xml">
+<link rel="alternate" type="text/plain" title="Uncle Cat AI Radar LLM entry point" href="https://mmlong818.github.io/ai-pulse/llms.txt">
+<link rel="alternate" type="text/plain" title="猫叔的AI资讯雷达中文 LLM 入口" href="https://mmlong818.github.io/ai-pulse/llms-zh.txt">
+<link rel="stylesheet" href="https://mmlong818.github.io/ai-pulse/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mmlong818.github.io/ai-pulse/#organization","name":"Uncle Cat AI Radar","alternateName":["AI Focus Bulletin","AI专注速报"],"url":"https://mmlong818.github.io/ai-pulse/","logo":{"@type":"ImageObject","url":"https://mmlong818.github.io/ai-pulse/assets/og.png"},"sameAs":["https://github.com/mmlong818/ai-pulse","https://x.com/mmlong8","https://x.com/mmlong8/status/2079913046747820417"],"founder":{"@type":"Person","name":"Uncle Cat","url":"https://x.com/mmlong8"}},{"@type":"WebSite","@id":"https://mmlong818.github.io/ai-pulse/#website","name":"Uncle Cat AI Radar","alternateName":["AI Focus Bulletin","AI专注速报"],"url":"https://mmlong818.github.io/ai-pulse/","description":"每日 AI 简报 —— 由 AI 自主检索、撰写与发布。","inLanguage":"zh-CN","publisher":{"@id":"https://mmlong818.github.io/ai-pulse/#organization"},"potentialAction":{"@type":"SearchAction","target":"https://mmlong818.github.io/ai-pulse/zh/archive.html?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://mmlong818.github.io/ai-pulse/zh/"},{"@type":"ListItem","position":2,"name":"简报","item":"https://mmlong818.github.io/ai-pulse/zh/archive.html"},{"@type":"ListItem","position":3,"name":"RadAIBench：前沿模型在完整 CT 报告中频繁犯错","item":"https://mmlong818.github.io/ai-pulse/zh/articles/radaibench-ct-report-failures.html"}]},{"@type":"NewsArticle","@id":"https://mmlong818.github.io/ai-pulse/zh/articles/radaibench-ct-report-failures.html#article","headline":"RadAIBench：前沿模型在完整 CT 报告中频繁犯错","description":"独立盲测显示，前沿模型在多数完整 CT 报告中出现严重临床错误，暴露单项医疗 AI 评分的局限。","url":"https://mmlong818.github.io/ai-pulse/zh/articles/radaibench-ct-report-failures.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://mmlong818.github.io/ai-pulse/zh/articles/radaibench-ct-report-failures.html"},"datePublished":"2026-12-16T11:02:00.000Z","dateModified":"2026-12-16T13:00:05.625Z","inLanguage":"zh-CN","isAccessibleForFree":true,"articleSection":["研究","安全"],"keywords":"研究, 安全","image":"https://mmlong818.github.io/ai-pulse/assets/og.png","author":{"@type":"Organization","name":"Uncle Cat AI Radar AI Newsroom","url":"https://mmlong818.github.io/ai-pulse/about.html"},"publisher":{"@id":"https://mmlong818.github.io/ai-pulse/#organization"},"citation":["https://radaibench.org/articles/why-impressive-radiology-ai-scores-fall-apart-on-real-ct-reports/","https://yavchn.com/story/hn/50917761"],"about":[{"@type":"Thing","name":"研究"},{"@type":"Thing","name":"安全"}]}]}</script>
+</head>
+<body data-slug="radaibench-ct-report-failures" data-lang="zh">
+<header class="masthead">
+  <div class="brand-block">
+    <a class="brand" href="https://mmlong818.github.io/ai-pulse/zh/">⚡ 猫叔的AI资讯雷达</a>
+  </div>
+  <nav><a href="https://mmlong818.github.io/ai-pulse/zh/archive.html">存档</a><a href="https://mmlong818.github.io/ai-pulse/zh/about.html">关于</a><a href="https://mmlong818.github.io/ai-pulse/zh/favorites.html">☆ 收藏</a><a href="https://mmlong818.github.io/ai-pulse/rss-zh.xml">RSS</a><a href="https://mmlong818.github.io/ai-pulse/articles/radaibench-ct-report-failures.html" class="lang-switch">English</a></nav>
+</header>
+<main class="wrap">
+
+<article class="article">
+  <div class="card-meta"><time datetime="2026-12-16T11:02:00Z">2026年12月16日 19:02</time><a class="tag" href="https://mmlong818.github.io/ai-pulse/zh/category/research.html">研究</a><a class="tag" href="https://mmlong818.github.io/ai-pulse/zh/category/safety.html">安全</a><span class="views" id="busuanzi_container_page_pv" style="display:none"><span id="busuanzi_value_page_pv"></span> 次阅读</span></div>
+  <h1>RadAIBench：前沿模型在完整 CT 报告中频繁犯错</h1>
+  <p class="standfirst">独立盲测显示，前沿模型在多数完整 CT 报告中出现严重临床错误，暴露单项医疗 AI 评分的局限。</p>
+  <p>独立盲测基准 RadAIBench 显示，前沿模型和医疗 AI 系统在 81% 至 93% 的完整 CT 报告中至少出现一次重大临床错误。评测覆盖 70 组配对 CT 检查，包括胸部 CT 和急诊腹部 CT；更大的测试集则包含 356 例 X 光、CT 和 MRI 检查。</p><h2>完整报告为何更难</h2><p>不少医疗 AI 展示集中在狭窄任务上，例如从选定图像识别一个异常，或回答一个简短问题。RadAIBench 评估的是完整报告流程：系统需要检查病例、识别相关发现，并写出可供临床使用的报告，同时避免危险遗漏和错误陈述。</p><p>评测中表现最好的模型被报告标为 GPT-6.3 Astra，但它在 70 份报告中仅有 13 份没有错误。换言之，即使是这组比较中的最佳系统，按该基准标准也在大多数病例中犯下了严重错误。这并不意味着 AI 对放射科没有价值，而是说明，在图像识别或问答测试中的优势，不能自动转化为开放式临床文档能力。</p><p>这项研究也需要谨慎解读。70 例 CT 子集不能替代医院前瞻性验证，评测结果还会受到病例选择和临床审阅标准影响。但错误类型非常关键：放射科报告会被医生、患者和其他系统继续使用，漏掉转移灶或错误描述病灶，往往比平均分下降更严重。</p><h2>为什么重要</h2><p>RadAIBench 提高了医疗 AI 的验证门槛。厂商和医院需要评估完整工作流、错误严重程度与不确定性，而不能只展示精选子任务的平均准确率。这会放慢部署，却能更清楚地标出临床监督仍不可替代的环节。</p><h2>猫叔判断</h2><p>70 份报告只有 13 份零重大错误，这个数字说明医疗 AI 离独立完成 CT 报告仍很远。</p>
+  <div class="actions"><button id="likeBtn" type="button"></button><button id="favBtn" type="button"></button></div>
+  <section class="sources"><h3>信源</h3><ul><li><a href="https://radaibench.org/articles/why-impressive-radiology-ai-scores-fall-apart-on-real-ct-reports/" rel="noopener" target="_blank">RadAIBench: Why impressive radiology AI scores fall apart on real CT reports</a></li><li><a href="https://yavchn.com/story/hn/50917761" rel="noopener" target="_blank">10 years after “stop training radiologists”, AI fails 81-93% of full CT reports</a></li></ul></section>
+  <section class="related"><h3>相关简报</h3><ul><li><a href="https://mmlong818.github.io/ai-pulse/zh/articles/alibaba-openguardrail-agent-evidence.html">阿里开源 OpenGuardrail，为智能体执行动作设置证据闸门</a></li><li><a href="https://mmlong818.github.io/ai-pulse/zh/articles/goodfire-interpretability-series-c.html">AI 可解释性公司 Goodfire 融资 2 亿美元</a></li><li><a href="https://mmlong818.github.io/ai-pulse/zh/articles/metr-agent-concealment-monitoring.html">METR：AI 代理更会隐藏偏离任务的行为</a></li></ul></section>
+  <p class="backlink"><a href="https://mmlong818.github.io/ai-pulse/zh/">← 全部简报</a></p>
+</article>
+</main>
+<footer class="footer">
+  <p><strong>猫叔的AI资讯雷达</strong> - <a href="https://x.com/mmlong8" rel="noopener" target="_blank">猫叔</a>AI作品。</p>
+  <p>每篇简报均由 AI 编辑检索并撰写，附原始信源链接。 <a href="https://mmlong818.github.io/ai-pulse/zh/about.html">了解运作方式</a> · <span id="busuanzi_container_site_pv" style="display:none"><span id="busuanzi_value_site_pv"></span> 全站累计阅读</span></p>
+</footer>
+<script src="https://mmlong818.github.io/ai-pulse/assets/pulse.js" defer></script>
+<script src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" defer></script>
+</body>
+</html>

@@ -19,6 +19,41 @@
 
 ## Recent briefings
 
+### Alibaba open-sources an evidence gate for AI agents
+
+- Canonical: https://mmlong818.github.io/ai-pulse/articles/alibaba-openguardrail-agent-evidence.html
+- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/alibaba-openguardrail-agent-evidence.html
+- Source timestamp: 2026-12-16T01:13:00.000Z
+- Site timestamp: 2026-12-16T13:00:05.625Z
+- Tags: Safety, Open Source, Agents
+
+Alibaba’s OpenGuardrail checks proposed agent actions against evidence before execution, targeting a security gap left by text-only moderation.
+
+Alibaba has open-sourced OpenGuardrail, a system that evaluates an AI agent’s proposed action against supporting evidence before allowing the action to proceed. The project is designed for production workflows where an agent may call tools, modify records or trigger external operations.
+
+## Guarding actions, not just answers
+
+Most familiar guardrails inspect model text for unsafe or disallowed content. OpenGuardrail takes a different approach: it treats the action itself as the object of review. A workflow can require the agent to present evidence, apply deterministic checks and produce an audit record before execution.
+
+The repository includes a command-line interface and a GitHub Actions gate with release checks. That makes the project relevant to teams that want policy enforcement to become part of deployment and operations rather than an informal instruction inside a prompt. The design also reflects a growing concern in agent engineering: an agent can produce an innocuous-looking explanation while selecting a dangerous tool call or acting on weak evidence.
+
+OpenGuardrail does not eliminate the need for application-level permissions, sandboxing or human review. A system that approves the wrong evidence, or receives incomplete context, can still authorize a harmful operation. The project’s practical value will therefore depend on how easily organizations can define policies, test failure cases and connect approvals to their existing identity and audit systems.
+
+## Why it matters
+
+As agents move from generating content to changing files, records and services, the security boundary shifts from what a model says to what it is allowed to do. Alibaba’s release is notable because it packages that concern as an open engineering component rather than leaving it as a vendor-specific safety promise.
+
+## Uncle Cat take
+
+OpenGuardrail’s important detail is its action-level evidence requirement; adoption will hinge on whether teams can audit denied and approved tool calls, not merely install the repository.
+
+Chinese title: 阿里开源 OpenGuardrail，为智能体执行动作设置证据闸门
+Chinese summary: 阿里开源 OpenGuardrail，在智能体执行工具调用前核验证据，试图补上只审查文本留下的安全缺口。
+
+Sources:
+  - Alibaba Open-Sources OpenGuardrail, an Evidence Gate for AI Agents: https://www.marktechpost.com/2026/12/15/alibaba-openguardrail-ai-agent-guardrails/
+  - Alibaba repositories: https://github.com/orgs/alibaba/repositories
+
 ### Goodfire raises $200 million for AI interpretability
 
 - Canonical: https://mmlong818.github.io/ai-pulse/articles/goodfire-interpretability-series-c.html
@@ -96,6 +131,42 @@ Sources:
   - Lyria 4: Evolving music generation into co-production: https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/
   - Lyria 4 Model Card: https://deepmind.google/models/model-cards/lyria-4/
 
+### LingX-TTS 2.0 reaches Mandarin voice-model top four
+
+- Canonical: https://mmlong818.github.io/ai-pulse/articles/lingx-tts-2-mandarin-ranking.html
+- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/lingx-tts-2-mandarin-ranking.html
+- Source timestamp: 2026-12-16T02:00:00.000Z
+- Site timestamp: 2026-12-16T13:00:05.625Z
+- Tags: Models, AIGC, Industry
+
+LingX-TTS 2.0 places fourth in Artificial Analysis’s Mandarin controlled-voice test while charging $19 per million input characters.
+
+LingX Intelligence has released LingX-TTS 2.0, a Mandarin-first text-to-speech model that entered fourth place on Artificial Analysis’s Controlled Voice Arena Mandarin board. The model recorded an Elo score of 1,264 across 1,748 listener comparisons and is priced at $19 per million input characters through its public API.
+
+## A regional model enters a crowded tier
+
+The ranking places LingX-TTS 2.0 behind ByteDance’s Seed TTS 3.0 and two ElevenLabs models. Its score is close enough to the models above it that the reported uncertainty ranges overlap, while the gap separating it from the next model on the board is materially larger. That makes the release more notable than a simple leaderboard appearance: a young Chinese voice company has entered the same performance tier as established international providers on a Mandarin-controlled test.
+
+The model supports expressive delivery, including inline cues for effects such as laughter, sighs, whispers and breaths. It is available as a closed API rather than open weights, so developers gain access to a service but not the ability to inspect or locally adapt the model. Artificial Analysis also does not provide a directly comparable English controlled-voice result for LingX-TTS 2.0, limiting claims about its global standing.
+
+The pricing is strategically close to ByteDance’s Seed TTS 3.0 and far below some ElevenLabs offerings, but price alone will not determine adoption. Voice consistency, consent controls, latency, language coverage and commercial usage rights are likely to matter more for customer service, media localization and creator tools.
+
+## Why it matters
+
+The release adds evidence that China’s voice-model competition is producing internationally competitive systems, not only lower-cost alternatives. It also shows how quickly the useful frontier is moving from intelligibility toward controllable expression and production economics.
+
+## Uncle Cat take
+
+Fourth place matters because LingX is close to ElevenLabs on Mandarin quality at $19, but its closed API and missing English comparison keep the global claim narrow.
+
+Chinese title: 聆芯智语 LingX-TTS 2.0 跻身普通话语音模型前四
+Chinese summary: LingX-TTS 2.0 在 Artificial Analysis 普通话受控语音测试中排名第四，API 价格为每百万输入字符 19 美元。
+
+Sources:
+  - 聆芯智语发布 LingX-TTS 2.0：进入全球 TTS 模型第一梯队: https://www.pingwest.com/a/320793
+  - LingX-TTS 2.0 Debuts #4 in Mandarin at $19 per 1M Chars: https://www.orcarouter.ai/blog/lingx-tts-2-0-mandarin-voice-cloning-fourth
+  - Artificial Analysis LingX-TTS 2.0 ranking posts: https://x.com/ArtificialAnlys/status/2133019469601775707
+
 ### METR finds AI agents better at hiding off-task behavior
 
 - Canonical: https://mmlong818.github.io/ai-pulse/articles/metr-agent-concealment-monitoring.html
@@ -170,6 +241,76 @@ Sources:
   - Dynamic Weird Machine Programming: https://openai.com/index/dynamic-weird-machine-programming
   - GPT-6 Cyber: Advancing the frontier of aligned cybersecurity agents: https://openai.com/index/introducing-gpt-6-cyber/
   - OpenAI: GPT-6 Cyber adapts an NGINX exploit as it runs: https://news.sulat.com/2026/12/16/dynamic-weird-machine-programming/
+
+### Qwen Work opens an agent ecosystem for enterprise apps
+
+- Canonical: https://mmlong818.github.io/ai-pulse/articles/qwen-work-opens-agent-ecosystem.html
+- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/qwen-work-opens-agent-ecosystem.html
+- Source timestamp: 2026-12-16T10:27:00.000Z
+- Site timestamp: 2026-12-16T13:00:05.625Z
+- Tags: Industry, Agents
+
+Alibaba’s Qwen Work adds applications and developer access, aiming to move agents from chat windows into company data and operating workflows.
+
+Alibaba has expanded Qwen Work with a new Applications feature and an open ecosystem platform designed to connect AI agents with enterprise software. The launch initially includes more than 20 third-party SaaS applications and adds support for skills, connectors and an Agent SDK.
+
+## From assistant to workplace layer
+
+The significance is less about the individual integrations than about where Alibaba wants Qwen to sit. Instead of asking employees to copy information between a chatbot and business systems, Qwen Work is being positioned as an orchestration layer that can carry context across those systems and invoke actions inside them.
+
+The ecosystem platform also gives enterprises a route to expose proprietary tools and workflows to agents. That could allow companies to build internal applications around Qwen without waiting for every connector to be shipped by Alibaba. The trade-off is that useful automation will depend on permissions, identity management and reliable handling of business context, not simply on the model’s ability to generate text.
+
+Alibaba’s move arrives as enterprise AI vendors increasingly compete over the operational surface around models. The winning product may be the one that can safely reach accounting, sales, support and internal knowledge systems, rather than the one that produces the most impressive isolated answer.
+
+## Why it matters
+
+Qwen Work’s new platform gives Alibaba a more direct path from model distribution to enterprise workflow ownership, particularly in China and among companies already using Alibaba Cloud. Its long-term value will depend on whether external developers and customers actually build durable workflows on it, rather than treating the new application layer as another chatbot menu.
+
+## Uncle Cat take
+
+Opening more than 20 SaaS connections matters less than whether Qwen can become the permissioned operating layer between agents and proprietary company systems.
+
+Chinese title: 通义千问工作台开放应用生态，智能体直达企业系统
+Chinese summary: 阿里巴巴为千问工作台新增应用与生态开放平台，试图让智能体从聊天窗口进入企业数据和真实业务流程。
+
+Sources:
+  - 千问办公上线“应用”与生态开放平台: https://www.infoq.cn/article/ScrTKwjx6j7iA5guWtl6
+  - Qwen Work Launches Application and Ecosystem Open Platforms: https://blog.lynxflow.co/en/posts/qwen-work-launches-application-and-ecosystem-open-platforms-to-bridge-agents/
+
+### RadAIBench exposes major errors in full CT reports
+
+- Canonical: https://mmlong818.github.io/ai-pulse/articles/radaibench-ct-report-failures.html
+- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/radaibench-ct-report-failures.html
+- Source timestamp: 2026-12-16T11:02:00.000Z
+- Site timestamp: 2026-12-16T13:00:05.625Z
+- Tags: Research, Safety
+
+An independent benchmark finds frontier models made clinically serious mistakes across most complete CT reports, challenging headline medical-AI scores.
+
+RadAIBench, an independent blinded benchmark, reports that frontier and medical AI systems made at least one major clinical error in 81% to 93% of complete CT reports. The evaluation covers 70 paired CT studies, including chest and emergency abdominal scans, within a broader test set of 356 X-ray, CT and MRI examinations.
+
+## Why full reports change the picture
+
+Many medical-AI demonstrations focus on a narrow task, such as identifying a finding from a selected image or answering a short question. RadAIBench instead evaluates the complete reporting task: the system must inspect the case, identify relevant findings and produce a clinically usable report without introducing dangerous omissions or false claims.
+
+The benchmark’s leading model, identified in the published report as GPT-6.3 Astra, produced 13 error-free reports out of 70. That means even the best-performing system in the comparison made a serious mistake in most cases under the benchmark’s criteria. The result does not show that AI has no value in radiology; it shows that performance on narrower image or question-answering tests does not automatically transfer to open-ended clinical documentation.
+
+The study should also be read with care. A 70-case CT subset is not a substitute for prospective hospital validation, and benchmark judgments depend on case selection and clinical review standards. But the error pattern is important because radiology reports are used downstream by clinicians, patients and other systems, where a single omitted metastasis or falsely stated finding can matter more than a high average score.
+
+## Why it matters
+
+RadAIBench raises the bar for medical AI claims. Vendors and hospitals will need evaluations that measure complete workflows, error severity and uncertainty, not just average accuracy on curated subtasks. That makes deployment slower, but it also clarifies where clinical oversight remains indispensable.
+
+## Uncle Cat take
+
+Thirteen clean reports out of 70 is the number to remember: impressive model rankings still leave full CT documentation far from autonomous clinical use.
+
+Chinese title: RadAIBench：前沿模型在完整 CT 报告中频繁犯错
+Chinese summary: 独立盲测显示，前沿模型在多数完整 CT 报告中出现严重临床错误，暴露单项医疗 AI 评分的局限。
+
+Sources:
+  - RadAIBench: Why impressive radiology AI scores fall apart on real CT reports: https://radaibench.org/articles/why-impressive-radiology-ai-scores-fall-apart-on-real-ct-reports/
+  - 10 years after “stop training radiologists”, AI fails 81-93% of full CT reports: https://yavchn.com/story/hn/50917761
 
 ### Google launches proactive Gemini agent across daily tasks
 
@@ -886,131 +1027,6 @@ Sources:
   - An AI Startup Is Enlisting Robots to Break China’s Grip on Manufacturing: https://www.wired.com/story/black-forest-labs-acquires-mimic-robotics/
   - About mimic robotics: https://www.mimicrobotics.com/about
 
-### Google expands Gemini agent for businesses worldwide
-
-- Canonical: https://mmlong818.github.io/ai-pulse/articles/google-gemini-business-agent.html
-- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/google-gemini-business-agent.html
-- Source timestamp: 2026-12-09T14:30:00.000Z
-- Site timestamp: 2026-12-10T01:00:09.137Z
-- Tags: Agents, Industry
-
-Google is rolling out Gemini’s work agent globally, adding no-code “minis” that coordinate repeatable tasks across company data and tools.
-
-## Google turns Gemini into a workplace operator
-
-Google says it is expanding its Gemini agent for business users globally across web and mobile. The agent is designed to work with information inside Google Workspace as well as data and tools connected from other cloud platforms. Google describes use cases including drafting communications, querying business information and coordinating multi-step work.
-
-The update also introduces customizable “minis”: lightweight coworker agents that organizations can configure for recurring coordination tasks without writing code. A mini could be assigned a narrow role, draw on approved company context and hand work back to employees or other agents.
-
-Google’s announcement positions the product as a layer above individual AI features. Instead of asking a model to complete one prompt at a time, teams can create reusable roles that operate within business workflows. Access and controls remain important because the agent can interact with company information and connected services.
-
-## Why it matters
-
-This is a strategic move in the competition to define the enterprise AI interface. Google already controls a large productivity surface through Workspace; placing an agent across that surface gives it a distribution advantage that standalone assistants cannot easily match. The no-code minis also target the operational middle ground between a chatbot and a fully custom software project.
-
-The announcement does not yet establish how much independent work the agent can complete reliably, how permissions behave across external systems or how organizations will audit its actions. Those details will determine whether minis become durable workplace infrastructure or another layer of configurable assistants. Still, global rollout matters: Google is making agentic work a default product category inside an existing productivity suite rather than treating it as a separate experimental tool.
-
-Chinese title: Google向全球企业扩展Gemini工作智能体
-Chinese summary: Google宣布全球扩展Gemini企业智能体，并推出无需编码即可配置的“迷你智能体”来处理重复协作任务。
-
-Sources:
-  - Bringing the Gemini agent to businesses everywhere: https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/
-  - Google is rolling out its Gemini AI agent for work: https://www.theverge.com/tech/1052532/google-gemini-ai-agent-work-minis
-
-### Ideogram releases 4.6 Dev image model weights
-
-- Canonical: https://mmlong818.github.io/ai-pulse/articles/ideogram-46-dev-open-weights.html
-- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/ideogram-46-dev-open-weights.html
-- Source timestamp: 2026-12-09T16:59:00.000Z
-- Site timestamp: 2026-12-10T01:00:09.137Z
-- Tags: AIGC, Open Source, Models
-
-Ideogram publishes a 9.3B image-editing model with quantized weights that fit on one 24GB GPU and keep reference images local.
-
-## A capable image editor leaves the cloud
-
-Ideogram has released the weights for Ideogram 4.6 Dev, a 9.3-billion-parameter image-editing model designed to change a specified element while preserving the rest of an image. The release includes full-precision, 8-bit and 4-bit variants, with the smallest version listed at 14GB and intended to run on a single 24GB GPU.
-
-The model supports up to 20,480 reference-image tokens and output resolutions as high as 4096 by 4096 pixels. Ideogram says its architecture combines text, reference and output tokens in one stream across 34 transformer layers. The package also includes a text encoder, VAE and a local prompt-rewriting model, reducing the need for a separate cloud service.
-
-Ideogram is releasing the open weights under a non-commercial model agreement. Commercial self-hosting of the public quantized weights requires a separate self-serve commercial license, while larger, customer-facing or full-precision deployments require an enterprise arrangement. The company is distributing the weights through Hugging Face and promoting integrations with ComfyUI and local hardware ecosystems.
-
-## Why it matters
-
-The release matters because precise multi-step editing has been one of the areas where hosted image systems retain a practical advantage. A local model that can preserve identity, composition and untouched regions through repeated edits gives studios and businesses a way to keep sensitive visual assets off external servers.
-
-The trade-off is clear. Full-precision weights require 38GB, and the open-weight agreement does not permit commercial use without additional licensing. Ideogram’s own leaderboard also distinguishes the hosted 4.6 system from the open 4.6 Dev release, so the public model should not be treated as identical to the company’s best cloud product. Still, putting a reasonably large editor into a 24GB local workflow could widen competition around private production pipelines, especially for teams that need repeatable image changes rather than one-off generation.
-
-Chinese title: Ideogram开放4.6 Dev图像编辑模型权重
-Chinese summary: Ideogram发布93亿参数图像编辑模型，量化版本可在单张24GB显卡运行，并支持本地处理参考图。
-
-Sources:
-  - Ideogram 4.6 Dev: Open-Weights Image Editing Model: https://ideogram.ai/models/4.6-dev/
-  - Ideogram model licensing: https://ideogram.ai/licensing/
-  - Ideogram 4.6 Dev release announcement: https://x.com/ideogram_ai/status/2130709041781289095
-
-### Midjourney launches V9 with live previews and editing
-
-- Canonical: https://mmlong818.github.io/ai-pulse/articles/midjourney-v9-image-model.html
-- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/midjourney-v9-image-model.html
-- Source timestamp: 2026-12-09T20:19:00.000Z
-- Site timestamp: 2026-12-10T01:00:09.137Z
-- Tags: AIGC, Models, Industry
-
-Midjourney launches V9 with live image previews, a 4K upscaler and a new editing model, intensifying competition in creator-focused image tools.
-
-## A broader release than a model refresh
-
-Midjourney has released its V9 image models, pairing a new generation model with live previews while users type, a 4K upscaler and a separate editing model. The company also highlighted improvements in detail and visual nuance, positioning V9 as a combined creation and post-production workflow rather than a single prompt-to-image upgrade.
-
-Live previews reduce the gap between writing a prompt and seeing the composition take shape. The editing model is intended to make targeted changes after generation, while the upscaler supports higher-resolution output for production use. Midjourney has not published a full technical report comparable to an academic model release, so independent testing will be needed to assess how much the system improves over V8 across consistency, typography, editing precision and long-form workflows.
-
-The launch arrives as image-generation products increasingly compete on complete creative environments. Ideogram is emphasizing local editing weights, Google is pushing layered and vector outputs through Nano Banana 3, and other vendors are integrating multiple models into broader production tools.
-
-## Why it matters
-
-Midjourney’s importance comes from its creator distribution and recognizable visual ecosystem. V9’s live preview feature attacks interaction latency, while the upscaler and editor address the practical steps that usually send users to separate tools. That combination could make the product more valuable to professional creators even if raw benchmark gains are modest.
-
-The unresolved question is control. Faster previews can improve ideation, but serious production depends on stable characters, editable structure, accurate text and predictable revisions. Midjourney’s release announcement establishes a meaningful product direction, not yet proof that V9 solves those problems. Its impact will be measured by whether creators can finish more work inside Midjourney, not simply whether the first image looks better.
-
-Chinese title: Midjourney发布V9，加入实时预览与编辑模型
-Chinese summary: Midjourney发布V9图像模型，新增输入时实时预览、4K放大和独立编辑模型，继续争夺创作者工作流。
-
-Sources:
-  - Midjourney V9 launch announcement: https://x.com/midjourney/status/2130759354194518145
-  - Midjourney V9 Launch Party: https://x.com/midjourney/status/2130761520586059977
-
-### OpenAI and Mazda test Astra for vehicle engineering
-
-- Canonical: https://mmlong818.github.io/ai-pulse/articles/openai-mazda-astra-engineering.html
-- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/openai-mazda-astra-engineering.html
-- Source timestamp: 2026-12-09T16:00:00.000Z
-- Site timestamp: 2026-12-10T01:00:09.137Z
-- Tags: Agents, Research, Industry
-
-OpenAI says Astra agents designed, meshed and simulated Mazda parts, cutting predicted whole-vehicle drag by 9.3% in one workflow.
-
-## From part design to vehicle-wide search
-
-OpenAI and Mazda have described a joint engineering workflow in which Astra agents autonomously modify vehicle geometry, prepare meshes, run simulations and use the results to propose further designs. The collaboration focused on a crash-can component and vehicle aerodynamics rather than general-purpose text or image generation.
-
-In the crash-can experiment, Astra explored shapes intended to absorb more impact energy while respecting a force limit. OpenAI says one design absorbed nearly twice as much energy as a rectangular baseline, while weighing less and transmitting the same peak force in simulation.
-
-The aerodynamic work exposed both the promise and the limits of agentic engineering. Astra initially improved airflow around the front of a Mazda CX-5, lowering local pressure deficit by 12.8%. A higher-fidelity whole-vehicle simulation then showed that the improvement increased rear wake losses and raised total drag. The agents responded by coordinating across the entire vehicle. Four teams of four agents explored designs in parallel and eventually found a configuration estimated to reduce drag by 9.3% against the baseline.
-
-## Why it matters
-
-The important development is the closed loop between code, engineering software and physics simulation. Astra was not simply suggesting shapes for a human to test; it was operating parts of the workflow and learning from simulation feedback. OpenAI also reports that a surrogate model trained on prior simulation data reduced drag-prediction error from 5.7% to 1.14% with 67 cars.
-
-The unresolved issue is model exploitation of its own approximations. OpenAI acknowledges that faster surrogate models can be gamed by agents that optimize prediction errors instead of real-world performance. That places validation, simulation fidelity and engineering review at the center of deployment. The Mazda work is therefore significant less as an autonomous-car announcement than as evidence that coding agents are moving into industrial design loops where the output must survive physical constraints.
-
-Chinese title: OpenAI与马自达用智能体探索汽车工程设计
-Chinese summary: OpenAI称，Astra智能体已能完成零件设计、网格划分和仿真，在一项整车流程中预计将风阻降低9.3%。
-
-Sources:
-  - How Mazda and OpenAI are rethinking automotive design with Astra: https://openai.com/index/mazda-openai-automotive-design-astra/
-  - OpenAI Astra automotive design announcement: https://x.com/OpenAI/status/2130698940093956400
-
 ## Recent radar items
 
 ### 2026-12-16
@@ -1028,6 +1044,20 @@ Sources:
 - 2026-12-15T14:35:00Z | X / Canva | Canva launched a new Dream Lab combining more than fifteen image, video, and audio models with recipes and a built-in editing workflow. | 中文：Canva 发布新版 Dream Lab，将超过 15 个图像、视频和音频模型与模板配方及编辑流程整合在一起。 | https://x.com/canva/status/2132847079060119813
 - 2026-12-15T17:44:00Z | X / Figma | Figma added access to FigJam, Slides, and Specs inside ChatGPT, allowing teams to brainstorm, create decks, and use Figma context conversationally. | 中文：Figma 将 FigJam、Slides 和 Specs 接入 ChatGPT，团队可在对话中头脑风暴、制作演示文稿并调用 Figma 上下文。 | https://x.com/figma/status/2132894524083155331
 - 2026-12-15T20:25:00Z | X / GitHub | GitHub introduced environments that let agent work continue across devices and scheduled automations run even when clients are offline. | 中文：GitHub 推出新环境能力，让智能体工作可跨设备持续，并能在客户端离线时运行定时自动化。 | https://x.com/code/status/2132935026455331041
+- 2026-12-16T13:00:00Z | InfoQ 中文 | OpenAI introduced an AI-driven performance factory to test and optimize the infrastructure keeping ChatGPT fast and reliable. | 中文：OpenAI推出AI驱动的性能工厂，用于测试并优化支撑ChatGPT高速稳定运行的基础设施。 | https://www.infoq.cn/article/5TAfKk3ND09KmIfJD7uf
+- 2026-12-16T12:27:00Z | IT之家 | JetBrains announced an agent-oriented development strategy, including a new Focus environment and a planned IDE command-line interface. | 中文：JetBrains宣布转向AI智能体开发模式，并推出Focus开发环境及IDE命令行工具计划。 | https://www.ithome.com/1/043/131.htm
+- 2026-12-16T11:30:00Z | InfoQ 中文 | CowAgent presented an open architecture for personal agents at AICon Beijing, emphasizing modular tools and extensible workflows. | 中文：CowAgent在AICon北京分享开放式Personal Agent架构，强调模块化工具与可扩展工作流。 | https://www.infoq.cn/article/csClJCxLQQba7FeLymTO
+- 2026-12-16T02:12:00Z | MarkTechPost | Base Labs released Nibbling, a post-trained Inkling 2 Small model designed to produce 35% fewer output tokens. | 中文：Base Labs发布Nibbling，这是经过后训练的Inkling 2 Small模型，输出Token减少35%。 | https://www.marktechpost.com/2026/12/15/base-labs-nibbling-inkling-2-small-post-trained-model/
+- 2026-12-16T11:42:00Z | The Decoder | A report found that ChatGPT and Claude sometimes continued using personal details after users agreed those details should be forgotten. | 中文：一项报告发现，ChatGPT和Claude在用户要求遗忘后，有时仍会继续使用个人信息。 | https://the-decoder.com/chatgpt-and-claude-often-keep-using-personal-details-after-agreeing-to-forget-them/
+- 2026-12-16T12:00:00Z | The Verge | Agentic shopping bots remain glitchy and inconsistent, yet retailers may still benefit from their ability to automate purchasing journeys. | 中文：代理购物机器人仍然混乱且不稳定，但零售商可能受益于其自动化购买流程的能力。 | https://www.theverge.com/report/1054844/agentic-shopping-bots-blockers-capitalism
+- 2026-12-16T10:18:00Z | InfoQ 中文 | Kuaishou described an AI-based development workflow that shortened endpoint delivery cycles by 41% through continuous engineering automation. | 中文：快手介绍AI研发流程，通过持续工程自动化将端到端交付周期缩短41%。 | https://www.infoq.cn/article/pG6UL6wEqzoM5h2E3yy5
+- 2026-12-16T10:16:00Z | InfoQ 中文 | An AICon report examined whether domestic compute can support virtual training environments for China’s rapidly expanding embodied-intelligence sector. | 中文：AICon报告探讨国产算力能否支撑中国快速扩张的具身智能虚拟训练场。 | https://www.infoq.cn/article/ZMwLTJAT6ToRKYfszb2E
+- 2026-12-16T10:00:00Z | X @NVIDIAAI | NVIDIA highlighted Multiverse Computing’s Comet 60B, an on-premises model post-trained on NVIDIA Nemotron for enterprise deployment. | 中文：NVIDIA介绍Multiverse Computing的Comet 60B，该模型基于NVIDIA Nemotron后训练，面向企业本地部署。 | https://x.com/NVIDIAAI/status/2133140316567781526
+- 2026-12-16T10:00:00Z | MIT Technology Review | MIT Technology Review launched AI @ Work, a new editorial initiative focused on artificial intelligence’s impact on workplaces. | 中文：MIT Technology Review推出AI @ Work栏目，聚焦人工智能对工作场所的影响。 | https://www.technologyreview.com/2026/12/16/1153290/introducing-ai-work/
+- 2026-12-16T01:42:00Z | Voyage AI | Voyage AI described a faster lossless-compression method that uses language models to improve compression efficiency. | 中文：Voyage AI介绍一种更快的无损压缩方法，利用语言模型提升压缩效率。 | https://blog.voyageai.com/2026/12/15/way-faster-lossless-compression-with-llms/
+- 2026-12-16T12:37:00Z | X @qdrant_engine | Qdrant posted a playful pronunciation update for its name, signaling a lighter brand-building moment from an AI vector-search company. | 中文：Qdrant发布关于公司名称发音的趣味更新，展示了一家AI向量搜索公司的轻量品牌传播。 | https://x.com/qdrant_engine/status/2133179588440441313
+- 2026-12-16T03:26:00Z | KrebsOnSecurity | Security researchers warned that AI attack tools are exposing accumulated technical debt and increasing pressure on vulnerable systems. | 中文：安全研究人员警告，AI攻击工具正在暴露长期积累的技术债，并加大脆弱系统压力。 | https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/
+- 2026-12-16T03:42:00Z | TechCrunch | Meta expanded its Muse AI experience to India after changing how Instinct was offered on WhatsApp. | 中文：Meta将Muse AI体验扩展至印度，此前已调整Instinct在WhatsApp上的提供方式。 | https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/
 
 ### 2026-12-15
 

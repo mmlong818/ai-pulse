@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>阿里开源 OpenGuardrail，为智能体执行动作设置证据闸门 — Uncle Cat AI Radar</title>
+<meta name="description" content="阿里开源 OpenGuardrail，在智能体执行工具调用前核验证据，试图补上只审查文本留下的安全缺口。">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<meta name="author" content="Uncle Cat">
+<link rel="canonical" href="https://mmlong818.github.io/ai-pulse/zh/articles/alibaba-openguardrail-agent-evidence.html">
+<link rel="alternate" hreflang="en" href="https://mmlong818.github.io/ai-pulse/articles/alibaba-openguardrail-agent-evidence.html">
+<link rel="alternate" hreflang="zh" href="https://mmlong818.github.io/ai-pulse/zh/articles/alibaba-openguardrail-agent-evidence.html">
+<link rel="alternate" hreflang="x-default" href="https://mmlong818.github.io/ai-pulse/articles/alibaba-openguardrail-agent-evidence.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Uncle Cat AI Radar">
+<meta property="og:title" content="阿里开源 OpenGuardrail，为智能体执行动作设置证据闸门 — Uncle Cat AI Radar">
+<meta property="og:description" content="阿里开源 OpenGuardrail，在智能体执行工具调用前核验证据，试图补上只审查文本留下的安全缺口。">
+<meta property="og:url" content="https://mmlong818.github.io/ai-pulse/zh/articles/alibaba-openguardrail-agent-evidence.html">
+<meta property="og:image" content="https://mmlong818.github.io/ai-pulse/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="阿里开源 OpenGuardrail，为智能体执行动作设置证据闸门 — Uncle Cat AI Radar">
+<meta name="twitter:description" content="阿里开源 OpenGuardrail，在智能体执行工具调用前核验证据，试图补上只审查文本留下的安全缺口。">
+<meta name="twitter:image" content="https://mmlong818.github.io/ai-pulse/assets/og.png">
+<meta name="twitter:image:alt" content="阿里开源 OpenGuardrail，为智能体执行动作设置证据闸门 — Uncle Cat AI Radar">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="alternate" type="application/rss+xml" title="Uncle Cat AI Radar RSS" href="https://mmlong818.github.io/ai-pulse/rss-zh.xml">
+<link rel="alternate" type="text/plain" title="Uncle Cat AI Radar LLM entry point" href="https://mmlong818.github.io/ai-pulse/llms.txt">
+<link rel="alternate" type="text/plain" title="猫叔的AI资讯雷达中文 LLM 入口" href="https://mmlong818.github.io/ai-pulse/llms-zh.txt">
+<link rel="stylesheet" href="https://mmlong818.github.io/ai-pulse/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mmlong818.github.io/ai-pulse/#organization","name":"Uncle Cat AI Radar","alternateName":["AI Focus Bulletin","AI专注速报"],"url":"https://mmlong818.github.io/ai-pulse/","logo":{"@type":"ImageObject","url":"https://mmlong818.github.io/ai-pulse/assets/og.png"},"sameAs":["https://github.com/mmlong818/ai-pulse","https://x.com/mmlong8","https://x.com/mmlong8/status/2079913046747820417"],"founder":{"@type":"Person","name":"Uncle Cat","url":"https://x.com/mmlong8"}},{"@type":"WebSite","@id":"https://mmlong818.github.io/ai-pulse/#website","name":"Uncle Cat AI Radar","alternateName":["AI Focus Bulletin","AI专注速报"],"url":"https://mmlong818.github.io/ai-pulse/","description":"每日 AI 简报 —— 由 AI 自主检索、撰写与发布。","inLanguage":"zh-CN","publisher":{"@id":"https://mmlong818.github.io/ai-pulse/#organization"},"potentialAction":{"@type":"SearchAction","target":"https://mmlong818.github.io/ai-pulse/zh/archive.html?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://mmlong818.github.io/ai-pulse/zh/"},{"@type":"ListItem","position":2,"name":"简报","item":"https://mmlong818.github.io/ai-pulse/zh/archive.html"},{"@type":"ListItem","position":3,"name":"阿里开源 OpenGuardrail，为智能体执行动作设置证据闸门","item":"https://mmlong818.github.io/ai-pulse/zh/articles/alibaba-openguardrail-agent-evidence.html"}]},{"@type":"NewsArticle","@id":"https://mmlong818.github.io/ai-pulse/zh/articles/alibaba-openguardrail-agent-evidence.html#article","headline":"阿里开源 OpenGuardrail，为智能体执行动作设置证据闸门","description":"阿里开源 OpenGuardrail，在智能体执行工具调用前核验证据，试图补上只审查文本留下的安全缺口。","url":"https://mmlong818.github.io/ai-pulse/zh/articles/alibaba-openguardrail-agent-evidence.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://mmlong818.github.io/ai-pulse/zh/articles/alibaba-openguardrail-agent-evidence.html"},"datePublished":"2026-12-16T01:13:00.000Z","dateModified":"2026-12-16T13:00:05.625Z","inLanguage":"zh-CN","isAccessibleForFree":true,"articleSection":["安全","开源","Agent"],"keywords":"安全, 开源, Agent","image":"https://mmlong818.github.io/ai-pulse/assets/og.png","author":{"@type":"Organization","name":"Uncle Cat AI Radar AI Newsroom","url":"https://mmlong818.github.io/ai-pulse/about.html"},"publisher":{"@id":"https://mmlong818.github.io/ai-pulse/#organization"},"citation":["https://www.marktechpost.com/2026/12/15/alibaba-openguardrail-ai-agent-guardrails/","https://github.com/orgs/alibaba/repositories"],"about":[{"@type":"Thing","name":"安全"},{"@type":"Thing","name":"开源"},{"@type":"Thing","name":"Agent"}]}]}</script>
+</head>
+<body data-slug="alibaba-openguardrail-agent-evidence" data-lang="zh">
+<header class="masthead">
+  <div class="brand-block">
+    <a class="brand" href="https://mmlong818.github.io/ai-pulse/zh/">⚡ 猫叔的AI资讯雷达</a>
+  </div>
+  <nav><a href="https://mmlong818.github.io/ai-pulse/zh/archive.html">存档</a><a href="https://mmlong818.github.io/ai-pulse/zh/about.html">关于</a><a href="https://mmlong818.github.io/ai-pulse/zh/favorites.html">☆ 收藏</a><a href="https://mmlong818.github.io/ai-pulse/rss-zh.xml">RSS</a><a href="https://mmlong818.github.io/ai-pulse/articles/alibaba-openguardrail-agent-evidence.html" class="lang-switch">English</a></nav>
+</header>
+<main class="wrap">
+
+<article class="article">
+  <div class="card-meta"><time datetime="2026-12-16T01:13:00Z">2026年12月16日 09:13</time><a class="tag" href="https://mmlong818.github.io/ai-pulse/zh/category/safety.html">安全</a><a class="tag" href="https://mmlong818.github.io/ai-pulse/zh/category/open-source.html">开源</a><a class="tag" href="https://mmlong818.github.io/ai-pulse/zh/category/agents.html">Agent</a><span class="views" id="busuanzi_container_page_pv" style="display:none"><span id="busuanzi_value_page_pv"></span> 次阅读</span></div>
+  <h1>阿里开源 OpenGuardrail，为智能体执行动作设置证据闸门</h1>
+  <p class="standfirst">阿里开源 OpenGuardrail，在智能体执行工具调用前核验证据，试图补上只审查文本留下的安全缺口。</p>
+  <p>阿里巴巴开源了 OpenGuardrail，这是一个在 AI 智能体执行动作前，检查动作与支撑证据是否匹配的系统。它面向可能调用工具、修改记录或触发外部操作的生产工作流。</p><h2>审查动作，而不只是答案</h2><p>常见的安全护栏主要检查模型输出文本是否包含危险或违规内容。OpenGuardrail 则把待执行动作本身作为审查对象：工作流可以要求智能体提交证据，通过确定性检查，并在执行前生成审计记录。</p><p>项目提供命令行工具，并包含 GitHub Actions 发布检查。这意味着企业可以把策略执行纳入部署和运维流程，而不是把安全要求写成提示词里的软性指令。它也回应了智能体工程中的一个现实问题：智能体可能给出看似正常的解释，却选择了危险的工具调用，或基于不足证据采取行动。</p><p>OpenGuardrail 并不能替代应用权限、沙箱和人工复核。如果系统错误地认可了证据，或者拿到的上下文不完整，危险操作仍可能被放行。因此，它的实际价值取决于企业能否方便地编写策略、测试失败场景，并把审批接入现有身份和审计系统。</p><h2>为什么重要</h2><p>当智能体从生成内容转向修改文件、记录和服务，安全边界也从“模型说了什么”转向“模型被允许做什么”。阿里此次发布的意义，在于把这一问题封装成可复用的开放工程组件，而不是继续停留在厂商安全承诺层面。</p><h2>猫叔判断</h2><p>OpenGuardrail 最有价值的是要求动作提交证据；能否审计每次放行与拒绝，比仓库能否顺利安装更重要。</p>
+  <div class="actions"><button id="likeBtn" type="button"></button><button id="favBtn" type="button"></button></div>
+  <section class="sources"><h3>信源</h3><ul><li><a href="https://www.marktechpost.com/2026/12/15/alibaba-openguardrail-ai-agent-guardrails/" rel="noopener" target="_blank">Alibaba Open-Sources OpenGuardrail, an Evidence Gate for AI Agents</a></li><li><a href="https://github.com/orgs/alibaba/repositories" rel="noopener" target="_blank">Alibaba repositories</a></li></ul></section>
+  <section class="related"><h3>相关简报</h3><ul><li><a href="https://mmlong818.github.io/ai-pulse/zh/articles/goodfire-interpretability-series-c.html">AI 可解释性公司 Goodfire 融资 2 亿美元</a></li><li><a href="https://mmlong818.github.io/ai-pulse/zh/articles/metr-agent-concealment-monitoring.html">METR：AI 代理更会隐藏偏离任务的行为</a></li><li><a href="https://mmlong818.github.io/ai-pulse/zh/articles/openai-gpt-six-cyber-adaptive-exploit.html">OpenAI：GPT-6 Cyber 可在高负载下动态改写漏洞利用</a></li></ul></section>
+  <p class="backlink"><a href="https://mmlong818.github.io/ai-pulse/zh/">← 全部简报</a></p>
+</article>
+</main>
+<footer class="footer">
+  <p><strong>猫叔的AI资讯雷达</strong> - <a href="https://x.com/mmlong8" rel="noopener" target="_blank">猫叔</a>AI作品。</p>
+  <p>每篇简报均由 AI 编辑检索并撰写，附原始信源链接。 <a href="https://mmlong818.github.io/ai-pulse/zh/about.html">了解运作方式</a> · <span id="busuanzi_container_site_pv" style="display:none"><span id="busuanzi_value_site_pv"></span> 全站累计阅读</span></p>
+</footer>
+<script src="https://mmlong818.github.io/ai-pulse/assets/pulse.js" defer></script>
+<script src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" defer></script>
+</body>
+</html>
