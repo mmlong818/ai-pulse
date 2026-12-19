@@ -19,6 +19,73 @@
 
 ## Recent briefings
 
+### Google launches Gemini Helium for faster agent workloads
+
+- Canonical: https://mmlong818.github.io/ai-pulse/articles/google-gemini-helium-high-volume-ai.html
+- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/google-gemini-helium-high-volume-ai.html
+- Source timestamp: 2026-12-18T16:36:00.000Z
+- Site timestamp: 2026-12-19T01:00:19.688Z
+- Tags: Models, Agents, Industry
+
+Google’s new Gemini Helium targets high-volume coding and agent workflows, promising lower latency, fewer tokens and materially reduced operating costs.
+
+## What launched
+
+Google has released Gemini Helium, a new model aimed at frequent, tool-heavy workloads rather than occasional frontier queries. The model is available immediately through the Gemini API, Google AI Studio, the Gemini app, Google Search’s AI Mode, Google Antigravity and business offerings.
+
+Google says Helium matches Gemini Hydrogen’s top intelligence score at its default thinking setting while using more than 40% fewer output tokens. In internal live-coding tests, the company reports estimated cost reductions of 20% to 30% and coding turns that complete up to twice as fast at the highest thinking setting.
+
+The model is priced at $1.50 per million input tokens and $7.50 per million output tokens, with a one-million-token context window. Google positions it as a practical worker for scoped code edits, bug fixes, pull requests, document analysis and parallel subagents. On Google’s reported benchmarks, it scored 52.0% on Zapier’s AutomationBench v1.5, 74.3% on Agents’ Last Exam and 64.7% on HLE-Diamond at the highest thinking level.
+
+## Why it matters
+
+The release reflects a shift in frontier-model competition toward the economics of repeated execution. Agent systems often make dozens or hundreds of calls, so a model that preserves enough reasoning quality while reducing tokens and latency can change which workflows are financially viable.
+
+Google is also explicitly designing Helium as a subordinate worker inside a larger model hierarchy. The company describes Gemini Neon dispatching parallel Helium agents for testing and research while retaining harder planning tasks for the larger model. That architecture makes Helium less a standalone flagship than a potential operating layer for agent products.
+
+The evidence remains largely Google’s own evaluation and internal testing. Independent results, real customer workloads and failure rates under long-running tool use will determine whether the reported savings survive outside controlled settings.
+
+Chinese title: 谷歌发布 Gemini Helium，主攻高频智能体任务
+Chinese summary: Gemini Helium 面向高频编码与智能体工作流，主打更低延迟、更少输出 Token，以及可观的运行成本下降。
+
+Sources:
+  - Introducing Gemini Helium: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/
+  - Gemini Helium launch announcement: https://x.com/GoogleAI/status/2133964671229026316
+
+### OpenAI adds full-duplex video to GPT-Live voice
+
+- Canonical: https://mmlong818.github.io/ai-pulse/articles/openai-gpt-live-video-voice.html
+- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/openai-gpt-live-video-voice.html
+- Source timestamp: 2026-12-18T16:22:00.000Z
+- Site timestamp: 2026-12-19T01:00:19.688Z
+- Tags: Models, AIGC, Agents, Safety
+
+GPT-Live-1.2 lets ChatGPT listen, speak and process live video simultaneously, bringing camera and screen sharing into real-time voice conversations.
+
+## A voice model that can see
+
+OpenAI has released GPT-Live-1.2, adding native full-duplex video to its real-time voice model family. The model can listen and speak while continuously processing a camera feed or shared phone screen, allowing it to respond as the scene changes rather than waiting for a still image or a completed turn.
+
+OpenAI is rolling the model into ChatGPT and Codex for paid users, while GPT-Live-1.2 is also available through the API. In ChatGPT, live video and screen sharing are available in the iOS and Android applications. The API prices active audio sessions at $0.05 per minute and sessions with video at $0.07 per minute, with backend reasoning and tool use billed separately.
+
+The release adds 15 voices, bringing OpenAI’s total to 41 voices across 11 languages. OpenAI says GPT-Live-1.2 performed best or tied for first on four of five video benchmarks and four of five voice benchmarks. The model can delegate harder reasoning and tool tasks to a separate backend model, while the live frontend remains responsible for conversational timing and multimodal perception.
+
+## A broader product boundary
+
+The significant change is not simply that ChatGPT can inspect video. It is that perception, speech timing and action delegation now operate as one continuous interaction loop. That makes the model useful for tasks such as troubleshooting an object while a user manipulates it, translating signs during travel or guiding someone through a phone interface.
+
+The launch also exposes a new safety boundary. OpenAI’s deployment card classifies the frontend as High for biological and chemical capabilities, the first GPT-Live model to reach that threshold. The company says it expanded live-video safeguards and voice evaluations, but the system still depends on a backend model for many actions and on users controlling when the camera is active.
+
+The next question is practical: whether continuous visual context improves outcomes enough to justify its usage limits, privacy tradeoffs and separate video cost. The interface is now public; durable value will depend on reliability during messy, unscripted situations rather than polished demonstrations.
+
+Chinese title: OpenAI 为 GPT-Live 语音模型加入全双工视频
+Chinese summary: GPT-Live-1.2 可在对话中同时听、说并持续理解实时视频，把摄像头和屏幕共享带入 ChatGPT 语音体验。
+
+Sources:
+  - Introducing GPT-Live-1.2 with full-duplex video: https://openai.com/zh-Hans-CN/index/introducing-gpt-live-1-2/
+  - GPT-Live-1.2 system card: https://deploymentsafety.openai.com/gpt-live-1-2
+  - GPT-Live-1.2 API model documentation: https://developers.openai.com/api/docs/models/gpt-live-1-2
+
 ### Anthropic opens Claude’s biology conjectures to researchers
 
 - Canonical: https://mmlong818.github.io/ai-pulse/articles/claude-biology-conjectures.html
@@ -145,9 +212,9 @@ Meta says the system performs a lightweight reasoning step before each reply and
 
 ## Capabilities and limits
 
-Muse Realtime Voice was trained on more than 70 languages, although Meta says it has extensively verified 11. Developers can choose from more than 200 voices. On Artificial Analysis’s Speech-to-Speech Index, the model scores 87, close to the leading systems but below Google’s Gemini Live Duplex 1 at 91.
+Muse Realtime Voice was trained on more than 70 languages, although Meta says it has extensively verified 11. Developers can choose from more than 200 voices. Meta reports a score of 87 on Artificial Analysis’s Speech-to-Speech Index, based on a private evaluation dated December 16, 2026. Meta presents the result alongside competitor baselines, but rankings can change as the benchmark and competing systems are updated.
 
-The model is not a full-duplex system. It does not simultaneously listen and speak in the way Google’s most advanced live voice systems do, and it handles audio rather than camera or screen input. Those limits make its architecture easier to understand: the model is optimised for fast turn-taking and delegation, not for continuously interpreting a multimodal environment.
+The model is not a full-duplex system. It does not simultaneously listen and speak in the way Google’s Gemini Live Duplex 1 does, and it handles audio rather than camera or screen input. Those limits make its architecture easier to understand: the model is optimised for fast turn-taking and delegation, not for continuously interpreting a multimodal environment.
 
 That design could still be valuable for customer support, mobile assistants and voice interfaces where latency matters more than autonomous perception. It also gives developers a modular way to pair a conversational voice layer with a stronger text model or a specialised agent.
 
@@ -161,7 +228,7 @@ Chinese title: Meta 向开发者开放 Muse 实时语音模型
 Chinese summary: Meta 开放 Muse 背后的实时语音模型，让语音层保持快速回应，并把复杂任务交给文本模型或开发者自建智能体。
 
 Sources:
-  - Meta's new voice model keeps talking while a text model does the heavy lifting: https://the-decoder.com/meta's-new-voice-model-keeps-talking-while-a-text-model-does-the-heavy-lifting/
+  - Muse Realtime Voice: https://research.meta.ai/blog/muse-realtime-voice
   - Meta Model API: https://ai.meta.com/meta-ai-api/
 
 ### Mistral 5 brings frontier cyber defense to one GPU
@@ -240,14 +307,16 @@ Sources:
 - Site timestamp: 2026-12-17T01:00:05.814Z
 - Tags: Models, Agents
 
-Google’s new model listens, sees and speaks continuously, bringing overlapping, interruption-aware conversations to its API and AI Studio.
+Google’s new model listens, sees and speaks continuously, bringing overlapping, interruption-aware conversations to Google AI Studio and the Live Interactions API.
 
 ## What happened
+
 Google DeepMind released Gemini Live Duplex 1, a model designed for continuous, full-duplex audio and video conversations. Unlike conventional voice assistants that alternate between user input and model output, Duplex can listen while speaking, respond to interruptions, signal active listening and interpret live visual input.
 
-The model is available through Google AI Studio and the Gemini API. Its model card describes continuous audio and video inputs with a context window of up to 64K tokens, plus continuous spoken and text outputs. Google says the system is primarily based on Gemini 3 Pro, with extended capabilities from Gemini 4 Hydrogen.
+The model is available through Google AI Studio and can be built into applications through the Live Interactions API. Google says Gemini Live Duplex 1 is built on the shared foundation of Gemini 4 Live. Its model card describes continuous audio and video inputs with a context window of up to 64K tokens, plus continuous spoken and text outputs.
 
 ## Why it matters
+
 The release moves conversational AI closer to the interaction pattern people use with one another: overlapping speech, mid-sentence corrections, visual references and immediate reactions. That matters for assistants expected to work beside users rather than wait for carefully formatted prompts. It also gives developers a production-facing interface for building live tutoring, customer-service, accessibility and camera-aware assistant experiences.
 
 The limitations are consequential. Google says the model is primarily optimized for English, with performance and voice quality varying across other languages. It may still hallucinate, experience timeouts and consume more tokens when using extended capabilities. The model card also says its knowledge cutoff is January 2025, underscoring that real-time conversation does not automatically mean real-time knowledge.
@@ -255,10 +324,10 @@ The limitations are consequential. Google says the model is primarily optimized 
 The important shift is architectural and behavioral: the assistant is becoming an active participant in a stream, not merely a turn-based chatbot. Whether that feels helpful or intrusive will depend on latency, interruption control and how reliably the model distinguishes observation from inference.
 
 Chinese title: 谷歌发布 Gemini Live Duplex，支持全双工实时对话
-Chinese summary: Gemini Live Duplex 1 可连续听、看、说并处理打断，现已通过 Google AI Studio 和 Gemini API 提供。
+Chinese summary: Gemini Live Duplex 1 可连续听、看、说并处理打断，现已通过 Google AI Studio 和 Live Interactions API 提供。
 
 Sources:
-  - Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1: https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/
+  - Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/
   - Gemini Live Duplex 1 Model Card: https://deepmind.google/models/model-cards/gemini-live-duplex-1/
 
 ### Google launches Gemini Titanium for frontier cyber defense
@@ -971,72 +1040,28 @@ Sources:
   - Nvidia’s Nanolize uses AI agents to rebuild bloated codebases from scratch: https://the-decoder.com/nvidias-nanolize-uses-ai-agents-to-rebuild-bloated-codebases-from-scratch/
   - Nanolize any repository into a nano one: https://github.com/NVlabs/nanolize
 
-### FAST-Evolve separates agent decisions in algorithm search
-
-- Canonical: https://mmlong818.github.io/ai-pulse/articles/fast-evolve-separates-agent-decisions.html
-- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/fast-evolve-separates-agent-decisions.html
-- Source timestamp: 2026-12-13T13:00:00.000Z
-- Site timestamp: 2026-12-13T13:00:07.215Z
-- Tags: Agents, Open Source, Research
-
-Huawei’s openJiuwen team releases an open toolchain that isolates search control, code generation and evaluation for long-running algorithm optimization.
-
-## A different architecture for agentic search
-
-The openJiuwen CoRSI team has released FAST-Evolve, an open-source toolchain for using coding agents to improve algorithms over many evaluation rounds. Its first component, EvoTrias, connects to existing agents such as Claude Code and OpenCode through skills, an MCP server and runtime hooks, without requiring changes to the underlying agent.
-
-The central design divides the loop into three independent responsibilities. A governance layer chooses which candidate to continue from, which experience to retain and when to explore a different direction. The coding agent focuses on proposing and implementing new candidate programs. A protected evaluator runs separately and exposes only scores and approved metrics, preventing the agent from reading test data or tailoring code to the evaluator.
-
-The team says this addresses three recurring weaknesses in agent-led program evolution: search collapsing into a narrow path, rising token use as historical context expands, and benchmark overfitting when evaluation details are visible. In its reported experiments, FAST-Evolve achieved new results on Math, ADRS and Frontier-CS benchmarks. On Frontier-CS, it reported a median score of 80.67 versus 67.14 for CORAL-4, while a 50-round run averaged $41.37, 64% below the comparison system’s $115.10 under the same time budget.
-
-The project also reports practical tests beyond benchmarks, including optimization work on the roughly 680,000-line OR-Tools solver and performance improvements in HarmonyOS image conversion and Ascend operator scheduling. Those results remain claims from the project team and need independent reproduction.
-
-## Why it matters
-
-FAST-Evolve is significant because it treats long-horizon agent autonomy as a systems-design problem, not simply a model-capability problem. If its isolation and cost figures hold up, reusable control and evaluation layers could make coding agents more dependable for optimization tasks where correctness depends on many rounds of search.
-
-Chinese title: 华为开源 FAST-Evolve，拆分算法进化中的三类决策
-Chinese summary: openJiuwen CoRSI 发布 FAST-Evolve，通过隔离搜索控制、代码生成与评测，让编程智能体持续优化算法。
-
-Sources:
-  - openJiuwen CoRSI 首发 FAST-Evolve：提出「三权分立」理念，刷新算法进化多项 SOTA: https://www.infoq.cn/article/My3VNkA7CfubpAhXgbKX
-  - FAST-Evolve GitHub repository: https://github.com/openJiuwen-ai/FAST-Evolve
-  - Where Autonomy Belongs: A Separation of Powers for Agentic Program Evolution: https://arxiv.org/abs/2611.15309
-
-### DeepMind models cut simulated grid overloads in milliseconds
-
-- Canonical: https://mmlong818.github.io/ai-pulse/articles/deepmind-canos-grid-congestion.html
-- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/deepmind-canos-grid-congestion.html
-- Source timestamp: 2026-12-11T15:00:00.000Z
-- Site timestamp: 2026-12-12T01:00:06.796Z
-- Tags: Research, Industry
-
-Google DeepMind’s physics-constrained models use existing grid controls to reduce simulated transmission overloads far faster than conventional optimization.
-
-## Learning to route electricity around bottlenecks
-
-Google DeepMind has introduced CANOS-PST and CANOS-Switch, two machine-learning models designed to help grid operators relieve transmission congestion. Congestion occurs when available electricity cannot be moved to where it is needed because particular lines are overloaded, even though neighboring parts of the network still have spare capacity.
-
-CANOS-PST predicts settings for phase-shifting transformers, while CANOS-Switch selects configurations for switches inside substations. Both models combine graph neural networks with a differentiable power-flow solver, allowing them to produce physically constrained control settings rather than purely statistical guesses.
-
-In tests on synthetic networks modeled on realistic U.S. transmission systems, CANOS-PST reduced total line overloads by 31% on a network with more than 1,000 substations, thousands of lines, and 29 phase-shifting transformers. DeepMind says it matched a traditional optimizer while running two to three orders of magnitude faster. CANOS-Switch reduced overloads by 21% on a comparable network with 15 switches, matching a slower accurate optimizer and outperforming a faster approximate method that achieved 10%.
-
-## The economic case is larger than the models
-
-DeepMind cites estimated congestion costs above $17 billion in the United States in 2025 and €8.9 billion in Europe in 2024. Today, operators often manage bottlenecks by reducing generation on one side and increasing it on the other, an expensive workaround that can also waste clean power.
-
-The models could make it practical to examine thousands of control configurations quickly, potentially allowing more renewable projects to connect without immediately building new transmission lines. But the work is not ready for direct control-room deployment. The experiments used synthetic networks and separate control types; real operators will need coordinated decisions across several kinds of equipment, rigorous offline validation, and comparison with live operating procedures.
-
-The significance is therefore infrastructural rather than flashy. Faster optimization can turn underused grid hardware into additional usable capacity, but only if utilities trust the models under rare failures and changing network conditions. DeepMind has demonstrated a promising computational shortcut; it has not yet demonstrated operational authority.
-
-Chinese title: DeepMind发布电网模型：毫秒级缓解输电拥堵
-Chinese summary: Google DeepMind推出两款受物理约束的模型，利用现有电网控制设备降低模拟线路过载，速度远超传统优化器。
-
-Sources:
-  - Easing Power Grid Congestion with CANOS-PST & CANOS-Switch: https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/
-  - Google DeepMind introduces CANOS-PST and CANOS-Switch: https://x.com/GoogleDeepMind/status/2131403865073274908
-
 ## Recent radar items
+
+### 2026-12-19
+
+- English radar: https://mmlong818.github.io/ai-pulse/radar/2026-12-19.html
+- Chinese radar: https://mmlong818.github.io/ai-pulse/zh/radar/2026-12-19.html
+
+- 2026-12-18T22:30:00Z | OpenAI | OpenAI says its models built and optimized a Kimi-K3 MLA kernel on Etched hardware to 97% of the estimated performance ceiling in 28 hours. | 中文：OpenAI称其模型在Etched硬件上于28小时内完成Kimi-K3 MLA内核构建与优化，达到估算性能上限的97%。 | https://openai.com/index/faster-inference-with-etched/
+- 2026-12-18T17:59:00Z | Anthropic | Anthropic updated FlashProve, increasing proving throughput up to 30-fold while adding safeguard proofs, longer contexts, and a faster formally verified verifier. | 中文：Anthropic更新FlashProve，证明吞吐最高提升30倍，并加入安全护栏证明、更长上下文和更快的形式化验证器。 | https://www.anthropic.com/research/progress-on-flashprove
+- 2026-12-18T23:13:00Z | Agent Arena | Mistral 5 Flash entered Agent Arena’s Pareto frontier with a median cost of $0.18 per task across more than 4,200 real-agent tasks. | 中文：Mistral 5 Flash进入Agent Arena性价比前沿，在超过4200个真实智能体任务中的单任务成本中位数为0.18美元。 | https://x.com/arena/status/2134064502488580514
+- 2026-12-18T21:25:00Z | Baseten | Baseten introduced an agent swarm that verifies AI red-team findings at roughly 100 times lower cost per confirmed vulnerability. | 中文：Baseten推出智能体蜂群，用于核验AI红队发现，据称每个已确认漏洞的成本降低约100倍。 | https://x.com/baseten/status/2134037382374822247
+- 2026-12-18T20:28:00Z | NVIDIA AI | NVIDIA researchers introduced Causal PDD, a real-time video-generation approach that uses two teachers and four prediction steps while retaining scene memory. | 中文：英伟达研究人员介绍Causal PDD，采用两位教师模型和四步预测实现实时视频生成，并保留场景记忆。 | https://x.com/NVIDIAAI/status/2134023139621568850
+- 2026-12-18T19:40:00Z | Google Research | Google Research reported that Gemini helped discover mathematical proofs, highlighting a workflow for combining model-generated ideas with human verification. | 中文：Google Research报告Gemini协助发现数学证明，展示了模型生成思路与人类验证结合的工作流。 | https://research.google/blog/mathematical-proof-discovery-with-gemini/
+- 2026-12-18T20:00:00Z | Cohere | Cohere said its vLLM contributions improved long-audio transcription throughput 2.5-fold and added online MXFP8 quantization and dual-stream decoding optimizations. | 中文：Cohere称其对vLLM的贡献将长音频转写吞吐提升2.5倍，并加入在线MXFP8量化与双流解码优化。 | https://x.com/cohere/status/2134015855277269321
+- 2026-12-18T17:17:00Z | GitHub Next | GitHub Next previewed PDD Kit, using formal verification to increase confidence that coding agents’ generated changes are correct. | 中文：GitHub Next预览PDD Kit，利用形式化验证提升对编程智能体生成代码正确性的信心。 | https://x.com/GitHubNext/status/2133974958921617738
+- 2026-12-18T15:30:00Z | Meshy | Meshy announced that its 3D-generation tools now work inside DeepSeek Harness, connecting asset creation to an agentic development environment. | 中文：Meshy宣布其3D生成工具现已接入DeepSeek Harness，把资产创作连接到智能体开发环境。 | https://x.com/MeshyAI/status/2133947901353013460
+- 2026-12-18T14:49:00Z | Recraft | Recraft said its MCP integration lets GPT-6.3 Astra call Recraft as a design studio for brand identities, campaigns, and posters. | 中文：Recraft称其MCP集成让GPT-6.3 Astra可调用Recraft设计工作室，制作品牌识别、营销活动和海报。 | https://x.com/recraftai/status/2133937467019456554
+- 2026-12-18T14:52:00Z | MiniMax | MiniMax released Finance Last Exam, a finance-agent benchmark co-developed with more than 40 experts from private equity, banking, and asset management. | 中文：MiniMax发布金融智能体基准Finance Last Exam，与40多位私募、银行和资管专家共同开发。 | https://x.com/MiniMax_AI/status/2133938510096658755
+- 2026-12-18T14:00:00Z | SiliconANGLE | Savitar Enterprises raised $45 million for an AI operating system targeting energy and utility companies. | 中文：Savitar Enterprises为面向能源与公用事业公司的AI操作系统融资4500万美元。 | https://siliconangle.com/2026/12/18/savitar-enterprises-raises-45m-for-its-ai-operating-system-for-energy-and-utilities/
+- 2026-12-18T13:22:00Z | The Decoder | Scale Labs’ PSI Bench found that personal AI agents still struggle with social cues and honesty in realistic interaction tests. | 中文：Scale Labs的PSI Bench显示，个人AI智能体在现实互动测试中仍难以处理社交线索和诚实性。 | https://the-decoder.com/personal-ai-agents-stumble-on-social-cues-and-honesty-in-scale-labs-new-psi-bench-tests/
+- 2026-12-18T17:39:00Z | Databricks | Databricks said its Decisions API is generally available, delivering decisions 28 times faster and at one-tenth the cost of frontier LLMs. | 中文：Databricks宣布Decisions API正式可用，称其决策速度达到前沿大模型的28倍，成本仅为十分之一。 | https://x.com/databricks/status/2133980536339120570
+- 2026-12-18T16:53:00Z | Google Research | Google’s Model Specializer research described a faster way to prototype task-specific AI models by adapting existing models to new workloads. | 中文：Google研究介绍Model Specializer，可通过适配现有模型到新任务，加快专用AI模型原型开发。 | https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/
 
 ### 2026-12-18
 
@@ -1173,36 +1198,3 @@ Sources:
 - 2026-12-15 | NVIDIA Developer | NVIDIA released the open-weight Nemotron 3.5 Decision, an 8B model designed to make fast categorical choices inside agent workflows. | 中文：英伟达发布开放权重 Nemotron 3.5 Decision，这是专为智能体工作流快速完成分类决策设计的 8B 模型。 | https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/
 - 2026-12-15 | ElevenLabs | ElevenLabs launched Dubbing v2.5, supporting singing and video dubbing in more than 90 languages with substantially fewer errors and untranslated segments. | 中文：ElevenLabs 发布 Dubbing v2.5，支持演唱和超过 90 种语言的视频配音，并显著减少错误与未翻译片段。 | https://elevenlabs.io/blog/eleven-dubbing-v2-5
 - 2026-12-15 | Google AI | Google Flow introduced a creative agent preview that helps users develop and refine visual projects inside the Flow filmmaking environment. | 中文：Google Flow 推出创意智能体预览版，帮助用户在 Flow 影视创作环境中开发并反复完善视觉项目。 | https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/
-
-### 2026-12-14
-
-- English radar: https://mmlong818.github.io/ai-pulse/radar/2026-12-14.html
-- Chinese radar: https://mmlong818.github.io/ai-pulse/zh/radar/2026-12-14.html
-
-- 2026-12-13T23:45:00Z | Simon Willison | Simon Willison released shot-scraper video, enabling AI agents to record browser-based demonstrations of their work. | 中文：Simon Willison 发布 shot-scraper video，让 AI 代理能够录制浏览器操作演示。 | https://simonwillison.net/2026/Dec/13/shot-scraper-video/
-- 2026-12-13T22:16:00Z | Simon Willison | Simon Willison reported that GPT-6.3 Astra can create videos and 3D models with unusually strong results. | 中文：Simon Willison 称 GPT-6.3 Astra 在视频创作和三维建模方面表现异常强劲。 | https://simonwillison.net/2026/Dec/13/astra-is-a-beast/
-- 2026-12-13T19:15:00Z | The Decoder | An Anthropic survey found Claude users most often requested stronger AI safety, while many feared losing independent thinking. | 中文：Anthropic 调查显示，Claude 用户最常要求加强 AI 安全，许多人担心逐渐失去独立思考能力。 | https://the-decoder.com/people-worry-theyll-forget-how-to-think-for-themselves-anthropic-survey-finds/
-- 2026-12-13T16:54:00Z | MarkTechPost | Aleph Alpha released Bienenelfe-Mini, an 11.9-billion-parameter mixture-of-experts model with 0.65 billion active parameters. | 中文：Aleph Alpha 发布 Bienenelfe-Mini，这是拥有 119 亿参数、每次激活 6.5 亿参数的混合专家模型。 | https://www.marktechpost.com/2026/12/13/aleph-alpha-bienenelfe-mini-moe-model/
-- 2026-12-13T16:05:00Z | X / MeshyAI | Meshy showed GPT-6.3 Astra, Meshy 7.5, and T3 Preview generating a walkable coastal town in a browser. | 中文：Meshy 展示 GPT-6.3 Astra、Meshy 7.5 和 T3 Preview 在浏览器中生成可漫游的海滨小镇。 | https://x.com/MeshyAI/status/2132144933675155575
-- 2026-12-13T16:00:00Z | TechCrunch | TechCrunch examined the viral AI-generated Viking videos and found a broader ecosystem behind the trend. | 中文：TechCrunch 调查走红的 AI 维京人视频，发现其背后存在更广泛的内容生态。 | https://techcrunch.com/2026/12/13/theres-more-to-the-ai-viking-slop-thats-circulating-the-internet/
-- 2026-12-13T14:35:00Z | The Decoder | GPT-6.3 Astra reportedly learned to operate a robotic microfilm scanner in 20 minutes using computer-control tools. | 中文：据报道，GPT-6.3 Astra 借助计算机控制工具，仅用 20 分钟就学会操作微缩胶片扫描仪。 | https://the-decoder.com/gpt-6-3-astra-learned-to-run-a-robotic-microfilm-scanner-in-20-minutes/
-- 2026-12-13T13:22:00Z | The Decoder | A Decoder analysis argued that messy, open-ended tasks may not remain a permanent limitation for AI systems. | 中文：The Decoder 分析认为，混乱且开放式的任务未必会永久限制 AI 系统。 | https://the-decoder.com/messy-open-ended-tasks-might-not-be-the-permanent-wall-for-ai-that-critics-expect/
-- 2026-12-14T00:32:00Z | IT之家 | MINIX introduced the ER949-AI Ultra mini workstation with up to 192GB of memory and an integrated display. | 中文：MINIX 推出 ER949-AI Ultra 迷你工作站，内存最高 192GB，并集成显示屏。 | https://www.ithome.com/1/041/292.htm
-- 2026-12-14T00:43:00Z | IT之家 | Tesla expanded FSD availability to four South American countries, bringing its stated global coverage to 23 countries. | 中文：特斯拉将 FSD 扩展至南美四国，宣称全球覆盖范围增至 23 个国家。 | https://www.ithome.com/1/041/295.htm
-- 2026-12-13T20:00:00Z | X / Google Cloud | Google Cloud published guidance on four loop-engineering failures that can cause AI agents to waste tokens. | 中文：Google Cloud 发布指南，列出四类可能导致 AI 代理浪费大量 token 的循环工程故障。 | https://x.com/GoogleCloudTech/status/2132203906352447881
-- 2026-12-14T12:50:00Z | X / Tripo | Tripo helped Astra 6.3 populate and rig an entire theme park in Blender at production scale. | 中文：Tripo 帮助 Astra 6.3 在 Blender 中批量生成并绑定整座主题公园。 | https://x.com/tripoai/status/2132458292459049192
-- 2026-12-14T12:44:00Z | X / Weaviate | Weaviate announced that Sarah Lessne and Ian Hopkins joined its team in technical sales roles. | 中文：Weaviate 宣布 Sarah Lessne 与 Ian Hopkins 加入团队，负责技术销售岗位。 | https://x.com/weaviate_io/status/2132456636975386624
-- 2026-12-14T12:00:00Z | Ars Technica | Ars Technica examined how AI companies can acquire and exploit employee data from bankrupt firms. | 中文：Ars Technica 调查了 AI 公司如何从破产企业收购并利用员工数据。 | https://arstechnica.com/tech-policy/2026/12/ai-vultures-devour-remains-of-bankrupt-companies-and-feast-on-employee-data/
-- 2026-12-14T12:00:00Z | InfoQ 中文 | An InfoQ session described using LoRA and model-as-a-harness techniques to build personalized agents. | 中文：InfoQ 介绍了结合 LoRA 与 Model-as-a-Harness 构建个性化智能体的工程实践。 | https://www.infoq.cn/article/ekKR2JcxfK1MGzexW4vv?utm_source=rss&utm_medium=article
-- 2026-12-14T11:32:00Z | InfoQ 中文 | JetBrains said coding agents are pushing IDEs toward a supporting role while organization-level software factories become strategic. | 中文：JetBrains 表示，编程智能体正让 IDE 退居辅助位置，组织级软件工厂成为战略重点。 | https://www.infoq.cn/article/RJ7irfhhxdy5PpNDCpQh?utm_source=rss&utm_medium=article
-- 2026-12-14T11:19:00Z | IT之家 | Deutsche Telekom will offer Magenta AI Assistant call translation in 17 languages, free until June 2027. | 中文：德国电信将推出支持 17 种语言的 Magenta AI Assistant 通话翻译，并免费至 2027 年 6 月。 | https://www.ithome.com/1/041/751.htm
-- 2026-12-14T10:43:00Z | X / Recraft | Recraft added Alibaba’s HappyWan video model, which generates up to 45 seconds with dialogue, music, and sound. | 中文：Recraft 接入阿里巴巴 HappyWan，可一次生成最长 45 秒并包含对白、音乐和音效的视频。 | https://x.com/recraftai/status/2132426237763022876
-- 2026-12-14 | MIT Technology Review | Drug companies are paying doctors to train AI clones that simulate prescribing preferences for market research. | 中文：制药公司付费让医生训练 AI 分身，用于模拟处方偏好和开展市场调研。 | https://www.technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves/
-- 2026-12-14T09:41:00Z | X / AWS | AWS highlighted Talkdesk’s use of agentic AI to replace scripted contact-center responses with context-aware interactions. | 中文：AWS 展示了 Talkdesk 用智能体 AI 取代客服脚本、提供上下文感知交互的案例。 | https://x.com/awscloud/status/2132410564584313272
-- 2026-12-14T02:09:00Z | X / Artificial Analysis | Artificial Analysis reported that HappyWan ranked first in physics and world simulation for video editing with audio. | 中文：Artificial Analysis 报告称，HappyWan 在带音频的视频编辑物理与世界模拟评测中排名第一。 | https://x.com/ArtificialAnlys/status/2132296965153296470
-- 2026-12-14T05:43:00Z | X / Gradio | Gradio extended the NeurIPS 2026 ML Intern Repro Hackathon deadline by one day to December 14. | 中文：Gradio 将 NeurIPS 2026 ML Intern 可复现实验黑客松截止时间延长一天至 12 月 14 日。 | https://x.com/Gradio/status/2132350657906745609
-- 2026-12-14T10:34:00Z | InfoQ 中文 | A robotics executive predicted that a ChatGPT moment for robots could arrive much earlier than expected. | 中文：一位机器人企业负责人预测，机器人的“ChatGPT 时刻”可能大幅提前到来。 | https://www.infoq.cn/article/tdSe9QkHfQDXuy5k7Nj9?utm_source=rss&utm_medium=article
-- 2026-12-14T10:27:00Z | InfoQ 中文 | Microsoft Research Asia revisited how humans and agents should divide work as autonomous systems become more capable. | 中文：微软亚洲研究院重新讨论了智能体能力增强后，人类与 AI 应如何分工。 | https://www.infoq.cn/article/J1iQNXpkyyFw6E6xVP6C?utm_source=rss&utm_medium=article
-- 2026-12-14T11:42:00Z | InfoQ 中文 | IBM’s technology leadership argued that middleware should increasingly become Rust-based and accessible through harnesses. | 中文：IBM 技术负责人主张中间件更多转向 Rust，并通过 Harness 成为新的开发入口。 | https://www.infoq.cn/article/dLk1Qzx9RHGuRPyEK1Wj?utm_source=rss&utm_medium=article
-- 2026-12-14 | Microsoft Research | Microsoft Research found that targeted edits changing 0.04–0.39% of model weights could remove refusals while preserving benchmark performance. | 中文：微软研究发现，仅修改模型0.04%至0.39%的权重，就可能移除拒答行为，同时保持基准性能。 | https://www.microsoft.com/en-us/research/blog/small-model-edits-can-remove-ai-refusal-behavior-but-a-training-based-defense-persists/
-- 2026-12-14 | Hugging Face | IBM Research’s Programmatic Inference compiles requests into checked Python programs and improved Granite instruction-following scores by up to 5.3 points. | 中文：IBM Research的Programmatic Inference将请求编译为可检查的Python程序，使Granite指令遵循得分最高提升5.3分。 | https://huggingface.co/blog/ibm-research/programmatic-inference
