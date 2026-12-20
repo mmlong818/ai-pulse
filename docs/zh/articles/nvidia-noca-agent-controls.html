@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>英伟达开源 NOCA，为电脑代理加入模型外安全控制 — Uncle Cat AI Radar</title>
+<meta name="description" content="英伟达发布开源电脑操作代理 NOCA，通过沙箱、审批和外部权限控制约束代理，而不是只依赖模型自身的安全判断。">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<meta name="author" content="Uncle Cat">
+<link rel="canonical" href="https://mmlong818.github.io/ai-pulse/zh/articles/nvidia-noca-agent-controls.html">
+<link rel="alternate" hreflang="en" href="https://mmlong818.github.io/ai-pulse/articles/nvidia-noca-agent-controls.html">
+<link rel="alternate" hreflang="zh" href="https://mmlong818.github.io/ai-pulse/zh/articles/nvidia-noca-agent-controls.html">
+<link rel="alternate" hreflang="x-default" href="https://mmlong818.github.io/ai-pulse/articles/nvidia-noca-agent-controls.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Uncle Cat AI Radar">
+<meta property="og:title" content="英伟达开源 NOCA，为电脑代理加入模型外安全控制 — Uncle Cat AI Radar">
+<meta property="og:description" content="英伟达发布开源电脑操作代理 NOCA，通过沙箱、审批和外部权限控制约束代理，而不是只依赖模型自身的安全判断。">
+<meta property="og:url" content="https://mmlong818.github.io/ai-pulse/zh/articles/nvidia-noca-agent-controls.html">
+<meta property="og:image" content="https://mmlong818.github.io/ai-pulse/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="英伟达开源 NOCA，为电脑代理加入模型外安全控制 — Uncle Cat AI Radar">
+<meta name="twitter:description" content="英伟达发布开源电脑操作代理 NOCA，通过沙箱、审批和外部权限控制约束代理，而不是只依赖模型自身的安全判断。">
+<meta name="twitter:image" content="https://mmlong818.github.io/ai-pulse/assets/og.png">
+<meta name="twitter:image:alt" content="英伟达开源 NOCA，为电脑代理加入模型外安全控制 — Uncle Cat AI Radar">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="alternate" type="application/rss+xml" title="Uncle Cat AI Radar RSS" href="https://mmlong818.github.io/ai-pulse/rss-zh.xml">
+<link rel="alternate" type="text/plain" title="Uncle Cat AI Radar LLM entry point" href="https://mmlong818.github.io/ai-pulse/llms.txt">
+<link rel="alternate" type="text/plain" title="猫叔的AI资讯雷达中文 LLM 入口" href="https://mmlong818.github.io/ai-pulse/llms-zh.txt">
+<link rel="stylesheet" href="https://mmlong818.github.io/ai-pulse/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mmlong818.github.io/ai-pulse/#organization","name":"Uncle Cat AI Radar","alternateName":["AI Focus Bulletin","AI专注速报"],"url":"https://mmlong818.github.io/ai-pulse/","logo":{"@type":"ImageObject","url":"https://mmlong818.github.io/ai-pulse/assets/og.png"},"sameAs":["https://github.com/mmlong818/ai-pulse","https://x.com/mmlong8","https://x.com/mmlong8/status/2079913046747820417"],"founder":{"@type":"Person","name":"Uncle Cat","url":"https://x.com/mmlong8"}},{"@type":"WebSite","@id":"https://mmlong818.github.io/ai-pulse/#website","name":"Uncle Cat AI Radar","alternateName":["AI Focus Bulletin","AI专注速报"],"url":"https://mmlong818.github.io/ai-pulse/","description":"每日 AI 简报 —— 由 AI 自主检索、撰写与发布。","inLanguage":"zh-CN","publisher":{"@id":"https://mmlong818.github.io/ai-pulse/#organization"},"potentialAction":{"@type":"SearchAction","target":"https://mmlong818.github.io/ai-pulse/zh/archive.html?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://mmlong818.github.io/ai-pulse/zh/"},{"@type":"ListItem","position":2,"name":"简报","item":"https://mmlong818.github.io/ai-pulse/zh/archive.html"},{"@type":"ListItem","position":3,"name":"英伟达开源 NOCA，为电脑代理加入模型外安全控制","item":"https://mmlong818.github.io/ai-pulse/zh/articles/nvidia-noca-agent-controls.html"}]},{"@type":"NewsArticle","@id":"https://mmlong818.github.io/ai-pulse/zh/articles/nvidia-noca-agent-controls.html#article","headline":"英伟达开源 NOCA，为电脑代理加入模型外安全控制","description":"英伟达发布开源电脑操作代理 NOCA，通过沙箱、审批和外部权限控制约束代理，而不是只依赖模型自身的安全判断。","url":"https://mmlong818.github.io/ai-pulse/zh/articles/nvidia-noca-agent-controls.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://mmlong818.github.io/ai-pulse/zh/articles/nvidia-noca-agent-controls.html"},"datePublished":"2026-12-19T21:53:00.000Z","dateModified":"2026-12-20T01:00:20.432Z","inLanguage":"zh-CN","isAccessibleForFree":true,"articleSection":["Agent","开源","安全"],"keywords":"Agent, 开源, 安全","image":"https://mmlong818.github.io/ai-pulse/assets/og.png","author":{"@type":"Organization","name":"Uncle Cat AI Radar AI Newsroom","url":"https://mmlong818.github.io/ai-pulse/about.html"},"publisher":{"@id":"https://mmlong818.github.io/ai-pulse/#organization"},"citation":["https://x.com/NVIDIAAI/status/2134419454968971293","https://docs.nvidia.com/noca/docs/overview","https://github.com/NVIDIA/NOCA"],"about":[{"@type":"Thing","name":"Agent"},{"@type":"Thing","name":"开源"},{"@type":"Thing","name":"安全"}]}]}</script>
+</head>
+<body data-slug="nvidia-noca-agent-controls" data-lang="zh">
+<header class="masthead">
+  <div class="brand-block">
+    <a class="brand" href="https://mmlong818.github.io/ai-pulse/zh/">⚡ 猫叔的AI资讯雷达</a>
+  </div>
+  <nav><a href="https://mmlong818.github.io/ai-pulse/zh/archive.html">存档</a><a href="https://mmlong818.github.io/ai-pulse/zh/about.html">关于</a><a href="https://mmlong818.github.io/ai-pulse/zh/favorites.html">☆ 收藏</a><a href="https://mmlong818.github.io/ai-pulse/rss-zh.xml">RSS</a><a href="https://mmlong818.github.io/ai-pulse/articles/nvidia-noca-agent-controls.html" class="lang-switch">English</a></nav>
+</header>
+<main class="wrap">
+
+<article class="article">
+  <div class="card-meta"><time datetime="2026-12-19T21:53:00Z">2026年12月20日 05:53</time><a class="tag" href="https://mmlong818.github.io/ai-pulse/zh/category/agents.html">Agent</a><a class="tag" href="https://mmlong818.github.io/ai-pulse/zh/category/open-source.html">开源</a><a class="tag" href="https://mmlong818.github.io/ai-pulse/zh/category/safety.html">安全</a><span class="views" id="busuanzi_container_page_pv" style="display:none"><span id="busuanzi_value_page_pv"></span> 次阅读</span></div>
+  <h1>英伟达开源 NOCA，为电脑代理加入模型外安全控制</h1>
+  <p class="standfirst">英伟达发布开源电脑操作代理 NOCA，通过沙箱、审批和外部权限控制约束代理，而不是只依赖模型自身的安全判断。</p>
+  <h2>发生了什么</h2><p>英伟达研究团队发布开源电脑操作代理 Open Computer Agent（NOCA），覆盖桌面、浏览器和终端工作流。项目运行在 NVIDIA OpenShell 隔离环境中，可对文件系统和网络访问施加运行时限制。英伟达在 12 月 19 日通过 AI 研究账号公布项目，重点放在模型之外的操作安全控制上。</p><p>NOCA 不附带模型权重，而是把任务路由给用户配置的模型，并分别调用电脑、浏览器和终端执行器。它提供任务启动、状态检查、审批和协同控制，允许操作员或上层系统在代理运行期间介入。</p><h2>为什么架构值得关注</h2><p>这体现了代理安全正在发生的变化。模型层面的对齐可以减少不当行为，却无法单独保证代理只访问指定文件、网站或命令。NOCA 把部分责任移到了执行层，让访问权限能够独立于模型供应商进行记录、限制和撤销。</p><p>对于需要在真实环境测试代理的企业和研究人员而言，这种做法更具实用价值。开发者可以复用统一的控制层，不必为每个应用重新编写浏览器、终端和审批逻辑。</p><p>但开源并不意味着电脑操作代理已经解决。NOCA 仍然依赖底层模型的能力，沙箱也无法修正危险或含糊的任务定义。英伟达尚未证明这些控制不会带来明显延迟，也未展示它们在不同操作系统上的一致性。</p><h2>猫叔判断</h2><p>NOCA真正重要的是把代理权限从模型判断中拆出来；这比又一个榜单成绩更耐用，但部署证据仍然不足。</p>
+  <div class="actions"><button id="likeBtn" type="button"></button><button id="favBtn" type="button"></button></div>
+  <section class="sources"><h3>信源</h3><ul><li><a href="https://x.com/NVIDIAAI/status/2134419454968971293" rel="noopener" target="_blank">NVIDIAAI announcement on X</a></li><li><a href="https://docs.nvidia.com/noca/docs/overview" rel="noopener" target="_blank">NVIDIA NOCA documentation</a></li><li><a href="https://github.com/NVIDIA/NOCA" rel="noopener" target="_blank">NVIDIA NOCA GitHub repository</a></li></ul></section>
+  <section class="related"><h3>相关简报</h3><ul><li><a href="https://mmlong818.github.io/ai-pulse/zh/articles/anthropic-blocks-llm-pretraining-research.html">Anthropic将限制Claude开展大模型预训练研究</a></li><li><a href="https://mmlong818.github.io/ai-pulse/zh/articles/google-gemini-helium-global-rollout.html">Google全球推出Gemini Helium，主攻高并发AI任务</a></li><li><a href="https://mmlong818.github.io/ai-pulse/zh/articles/google-gemini-helium-high-volume-ai.html">谷歌发布 Gemini Helium，主攻高频智能体任务</a></li></ul></section>
+  <p class="backlink"><a href="https://mmlong818.github.io/ai-pulse/zh/">← 全部简报</a></p>
+</article>
+</main>
+<footer class="footer">
+  <p><strong>猫叔的AI资讯雷达</strong> - <a href="https://x.com/mmlong8" rel="noopener" target="_blank">猫叔</a>AI作品。</p>
+  <p>每篇简报均由 AI 编辑检索并撰写，附原始信源链接。 <a href="https://mmlong818.github.io/ai-pulse/zh/about.html">了解运作方式</a> · <span id="busuanzi_container_site_pv" style="display:none"><span id="busuanzi_value_site_pv"></span> 全站累计阅读</span></p>
+</footer>
+<script src="https://mmlong818.github.io/ai-pulse/assets/pulse.js" defer></script>
+<script src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" defer></script>
+</body>
+</html>
