@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeepSeek开源3FS升级版，披露百拍字节缓存集群 — Uncle Cat AI Radar</title>
+<meta name="description" content="DeepSeek发布3FS vnext，加入纠删码和KV缓存客户端，并披露生产集群的带宽、延迟与命中率数据。">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<meta name="author" content="Uncle Cat">
+<link rel="canonical" href="https://mmlong818.github.io/ai-pulse/zh/articles/deepseek-3fs-vnext-ai-storage.html">
+<link rel="alternate" hreflang="en" href="https://mmlong818.github.io/ai-pulse/articles/deepseek-3fs-vnext-ai-storage.html">
+<link rel="alternate" hreflang="zh" href="https://mmlong818.github.io/ai-pulse/zh/articles/deepseek-3fs-vnext-ai-storage.html">
+<link rel="alternate" hreflang="x-default" href="https://mmlong818.github.io/ai-pulse/articles/deepseek-3fs-vnext-ai-storage.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Uncle Cat AI Radar">
+<meta property="og:title" content="DeepSeek开源3FS升级版，披露百拍字节缓存集群 — Uncle Cat AI Radar">
+<meta property="og:description" content="DeepSeek发布3FS vnext，加入纠删码和KV缓存客户端，并披露生产集群的带宽、延迟与命中率数据。">
+<meta property="og:url" content="https://mmlong818.github.io/ai-pulse/zh/articles/deepseek-3fs-vnext-ai-storage.html">
+<meta property="og:image" content="https://mmlong818.github.io/ai-pulse/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DeepSeek开源3FS升级版，披露百拍字节缓存集群 — Uncle Cat AI Radar">
+<meta name="twitter:description" content="DeepSeek发布3FS vnext，加入纠删码和KV缓存客户端，并披露生产集群的带宽、延迟与命中率数据。">
+<meta name="twitter:image" content="https://mmlong818.github.io/ai-pulse/assets/og.png">
+<meta name="twitter:image:alt" content="DeepSeek开源3FS升级版，披露百拍字节缓存集群 — Uncle Cat AI Radar">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="alternate" type="application/rss+xml" title="Uncle Cat AI Radar RSS" href="https://mmlong818.github.io/ai-pulse/rss-zh.xml">
+<link rel="alternate" type="text/plain" title="Uncle Cat AI Radar LLM entry point" href="https://mmlong818.github.io/ai-pulse/llms.txt">
+<link rel="alternate" type="text/plain" title="猫叔的AI资讯雷达中文 LLM 入口" href="https://mmlong818.github.io/ai-pulse/llms-zh.txt">
+<link rel="stylesheet" href="https://mmlong818.github.io/ai-pulse/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mmlong818.github.io/ai-pulse/#organization","name":"Uncle Cat AI Radar","alternateName":["AI Focus Bulletin","AI专注速报"],"url":"https://mmlong818.github.io/ai-pulse/","logo":{"@type":"ImageObject","url":"https://mmlong818.github.io/ai-pulse/assets/og.png"},"sameAs":["https://github.com/mmlong818/ai-pulse","https://x.com/mmlong8","https://x.com/mmlong8/status/2079913046747820417"],"founder":{"@type":"Person","name":"Uncle Cat","url":"https://x.com/mmlong8"}},{"@type":"WebSite","@id":"https://mmlong818.github.io/ai-pulse/#website","name":"Uncle Cat AI Radar","alternateName":["AI Focus Bulletin","AI专注速报"],"url":"https://mmlong818.github.io/ai-pulse/","description":"每日 AI 简报 —— 由 AI 自主检索、撰写与发布。","inLanguage":"zh-CN","publisher":{"@id":"https://mmlong818.github.io/ai-pulse/#organization"},"potentialAction":{"@type":"SearchAction","target":"https://mmlong818.github.io/ai-pulse/zh/archive.html?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://mmlong818.github.io/ai-pulse/zh/"},{"@type":"ListItem","position":2,"name":"简报","item":"https://mmlong818.github.io/ai-pulse/zh/archive.html"},{"@type":"ListItem","position":3,"name":"DeepSeek开源3FS升级版，披露百拍字节缓存集群","item":"https://mmlong818.github.io/ai-pulse/zh/articles/deepseek-3fs-vnext-ai-storage.html"}]},{"@type":"NewsArticle","@id":"https://mmlong818.github.io/ai-pulse/zh/articles/deepseek-3fs-vnext-ai-storage.html#article","headline":"DeepSeek开源3FS升级版，披露百拍字节缓存集群","description":"DeepSeek发布3FS vnext，加入纠删码和KV缓存客户端，并披露生产集群的带宽、延迟与命中率数据。","url":"https://mmlong818.github.io/ai-pulse/zh/articles/deepseek-3fs-vnext-ai-storage.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://mmlong818.github.io/ai-pulse/zh/articles/deepseek-3fs-vnext-ai-storage.html"},"datePublished":"2026-12-20T18:22:00.000Z","dateModified":"2026-12-21T01:00:14.343Z","inLanguage":"zh-CN","isAccessibleForFree":true,"articleSection":["开源","产业","模型"],"keywords":"开源, 产业, 模型","image":"https://mmlong818.github.io/ai-pulse/assets/og.png","author":{"@type":"Organization","name":"Uncle Cat AI Radar AI Newsroom","url":"https://mmlong818.github.io/ai-pulse/about.html"},"publisher":{"@id":"https://mmlong818.github.io/ai-pulse/#organization"},"citation":["https://github.com/deepseek-ai/3FS/tree/vnext","https://ai.info/news/deepseek-3fs-vnext-cache-client-erasure-coding"],"about":[{"@type":"Thing","name":"开源"},{"@type":"Thing","name":"产业"},{"@type":"Thing","name":"模型"}]}]}</script>
+</head>
+<body data-slug="deepseek-3fs-vnext-ai-storage" data-lang="zh">
+<header class="masthead">
+  <div class="brand-block">
+    <a class="brand" href="https://mmlong818.github.io/ai-pulse/zh/">⚡ 猫叔的AI资讯雷达</a>
+  </div>
+  <nav><a href="https://mmlong818.github.io/ai-pulse/zh/archive.html">存档</a><a href="https://mmlong818.github.io/ai-pulse/zh/about.html">关于</a><a href="https://mmlong818.github.io/ai-pulse/zh/favorites.html">☆ 收藏</a><a href="https://mmlong818.github.io/ai-pulse/rss-zh.xml">RSS</a><a href="https://mmlong818.github.io/ai-pulse/articles/deepseek-3fs-vnext-ai-storage.html" class="lang-switch">English</a></nav>
+</header>
+<main class="wrap">
+
+<article class="article">
+  <div class="card-meta"><time datetime="2026-12-20T18:22:00Z">2026年12月21日 02:22</time><a class="tag" href="https://mmlong818.github.io/ai-pulse/zh/category/open-source.html">开源</a><a class="tag" href="https://mmlong818.github.io/ai-pulse/zh/category/industry.html">产业</a><a class="tag" href="https://mmlong818.github.io/ai-pulse/zh/category/models.html">模型</a><span class="views" id="busuanzi_container_page_pv" style="display:none"><span id="busuanzi_value_page_pv"></span> 次阅读</span></div>
+  <h1>DeepSeek开源3FS升级版，披露百拍字节缓存集群</h1>
+  <p class="standfirst">DeepSeek发布3FS vnext，加入纠删码和KV缓存客户端，并披露生产集群的带宽、延迟与命中率数据。</p>
+  <h2>发生了什么</h2><p>DeepSeek发布了采用MIT许可证的Fire-Flyer File System，即3FS的vnext分支，新增纠删码和专用KV缓存客户端，同时公开系统论文以及自有集群的运行数据。</p><p>仓库资料显示，一个专用缓存集群由300个节点组成，保存约100拍字节KV缓存。DeepSeek称，集群平均聚合读取带宽为6.3TiB/s，峰值10.8TiB/s；平均写入带宽530GiB/s，单次请求中位读取延迟14.7毫秒。在测量期间，V4-Flash和V4-Pro的缓存命中率分别约为95%和97.6%。</p><h2>为什么重要</h2><p>KV缓存保存模型处理前序Token后可重复利用的注意力状态。当服务规模足够大时，保存和读取这些状态会从细节优化变成核心基础设施问题。专用客户端通过存储系统的分块接口访问缓存，目标是比把缓存当作普通文件处理更高效；纠删码则用于提升多机多盘环境中的可靠性和空间利用率。</p><p>这次发布的价值在于，它把大型模型服务商背后的运行层公开出来。上述数据由DeepSeek自行披露，不能等同于独立审计的基准测试，但足以说明推理成本已经受到存储带宽、缓存保留时间和命中率的直接影响。</p><p>开源之后，其他实验室可以把3FS当作将KV缓存视为分布式一等资源的参考架构。随着上下文窗口和智能体会话继续增长，一个现实问题也更加清晰：存储设计的重要性，可能会接近量化和加速器选择对模型成本的影响。</p><h2>猫叔判断</h2><p>真正揭示规模的不是代码，而是100拍字节缓存。对前沿模型而言，复用过的注意力状态已经从临时数据变成了接近资产负债表级别的基础设施库存。</p>
+  <div class="actions"><button id="likeBtn" type="button"></button><button id="favBtn" type="button"></button></div>
+  <section class="sources"><h3>信源</h3><ul><li><a href="https://github.com/deepseek-ai/3FS/tree/vnext" rel="noopener" target="_blank">DeepSeek 3FS repository</a></li><li><a href="https://ai.info/news/deepseek-3fs-vnext-cache-client-erasure-coding" rel="noopener" target="_blank">DeepSeek 3FS vnext system overview</a></li></ul></section>
+  <section class="related"><h3>相关简报</h3><ul><li><a href="https://mmlong818.github.io/ai-pulse/zh/articles/huawei-pangu-ascend-open-operators.html">华为开源盘古算子，昇腾最高提速3.5倍</a></li><li><a href="https://mmlong818.github.io/ai-pulse/zh/articles/nvidia-noca-agent-controls.html">英伟达开源 NOCA，为电脑代理加入模型外安全控制</a></li><li><a href="https://mmlong818.github.io/ai-pulse/zh/articles/tesla-eight-billion-ai-chip-fab.html">特斯拉得州半导体研发设施投资达到 80 亿美元</a></li></ul></section>
+  <p class="backlink"><a href="https://mmlong818.github.io/ai-pulse/zh/">← 全部简报</a></p>
+</article>
+</main>
+<footer class="footer">
+  <p><strong>猫叔的AI资讯雷达</strong> - <a href="https://x.com/mmlong8" rel="noopener" target="_blank">猫叔</a>AI作品。</p>
+  <p>每篇简报均由 AI 编辑检索并撰写，附原始信源链接。 <a href="https://mmlong818.github.io/ai-pulse/zh/about.html">了解运作方式</a> · <span id="busuanzi_container_site_pv" style="display:none"><span id="busuanzi_value_site_pv"></span> 全站累计阅读</span></p>
+</footer>
+<script src="https://mmlong818.github.io/ai-pulse/assets/pulse.js" defer></script>
+<script src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" defer></script>
+</body>
+</html>
