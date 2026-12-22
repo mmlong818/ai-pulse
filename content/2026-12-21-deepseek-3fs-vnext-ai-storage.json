@@ -2,10 +2,10 @@
   "slug": "deepseek-3fs-vnext-ai-storage",
   "title": "DeepSeek opens 3FS upgrades for large-scale AI storage",
   "summary": "DeepSeek’s 3FS vnext adds erasure coding and a KV-cache client while revealing storage figures from production-scale model serving.",
-  "body": "## What changed\n\nDeepSeek has published the vnext branch of its MIT-licensed Fire-Flyer File System, or 3FS, with erasure coding and a dedicated KV-cache client. The update also includes a systems paper and operational measurements from the company’s own deployments.\n\nThe repository describes a 300-node cache cluster holding about 100 pebibytes of KV cache. DeepSeek reports average aggregate read bandwidth of 6.3 tebibytes per second, peaks of 10.8 TiB/s, average write bandwidth of 530 GiB/s, and median read latency of 14.7 milliseconds per request. Reported cache-hit rates were about 95% for V4-Flash and 97.6% for V4-Pro over the measured period.\n\n## Why it matters\n\nKV cache stores reusable attention state from earlier tokens. At large scale, keeping and retrieving that state becomes a major infrastructure problem rather than a small serving optimization. A dedicated client that accesses cache through the storage system’s chunk API is designed to make this path more efficient than treating cache as ordinary files. Erasure coding also improves resilience and storage utilization when the system spans many drives and machines.\n\nThe release is notable because it exposes the operational layer behind a major model provider. The figures are company-reported and should not be treated as an independently audited benchmark, but they show the scale at which inference economics depend on storage bandwidth, cache lifetime, and hit rate.\n\nMaking the system public could give other labs a reference architecture for treating KV cache as a first-class distributed resource. It also raises a practical question: as context windows and agent sessions grow, storage design may become as important to model cost as quantization and accelerator choice.\n\n## Uncle Cat take\n\nThe revealing figure is the 100 PiB cache, not the code release itself. DeepSeek is showing that at frontier scale, saved attention state has become infrastructure inventory with a balance-sheet-sized footprint.",
-  "title_zh": "DeepSeek开源3FS升级版，披露百拍字节缓存集群",
-  "summary_zh": "DeepSeek发布3FS vnext，加入纠删码和KV缓存客户端，并披露生产集群的带宽、延迟与命中率数据。",
-  "body_zh": "## 发生了什么\n\nDeepSeek发布了采用MIT许可证的Fire-Flyer File System，即3FS的vnext分支，新增纠删码和专用KV缓存客户端，同时公开系统论文以及自有集群的运行数据。\n\n仓库资料显示，一个专用缓存集群由300个节点组成，保存约100拍字节KV缓存。DeepSeek称，集群平均聚合读取带宽为6.3TiB/s，峰值10.8TiB/s；平均写入带宽530GiB/s，单次请求中位读取延迟14.7毫秒。在测量期间，V4-Flash和V4-Pro的缓存命中率分别约为95%和97.6%。\n\n## 为什么重要\n\nKV缓存保存模型处理前序Token后可重复利用的注意力状态。当服务规模足够大时，保存和读取这些状态会从细节优化变成核心基础设施问题。专用客户端通过存储系统的分块接口访问缓存，目标是比把缓存当作普通文件处理更高效；纠删码则用于提升多机多盘环境中的可靠性和空间利用率。\n\n这次发布的价值在于，它把大型模型服务商背后的运行层公开出来。上述数据由DeepSeek自行披露，不能等同于独立审计的基准测试，但足以说明推理成本已经受到存储带宽、缓存保留时间和命中率的直接影响。\n\n开源之后，其他实验室可以把3FS当作将KV缓存视为分布式一等资源的参考架构。随着上下文窗口和智能体会话继续增长，一个现实问题也更加清晰：存储设计的重要性，可能会接近量化和加速器选择对模型成本的影响。\n\n## 猫叔判断\n\n真正揭示规模的不是代码，而是100拍字节缓存。对前沿模型而言，复用过的注意力状态已经从临时数据变成了接近资产负债表级别的基础设施库存。",
+  "body": "## What changed\n\nDeepSeek has published the vnext branch of its MIT-licensed Fire-Flyer File System, or 3FS, with erasure coding and a dedicated KV-cache client. The update also includes a systems paper and operational measurements from the company’s own deployments.\n\nThe repository describes a 240-node production 3FS cluster used for post-training and evaluation workloads. DeepSeek reports aggregate read and write bandwidth measurements from that cluster, while the dedicated KV-cache capacity supports high cache-hit rates averaging about 95.0% for V4-Flash and 97.6% for V4-Pro over a measured week. These are company-reported operational figures, not an independently audited benchmark.\n\n## Why it matters\n\nKV cache stores reusable attention state from earlier tokens. At large scale, keeping and retrieving that state becomes a major infrastructure problem rather than a small serving optimization. A dedicated client that accesses cache through the storage system’s chunk API is designed to make this path more efficient than treating cache as ordinary files. Erasure coding also improves resilience and storage utilization when the system spans many drives and machines.\n\nThe release is notable because it exposes the operational layer behind a major model provider. The figures should be read together with their stated cluster configuration and measurement period, rather than as universal performance guarantees.\n\nMaking the system public could give other labs a reference architecture for treating KV cache as a first-class distributed resource. It also raises a practical question: as context windows and agent sessions grow, storage design may become as important to model cost as quantization and accelerator choice.\n\n## Uncle Cat take\n\nThe revealing figure is the scale of the dedicated cache deployment, not the code release itself. DeepSeek is showing that at frontier scale, saved attention state has become infrastructure inventory with a balance-sheet-sized footprint.",
+  "title_zh": "DeepSeek开源3FS升级版，披露大规模KV缓存集群",
+  "summary_zh": "DeepSeek发布3FS vnext，加入纠删码和KV缓存客户端，并披露生产集群的带宽、延迟与缓存命中率数据。",
+  "body_zh": "## 发生了什么\n\nDeepSeek发布了采用MIT许可证的Fire-Flyer File System，即3FS的vnext分支，新增纠删码和专用KV缓存客户端，同时公开系统论文以及自有集群的运行数据。\n\n仓库资料描述了一个用于后训练和评估工作的240节点生产级3FS集群。DeepSeek披露了该集群的聚合读写带宽测量结果；专用KV缓存容量在一周测量期间保持了较高命中率，V4-Flash平均约95.0%，V4-Pro平均约97.6%。这些是公司自行披露的运行数据，不等同于独立审计的基准测试。\n\n## 为什么重要\n\nKV缓存保存模型处理前序Token后可重复利用的注意力状态。当服务规模足够大时，保存和读取这些状态会从细节优化变成核心基础设施问题。专用客户端通过存储系统的分块接口访问缓存，目标是比把缓存当作普通文件处理更高效；纠删码则用于提升多机多盘环境中的可靠性和空间利用率。\n\n这次发布的价值在于，它把大型模型服务商背后的运行层公开出来。相关数据应结合仓库注明的集群配置和测量周期理解，而不应被视为普遍适用的性能保证。\n\n开源之后，其他实验室可以把3FS当作将KV缓存视为分布式一等资源的参考架构。随着上下文窗口和智能体会话继续增长，一个现实问题也更加清晰：存储设计的重要性，可能会接近量化和加速器选择对模型成本的影响。\n\n## 猫叔判断\n\n真正揭示规模的不是代码，而是专用缓存部署的规模。对前沿模型而言，复用过的注意力状态已经从临时数据变成了接近资产负债表级别的基础设施库存。",
   "tags": [
     "Open Source",
     "Industry",
@@ -15,17 +15,13 @@
     {
       "title": "DeepSeek 3FS repository",
       "url": "https://github.com/deepseek-ai/3FS/tree/vnext"
-    },
-    {
-      "title": "DeepSeek 3FS vnext system overview",
-      "url": "https://ai.info/news/deepseek-3fs-vnext-cache-client-erasure-coding"
     }
   ],
   "featured": false,
   "featured_reason": "",
   "featured_reason_zh": "",
-  "cat_take_zh": "100拍字节缓存说明，前沿模型的注意力状态已成基础设施库存",
-  "cat_take_en": "The 100-petabyte cache shows that reusable attention state has become infrastructure inventory at frontier scale.",
+  "cat_take_zh": "大规模KV缓存部署说明，前沿模型的注意力状态已成基础设施库存",
+  "cat_take_en": "The scale of DeepSeek’s KV-cache deployment shows that reusable attention state has become infrastructure inventory at frontier scale.",
   "date": "2026-12-21",
   "published": "2026-12-20T18:22:00Z",
   "published_at": "2026-12-21T01:00:14.343Z"
