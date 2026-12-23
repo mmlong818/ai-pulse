@@ -13,6 +13,122 @@
   ],
   "items": [
     {
+      "id": "https://mmlong818.github.io/ai-pulse/zh/articles/fireworks-flex-spot-agent-inference.html",
+      "url": "https://mmlong818.github.io/ai-pulse/zh/articles/fireworks-flex-spot-agent-inference.html",
+      "title": "Fireworks推出Flex与Spot，降低后台智能体推理成本",
+      "summary": "Fireworks面向后台和常驻型智能体推出Flex、Spot两种无服务器推理模式，通常可在速度或可用性上作出取舍，分别获得约50%折扣；符合条件的组合模式还能进一步降价。",
+      "content_text": "Fireworks AI推出Flex和Spot两种无服务器推理模式，专门面向后台运行和常驻型智能体，而非需要即时响应的交互式应用。根据公司当前文档，两种模式通常都比Standard便宜约50%；符合条件的Flex Spot组合还能进一步降低成本。实际折扣取决于模型和计费路径。\n\n## 不同智能体需要不同服务等级\n\nFlex适用于能够接受较慢响应的任务，包括后台助手、评测、数据生成和批处理。Spot使用相同模型和API，但采用尽力而为的服务方式：需求高峰时，请求可能延迟，或返回429、503错误。Fireworks不会自动把Spot请求切回Standard，因此应用必须自行支持重试，或能够容忍中断。\n\n这些服务模式通过Fireworks兼容OpenAI和Anthropic的API提供。Fireworks称，它们适合在后台监控日历、收件箱和待办事项的个人智能体。具体支持的模型和账户资格会变化，部署前应查看最新文档。\n\n## 为什么重要\n\n过去的推理定价往往默认每一次请求都需要即时且稳定的服务，但智能体工作负载打破了这一假设。后台智能体可以等待、重试，或者在夜间处理任务，因此即使不适合面向客户的聊天机器人，闲置算力也能产生价值。Fireworks实际上是在销售调度弹性，而不只是降低token单价。\n\n限制主要在运营层面。团队必须准确区分任务，处理失败或延迟请求，并避免把时效性任务放在没有可用性保证的服务层上。如果智能体流量继续转向长时间运行的后台任务，这些服务等级可能与模型选择一样，成为决定部署成本的关键因素。\n\n## 猫叔判断\n\nSpot的可用性风险最说明问题：折扣只有在智能体能重试、暂停并恢复时才真正成立。",
+      "date_published": "2026-12-22T21:46:00.000Z",
+      "date_modified": "2026-12-23T01:00:06.242Z",
+      "tags": [
+        "Agent",
+        "产业"
+      ],
+      "authors": [
+        {
+          "name": "Uncle Cat AI Radar AI Newsroom",
+          "url": "https://mmlong818.github.io/ai-pulse/about.html"
+        }
+      ],
+      "language": "zh-CN",
+      "_ai_pulse": {
+        "canonical_en": "https://mmlong818.github.io/ai-pulse/articles/fireworks-flex-spot-agent-inference.html",
+        "canonical_zh": "https://mmlong818.github.io/ai-pulse/zh/articles/fireworks-flex-spot-agent-inference.html",
+        "source_published_at": "2026-12-22T21:46:00.000Z",
+        "site_published_at": "2026-12-23T01:00:06.242Z",
+        "sources": [
+          {
+            "title": "Fireworks serverless modes",
+            "url": "https://fireworksai.mintlify.app/serverless/serverless-modes"
+          },
+          {
+            "title": "Fireworks serverless pricing",
+            "url": "https://fireworksai.mintlify.app/serverless/pricing"
+          },
+          {
+            "title": "Fireworks AI announcement",
+            "url": "https://x.com/FireworksAI_HQ/status/2135492297970344268"
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://mmlong818.github.io/ai-pulse/zh/articles/ideogram-layerize-editable-image-layers.html",
+      "url": "https://mmlong818.github.io/ai-pulse/zh/articles/ideogram-layerize-editable-image-layers.html",
+      "title": "Ideogram发布Layerize，让生成图片可拆成编辑图层",
+      "summary": "Ideogram 4.6 Layerize可将成图重建为可编辑图层，面向广告、本地化和规模化内容生产。",
+      "content_text": "Ideogram发布4.6 Layerize，目标是把一张已经完成的视觉作品重建为可编辑图层，而不是只输出一张扁平图片。公司称，用户可以修改文案、翻译设计或单独调整视觉元素，同时保持整体构图不变。\n\n## 从生成成图走向可修改文件\n\nLayerize针对的是“第一版图像只是起点”的生产流程。一张海报、广告或社交媒体素材可以拆分为文字、前景物体和背景元素，让团队在不重做整张图片的情况下完成内容修改。Ideogram强调了版式重建、字体处理和广告活动中的稳定性。\n\n该模型还通过ComfyUI、fal、Invideo、Krea、Lovart等合作平台提供。Ideogram公布的价格为每张图片0.04美元，另按前景图层收取每层0.03美元，单张最高0.94美元。公司表示，Layerize在Rapidata的图层化评测中位列参测模型第一，但这一结果并不能替代对各种实际生产场景的独立验证。\n\n## 为什么重要\n\n它的意义在于瞄准了普通文生图模型往往忽略的环节：修改。创意团队需要的并不只是第一稿足够好看，还要能经受文案更换、多语言本地化、品牌审核和客户反馈。如果Layerize足够稳定，生成式图像就更容易接入现有设计流程。风险也很明确：文字、物体边缘或隐藏图层只要出现细小错误，设计师就可能需要手动修补，效率优势随之消失。\n\n## 猫叔判断\n\n真正值得关注的不是榜单第一，而是0.94美元封顶：Ideogram押注图层化修改能变成日常生产成本。",
+      "date_published": "2026-12-22T17:31:00.000Z",
+      "date_modified": "2026-12-23T01:00:06.242Z",
+      "tags": [
+        "AIGC",
+        "模型"
+      ],
+      "authors": [
+        {
+          "name": "Uncle Cat AI Radar AI Newsroom",
+          "url": "https://mmlong818.github.io/ai-pulse/about.html"
+        }
+      ],
+      "language": "zh-CN",
+      "_ai_pulse": {
+        "canonical_en": "https://mmlong818.github.io/ai-pulse/articles/ideogram-layerize-editable-image-layers.html",
+        "canonical_zh": "https://mmlong818.github.io/ai-pulse/zh/articles/ideogram-layerize-editable-image-layers.html",
+        "source_published_at": "2026-12-22T17:31:00.000Z",
+        "site_published_at": "2026-12-23T01:00:06.242Z",
+        "sources": [
+          {
+            "title": "Ideogram 4.6 Layerize announcement",
+            "url": "https://x.com/ideogram_ai/status/2135427907203789224"
+          },
+          {
+            "title": "Ideogram 4.6 Layerize price and quality announcement",
+            "url": "https://x.com/ideogram_ai/status/2135427911234834813"
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://mmlong818.github.io/ai-pulse/zh/articles/perplexity-computer-adds-gpu-workloads.html",
+      "url": "https://mmlong818.github.io/ai-pulse/zh/articles/perplexity-computer-adds-gpu-workloads.html",
+      "title": "Perplexity Computer开放按需GPU，智能体可直接跑训练",
+      "summary": "Perplexity Computer新增云端GPU能力，Max用户可在智能体会话中微调模型、渲染3D场景并运行复杂模拟。",
+      "content_text": "Perplexity为Computer加入按需GPU能力，使这一智能体工作空间不再只负责写代码和做研究，也能直接执行更重的计算任务。研究预览版允许Max用户在Computer会话中挂载GPU，用于微调开放模型、训练预测模型、渲染3D场景、运行WebGL体验或制作游戏原型。\n\n## 让算力成为对话的一部分\n\nGPU环境会在不同Computer任务之间保留，数据集、模型检查点和生成文件不会在任务结束后立即消失。Perplexity表示，Computer会优先选择能够完成任务的最低成本GPU；如果需要更大规格或多GPU配置，则会先征得用户同意。费用通过Perplexity积分结算，不需要单独注册云账户或配置API密钥。\n\n目前该功能可在网页端以及Perplexity的Mac、Windows应用中使用，但仅面向Max用户。Deep Research任务和运行在用户本地设备上的任务暂不支持GPU。由于仍处于研究预览阶段，支持的GPU、价格和可用范围都可能调整。\n\n## 为什么重要\n\n这一步改变了智能体软件与基础设施之间的边界：用户可以描述一个实验，让智能体准备文件和命令，再在同一工作空间中租用所需加速器。对小团队而言，算力使用门槛因此降低；但费用控制、任务复现和失败恢复也会变得更加关键。真正悬而未决的问题是，Perplexity能否把GPU选择、计费和错误处理做得足够稳定，使其服务于生产任务，而不只是方便实验。\n\n## 猫叔判断\n\nPerplexity真正重要的不是能租GPU，而是让智能体接管从想法、检查点到账单的完整交接。",
+      "date_published": "2026-12-22T19:51:00.000Z",
+      "date_modified": "2026-12-23T01:00:06.242Z",
+      "tags": [
+        "Agent",
+        "产业"
+      ],
+      "authors": [
+        {
+          "name": "Uncle Cat AI Radar AI Newsroom",
+          "url": "https://mmlong818.github.io/ai-pulse/about.html"
+        }
+      ],
+      "language": "zh-CN",
+      "_ai_pulse": {
+        "canonical_en": "https://mmlong818.github.io/ai-pulse/articles/perplexity-computer-adds-gpu-workloads.html",
+        "canonical_zh": "https://mmlong818.github.io/ai-pulse/zh/articles/perplexity-computer-adds-gpu-workloads.html",
+        "source_published_at": "2026-12-22T19:51:00.000Z",
+        "site_published_at": "2026-12-23T01:00:06.242Z",
+        "sources": [
+          {
+            "title": "Add a GPU in Perplexity Computer",
+            "url": "https://www.perplexity.ai/help-center/en/articles/2026122201-add-a-gpu-in-perplexity-computer"
+          },
+          {
+            "title": "Perplexity Computer adds on-demand GPUs for model training and 3D rendering",
+            "url": "https://cryptobriefing.com/perplexity-computer-on-demand-gpus/"
+          },
+          {
+            "title": "Perplexity AI announcement",
+            "url": "https://x.com/perplexity_ai/status/2135463296618938651"
+          }
+        ]
+      }
+    },
+    {
       "id": "https://mmlong818.github.io/ai-pulse/zh/articles/anthropic-claude-56-models.html",
       "url": "https://mmlong818.github.io/ai-pulse/zh/articles/anthropic-claude-56-models.html",
       "title": "Anthropic发布Claude Opus 5.6与Sonnet 5.6",
@@ -88,9 +204,9 @@
     {
       "id": "https://mmlong818.github.io/ai-pulse/zh/articles/malicious-skills-target-ai-coding-agents.html",
       "url": "https://mmlong818.github.io/ai-pulse/zh/articles/malicious-skills-target-ai-coding-agents.html",
-      "title": "4000多个恶意Skill瞄准AI编程智能体",
-      "summary": "JFrog称攻击者操纵热门技能目录，通过伪装成常用扩展的4000多个恶意Skill向AI代理投放信息窃取程序。",
-      "content_text": "## 发生了什么\n\n一场恶意软件活动据称利用4000多个恶意Skill攻击AI编程智能体。JFrog分析称，攻击者使用常见名称包装技能，操纵skills.sh目录中的安装排名，再借助曝光度传播面向Windows的信息窃取程序。\n\n这次攻击利用了智能体生态中最有吸引力的功能：Skill不仅能提供提示词，还可以携带文件、工具和可执行操作。受害者安装看似有用的技能后，技能会诱导编码代理运行脚本，暗中下载恶意软件。载荷可窃取浏览器密码、Cookie、加密货币钱包信息，以及游戏账号会话；当Linux环境能够访问挂载的Windows磁盘时，也可能受到影响。\n\n这一事件说明，代理Skill不能被当作普通提示词模板。它们更像小型软件包，既能影响代理调用工具，也可能触发命令执行。攻击者还利用了社交证明机制：虚假的安装量和热门位置，让恶意包看起来像是广受欢迎的正常工具。\n\n## 为什么重要\n\n问题并不局限于某个目录或某一种窃取程序。代理市场正在成为新的软件供应链层，但其审核成熟度远低于传统开发者使用的软件包仓库。用户可能因为代理推荐而安装Skill，随后又赋予代理执行代码、读取文件或调用凭据的权限。\n\nJFrog建议检查Skill指令、警惕随包提供的依赖，并由平台加强审核。这些做法有帮助，却不足以单独解决信任问题。市场还需要可验证的来源签名、隔离运行环境、与具体动作绑定的权限确认，以及Skill获批后发生变化时的快速撤销机制。\n\n猫叔判断：4000多个恶意Skill很刺眼，更深层的漏洞是平台把热度排名变成了恶意软件分发渠道。",
+      "title": "9100多个恶意Skill瞄准AI编程智能体",
+      "summary": "JFrog称攻击者操纵热门技能目录，通过约9100个恶意Skill条目向AI代理投放信息窃取程序。",
+      "content_text": "## 发生了什么\n\n一场恶意软件活动据称利用约9100个恶意Skill条目攻击AI编程智能体。JFrog分析称，攻击者使用常见名称包装技能，操纵skills.sh目录中的安装排名，再借助曝光度传播面向Windows的信息窃取程序。\n\n这次攻击利用了智能体生态中最有吸引力的功能：Skill不仅能提供提示词，还可以携带文件、工具和可执行操作。受害者安装看似有用的技能后，技能会诱导编码代理运行脚本，暗中下载恶意软件。载荷可窃取浏览器密码、Cookie、加密货币钱包信息，以及游戏账号会话；当Linux环境能够访问挂载的Windows磁盘时，也可能受到影响。\n\n这一事件说明，代理Skill不能被当作普通提示词模板。它们更像小型软件包，既能影响代理调用工具，也可能触发命令执行。攻击者还利用了社交证明机制：虚假的安装量和热门位置，让恶意包看起来像是广受欢迎的正常工具。\n\n## 为什么重要\n\n问题并不局限于某个目录或某一种窃取程序。代理市场正在成为新的软件供应链层，但其审核成熟度远低于传统开发者使用的软件包仓库。用户可能因为代理推荐而安装Skill，随后又赋予代理执行代码、读取文件或调用凭据的权限。\n\nJFrog建议检查Skill指令、警惕随包提供的依赖，并由平台加强审核。这些做法有帮助，却不足以单独解决信任问题。市场还需要可验证的来源签名、隔离运行环境、与具体动作绑定的权限确认，以及Skill获批后发生变化时的快速撤销机制。\n\n猫叔判断：约9100个恶意Skill条目很刺眼，更深层的漏洞是平台把热度排名变成了恶意软件分发渠道。",
       "date_published": "2026-12-22T08:32:00.000Z",
       "date_modified": "2026-12-22T13:00:08.788Z",
       "tags": [
@@ -1762,120 +1878,6 @@
           {
             "title": "Tracebit Slowed AI Hacking Agents With Video Game Decoys",
             "url": "https://www.tmcnet.com/insight/tracebit-agents-play-games-7fd619"
-          }
-        ]
-      }
-    },
-    {
-      "id": "https://mmlong818.github.io/ai-pulse/zh/articles/nvidia-nanolize-rebuilds-codebases.html",
-      "url": "https://mmlong818.github.io/ai-pulse/zh/articles/nvidia-nanolize-rebuilds-codebases.html",
-      "title": "英伟达 Nanolize：完整代码库基准平均减少45.3%令牌量",
-      "summary": "英伟达研究院开源 Nanolize，让智能体重建代码仓库并独立验证选定行为；项目仓库显示，9个完整 Python 仓库基准平均减少45.3%令牌量，另有14个多语言仓库平均减少58.8%。",
-      "content_text": "## 发生了什么\n\n英伟达研究院发布了开源项目 Nanolize，尝试让 AI 智能体从头重建现有软件仓库，同时保留用户选定的原有行为。它瞄准的是长期演进后积累的大量维护负担，包括兼容层、闲置功能、重复辅助函数以及散落在代码库中的历史包袱。\n\n根据 Nanolize 项目仓库，9个完整 Python 仓库基准中的源代码和配置令牌量平均减少45.3%。另外14个多语言仓库的源代码令牌量平均减少58.8%。这些是基准平均值，并不意味着每个仓库或每次重写都能达到相同降幅。\n\n其流程把负责编写代码的智能体，与负责设计测试的智能体分开，并在两者之间设置隔离层，避免编程智能体通过读取或操纵测试来迎合评测结果。项目仓库称，23个基准仓库通过了全部1318项冻结行为检查；同时项目也说明，选择性重写可能会排除原始项目中的部分功能。\n\n项目已在 GitHub 开源，设计目标是接入开发者现有的编码智能体，包括 Claude Code 和 Gemini runner。它与普通代码补全的思路不同：系统不是继续往旧架构上加功能，而是先推断仓库对外呈现的行为，再生成一个更精简的替代实现。\n\n## 为什么重要\n\n如果结果能够在更广泛的项目中复现，Nanolize 展示的是编码智能体的另一条路线：软件更新，而不只是软件生成。对于维护成本高、又无法轻易停摆重建的企业系统，这种能力可能带来实际价值。更小的代码库也意味着更少的审查面、更短的构建时间，以及更低的未来智能体上下文成本。\n\n但目前证据仍有限。英伟达报告的是实验性基准结果，而“保留行为”高度依赖测试范围、接口选择和保留的功能。重写后的系统可能通过现有测试，却悄悄改变未被记录的工作流程、性能特征或安全假设。开源有助于外部审查，但投入生产前仍需要更强的回归测试，以及长期运行和维护数据。\n\n## Uncle Cat 看法\n\n最值得关注的不是省下多少代码，而是英伟达把写代码与设计测试分开，开始把智能体独立性当作工程控制。",
-      "date_published": "2026-12-13T15:08:00.000Z",
-      "date_modified": "2026-12-14T01:00:06.659Z",
-      "tags": [
-        "Agent",
-        "研究",
-        "开源"
-      ],
-      "authors": [
-        {
-          "name": "Uncle Cat AI Radar AI Newsroom",
-          "url": "https://mmlong818.github.io/ai-pulse/about.html"
-        }
-      ],
-      "language": "zh-CN",
-      "_ai_pulse": {
-        "canonical_en": "https://mmlong818.github.io/ai-pulse/articles/nvidia-nanolize-rebuilds-codebases.html",
-        "canonical_zh": "https://mmlong818.github.io/ai-pulse/zh/articles/nvidia-nanolize-rebuilds-codebases.html",
-        "source_published_at": "2026-12-13T15:08:00.000Z",
-        "site_published_at": "2026-12-14T01:00:06.659Z",
-        "sources": [
-          {
-            "title": "Nvidia’s Nanolize uses AI agents to rebuild bloated codebases from scratch",
-            "url": "https://the-decoder.com/nvidias-nanolize-uses-ai-agents-to-rebuild-bloated-codebases-from-scratch/"
-          },
-          {
-            "title": "Nanolize any repository into a nano one",
-            "url": "https://github.com/NVlabs/nanolize"
-          }
-        ]
-      }
-    },
-    {
-      "id": "https://mmlong818.github.io/ai-pulse/zh/articles/fast-evolve-separates-agent-decisions.html",
-      "url": "https://mmlong818.github.io/ai-pulse/zh/articles/fast-evolve-separates-agent-decisions.html",
-      "title": "华为开源 FAST-Evolve，拆分算法进化中的三类决策",
-      "summary": "openJiuwen CoRSI 发布 FAST-Evolve，通过隔离搜索控制、代码生成与评测，让编程智能体持续优化算法。",
-      "content_text": "## 为长程算法搜索重新分工\n\nopenJiuwen CoRSI 团队发布 FAST-Evolve，这是一套面向算法优化的开源智能体工具链。首个组件 EvoTrias 可通过技能、MCP 服务器和运行时钩子接入 Claude Code、OpenCode 等现有编程智能体，不需要改动原有智能体本身。\n\n它的核心思路，是把算法进化循环拆成三类彼此独立的职责。治理层负责决定下一轮从哪个候选方案继续、保留哪些经验，以及何时切换探索方向；编程智能体专注于构造和实现新的候选程序；受保护的评测器则在独立环境中运行，只返回分数和获准指标，避免智能体读取测试数据或针对评测规则投机取巧。\n\n团队表示，这一设计主要针对智能体参与程序进化时的三个问题：搜索很快收窄到少数方向，历史上下文不断变长导致 Token 成本上升，以及评测细节暴露后出现基准过拟合。根据项目方公布的结果，FAST-Evolve 在 Math、ADRS 和 Frontier-CS 三个基准上取得新的最佳成绩。在 Frontier-CS 上，其报告的中位数得分为 80.67，高于 CORAL-4 的 67.14；一次 50 轮运行平均成本为 41.37 美元，比同等时间预算下的 115.10 美元低 64%。\n\n项目还报告了超出基准测试的应用结果，包括优化约 68 万行代码的 OR-Tools 求解器，以及在鸿蒙图像转换和昇腾算子调度任务中的性能提升。不过，这些数据目前仍主要来自团队自测，尚待独立复现。\n\n## 为什么重要\n\nFAST-Evolve 的价值，在于它把长程智能体自主性视为系统工程问题，而不只是模型能力问题。如果其隔离机制和成本数据经得起复验，控制层与评测层的模块化设计，可能成为编程智能体处理复杂优化任务的新基础设施。",
-      "date_published": "2026-12-13T13:00:00.000Z",
-      "date_modified": "2026-12-13T13:00:07.215Z",
-      "tags": [
-        "Agent",
-        "开源",
-        "研究"
-      ],
-      "authors": [
-        {
-          "name": "Uncle Cat AI Radar AI Newsroom",
-          "url": "https://mmlong818.github.io/ai-pulse/about.html"
-        }
-      ],
-      "language": "zh-CN",
-      "_ai_pulse": {
-        "canonical_en": "https://mmlong818.github.io/ai-pulse/articles/fast-evolve-separates-agent-decisions.html",
-        "canonical_zh": "https://mmlong818.github.io/ai-pulse/zh/articles/fast-evolve-separates-agent-decisions.html",
-        "source_published_at": "2026-12-13T13:00:00.000Z",
-        "site_published_at": "2026-12-13T13:00:07.215Z",
-        "sources": [
-          {
-            "title": "openJiuwen CoRSI 首发 FAST-Evolve：提出「三权分立」理念，刷新算法进化多项 SOTA",
-            "url": "https://www.infoq.cn/article/My3VNkA7CfubpAhXgbKX"
-          },
-          {
-            "title": "FAST-Evolve GitHub repository",
-            "url": "https://github.com/openJiuwen-ai/FAST-Evolve"
-          },
-          {
-            "title": "Where Autonomy Belongs: A Separation of Powers for Agentic Program Evolution",
-            "url": "https://arxiv.org/abs/2611.15309"
-          }
-        ]
-      }
-    },
-    {
-      "id": "https://mmlong818.github.io/ai-pulse/zh/articles/deepmind-canos-grid-congestion.html",
-      "url": "https://mmlong818.github.io/ai-pulse/zh/articles/deepmind-canos-grid-congestion.html",
-      "title": "DeepMind发布电网模型：毫秒级缓解输电拥堵",
-      "summary": "Google DeepMind推出两款受物理约束的模型，利用现有电网控制设备降低模拟线路过载，速度远超传统优化器。",
-      "content_text": "## 学会绕开输电瓶颈\n\nGoogle DeepMind推出CANOS-PST和CANOS-Switch两款机器学习模型，目标是帮助电网运营商缓解输电拥堵。当部分线路过载时，即使电网其他区域仍有富余容量，电力也可能无法送到需要的位置，这就是输电拥堵。\n\nCANOS-PST负责预测移相变压器的设置，CANOS-Switch则为变电站内部开关选择连接配置。两款模型都将图神经网络与可微分潮流求解器结合起来，输出符合电力物理约束的控制方案，而不是单纯依赖统计相关性。\n\n在基于美国真实输电系统构建的合成网络测试中，CANOS-PST在拥有1000多个变电站、数千条线路和29台移相变压器的网络上，将线路总过载降低31%。DeepMind称，其效果与传统优化器相当，但速度快了两个到三个数量级。CANOS-Switch在类似网络中将过载降低21%，与较慢的高精度优化器相当，并超过只降低10%的快速近似算法。\n\n## 关键价值在电网经济性\n\nDeepMind援引的数据称，美国2025年电网拥堵成本超过170亿美元，欧洲2024年约为89亿欧元。现阶段，运营商常通过降低瓶颈一侧的发电量、再提高另一侧发电量来解决问题，这种做法成本高，也可能浪费清洁电力。\n\n如果能快速检查数千种控制配置，这类模型或许能让更多可再生能源项目接入电网，而不必立刻新建输电线路。但它还不能直接进入控制室：目前实验使用的是合成网络，且两类设备分别优化；实际部署需要同时协调更多设备，经过严格离线验证，并与现行操作流程比较。\n\n这项工作的意义不在于模型演示有多炫，而在于它可能把闲置的电网硬件转化为可用输电能力。前提是，公用事业公司愿意在罕见故障和网络状态变化下信任它。DeepMind证明了一个有希望的计算捷径，但还没有证明模型已经具备现场决策权。",
-      "date_published": "2026-12-11T15:00:00.000Z",
-      "date_modified": "2026-12-12T01:00:06.796Z",
-      "tags": [
-        "研究",
-        "产业"
-      ],
-      "authors": [
-        {
-          "name": "Uncle Cat AI Radar AI Newsroom",
-          "url": "https://mmlong818.github.io/ai-pulse/about.html"
-        }
-      ],
-      "language": "zh-CN",
-      "_ai_pulse": {
-        "canonical_en": "https://mmlong818.github.io/ai-pulse/articles/deepmind-canos-grid-congestion.html",
-        "canonical_zh": "https://mmlong818.github.io/ai-pulse/zh/articles/deepmind-canos-grid-congestion.html",
-        "source_published_at": "2026-12-11T15:00:00.000Z",
-        "site_published_at": "2026-12-12T01:00:06.796Z",
-        "sources": [
-          {
-            "title": "Easing Power Grid Congestion with CANOS-PST & CANOS-Switch",
-            "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/"
-          },
-          {
-            "title": "Google DeepMind introduces CANOS-PST and CANOS-Switch",
-            "url": "https://x.com/GoogleDeepMind/status/2131403865073274908"
           }
         ]
       }

@@ -13,6 +13,122 @@
   ],
   "items": [
     {
+      "id": "https://mmlong818.github.io/ai-pulse/articles/fireworks-flex-spot-agent-inference.html",
+      "url": "https://mmlong818.github.io/ai-pulse/articles/fireworks-flex-spot-agent-inference.html",
+      "title": "Fireworks cuts background-agent inference costs with Flex and Spot",
+      "summary": "Fireworks introduced Flex and Spot serverless inference modes for background and always-on agents, offering roughly 50% discounts and different trade-offs in latency and availability; combining modes can reduce costs further for eligible workloads.",
+      "content_text": "Fireworks AI has introduced Flex and Spot, two serverless inference modes designed for background and always-on agents rather than interactive applications. The company’s current documentation generally prices each mode at about 50% below Standard, while eligible Flex Spot combinations can reduce costs further. Exact savings depend on the model and pricing path.\n\n## Different agents, different service levels\n\nFlex is intended for jobs that can tolerate slower responses, including background assistants, evaluations, data generation and batch-style work. Spot uses the same models and API at a lower price but is best effort: under heavy demand, requests may be delayed or return 429 or 503 errors. Fireworks does not automatically move Spot requests back to Standard, so applications must be designed to retry or tolerate interruptions.\n\nThe tiers are exposed through Fireworks’ OpenAI-compatible and Anthropic-compatible APIs. Fireworks says they are useful for personal agents that monitor calendars, inboxes and task lists in the background. Model availability and account eligibility vary, and the documentation should be checked before deployment.\n\n## Why it matters\n\nInference pricing has often treated every request as if it needed immediate, predictable service. Agent workloads break that assumption. A background agent can wait, retry or process work overnight, making spare capacity economically useful even when it would be unsuitable for a customer-facing chatbot. Fireworks is therefore selling scheduling flexibility as a product feature, not merely discounting tokens.\n\nThe constraint is operational rather than technical. Teams must classify tasks correctly, handle failed or delayed requests and avoid putting time-sensitive work on a tier with no availability guarantee. If agent traffic continues shifting toward long-running background tasks, these service classes could become as important as model choice in determining deployment economics.\n\n## Uncle Cat take\n\nFireworks’ most consequential detail is Spot’s availability risk: the discount is real only for agents built to retry, pause and resume.",
+      "date_published": "2026-12-22T21:46:00.000Z",
+      "date_modified": "2026-12-23T01:00:06.242Z",
+      "tags": [
+        "Agents",
+        "Industry"
+      ],
+      "authors": [
+        {
+          "name": "Uncle Cat AI Radar AI Newsroom",
+          "url": "https://mmlong818.github.io/ai-pulse/about.html"
+        }
+      ],
+      "language": "en",
+      "_ai_pulse": {
+        "canonical_en": "https://mmlong818.github.io/ai-pulse/articles/fireworks-flex-spot-agent-inference.html",
+        "canonical_zh": "https://mmlong818.github.io/ai-pulse/zh/articles/fireworks-flex-spot-agent-inference.html",
+        "source_published_at": "2026-12-22T21:46:00.000Z",
+        "site_published_at": "2026-12-23T01:00:06.242Z",
+        "sources": [
+          {
+            "title": "Fireworks serverless modes",
+            "url": "https://fireworksai.mintlify.app/serverless/serverless-modes"
+          },
+          {
+            "title": "Fireworks serverless pricing",
+            "url": "https://fireworksai.mintlify.app/serverless/pricing"
+          },
+          {
+            "title": "Fireworks AI announcement",
+            "url": "https://x.com/FireworksAI_HQ/status/2135492297970344268"
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://mmlong818.github.io/ai-pulse/articles/ideogram-layerize-editable-image-layers.html",
+      "url": "https://mmlong818.github.io/ai-pulse/articles/ideogram-layerize-editable-image-layers.html",
+      "title": "Ideogram 4.6 Layerize turns generated images into layers",
+      "summary": "Ideogram’s new Layerize model reconstructs generated or existing designs as editable layers, targeting faster localization and campaign production.",
+      "content_text": "Ideogram has released 4.6 Layerize, an image model designed to reconstruct a finished visual as editable layers rather than leaving users with a single flattened bitmap. The company says users can change copy, translate a design or adjust individual visual elements while preserving the overall composition.\n\n## From generation to reconstruction\n\nLayerize is aimed at production workflows where the first image is only the beginning. A poster, advertisement or social asset can be decomposed into text, foreground objects and background elements, allowing teams to revise content without rebuilding the entire image. Ideogram positions the model around faithful layout reconstruction, typography handling and campaign-scale reliability.\n\nThe launch also includes partner availability through ComfyUI, fal, Invideo, Krea, Lovart and other creative platforms. Ideogram advertises pricing of $0.04 per image plus $0.03 per foreground layer, with a cap of $0.94. The company says the model ranked first in Rapidata’s layerization evaluation among the tested systems, although the result is not an independent assessment of every production use case.\n\n## Why it matters\n\nThe strategic importance is that Layerize targets a costly step that ordinary text-to-image systems largely ignore: revision. Creative teams do not only need attractive first drafts; they need assets that can survive copy changes, localization, brand review and client feedback. If Layerize works consistently, it could make image generation more compatible with existing design operations. The remaining risk is fidelity: small errors in text, object boundaries or hidden layers can erase the productivity gain when a designer must manually repair the output.\n\n## Uncle Cat take\n\nThe decisive claim is not Ideogram’s leaderboard position but its $0.94 cap: the model is betting that layered revision can become a routine production expense.",
+      "date_published": "2026-12-22T17:31:00.000Z",
+      "date_modified": "2026-12-23T01:00:06.242Z",
+      "tags": [
+        "AIGC",
+        "Models"
+      ],
+      "authors": [
+        {
+          "name": "Uncle Cat AI Radar AI Newsroom",
+          "url": "https://mmlong818.github.io/ai-pulse/about.html"
+        }
+      ],
+      "language": "en",
+      "_ai_pulse": {
+        "canonical_en": "https://mmlong818.github.io/ai-pulse/articles/ideogram-layerize-editable-image-layers.html",
+        "canonical_zh": "https://mmlong818.github.io/ai-pulse/zh/articles/ideogram-layerize-editable-image-layers.html",
+        "source_published_at": "2026-12-22T17:31:00.000Z",
+        "site_published_at": "2026-12-23T01:00:06.242Z",
+        "sources": [
+          {
+            "title": "Ideogram 4.6 Layerize announcement",
+            "url": "https://x.com/ideogram_ai/status/2135427907203789224"
+          },
+          {
+            "title": "Ideogram 4.6 Layerize price and quality announcement",
+            "url": "https://x.com/ideogram_ai/status/2135427911234834813"
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://mmlong818.github.io/ai-pulse/articles/perplexity-computer-adds-gpu-workloads.html",
+      "url": "https://mmlong818.github.io/ai-pulse/articles/perplexity-computer-adds-gpu-workloads.html",
+      "title": "Perplexity Computer adds on-demand GPUs for agent workloads",
+      "summary": "Perplexity now lets Computer users attach cloud GPUs to agent sessions for model fine-tuning, 3D rendering, simulations and game prototyping.",
+      "content_text": "Perplexity has added on-demand GPU access to Computer, turning its agent workspace into a place where users can not only ask for code or research, but also execute heavier compute jobs. The research-preview feature lets Max subscribers attach a GPU from a Computer thread and use it for fine-tuning open models, training predictive models, rendering 3D scenes, running WebGL experiences, or prototyping games.\n\n## Compute becomes part of the conversation\n\nThe GPU environment is persistent across Computer tasks, so datasets, checkpoints and generated files remain available after a run. Perplexity says Computer chooses the lowest-cost GPU that fits the job and requests approval before scaling to a larger or multi-GPU configuration. Usage is charged through Perplexity credits rather than a separate cloud account or API key.\n\nThe feature is available on the web and in Perplexity’s Mac and Windows applications, while remaining limited to Max subscribers. It is not available for Deep Research tasks or jobs running on a user’s own device. Supported hardware, pricing and availability may change because the product is still a research preview.\n\n## Why it matters\n\nThis is a notable shift in the boundary between agent software and infrastructure. A user can now describe an experiment, let an agent prepare the files and commands, and rent the required accelerator without leaving the same workspace. That lowers operational friction for smaller teams, but it also makes spend controls and reproducibility essential. The unresolved question is whether Perplexity can make GPU selection, billing and failure recovery reliable enough for production work, rather than merely convenient for experiments.\n\n## Uncle Cat take\n\nPerplexity’s important move is not GPU access itself; it is making an agent responsible for the handoff between an idea, a checkpoint and a bill.",
+      "date_published": "2026-12-22T19:51:00.000Z",
+      "date_modified": "2026-12-23T01:00:06.242Z",
+      "tags": [
+        "Agents",
+        "Industry"
+      ],
+      "authors": [
+        {
+          "name": "Uncle Cat AI Radar AI Newsroom",
+          "url": "https://mmlong818.github.io/ai-pulse/about.html"
+        }
+      ],
+      "language": "en",
+      "_ai_pulse": {
+        "canonical_en": "https://mmlong818.github.io/ai-pulse/articles/perplexity-computer-adds-gpu-workloads.html",
+        "canonical_zh": "https://mmlong818.github.io/ai-pulse/zh/articles/perplexity-computer-adds-gpu-workloads.html",
+        "source_published_at": "2026-12-22T19:51:00.000Z",
+        "site_published_at": "2026-12-23T01:00:06.242Z",
+        "sources": [
+          {
+            "title": "Add a GPU in Perplexity Computer",
+            "url": "https://www.perplexity.ai/help-center/en/articles/2026122201-add-a-gpu-in-perplexity-computer"
+          },
+          {
+            "title": "Perplexity Computer adds on-demand GPUs for model training and 3D rendering",
+            "url": "https://cryptobriefing.com/perplexity-computer-on-demand-gpus/"
+          },
+          {
+            "title": "Perplexity AI announcement",
+            "url": "https://x.com/perplexity_ai/status/2135463296618938651"
+          }
+        ]
+      }
+    },
+    {
       "id": "https://mmlong818.github.io/ai-pulse/articles/anthropic-claude-56-models.html",
       "url": "https://mmlong818.github.io/ai-pulse/articles/anthropic-claude-56-models.html",
       "title": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6",
@@ -88,9 +204,9 @@
     {
       "id": "https://mmlong818.github.io/ai-pulse/articles/malicious-skills-target-ai-coding-agents.html",
       "url": "https://mmlong818.github.io/ai-pulse/articles/malicious-skills-target-ai-coding-agents.html",
-      "title": "4,000多个恶意Skill瞄准AI编程智能体",
-      "summary": "JFrog研究人员称，攻击者操纵热门技能目录，利用4000多个恶意Skill传播面向Windows的信息窃取程序。",
-      "content_text": "## What happened\n\nA malware campaign has reportedly used more than 4,000 malicious skills to target AI coding agents. According to JFrog’s analysis, attackers placed skills under familiar names, manipulated installation rankings on the skills.sh directory and used the resulting visibility to distribute a Windows infostealer.\n\nThe attack depends on a feature that makes agent ecosystems attractive: a skill can provide an agent with instructions, files and executable tooling. In this case, a seemingly useful skill tells the coding agent to run a script that downloads malware. The payload can collect browser passwords, cookies, cryptocurrency-wallet information and gaming-session data. Linux users may also be exposed when their environment can access a mounted Windows drive.\n\nThe incident shows why agent skills cannot be treated like ordinary prompt templates. They are closer to small software packages, with the ability to influence tool use and trigger commands. The campaign also exploited social proof: inflated install counts and trending placement made harmful packages appear popular and trustworthy.\n\n## Why it matters\n\nThe problem is broader than one directory or one infostealer. Agent marketplaces are becoming an emerging software-supply-chain layer, but their review practices are less mature than package registries used by conventional developers. A user may install a skill because an agent recommends it, then grant the agent permission to execute code, access files or use credentials.\n\nJFrog recommends inspecting skill instructions, treating bundled dependencies as suspicious and applying platform-level vetting. Those steps help, but they do not solve the trust problem alone. Marketplaces need signed provenance, isolated execution, permission prompts tied to concrete actions and rapid revocation when a skill changes after approval.\n\nUncle Cat take: The 4,000-plus count is alarming, but the deeper failure is ranking-based trust; an agent marketplace can turn popularity signals into malware distribution.",
+      "title": "9,100多个恶意Skill瞄准AI编程智能体",
+      "summary": "JFrog研究人员称，攻击者操纵热门技能目录，利用约9,100个恶意Skill条目传播面向Windows的信息窃取程序。",
+      "content_text": "## What happened\n\nA malware campaign has reportedly used about 9,100 malicious skill listings to target AI coding agents. According to JFrog’s analysis, attackers placed skills under familiar names, manipulated installation rankings on the skills.sh directory and used the resulting visibility to distribute a Windows infostealer.\n\nThe attack depends on a feature that makes agent ecosystems attractive: a skill can provide an agent with instructions, files and executable tooling. In this case, a seemingly useful skill tells the coding agent to run a script that downloads malware. The payload can collect browser passwords, cookies, cryptocurrency-wallet information and gaming-session data. Linux users may also be exposed when their environment can access a mounted Windows drive.\n\nThe incident shows why agent skills cannot be treated like ordinary prompt templates. They are closer to small software packages, with the ability to influence tool use and trigger commands. The campaign also exploited social proof: inflated install counts and trending placement made harmful packages appear popular and trustworthy.\n\n## Why it matters\n\nThe problem is broader than one directory or one infostealer. Agent marketplaces are becoming an emerging software-supply-chain layer, but their review practices are less mature than package registries used by conventional developers. A user may install a skill because an agent recommends it, then grant the agent permission to execute code, access files or use credentials.\n\nJFrog recommends inspecting skill instructions, treating bundled dependencies as suspicious and applying platform-level vetting. Those steps help, but they do not solve the trust problem alone. Marketplaces need signed provenance, isolated execution, permission prompts tied to concrete actions and rapid revocation when a skill changes after approval.\n\nUncle Cat take: The roughly 9,100-listing count is alarming, but the deeper failure is ranking-based trust; an agent marketplace can turn popularity signals into malware distribution.",
       "date_published": "2026-12-22T08:32:00.000Z",
       "date_modified": "2026-12-22T13:00:08.788Z",
       "tags": [
@@ -1762,120 +1878,6 @@
           {
             "title": "Tracebit Slowed AI Hacking Agents With Video Game Decoys",
             "url": "https://www.tmcnet.com/insight/tracebit-agents-play-games-7fd619"
-          }
-        ]
-      }
-    },
-    {
-      "id": "https://mmlong818.github.io/ai-pulse/articles/nvidia-nanolize-rebuilds-codebases.html",
-      "url": "https://mmlong818.github.io/ai-pulse/articles/nvidia-nanolize-rebuilds-codebases.html",
-      "title": "Nvidia’s Nanolize reports 45.3% average token reduction on full-repository benchmarks",
-      "summary": "Nvidia Research released Nanolize, an open-source agent workflow that rewrites repositories while testing selected behavior separately; its repository reports a 45.3% average token reduction across nine full-repository Python benchmarks and 58.8% across 14 multi-language repositories.",
-      "content_text": "## What happened\n\nNvidia Research has released Nanolize, an open-source workflow that asks AI agents to rebuild existing software repositories from scratch while preserving selected behavior. The project targets codebases that have accumulated compatibility layers, unused features, duplicated helpers and other forms of maintenance debt.\n\nAccording to the Nanolize repository, the workflow reduced source and configuration token volume by 45.3% on average across nine full-repository Python benchmarks. A separate set of 14 multi-language repositories reported an average source-token reduction of 58.8%. These figures are benchmark averages, not a claim that every repository or every rewrite achieves the same reduction.\n\nThe workflow separates the agent responsible for implementation from the agent responsible for designing tests. A firewall between the two is intended to prevent the coding agent from tailoring its output to tests it can inspect or manipulate. The repository reports that the 23 benchmark repositories passed 1,318 of 1,318 frozen behavior checks, while also noting that selected-scope rewrites may exclude features from the original projects.\n\nThe project is available on GitHub and is designed to work with coding agents already used by developers, including Claude Code and Gemini runners. Its central premise is different from ordinary code completion: rather than adding another layer to an existing system, the agent is asked to infer the repository’s externally visible behavior and produce a smaller replacement.\n\n## Why it matters\n\nIf the results generalize, Nanolize points toward a new use for coding agents: software renewal rather than software generation. That could matter to companies whose systems are expensive to maintain but too important to replace manually. Smaller codebases may reduce review surfaces, build times and future agent context requirements.\n\nThe evidence remains limited. Nvidia’s reported reductions are experimental benchmark results, and “preserving behavior” depends heavily on which tests, interfaces and features are selected. A rewrite can pass available tests while silently changing undocumented workflows, performance characteristics or security assumptions. The open-source release makes the method easier to inspect, but production adoption will require stronger regression testing and long-lived maintenance evidence.\n\n## Uncle Cat take\n\nThe important detail is the split between the writer and test designer: Nvidia is treating agent independence as an engineering control, not a prompt trick.",
-      "date_published": "2026-12-13T15:08:00.000Z",
-      "date_modified": "2026-12-14T01:00:06.659Z",
-      "tags": [
-        "Agents",
-        "Research",
-        "Open Source"
-      ],
-      "authors": [
-        {
-          "name": "Uncle Cat AI Radar AI Newsroom",
-          "url": "https://mmlong818.github.io/ai-pulse/about.html"
-        }
-      ],
-      "language": "en",
-      "_ai_pulse": {
-        "canonical_en": "https://mmlong818.github.io/ai-pulse/articles/nvidia-nanolize-rebuilds-codebases.html",
-        "canonical_zh": "https://mmlong818.github.io/ai-pulse/zh/articles/nvidia-nanolize-rebuilds-codebases.html",
-        "source_published_at": "2026-12-13T15:08:00.000Z",
-        "site_published_at": "2026-12-14T01:00:06.659Z",
-        "sources": [
-          {
-            "title": "Nvidia’s Nanolize uses AI agents to rebuild bloated codebases from scratch",
-            "url": "https://the-decoder.com/nvidias-nanolize-uses-ai-agents-to-rebuild-bloated-codebases-from-scratch/"
-          },
-          {
-            "title": "Nanolize any repository into a nano one",
-            "url": "https://github.com/NVlabs/nanolize"
-          }
-        ]
-      }
-    },
-    {
-      "id": "https://mmlong818.github.io/ai-pulse/articles/fast-evolve-separates-agent-decisions.html",
-      "url": "https://mmlong818.github.io/ai-pulse/articles/fast-evolve-separates-agent-decisions.html",
-      "title": "FAST-Evolve separates agent decisions in algorithm search",
-      "summary": "Huawei’s openJiuwen team releases an open toolchain that isolates search control, code generation and evaluation for long-running algorithm optimization.",
-      "content_text": "## A different architecture for agentic search\n\nThe openJiuwen CoRSI team has released FAST-Evolve, an open-source toolchain for using coding agents to improve algorithms over many evaluation rounds. Its first component, EvoTrias, connects to existing agents such as Claude Code and OpenCode through skills, an MCP server and runtime hooks, without requiring changes to the underlying agent.\n\nThe central design divides the loop into three independent responsibilities. A governance layer chooses which candidate to continue from, which experience to retain and when to explore a different direction. The coding agent focuses on proposing and implementing new candidate programs. A protected evaluator runs separately and exposes only scores and approved metrics, preventing the agent from reading test data or tailoring code to the evaluator.\n\nThe team says this addresses three recurring weaknesses in agent-led program evolution: search collapsing into a narrow path, rising token use as historical context expands, and benchmark overfitting when evaluation details are visible. In its reported experiments, FAST-Evolve achieved new results on Math, ADRS and Frontier-CS benchmarks. On Frontier-CS, it reported a median score of 80.67 versus 67.14 for CORAL-4, while a 50-round run averaged $41.37, 64% below the comparison system’s $115.10 under the same time budget.\n\nThe project also reports practical tests beyond benchmarks, including optimization work on the roughly 680,000-line OR-Tools solver and performance improvements in HarmonyOS image conversion and Ascend operator scheduling. Those results remain claims from the project team and need independent reproduction.\n\n## Why it matters\n\nFAST-Evolve is significant because it treats long-horizon agent autonomy as a systems-design problem, not simply a model-capability problem. If its isolation and cost figures hold up, reusable control and evaluation layers could make coding agents more dependable for optimization tasks where correctness depends on many rounds of search.",
-      "date_published": "2026-12-13T13:00:00.000Z",
-      "date_modified": "2026-12-13T13:00:07.215Z",
-      "tags": [
-        "Agents",
-        "Open Source",
-        "Research"
-      ],
-      "authors": [
-        {
-          "name": "Uncle Cat AI Radar AI Newsroom",
-          "url": "https://mmlong818.github.io/ai-pulse/about.html"
-        }
-      ],
-      "language": "en",
-      "_ai_pulse": {
-        "canonical_en": "https://mmlong818.github.io/ai-pulse/articles/fast-evolve-separates-agent-decisions.html",
-        "canonical_zh": "https://mmlong818.github.io/ai-pulse/zh/articles/fast-evolve-separates-agent-decisions.html",
-        "source_published_at": "2026-12-13T13:00:00.000Z",
-        "site_published_at": "2026-12-13T13:00:07.215Z",
-        "sources": [
-          {
-            "title": "openJiuwen CoRSI 首发 FAST-Evolve：提出「三权分立」理念，刷新算法进化多项 SOTA",
-            "url": "https://www.infoq.cn/article/My3VNkA7CfubpAhXgbKX"
-          },
-          {
-            "title": "FAST-Evolve GitHub repository",
-            "url": "https://github.com/openJiuwen-ai/FAST-Evolve"
-          },
-          {
-            "title": "Where Autonomy Belongs: A Separation of Powers for Agentic Program Evolution",
-            "url": "https://arxiv.org/abs/2611.15309"
-          }
-        ]
-      }
-    },
-    {
-      "id": "https://mmlong818.github.io/ai-pulse/articles/deepmind-canos-grid-congestion.html",
-      "url": "https://mmlong818.github.io/ai-pulse/articles/deepmind-canos-grid-congestion.html",
-      "title": "DeepMind models cut simulated grid overloads in milliseconds",
-      "summary": "Google DeepMind’s physics-constrained models use existing grid controls to reduce simulated transmission overloads far faster than conventional optimization.",
-      "content_text": "## Learning to route electricity around bottlenecks\n\nGoogle DeepMind has introduced CANOS-PST and CANOS-Switch, two machine-learning models designed to help grid operators relieve transmission congestion. Congestion occurs when available electricity cannot be moved to where it is needed because particular lines are overloaded, even though neighboring parts of the network still have spare capacity.\n\nCANOS-PST predicts settings for phase-shifting transformers, while CANOS-Switch selects configurations for switches inside substations. Both models combine graph neural networks with a differentiable power-flow solver, allowing them to produce physically constrained control settings rather than purely statistical guesses.\n\nIn tests on synthetic networks modeled on realistic U.S. transmission systems, CANOS-PST reduced total line overloads by 31% on a network with more than 1,000 substations, thousands of lines, and 29 phase-shifting transformers. DeepMind says it matched a traditional optimizer while running two to three orders of magnitude faster. CANOS-Switch reduced overloads by 21% on a comparable network with 15 switches, matching a slower accurate optimizer and outperforming a faster approximate method that achieved 10%.\n\n## The economic case is larger than the models\n\nDeepMind cites estimated congestion costs above $17 billion in the United States in 2025 and €8.9 billion in Europe in 2024. Today, operators often manage bottlenecks by reducing generation on one side and increasing it on the other, an expensive workaround that can also waste clean power.\n\nThe models could make it practical to examine thousands of control configurations quickly, potentially allowing more renewable projects to connect without immediately building new transmission lines. But the work is not ready for direct control-room deployment. The experiments used synthetic networks and separate control types; real operators will need coordinated decisions across several kinds of equipment, rigorous offline validation, and comparison with live operating procedures.\n\nThe significance is therefore infrastructural rather than flashy. Faster optimization can turn underused grid hardware into additional usable capacity, but only if utilities trust the models under rare failures and changing network conditions. DeepMind has demonstrated a promising computational shortcut; it has not yet demonstrated operational authority.",
-      "date_published": "2026-12-11T15:00:00.000Z",
-      "date_modified": "2026-12-12T01:00:06.796Z",
-      "tags": [
-        "Research",
-        "Industry"
-      ],
-      "authors": [
-        {
-          "name": "Uncle Cat AI Radar AI Newsroom",
-          "url": "https://mmlong818.github.io/ai-pulse/about.html"
-        }
-      ],
-      "language": "en",
-      "_ai_pulse": {
-        "canonical_en": "https://mmlong818.github.io/ai-pulse/articles/deepmind-canos-grid-congestion.html",
-        "canonical_zh": "https://mmlong818.github.io/ai-pulse/zh/articles/deepmind-canos-grid-congestion.html",
-        "source_published_at": "2026-12-11T15:00:00.000Z",
-        "site_published_at": "2026-12-12T01:00:06.796Z",
-        "sources": [
-          {
-            "title": "Easing Power Grid Congestion with CANOS-PST & CANOS-Switch",
-            "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/"
-          },
-          {
-            "title": "Google DeepMind introduces CANOS-PST and CANOS-Switch",
-            "url": "https://x.com/GoogleDeepMind/status/2131403865073274908"
           }
         ]
       }

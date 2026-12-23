@@ -1,0 +1,35 @@
+{
+  "slug": "fireworks-flex-spot-agent-inference",
+  "title": "Fireworks cuts background-agent inference costs with Flex and Spot",
+  "summary": "Fireworks introduced Flex and Spot serverless inference modes for background and always-on agents, offering roughly 50% discounts and different trade-offs in latency and availability; combining modes can reduce costs further for eligible workloads.",
+  "body": "Fireworks AI has introduced Flex and Spot, two serverless inference modes designed for background and always-on agents rather than interactive applications. The company’s current documentation generally prices each mode at about 50% below Standard, while eligible Flex Spot combinations can reduce costs further. Exact savings depend on the model and pricing path.\n\n## Different agents, different service levels\n\nFlex is intended for jobs that can tolerate slower responses, including background assistants, evaluations, data generation and batch-style work. Spot uses the same models and API at a lower price but is best effort: under heavy demand, requests may be delayed or return 429 or 503 errors. Fireworks does not automatically move Spot requests back to Standard, so applications must be designed to retry or tolerate interruptions.\n\nThe tiers are exposed through Fireworks’ OpenAI-compatible and Anthropic-compatible APIs. Fireworks says they are useful for personal agents that monitor calendars, inboxes and task lists in the background. Model availability and account eligibility vary, and the documentation should be checked before deployment.\n\n## Why it matters\n\nInference pricing has often treated every request as if it needed immediate, predictable service. Agent workloads break that assumption. A background agent can wait, retry or process work overnight, making spare capacity economically useful even when it would be unsuitable for a customer-facing chatbot. Fireworks is therefore selling scheduling flexibility as a product feature, not merely discounting tokens.\n\nThe constraint is operational rather than technical. Teams must classify tasks correctly, handle failed or delayed requests and avoid putting time-sensitive work on a tier with no availability guarantee. If agent traffic continues shifting toward long-running background tasks, these service classes could become as important as model choice in determining deployment economics.\n\n## Uncle Cat take\n\nFireworks’ most consequential detail is Spot’s availability risk: the discount is real only for agents built to retry, pause and resume.",
+  "title_zh": "Fireworks推出Flex与Spot，降低后台智能体推理成本",
+  "summary_zh": "Fireworks面向后台和常驻型智能体推出Flex、Spot两种无服务器推理模式，通常可在速度或可用性上作出取舍，分别获得约50%折扣；符合条件的组合模式还能进一步降价。",
+  "body_zh": "Fireworks AI推出Flex和Spot两种无服务器推理模式，专门面向后台运行和常驻型智能体，而非需要即时响应的交互式应用。根据公司当前文档，两种模式通常都比Standard便宜约50%；符合条件的Flex Spot组合还能进一步降低成本。实际折扣取决于模型和计费路径。\n\n## 不同智能体需要不同服务等级\n\nFlex适用于能够接受较慢响应的任务，包括后台助手、评测、数据生成和批处理。Spot使用相同模型和API，但采用尽力而为的服务方式：需求高峰时，请求可能延迟，或返回429、503错误。Fireworks不会自动把Spot请求切回Standard，因此应用必须自行支持重试，或能够容忍中断。\n\n这些服务模式通过Fireworks兼容OpenAI和Anthropic的API提供。Fireworks称，它们适合在后台监控日历、收件箱和待办事项的个人智能体。具体支持的模型和账户资格会变化，部署前应查看最新文档。\n\n## 为什么重要\n\n过去的推理定价往往默认每一次请求都需要即时且稳定的服务，但智能体工作负载打破了这一假设。后台智能体可以等待、重试，或者在夜间处理任务，因此即使不适合面向客户的聊天机器人，闲置算力也能产生价值。Fireworks实际上是在销售调度弹性，而不只是降低token单价。\n\n限制主要在运营层面。团队必须准确区分任务，处理失败或延迟请求，并避免把时效性任务放在没有可用性保证的服务层上。如果智能体流量继续转向长时间运行的后台任务，这些服务等级可能与模型选择一样，成为决定部署成本的关键因素。\n\n## 猫叔判断\n\nSpot的可用性风险最说明问题：折扣只有在智能体能重试、暂停并恢复时才真正成立。",
+  "tags": [
+    "Agents",
+    "Industry"
+  ],
+  "sources": [
+    {
+      "title": "Fireworks serverless modes",
+      "url": "https://fireworksai.mintlify.app/serverless/serverless-modes"
+    },
+    {
+      "title": "Fireworks serverless pricing",
+      "url": "https://fireworksai.mintlify.app/serverless/pricing"
+    },
+    {
+      "title": "Fireworks AI announcement",
+      "url": "https://x.com/FireworksAI_HQ/status/2135492297970344268"
+    }
+  ],
+  "featured": false,
+  "featured_reason": "",
+  "featured_reason_zh": "",
+  "cat_take_zh": "Spot的可用性风险意味着折扣只适合能重试、暂停并恢复的后台智能体",
+  "cat_take_en": "Spot’s availability risk makes the discount meaningful only for agents designed to retry, pause and resume.",
+  "date": "2026-12-23",
+  "published": "2026-12-22T21:46:00Z",
+  "published_at": "2026-12-23T01:00:06.242Z"
+}

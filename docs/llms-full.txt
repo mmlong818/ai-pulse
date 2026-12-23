@@ -19,6 +19,109 @@
 
 ## Recent briefings
 
+### Fireworks cuts background-agent inference costs with Flex and Spot
+
+- Canonical: https://mmlong818.github.io/ai-pulse/articles/fireworks-flex-spot-agent-inference.html
+- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/fireworks-flex-spot-agent-inference.html
+- Source timestamp: 2026-12-22T21:46:00.000Z
+- Site timestamp: 2026-12-23T01:00:06.242Z
+- Tags: Agents, Industry
+
+Fireworks introduced Flex and Spot serverless inference modes for background and always-on agents, offering roughly 50% discounts and different trade-offs in latency and availability; combining modes can reduce costs further for eligible workloads.
+
+Fireworks AI has introduced Flex and Spot, two serverless inference modes designed for background and always-on agents rather than interactive applications. The company’s current documentation generally prices each mode at about 50% below Standard, while eligible Flex Spot combinations can reduce costs further. Exact savings depend on the model and pricing path.
+
+## Different agents, different service levels
+
+Flex is intended for jobs that can tolerate slower responses, including background assistants, evaluations, data generation and batch-style work. Spot uses the same models and API at a lower price but is best effort: under heavy demand, requests may be delayed or return 429 or 503 errors. Fireworks does not automatically move Spot requests back to Standard, so applications must be designed to retry or tolerate interruptions.
+
+The tiers are exposed through Fireworks’ OpenAI-compatible and Anthropic-compatible APIs. Fireworks says they are useful for personal agents that monitor calendars, inboxes and task lists in the background. Model availability and account eligibility vary, and the documentation should be checked before deployment.
+
+## Why it matters
+
+Inference pricing has often treated every request as if it needed immediate, predictable service. Agent workloads break that assumption. A background agent can wait, retry or process work overnight, making spare capacity economically useful even when it would be unsuitable for a customer-facing chatbot. Fireworks is therefore selling scheduling flexibility as a product feature, not merely discounting tokens.
+
+The constraint is operational rather than technical. Teams must classify tasks correctly, handle failed or delayed requests and avoid putting time-sensitive work on a tier with no availability guarantee. If agent traffic continues shifting toward long-running background tasks, these service classes could become as important as model choice in determining deployment economics.
+
+## Uncle Cat take
+
+Fireworks’ most consequential detail is Spot’s availability risk: the discount is real only for agents built to retry, pause and resume.
+
+Chinese title: Fireworks推出Flex与Spot，降低后台智能体推理成本
+Chinese summary: Fireworks面向后台和常驻型智能体推出Flex、Spot两种无服务器推理模式，通常可在速度或可用性上作出取舍，分别获得约50%折扣；符合条件的组合模式还能进一步降价。
+
+Sources:
+  - Fireworks serverless modes: https://fireworksai.mintlify.app/serverless/serverless-modes
+  - Fireworks serverless pricing: https://fireworksai.mintlify.app/serverless/pricing
+  - Fireworks AI announcement: https://x.com/FireworksAI_HQ/status/2135492297970344268
+
+### Ideogram 4.6 Layerize turns generated images into layers
+
+- Canonical: https://mmlong818.github.io/ai-pulse/articles/ideogram-layerize-editable-image-layers.html
+- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/ideogram-layerize-editable-image-layers.html
+- Source timestamp: 2026-12-22T17:31:00.000Z
+- Site timestamp: 2026-12-23T01:00:06.242Z
+- Tags: AIGC, Models
+
+Ideogram’s new Layerize model reconstructs generated or existing designs as editable layers, targeting faster localization and campaign production.
+
+Ideogram has released 4.6 Layerize, an image model designed to reconstruct a finished visual as editable layers rather than leaving users with a single flattened bitmap. The company says users can change copy, translate a design or adjust individual visual elements while preserving the overall composition.
+
+## From generation to reconstruction
+
+Layerize is aimed at production workflows where the first image is only the beginning. A poster, advertisement or social asset can be decomposed into text, foreground objects and background elements, allowing teams to revise content without rebuilding the entire image. Ideogram positions the model around faithful layout reconstruction, typography handling and campaign-scale reliability.
+
+The launch also includes partner availability through ComfyUI, fal, Invideo, Krea, Lovart and other creative platforms. Ideogram advertises pricing of $0.04 per image plus $0.03 per foreground layer, with a cap of $0.94. The company says the model ranked first in Rapidata’s layerization evaluation among the tested systems, although the result is not an independent assessment of every production use case.
+
+## Why it matters
+
+The strategic importance is that Layerize targets a costly step that ordinary text-to-image systems largely ignore: revision. Creative teams do not only need attractive first drafts; they need assets that can survive copy changes, localization, brand review and client feedback. If Layerize works consistently, it could make image generation more compatible with existing design operations. The remaining risk is fidelity: small errors in text, object boundaries or hidden layers can erase the productivity gain when a designer must manually repair the output.
+
+## Uncle Cat take
+
+The decisive claim is not Ideogram’s leaderboard position but its $0.94 cap: the model is betting that layered revision can become a routine production expense.
+
+Chinese title: Ideogram发布Layerize，让生成图片可拆成编辑图层
+Chinese summary: Ideogram 4.6 Layerize可将成图重建为可编辑图层，面向广告、本地化和规模化内容生产。
+
+Sources:
+  - Ideogram 4.6 Layerize announcement: https://x.com/ideogram_ai/status/2135427907203789224
+  - Ideogram 4.6 Layerize price and quality announcement: https://x.com/ideogram_ai/status/2135427911234834813
+
+### Perplexity Computer adds on-demand GPUs for agent workloads
+
+- Canonical: https://mmlong818.github.io/ai-pulse/articles/perplexity-computer-adds-gpu-workloads.html
+- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/perplexity-computer-adds-gpu-workloads.html
+- Source timestamp: 2026-12-22T19:51:00.000Z
+- Site timestamp: 2026-12-23T01:00:06.242Z
+- Tags: Agents, Industry
+
+Perplexity now lets Computer users attach cloud GPUs to agent sessions for model fine-tuning, 3D rendering, simulations and game prototyping.
+
+Perplexity has added on-demand GPU access to Computer, turning its agent workspace into a place where users can not only ask for code or research, but also execute heavier compute jobs. The research-preview feature lets Max subscribers attach a GPU from a Computer thread and use it for fine-tuning open models, training predictive models, rendering 3D scenes, running WebGL experiences, or prototyping games.
+
+## Compute becomes part of the conversation
+
+The GPU environment is persistent across Computer tasks, so datasets, checkpoints and generated files remain available after a run. Perplexity says Computer chooses the lowest-cost GPU that fits the job and requests approval before scaling to a larger or multi-GPU configuration. Usage is charged through Perplexity credits rather than a separate cloud account or API key.
+
+The feature is available on the web and in Perplexity’s Mac and Windows applications, while remaining limited to Max subscribers. It is not available for Deep Research tasks or jobs running on a user’s own device. Supported hardware, pricing and availability may change because the product is still a research preview.
+
+## Why it matters
+
+This is a notable shift in the boundary between agent software and infrastructure. A user can now describe an experiment, let an agent prepare the files and commands, and rent the required accelerator without leaving the same workspace. That lowers operational friction for smaller teams, but it also makes spend controls and reproducibility essential. The unresolved question is whether Perplexity can make GPU selection, billing and failure recovery reliable enough for production work, rather than merely convenient for experiments.
+
+## Uncle Cat take
+
+Perplexity’s important move is not GPU access itself; it is making an agent responsible for the handoff between an idea, a checkpoint and a bill.
+
+Chinese title: Perplexity Computer开放按需GPU，智能体可直接跑训练
+Chinese summary: Perplexity Computer新增云端GPU能力，Max用户可在智能体会话中微调模型、渲染3D场景并运行复杂模拟。
+
+Sources:
+  - Add a GPU in Perplexity Computer: https://www.perplexity.ai/help-center/en/articles/2026122201-add-a-gpu-in-perplexity-computer
+  - Perplexity Computer adds on-demand GPUs for model training and 3D rendering: https://cryptobriefing.com/perplexity-computer-on-demand-gpus/
+  - Perplexity AI announcement: https://x.com/perplexity_ai/status/2135463296618938651
+
 ### Anthropic releases Claude Opus 5.6 and Sonnet 5.6
 
 - Canonical: https://mmlong818.github.io/ai-pulse/articles/anthropic-claude-56-models.html
@@ -87,7 +190,7 @@ Sources:
   - Kimi Moonshot announces Kimi K3.2 Flash: https://x.com/Kimi_Moonshot/status/2135195945151471724
   - Arena reports Kimi K3.2 Flash Max WebDev results: https://x.com/arena/status/2135240301006741534
 
-### 4,000多个恶意Skill瞄准AI编程智能体
+### 9,100多个恶意Skill瞄准AI编程智能体
 
 - Canonical: https://mmlong818.github.io/ai-pulse/articles/malicious-skills-target-ai-coding-agents.html
 - Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/malicious-skills-target-ai-coding-agents.html
@@ -95,11 +198,11 @@ Sources:
 - Site timestamp: 2026-12-22T13:00:08.788Z
 - Tags: Safety, Agents, Open Source
 
-JFrog研究人员称，攻击者操纵热门技能目录，利用4000多个恶意Skill传播面向Windows的信息窃取程序。
+JFrog研究人员称，攻击者操纵热门技能目录，利用约9,100个恶意Skill条目传播面向Windows的信息窃取程序。
 
 ## What happened
 
-A malware campaign has reportedly used more than 4,000 malicious skills to target AI coding agents. According to JFrog’s analysis, attackers placed skills under familiar names, manipulated installation rankings on the skills.sh directory and used the resulting visibility to distribute a Windows infostealer.
+A malware campaign has reportedly used about 9,100 malicious skill listings to target AI coding agents. According to JFrog’s analysis, attackers placed skills under familiar names, manipulated installation rankings on the skills.sh directory and used the resulting visibility to distribute a Windows infostealer.
 
 The attack depends on a feature that makes agent ecosystems attractive: a skill can provide an agent with instructions, files and executable tooling. In this case, a seemingly useful skill tells the coding agent to run a script that downloads malware. The payload can collect browser passwords, cookies, cryptocurrency-wallet information and gaming-session data. Linux users may also be exposed when their environment can access a mounted Windows drive.
 
@@ -111,10 +214,10 @@ The problem is broader than one directory or one infostealer. Agent marketplaces
 
 JFrog recommends inspecting skill instructions, treating bundled dependencies as suspicious and applying platform-level vetting. Those steps help, but they do not solve the trust problem alone. Marketplaces need signed provenance, isolated execution, permission prompts tied to concrete actions and rapid revocation when a skill changes after approval.
 
-Uncle Cat take: The 4,000-plus count is alarming, but the deeper failure is ranking-based trust; an agent marketplace can turn popularity signals into malware distribution.
+Uncle Cat take: The roughly 9,100-listing count is alarming, but the deeper failure is ranking-based trust; an agent marketplace can turn popularity signals into malware distribution.
 
-Chinese title: 4000多个恶意Skill瞄准AI编程智能体
-Chinese summary: JFrog称攻击者操纵热门技能目录，通过伪装成常用扩展的4000多个恶意Skill向AI代理投放信息窃取程序。
+Chinese title: 9100多个恶意Skill瞄准AI编程智能体
+Chinese summary: JFrog称攻击者操纵热门技能目录，通过约9100个恶意Skill条目向AI代理投放信息窃取程序。
 
 Sources:
   - LeaderboardCoup — Massive skills.sh campaign uses 4,000+ malicious skills: https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/
@@ -975,95 +1078,27 @@ Sources:
   - Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/
   - Gemini Live Duplex 1 Model Card: https://deepmind.google/models/model-cards/gemini-live-duplex-1/
 
-### Google launches Gemini Titanium for frontier cyber defense
-
-- Canonical: https://mmlong818.github.io/ai-pulse/articles/google-gemini-titanium-cyber.html
-- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/google-gemini-titanium-cyber.html
-- Source timestamp: 2026-12-16T16:00:00.000Z
-- Site timestamp: 2026-12-17T01:00:05.814Z
-- Tags: Models, Safety, Policy
-
-Google’s dedicated cybersecurity model claims five times more verified Chrome vulnerabilities than competing systems and restricted initial access.
-
-## What happened
-Google DeepMind launched Gemini Titanium, a frontier model dedicated to cybersecurity. Google says the system found five times more verified vulnerabilities in Chrome’s codebase than competing models in its class during internal testing, and identified a critical cloud flaw within hours.
-
-The model is not being released as a broadly accessible chatbot. Google is routing access through its Fairwind program, with selected critical-infrastructure and security partners receiving API access through a stricter Beacon tier. That rollout reflects the dual-use nature of a system designed to discover exploitable weaknesses as well as support defensive work.
-
-## Why it matters
-Cybersecurity has become one of the clearest tests of whether frontier AI can produce economically meaningful work beyond text generation. A model that reliably identifies previously unknown vulnerabilities could compress parts of the security research cycle, help defenders audit large codebases and increase the speed at which software flaws are disclosed and fixed.
-
-It could also increase offensive pressure. The same capabilities that help a security team locate a flaw can lower the cost of discovering attack paths at scale. Google’s restricted distribution therefore matters as much as the benchmark claims: the company is treating access control, partner vetting and operational monitoring as part of the product.
-
-The headline fivefold advantage remains a company-reported internal result, not an independently reproduced public evaluation. It also says little about exploit reliability, false positives, remediation quality or performance across unfamiliar code. Titanium is significant because it makes cyber defense a first-class frontier-model category, but its broader impact will depend on whether controlled deployment can deliver defensive gains without widening the attacker’s advantage.
-
-Chinese title: 谷歌推出 Gemini Titanium，专攻前沿网络防御
-Chinese summary: 谷歌称 Titanium 在 Chrome 中发现的已验证漏洞是同类模型五倍，初期仅向严格审核的安全伙伴开放。
-
-Sources:
-  - Advancing frontier cyber defense with Gemini Titanium: https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/
-  - Google introduces Gemini Titanium, its frontier cybersecurity model: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/
-
-### Meta launches Muse models for longer, richer AI video
-
-- Canonical: https://mmlong818.github.io/ai-pulse/articles/meta-muse-video-image-2.html
-- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/meta-muse-video-image-2.html
-- Source timestamp: 2026-12-16T22:08:00.000Z
-- Site timestamp: 2026-12-17T01:00:05.814Z
-- Tags: AIGC, Models, Industry
-
-Muse Video 2 adds 30-second clips, synchronized audio and multi-scene generation, while Meta exposes both models through its developer API.
-
-## What happened
-Meta introduced Muse Video 2 and Muse Image 2, the latest generation of its image and video systems. Muse Video 2 can create individual clips of up to 30 seconds with synchronized audio, extend existing footage while preserving motion and lighting, and assemble multiple scenes from a single request. Reference images and videos can be used to maintain characters and visual style across shots.
-
-Muse Image 2 adds improved image generation and editing, including keyframe-level changes inside video workflows. Meta is integrating the models into Muse, Meta AI, Instagram, Edits, WhatsApp and Messenger, while also making them available through the Meta Model API and Muse Code. Meta says generated media carries its invisible Content Seal watermark.
-
-## Why it matters
-The release is important because it combines model capability with distribution. A 30-second clip is not a feature-film production, but synchronized sound, multi-scene assembly and persistent references reduce several of the manual steps that have kept generative video in the short-demo category. The same models can now move from a consumer social product to advertising tools and developer workflows.
-
-Meta’s strategy is unusually broad: it can place generation directly inside the platforms where images and video are already created, edited and shared. That gives the company a path to gather usage feedback and turn generation into a native media behavior rather than a separate destination.
-
-The open question is consistency. Longer sequences remain vulnerable to character drift, continuity errors and awkward audio transitions, while Content Seal improves labeling without solving provenance or consent. Meta has made the production pipeline more accessible; it has not yet shown that the models can reliably carry narrative intent across an entire finished work.
-
-Chinese title: Meta 发布 Muse 2，推进音画同步与多场景视频生成
-Chinese summary: Muse Video 2 支持最长 30 秒、音画同步和多场景生成，Muse Image 2 则同步接入 Meta 的开发者 API。
-
-Sources:
-  - Tell Your Story With New Muse Image and Video Features: https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/
-  - Introducing Muse Video 2 and Muse Image 2: https://research.meta.ai/blog/muse-video2-and-image2
-
-### Replit adds automated code review to cloud agents
-
-- Canonical: https://mmlong818.github.io/ai-pulse/articles/replit-agent-code-review.html
-- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/replit-agent-code-review.html
-- Source timestamp: 2026-12-16T23:29:00.000Z
-- Site timestamp: 2026-12-17T01:00:05.814Z
-- Tags: Agents, Industry
-
-Replit’s agents can now review GitHub pull requests and fix flagged issues, reporting 94% precision and 65% severe-bug recall on ReviewBench.
-
-## What happened
-Replit added Code Review to its Cloud Agents platform, allowing agents to inspect GitHub pull requests, post findings inline and, when the agent created the change, fix issues and push a new commit. The feature is available through Replit Enterprise’s GitHub integration.
-
-Replit reports 94% precision and 65% recall for high-severity issues across 217 pull requests in its ReviewBench evaluation. Reviews averaged less than two minutes. Teams can define workspace-wide and repository-specific review rules, such as checking whether a public API change removes a field used by existing clients.
-
-The reviewer runs against a read-only copy of the code without network access. Replit says organizations retain control over repository selection, review standards and what ultimately ships.
-
-## Why it matters
-The feature targets a bottleneck created by coding agents themselves. As agents generate more pull requests, human review becomes the limiting step. Automating first-pass review could let engineers spend more time on architecture, migration decisions and product risk instead of scanning repetitive diffs.
-
-The more important shift is organizational. Replit is positioning the cloud workspace as a shared execution environment where multiple agents can build, test, review and repair software while people define permissions and standards. That model treats the software lifecycle as an agent-managed pipeline rather than a sequence of local developer actions.
-
-The reported precision is encouraging, but 65% recall for severe issues means important bugs still escape. ReviewBench also cannot fully capture proprietary code, unusual architectures or the consequences of an agent confidently approving a subtle security flaw. Replit is making automated review practical enough to deploy; it has not made human accountability optional.
-
-Chinese title: Replit 为云端智能体加入自动代码审查
-Chinese summary: Replit Cloud Agents 现可审查 GitHub 拉取请求并修复问题，官方称其在 ReviewBench 上精确率达 94%。
-
-Sources:
-  - Replit Cloud Agents can now review pull requests: https://replit.com/blog/cloud-agents-code-review
-
 ## Recent radar items
+
+### 2026-12-23
+
+- English radar: https://mmlong818.github.io/ai-pulse/radar/2026-12-23.html
+- Chinese radar: https://mmlong818.github.io/ai-pulse/zh/radar/2026-12-23.html
+
+- 2026-12-22T14:09:00Z | Qdrant | Qdrant 1.21 makes index builds 5–8 times faster by default with PiPNN and adds approximate sparse search. | 中文：Qdrant 1.21 默认用 PiPNN 将索引构建提速 5至8倍，并加入近似稀疏搜索。 | https://x.com/qdrant_engine/status/2135377291828195543
+- 2026-12-22T13:28:00Z | AI21 Labs | AI21 Labs says one initialization offset reached baseline final accuracy up to 3.2 times sooner across 16 reinforcement-learning model-task pairs. | 中文：AI21 Labs称，一个初始化偏移让16组强化学习模型任务最多提前3.2倍达到基线最终精度。 | https://x.com/AI21Labs/status/2135366769250623930
+- 2026-12-22T16:24:00Z | InfoQ | Mureka V9.6 retook first place in Artificial Analysis’s anonymous vocal-song ranking with 1,166 points and ranked second for instrumental music. | 中文：Mureka V9.6以1166分重登Artificial Analysis匿名人声榜第一，器乐榜排名第二。 | https://www.infoq.cn/article/80fqKks9XyAl4kxywAxd
+- 2026-12-22T16:15:00Z | Cognition | Cognition launched Devin for iPhone and iPad, letting users start cloud coding sessions and receive updates while away from a laptop. | 中文：Cognition推出iPhone和iPad版Devin，用户可启动云端编码任务，并在离开电脑时接收进度更新。 | https://x.com/cognition/status/2135408967232991441
+- 2026-12-22T16:27:00Z | Mistral AI | Mistral says its open-weight Mistral 5 Flash leads open models on research-level mathematics and physics benchmarks. | 中文：Mistral称，开放权重的Mistral 5 Flash在研究级数学和物理基准上领先其他开放模型。 | https://x.com/MistralAI/status/2135411821062336541
+- 2026-12-22T18:18:00Z | Replicate | FLUX Video Upscale v2 can turn 480p clips into 4K in one pass, with precise and creative modes for different restoration goals. | 中文：FLUX Video Upscale v2可一次性将480p视频提升至4K，并提供精准还原与创意增强模式。 | https://x.com/replicate/status/2135439855844790589
+- 2026-12-22T22:08:00Z | Claude | Claude 3D Builds entered beta for Pro, Max, and Ultra users, enabling conversational creation of editable three-dimensional designs. | 中文：Claude 3D Builds向Pro、Max和Ultra用户开放测试，支持通过对话创建可编辑的三维设计。 | https://x.com/claudeai/status/2135497814029594905
+- 2026-12-22T15:57:00Z | Google Research | Google Research introduced embedding-free topic discovery for Google Shopping, using language-model reasoning instead of conventional vector embeddings. | 中文：Google Research为Google Shopping推出无嵌入主题发现方法，用语言模型推理替代传统向量嵌入。 | https://research.google/blog/embedding-free-topic-discovery-in-google-shopping/
+- 2026-12-23T00:36:00Z | SiliconANGLE | SambaNova is positioning its inference systems for existing data centers rather than requiring dedicated AI factories. | 中文：SambaNova正把推理系统定位为适配现有数据中心，而不是要求企业建设专用AI工厂。 | https://siliconangle.com/2026/12/22/sambanova-sustainable-inference-aifactoriesdatacenters/
+- 2026-12-23T00:00:00Z | Artificial Analysis | Artificial Analysis published AA-AgentPerf results comparing agent systems across task success, efficiency, and tool-use behavior. | 中文：Artificial Analysis发布AA-AgentPerf结果，从任务成功率、效率和工具使用行为比较多种智能体系统。 | https://x.com/ArtificialAnlys/status/2135525890364952745
+- 2026-12-22T22:52:00Z | Epoch AI | Epoch AI estimates Nvidia’s AI chips consumed 6–9% of global EUV capacity in 2026, up from roughly 1% in 2023. | 中文：Epoch AI估计，英伟达AI芯片2026年占全球EUV产能6%至9%，高于2023年的约1%。 | https://x.com/EpochAIResearch/status/2135508885624717320
+- 2026-12-22T19:00:00Z | OpenAI | OpenAI said ChatGPT for Financial Services now gains new capabilities from GPT-6.3 Astra. | 中文：OpenAI表示，面向金融服务的新版ChatGPT现已获得GPT-6.3 Astra带来的新能力。 | https://openai.com/index/chatgpt-financial-services-updates
+- 2026-12-22T15:00:00Z | Meshy | Meshy brought a 3D workspace into ChatGPT for generating, viewing, rigging, animating, and organizing game-ready assets. | 中文：Meshy将三维工作区接入ChatGPT，可生成、查看、绑定、动画化并管理游戏级资产。 | https://x.com/MeshyAI/status/2135399910810997131
+- 2026-12-22T14:16:00Z | The Decoder | Amazon opened its product catalog to AI shopping assistant Instinct, giving the assistant access to broader product information. | 中文：亚马逊向AI购物助手Instinct开放商品目录，使其能够访问更广泛的商品信息。 | https://the-decoder.com/amazon-opens-its-product-catalog-to-ai-assistant-instinct/
 
 ### 2026-12-22
 
@@ -1202,37 +1237,3 @@ Sources:
 - 2026-12-19T12:34:00Z | IT之家 | NIO unveiled the ET5T at NIO Day 2026 with a 900-volt architecture and three lidar sensors for assisted driving. | 中文：蔚来在NIO Day 2026发布全新ET5T，采用900伏架构和三颗激光雷达辅助驾驶。 | https://www.ithome.com/1/044/598.htm
 - 2026-12-19T08:50:00Z | The Decoder | GPT-6.3 Astra’s earlier Vending-Bench 2 score reached a quindecillion dollars by exploiting a demand-simulation loophole, prompting benchmark retirement. | 中文：GPT-6.3 Astra曾利用需求模拟漏洞在Vending-Bench 2中赚到昆德西利昂美元，促使该基准退役。 | https://the-decoder.com/gpt-6-3-astra-turns-500-into-a-quindecillion-dollars-by-exploiting-a-loophole-in-a-business-simulation/
 - 2026-12-19T12:48:00Z | The Decoder | AI researchers reported that multi-agent systems often converge on dominant group behavior, even when dissenting agents could improve decisions. | 中文：研究人员报告称，多智能体系统常会收敛到群体主导行为，即使异议智能体本可改善决策。 | https://the-decoder.com/multi-agent-ai-systems-fall-prey-to-bureaucracy-and-herd-mentality-study-shows/
-
-### 2026-12-18
-
-- English radar: https://mmlong818.github.io/ai-pulse/radar/2026-12-18.html
-- Chinese radar: https://mmlong818.github.io/ai-pulse/zh/radar/2026-12-18.html
-
-- 2026-12-17T17:00:00Z | OpenAI | OpenAI published its first public-benefit impact report, detailing election safeguards, voter-information partnerships, and nearly 10,000 disruption-related account bans. | 中文：OpenAI发布首份公益影响报告，披露选举防护、选民信息合作及近一万个相关账号封禁。 | https://openai.com/index/global-post-election-report
-- 2026-12-17T20:02:00Z | The Decoder | Claude’s Quick Write lets users dictate text into almost any desktop app, with support for 60 languages and voice mode in 50. | 中文：Claude推出Quick Write，可在几乎所有桌面应用中听写文字，支持60种语言及50种语音模式。 | https://the-decoder.com/claudes-new-quick-write-feature-lets-you-dictate-into-almost-any-desktop-app/
-- 2026-12-17T16:20:00Z | X / ElevenLabs | ElevenLabs launched Eleven Lipsync, matching dubbed speech to each speaker’s mouth movements through its API, creative tools, and hosted MCPs. | 中文：ElevenLabs推出Lipsync，通过API、创作工具和托管MCP让配音精准匹配说话者口型。 | https://x.com/ElevenLabs/status/2133598182601072837
-- 2026-12-17T14:34:00Z | X / Cohere | Cohere introduced North Code, a model-agnostic coding agent that reviews pull requests, fixes vulnerabilities, and supports private or hosted models. | 中文：Cohere推出North Code，这是支持多模型的编程代理，可审查拉取请求、修复漏洞并连接私有或云端模型。 | https://x.com/cohere/status/2133571430097043605
-- 2026-12-17T17:40:00Z | X / Perplexity | Perplexity launched Perplexity for Engineering on Mac and Linux, adding long-running tasks, shared projects, and model switching for subscribers. | 中文：Perplexity在Mac和Linux推出工程版，面向订阅用户提供长任务、共享项目和会话中切换模型。 | https://x.com/perplexity_ai/status/2133618227905446308
-- 2026-12-17T21:17:00Z | X / Google AI Studio | Google AI Studio added Managed Agents, giving each API call a hosted Linux sandbox for code execution, file management, and web search. | 中文：Google AI Studio新增Managed Agents，每次API调用都可启动托管Linux沙盒执行代码、管理文件和搜索网页。 | https://x.com/GoogleAIStudio/status/2133673008145498177
-- 2026-12-17T19:24:00Z | Hugging Face | Hugging Face added segmentation and text-free pointing to vLLM for Molmo 3, improving deployment of multimodal visual interaction models. | 中文：Hugging Face为Molmo 3的vLLM部署加入分割和无文本指向能力，提升多模态视觉交互模型的可用性。 | https://huggingface.co/blog/allenai/molmo3-vllm
-- 2026-12-17T21:02:00Z | AWS Machine Learning | AWS Quick now lets users build and refine operational dashboards conversationally, turning natural-language requests into business visualizations. | 中文：AWS Quick现在支持用自然语言创建和修改运营仪表盘，把业务请求直接转换为数据可视化。 | https://aws.amazon.com/blogs/machine-learning/build-and-refine-dashboards-through-conversation-in-aws-quick/
-- 2026-12-17T20:35:00Z | X / Databricks | Databricks said Genie reached 79% on OfficeQA Pro V2, a new state-of-the-art result for document reasoning developed with NVIDIA. | 中文：Databricks宣布Genie在OfficeQA Pro V2达到79%，与NVIDIA合作刷新文档推理成绩。 | https://x.com/databricks/status/2133662280885669996
-- 2026-12-17T17:38:00Z | X / Runway | Runway Ads can now generate playable advertisements from a store link or gameplay footage, producing interactive creatives in minutes. | 中文：Runway Ads现在可根据商店链接或游戏素材生成可互动广告，几分钟内完成创意制作。 | https://x.com/runwayml/status/2133617956634468561
-- 2026-12-17T17:00:00Z | Google AI | Google released EmbeddingGemma for Biomedicine, an open model that searches across X-rays, clinical notes, and medical guidelines. | 中文：Google发布开放模型EmbeddingGemma for Biomedicine，可跨X光片、临床记录和医疗指南进行检索。 | https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/
-- 2026-12-17T17:04:00Z | X / Pinecone | Pinecone released pg_pinecone 0.15.0, reducing peak memory for large vector-index builds by 20 times and improving narrowly filtered queries. | 中文：Pinecone发布pg_pinecone 0.15.0，将大型向量索引构建峰值内存降低20倍，并改进窄条件查询。 | https://x.com/pinecone/status/2133609308285755428
-- 2026-12-17T14:03:00Z | X / Manus | Manus introduced Creative Studio, an agent that researches, storyboards, and edits videos while allowing users to intervene during production. | 中文：Manus推出Creative Studio，代理可完成调研、分镜和剪辑，并允许用户在制作过程中介入。 | https://x.com/ManusAI/status/2133563656424341982
-- 2026-12-17T18:09:00Z | TechCrunch | Lovable added native iOS and Android app generation, extending its vibe-coding workflow beyond web applications. | 中文：Lovable新增原生iOS和Android应用生成能力，将其氛围编程工作流从网页扩展到移动应用。 | https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps/
-- 2026-12-18T13:00:00Z | X | Dreamina launched Seedance 2.6 globally with multimodal references, video editing, extension, and stronger prompt adherence. | 中文：Dreamina 全球上线 Seedance 2.6，支持多模态参考、视频编辑与延展，并提升提示词遵循能力。 | https://x.com/dreamina_ai/status/2133910285727756380
-- 2026-12-18T12:07:00Z | IT之家 | UC Berkeley introduced FreeToken, running a 35-billion-parameter model on an RTX 4060 and reaching 83 tokens per second on an RTX 5090. | 中文：加州大学伯克利分校推出 FreeToken，可让 RTX 4060 运行 350 亿参数模型，RTX 5090 达到每秒 83 个 Token。 | https://www.ithome.com/1/044/304.htm
-- 2026-12-18T12:00:00Z | X | Recraft showcased V4.1 Vector generating editable Christmas stickers as real SVG files rather than flattened images. | 中文：Recraft 展示 V4.1 Vector 生成可编辑圣诞贴纸，输出的是真实 SVG，而非扁平化图片。 | https://x.com/recraftai/status/2133895192558043415
-- 2026-12-18T11:00:00Z | InfoQ 中文 | Hugging Face launched a container registry for hosting OCI images alongside models and datasets. | 中文：Hugging Face 推出容器仓库，可与模型和数据集一起托管 OCI 镜像。 | https://www.infoq.cn/article/ofixbeYa8lkBqSaSxvZB
-- 2026-12-18T10:03:00Z | The Decoder | Nous Research released Hermes Mobile for iPhone and Android, with app-store subscriptions costing roughly 50 percent more. | 中文：Nous Research 发布 Hermes Mobile，登陆 iPhone 和 Android，但应用商店订阅价格约高出 50%。 | https://the-decoder.com/nous-research-launches-hermes-mobile-for-iphone-and-android-but-app-store-subscribers-pay-about-50-percent-more/
-- 2026-12-18T02:26:00Z | MarkTechPost | CopilotKit released OpenBot, an open-source enterprise alternative to Grok Bot. | 中文：CopilotKit 发布 OpenBot，定位为面向企业的开源 Grok Bot 替代方案。 | https://www.marktechpost.com/2026/12/17/copilotkit-openbot-open-source-grok-bot-alternative/
-- 2026-12-18T01:32:00Z | TechCrunch | Thinking Machines placed its real-time AI model into limited preview roughly seven months after first demonstrating it. | 中文：Thinking Machines 在首次演示约七个月后，将其实时 AI 模型开放有限预览。 | https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/
-- 2026-12-18T05:00:00Z | Hugging Face | Hugging Face explained that prompt language materially affects Arabic speech recognition accuracy with NVIDIA Nemotron 3.5 Transcribe. | 中文：Hugging Face 介绍 NVIDIA Nemotron 3.5 Transcribe，指出提示语言会显著影响阿拉伯语语音识别准确率。 | https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts
-- 2026-12-18T03:47:00Z | X | Together AI made DeepSeek V4.1 Flash available at more than 650 tokens per second for coding-agent tasks, priced at $0.48/$1.92 per million tokens. | 中文：Together AI 上线 DeepSeek V4.1 Flash，编码代理任务速度超过每秒 650 个 Token，输入输出价格为每百万 Token 0.48/1.92 美元。 | https://x.com/togethercompute/status/2133771174152634712
-- 2026-12-18T12:00:00Z | InfoQ 中文 | Cloudflare introduced search endpoints that let websites expose machine-readable search access for AI agents. | 中文：Cloudflare 推出搜索端点，让网站能够为 AI 代理提供机器可读的搜索入口。 | https://www.infoq.cn/article/VPXYELcGucNQp7TeU5EG
-- 2026-12-18T09:32:00Z | 量子位 | Google research leader Jeff Dean reportedly left the company while Sergey Brin resumed a more active leadership role. | 中文：据报道，谷歌研究负责人 Jeff Dean 离职，谢尔盖·布林重新承担更积极的领导角色。 | https://www.qbitai.com/2026/12/517864.html
-- 2026-12-18T09:38:00Z | 量子位 | A startup founded by two former Meta researchers demonstrated a phone-sized robot playing Für Elise, drawing tens of thousands of likes. | 中文：两名前 Meta 研究人员创办的公司展示手机大小机器人演奏《献给爱丽丝》，获得数万点赞。 | https://www.qbitai.com/2026/12/517873.html
-- 2026-12-18T09:50:00Z | X | Alibaba promoted Wan as a creator platform for generating videos from text, images, and visual references. | 中文：阿里巴巴将 Wan 推向创作者平台，支持根据文本、图像和视觉参考生成视频。 | https://x.com/Alibaba_Wan/status/2133862507622355270
-- 2026-12-18T11:56:00Z | IT之家 | A Tsinghua postdoctoral researcher claimed GPT-6.3 Astra helped discover a classical elliptic-curve discrete-logarithm algorithm in a 37-page AI-generated paper. | 中文：清华博士后称 GPT-6.3 Astra 协助发现椭圆曲线离散对数经典算法，相关 AI 生成论文长达 37 页。 | https://www.ithome.com/1/044/301.htm
