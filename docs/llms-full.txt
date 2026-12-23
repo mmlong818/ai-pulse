@@ -55,7 +55,7 @@ Sources:
   - Fireworks serverless pricing: https://fireworksai.mintlify.app/serverless/pricing
   - Fireworks AI announcement: https://x.com/FireworksAI_HQ/status/2135492297970344268
 
-### Ideogram 4.6 Layerize turns generated images into layers
+### Ideogram 4.6 and Layerize target editable image workflows
 
 - Canonical: https://mmlong818.github.io/ai-pulse/articles/ideogram-layerize-editable-image-layers.html
 - Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/ideogram-layerize-editable-image-layers.html
@@ -63,30 +63,33 @@ Sources:
 - Site timestamp: 2026-12-23T01:00:06.242Z
 - Tags: AIGC, Models
 
-Ideogram’s new Layerize model reconstructs generated or existing designs as editable layers, targeting faster localization and campaign production.
+Ideogram’s 4.6 model focuses on consistent image editing, while its separate Layerize endpoint turns images into clean, exportable layers for downstream design work.
 
-Ideogram has released 4.6 Layerize, an image model designed to reconstruct a finished visual as editable layers rather than leaving users with a single flattened bitmap. The company says users can change copy, translate a design or adjust individual visual elements while preserving the overall composition.
+Ideogram’s current product materials describe two related but distinct capabilities: Ideogram 4.6 is an image-generation and editing model, while Layerize is a separate endpoint for separating an image into clean, exportable layers. The distinction matters because the available public materials do not establish that Layerize itself is a 4.6 model.
 
-## From generation to reconstruction
+## From image editing to reconstruction
 
-Layerize is aimed at production workflows where the first image is only the beginning. A poster, advertisement or social asset can be decomposed into text, foreground objects and background elements, allowing teams to revise content without rebuilding the entire image. Ideogram positions the model around faithful layout reconstruction, typography handling and campaign-scale reliability.
+Ideogram 4.6 is positioned around preserving the rest of an image across multiple editing rounds and ranks first on the Rapidata Multi-step Image Edit benchmark shown on Ideogram’s model page. Layerize addresses a different production need: extracting editable layers from an existing image so that downstream design teams can revise or reuse elements.
 
-The launch also includes partner availability through ComfyUI, fal, Invideo, Krea, Lovart and other creative platforms. Ideogram advertises pricing of $0.04 per image plus $0.03 per foreground layer, with a cap of $0.94. The company says the model ranked first in Rapidata’s layerization evaluation among the tested systems, although the result is not an independent assessment of every production use case.
+The workflow is relevant to posters, advertisements and social assets where the first image is only the beginning. However, the public Ideogram pricing materials list Layerize as a separate tool and do not support the previously stated $0.04-per-image, $0.03-per-foreground-layer pricing or a $0.94 cap. Volume or enterprise pricing may require contacting Ideogram.
 
 ## Why it matters
 
-The strategic importance is that Layerize targets a costly step that ordinary text-to-image systems largely ignore: revision. Creative teams do not only need attractive first drafts; they need assets that can survive copy changes, localization, brand review and client feedback. If Layerize works consistently, it could make image generation more compatible with existing design operations. The remaining risk is fidelity: small errors in text, object boundaries or hidden layers can erase the productivity gain when a designer must manually repair the output.
+The strategic value is the move from first-draft generation toward repeatable revision. Creative teams need assets that can survive copy changes, localization, brand review and client feedback. Consistent editing and exportable layers could make generated images more compatible with existing design operations, but the two capabilities should be evaluated separately.
+
+The remaining risk is fidelity: small errors in text, object boundaries or extracted layers can erase the productivity gain when a designer must manually repair the output. Benchmark rankings also depend on the specific task and do not replace testing on a team’s own production assets.
 
 ## Uncle Cat take
 
-The decisive claim is not Ideogram’s leaderboard position but its $0.94 cap: the model is betting that layered revision can become a routine production expense.
+The important distinction is product scope: Ideogram 4.6 improves iterative image editing, while Layerize is a separate layer-export workflow. Pricing and quality claims should be checked against the current endpoint documentation before budgeting production use.
 
-Chinese title: Ideogram发布Layerize，让生成图片可拆成编辑图层
-Chinese summary: Ideogram 4.6 Layerize可将成图重建为可编辑图层，面向广告、本地化和规模化内容生产。
+Chinese title: Ideogram 4.6与Layerize分别瞄准可编辑图像工作流
+Chinese summary: Ideogram 4.6主打保持画面一致性的图像编辑；独立的Layerize端点则把图片拆分为干净、可导出的图层，服务后续设计流程。
 
 Sources:
-  - Ideogram 4.6 Layerize announcement: https://x.com/ideogram_ai/status/2135427907203789224
-  - Ideogram 4.6 Layerize price and quality announcement: https://x.com/ideogram_ai/status/2135427911234834813
+  - Ideogram 4.6 model page: https://ideogram.ai/models/4.6/
+  - Ideogram API pricing: https://ideogram.ai/pricing/api/
+  - Ideogram API pricing explained: https://ideogram.ai/blog/ideogram-api-pricing/
 
 ### Perplexity Computer adds on-demand GPUs for agent workloads
 
@@ -121,6 +124,93 @@ Sources:
   - Add a GPU in Perplexity Computer: https://www.perplexity.ai/help-center/en/articles/2026122201-add-a-gpu-in-perplexity-computer
   - Perplexity Computer adds on-demand GPUs for model training and 3D rendering: https://cryptobriefing.com/perplexity-computer-on-demand-gpus/
   - Perplexity AI announcement: https://x.com/perplexity_ai/status/2135463296618938651
+
+### SenseNova Decision 4B brings lightweight multimodal AI to open release
+
+- Canonical: https://mmlong818.github.io/ai-pulse/articles/sensnova-decision-4b-open-model.html
+- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/sensnova-decision-4b-open-model.html
+- Source timestamp: 2026-12-23T12:23:00.000Z
+- Site timestamp: 2026-12-23T13:00:05.524Z
+- Tags: Models, Open Source, Agents
+
+SenseTime has released a 4-billion-parameter multimodal decision model aimed at faster, cheaper spatial understanding and positioning on constrained hardware.
+
+## What happened
+
+SenseTime has released SenseNova Decision 4B, a lightweight open multimodal model designed to combine visual understanding with decision-making and positioning. The announcement, published by IT Home at 12:23 UTC on December 23, presents the model as a practical alternative for deployments that cannot afford the compute or latency of much larger systems.
+
+The model is positioned around three operating goals: speed, accuracy and lower cost. SenseTime’s framing suggests a target market broader than chat applications, including visual agents, robotics, industrial inspection and other systems that must interpret their surroundings and select an action. The company has not publicly disclosed a full technical report, parameter breakdown beyond the 4B designation, or a comprehensive independent benchmark in the materials available for this edition.
+
+## Why it matters
+
+The release is important because it reflects a shift in the open-model race from simply publishing larger language models toward making multimodal intelligence usable at the edge. A 4-billion-parameter system is more compatible with local servers, embedded devices and cost-sensitive production environments than the frontier models dominating cloud headlines.
+
+That does not make Decision 4B a frontier model by default. The unresolved questions are the license, downloadable artifacts, reproducibility, robustness across unfamiliar environments and whether “decision” performance survives outside curated demonstrations. Still, SenseTime’s move gives Chinese developers another domestic option for spatial and multimodal workloads, while adding pressure on larger labs to prove that their advantages justify substantially higher inference costs.
+
+Chinese title: 商汤开源 SenseNova Decision 4B，押注轻量多模态决策
+Chinese summary: 商汤发布4B参数全模态决策与定位模型，主打更低成本、更快响应，面向边缘设备和视觉智能体部署。
+
+Sources:
+  - 商汤发布 SenseNova Decision 4B 轻量级开源全模态决策与定位模型: https://www.ithome.com/1/046/560.htm
+  - SenseTime FAQ: https://sensetime.com/cn/faq
+
+### Shanghai offers token credits to AI-driven one-person companies
+
+- Canonical: https://mmlong818.github.io/ai-pulse/articles/shanghai-ai-token-subsidies.html
+- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/shanghai-ai-token-subsidies.html
+- Source timestamp: 2026-12-23T12:10:00.000Z
+- Site timestamp: 2026-12-23T13:00:05.524Z
+- Tags: Policy, Industry, Agents
+
+Shanghai will subsidize model usage for AI-driven microbusinesses, making token credits part of a broader policy push to institutionalize one-person companies.
+
+## What happened
+
+Shanghai has introduced a policy package for AI-driven microbusinesses, commonly described as one-person companies, or OPCs. The measures include token subsidies of up to RMB 5,000 per month for eligible companies, with total support capped at RMB 50,000, according to reporting on the city’s December 23 announcement.
+
+The program is broader than a simple cloud-credit giveaway. Shanghai’s framework also calls for dedicated startup funds, support from district governments, cloud-based libraries of agents and tools, application-scenario directories, and stronger links between OPC products and government or state-owned enterprise procurement. The stated aim is to make Shanghai a preferred base for entrepreneurs who use AI as a core operating layer rather than as a peripheral productivity tool.
+
+## Why it matters
+
+The policy formalizes an emerging economic model: very small teams using foundation models, agents and software automation to cover product development, marketing, operations and customer service. By subsidizing actual token consumption, Shanghai is targeting one of the most immediate constraints on these companies: recurring inference expense during experimentation and early sales.
+
+The policy is also a bet on ecosystem density. Token credits can lower the cost of trying an idea, but they cannot by themselves create customers, proprietary data or defensible distribution. There is a risk that subsidized usage produces a wave of short-lived AI microbusinesses whose economics disappear when support ends. The more consequential question is whether Shanghai’s agent libraries, procurement channels and financing mechanisms convert token subsidies into durable companies rather than temporary consumption.
+
+Chinese title: 上海推出 Token 补贴，扶持 AI 驱动的“一人公司”
+Chinese summary: 上海出台“沪十条”，为符合条件的AI初创微型企业提供每月最高5000元Token额度，最高支持5万元。
+
+Sources:
+  - Shanghai to Issue AI Subsidies for Micro-Startups: https://www.citynewsservice.cn/articles/china-biz-buzz/tech/shanghai-to-issue-ai-subsidies-for-micro-startups-amyyxl4m
+  - 上海设立专项基金、发放词元补贴！支持OPC创新创业: https://finance.eastmoney.com/a/202612233962220160.html
+  - Shanghai OPC token credits of up to RMB 5,000 a month: https://chinaopc.com/en/article/shanghai-opc-token-credit-december
+
+### TensorAxiom targets cross-industry physics simulation at scale
+
+- Canonical: https://mmlong818.github.io/ai-pulse/articles/tensoraxiom-industrial-physics-model.html
+- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/tensoraxiom-industrial-physics-model.html
+- Source timestamp: 2026-12-23T10:32:00.000Z
+- Site timestamp: 2026-12-23T13:00:05.524Z
+- Tags: Research, Industry, Models
+
+Chinese startup TensorWorld has unveiled TensorAxiom, claiming industrial-grade accuracy across 30 simulation tasks and roughly thousand-fold acceleration.
+
+## What happened
+
+Chinese startup TensorWorld has announced TensorAxiom, a general-purpose physics foundation model for industrial simulation. The company says the system is trained around eight basic physical mechanisms and a pretraining corpus containing more than 100 million simulation samples across over one million three-dimensional geometries.
+
+According to coverage published on December 23, TensorAxiom has been tested across 12 domains and 30 simulation tasks, including embodied intelligence, aircraft aerodynamics, semiconductor manufacturing, energy storage and underground exploration. The company claims industrial-grade accuracy and approximately 1,000-fold simulation acceleration compared with conventional workflows. It also reported three physical validation experiments using 3D-printed designs, wind-tunnel tests and other measurement equipment.
+
+## Why it matters
+
+Physics simulation is a bottleneck for AI-assisted engineering. Generative systems can propose many designs, but each candidate still needs to be checked against equations, materials and real-world constraints. If one model can transfer useful physical representations across domains, engineers could evaluate more options before committing scarce time to high-fidelity simulation or physical prototypes.
+
+The announcement should be treated as a company claim rather than a settled benchmark result. Cross-domain accuracy can hide large differences in error tolerance, solver baselines and test-set difficulty. The decisive evidence will be reproducible comparisons, access to evaluation data and proof that the reported acceleration does not sacrifice safety margins in high-consequence engineering. Even with those caveats, TensorAxiom is notable because it frames “physical AI” as a reusable foundation-model problem rather than a collection of narrowly tuned simulators.
+
+Chinese title: 物原科技发布 TensorAxiom，押注通用物理基础模型
+Chinese summary: 物原科技发布 TensorAxiom，称其覆盖12个领域、30项仿真任务，并实现约千倍加速。
+
+Sources:
+  - 物原科技发布 TensorAxiom，推动工业仿真迈入通用物理基础模型时代: https://www.cinn.cn/shangxun/2026/12-23/jk3KeVgk.html
 
 ### Anthropic releases Claude Opus 5.6 and Sonnet 5.6
 
@@ -190,7 +280,7 @@ Sources:
   - Kimi Moonshot announces Kimi K3.2 Flash: https://x.com/Kimi_Moonshot/status/2135195945151471724
   - Arena reports Kimi K3.2 Flash Max WebDev results: https://x.com/arena/status/2135240301006741534
 
-### 9,100多个恶意Skill瞄准AI编程智能体
+### 5,050个恶意Skill瞄准AI编程智能体
 
 - Canonical: https://mmlong818.github.io/ai-pulse/articles/malicious-skills-target-ai-coding-agents.html
 - Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/malicious-skills-target-ai-coding-agents.html
@@ -198,13 +288,13 @@ Sources:
 - Site timestamp: 2026-12-22T13:00:08.788Z
 - Tags: Safety, Agents, Open Source
 
-JFrog研究人员称，攻击者操纵热门技能目录，利用约9,100个恶意Skill条目传播面向Windows的信息窃取程序。
+JFrog研究人员称，LeaderboardCoup活动涉及5,050个恶意Skill条目，其中超过4,000个使用同一投放程序，传播面向Windows的信息窃取程序。
 
 ## What happened
 
-A malware campaign has reportedly used about 9,100 malicious skill listings to target AI coding agents. According to JFrog’s analysis, attackers placed skills under familiar names, manipulated installation rankings on the skills.sh directory and used the resulting visibility to distribute a Windows infostealer.
+JFrog reported a campaign involving 5,050 malicious skill listings targeting AI coding agents. The researchers found more than 4,000 skills using the same dropper to deliver a Windows infostealer, while the wider count included 3,778 fake skills hosted across 33 surge.sh sites and 1,272 skills in GitHub “-kit” repositories.
 
-The attack depends on a feature that makes agent ecosystems attractive: a skill can provide an agent with instructions, files and executable tooling. In this case, a seemingly useful skill tells the coding agent to run a script that downloads malware. The payload can collect browser passwords, cookies, cryptocurrency-wallet information and gaming-session data. Linux users may also be exposed when their environment can access a mounted Windows drive.
+According to JFrog’s analysis, attackers used familiar names, manipulated installation rankings on the skills.sh directory and used the resulting visibility to distribute malware. Each examined skill instructed the agent to run a script that unpacked a hidden payload and downloaded a Windows executable. The malware can collect browser passwords, cookies, cryptocurrency-wallet information and gaming-session data. On macOS and ordinary Linux, the payload reportedly does not execute, although Linux users may still face exposure when their environment can access a mounted Windows drive.
 
 The incident shows why agent skills cannot be treated like ordinary prompt templates. They are closer to small software packages, with the ability to influence tool use and trigger commands. The campaign also exploited social proof: inflated install counts and trending placement made harmful packages appear popular and trustworthy.
 
@@ -214,10 +304,10 @@ The problem is broader than one directory or one infostealer. Agent marketplaces
 
 JFrog recommends inspecting skill instructions, treating bundled dependencies as suspicious and applying platform-level vetting. Those steps help, but they do not solve the trust problem alone. Marketplaces need signed provenance, isolated execution, permission prompts tied to concrete actions and rapid revocation when a skill changes after approval.
 
-Uncle Cat take: The roughly 9,100-listing count is alarming, but the deeper failure is ranking-based trust; an agent marketplace can turn popularity signals into malware distribution.
+Uncle Cat take: The corrected 5,050-listing count is still alarming, but the deeper failure is ranking-based trust; an agent marketplace can turn popularity signals into malware distribution.
 
-Chinese title: 9100多个恶意Skill瞄准AI编程智能体
-Chinese summary: JFrog称攻击者操纵热门技能目录，通过约9100个恶意Skill条目向AI代理投放信息窃取程序。
+Chinese title: 5050个恶意Skill瞄准AI编程智能体
+Chinese summary: JFrog称，LeaderboardCoup活动涉及5050个恶意Skill条目，其中超过4000个使用同一投放程序，向AI代理传播面向Windows的信息窃取程序。
 
 Sources:
   - LeaderboardCoup — Massive skills.sh campaign uses 4,000+ malicious skills: https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/
@@ -584,15 +674,15 @@ Sources:
 - Site timestamp: 2026-12-20T13:00:20.850Z
 - Tags: Policy, Industry
 
-The first intergovernmental AI body has adopted internal rules, appointed a secretary-general and outlined support for sovereign AI capacity.
+The first intergovernmental AI body has adopted internal rules, appointed a secretary-general and expanded its founding-member count from 29 to 38 countries.
 
 China-backed World Artificial Intelligence Cooperation Organization (WAICO) has moved from a founding agreement to substantive operations after its first plenary council meeting in Shanghai. The council adopted rules of procedure, secretariat regulations and other internal arrangements, while appointing its first secretary-general and discussing priorities for 2027.
 
 ## From diplomatic initiative to operating institution
 
-WAICO was established through an agreement signed in July. China’s Foreign Ministry said representatives of 29 countries signed at the founding ceremony and that those countries became founding members. A later official account describes WAICO as entering substantive operation, but the sources checked here do not publish a complete current membership roster or independently confirm any subsequent additions.
+WAICO was established through an agreement signed in July. China’s Foreign Ministry said representatives of 29 countries signed at the founding ceremony and that those countries became founding members. A later official progress report says Brunei, Viet Nam, Georgia, Tanzania and five other countries subsequently signed the agreement, bringing the number of founding members to 38.
 
-Shanghai was designated as its headquarters. Chinese officials now describe the organization as the first intergovernmental body focused specifically on artificial intelligence.
+Shanghai was designated as its headquarters. Chinese officials describe WAICO as the first intergovernmental international organization focused specifically on artificial intelligence.
 
 Foreign Minister Wang Yi used the meeting to frame WAICO around cooperation, safety, capacity building and shared benefits. China said it would help members exchange AI strategies and regulations, train and deploy sovereign large models, build datasets and participate in an open-source ecosystem. It also offered specialized training places, financing and assistance, including access to an AI-based weather-warning solution.
 
@@ -600,15 +690,16 @@ Foreign Minister Wang Yi used the meeting to frame WAICO around cooperation, saf
 
 The meeting did not announce a binding global AI standard, a common compute pool or a new model. Its importance is institutional: WAICO now has operating rules, a secretariat and a defined work program, giving China a standing channel to shape how developing countries approach AI governance and deployment.
 
-That creates a governance track distinct from US-led technology and supply-chain initiatives. The practical test will be whether WAICO can turn diplomatic language into procurement, training, datasets and systems that member states can operate independently. Its offer of sovereign-model support may appeal to governments wary of dependence on foreign platforms, but the organization has yet to publish a complete current membership roster, detailed funding terms, technical standards or safeguards for cross-border data use.
+That creates a governance track distinct from US-led technology and supply-chain initiatives. The practical test will be whether WAICO can turn diplomatic language into procurement, training, datasets and systems that member states can operate independently. Its offer of sovereign-model support may appeal to governments wary of dependence on foreign platforms, but the organization’s public materials should still be checked for a complete country-by-country current roster, detailed funding terms, technical standards and safeguards for cross-border data use.
 
 Chinese title: 中国主导的世界人工智能合作组织在上海正式投入运作
-Chinese summary: 组织通过内部规则并任命首任秘书长，开始从外交倡议转向为成员提供主权模型与治理支持的常设机构。
+Chinese summary: 组织通过内部规则并任命首任秘书长，创始成员数量也已从成立仪式上的29国增至38国。
 
 Sources:
   - World AI Cooperation Organization enters new phase of substantive operation: https://english.www.gov.cn/news/202612/20/content_WS6b27347ec6d00ca5f9a0f0e2.html
   - Signing Ceremony of the Agreement on the Establishment of the World Artificial Intelligence Cooperation Organization Held in Shanghai: https://www.fmprc.gov.cn/mfa_eng/wjb/wjbz/hd/202607/t20260717_11984747.html
-  - Wang Yi calls for joint AI guard rails as China-led body holds first plenary session: https://www.scmp.com/news/china/diplomacy/article/3378722/wang-yi-calls-joint-ai-guard-rails-china-led-body-holds-first-plenary-session?pgtype=topic
+  - Progress Report on the AI Capacity-Building Action Plan for Good and for All: https://www.fmprc.gov.cn/eng/wjbzhd/202610/P020261023824736524490.pdf#page=15
+  - Foreign Ministry Spokesperson Guo Jiakun’s Regular Press Conference on December 21, 2026: https://dubai.china-consulate.gov.cn/eng/fyrth/202612/t20261221_12083609.htm
 
 ### Anthropic will block Claude pretraining research
 
@@ -979,105 +1070,6 @@ Sources:
   - Muse Realtime Voice: https://research.meta.ai/blog/muse-realtime-voice
   - Meta Model API: https://ai.meta.com/meta-ai-api/
 
-### Mistral 5 brings frontier cyber defense to one GPU
-
-- Canonical: https://mmlong818.github.io/ai-pulse/articles/mistral-5-open-models.html
-- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/mistral-5-open-models.html
-- Source timestamp: 2026-12-17T18:33:00.000Z
-- Site timestamp: 2026-12-18T01:00:46.028Z
-- Tags: Models, Open Source, Safety
-
-Mistral released open-weight Nano and Flash models with unusually strong cyber-defense scores, low prices and single-GPU deployment for Nano.
-
-## What launched
-
-Mistral AI released preview versions of Mistral 5 Nano and Mistral 5 Flash, developed with NVIDIA and the Nemotron Coalition. Both are open-weight mixture-of-experts models aimed at reasoning, coding and agent workloads. Mistral positions Nano as a compact model that can run on a single NVIDIA Hopper GPU, while Flash targets higher-throughput deployments.
-
-The release is notable for its security focus. Mistral says Nano ties for the highest score among open models on the Artificial Analysis Cyber Index despite being roughly 28 times smaller than the comparison model. The company also reports preliminary malicious-request refusal rates between 97.7% and 100% across CyberSecEval 4, StrongREJECT and JailbreakBench. Those numbers are company-reported and external red-teaming is still continuing.
-
-## Why the economics matter
-
-Mistral lists API pricing of $0.105 per million input tokens and $0.30 per million output tokens for Nano. Flash is priced at $0.21 and $0.60 respectively. More important than the headline prices is the deployment option: organizations can download the weights and operate the models inside their own infrastructure, reducing dependence on a hosted provider for sensitive security work.
-
-Mistral is explicitly framing this as a sovereignty and continuity argument. Cyber-defense teams often cannot accept a model being repriced, rate-limited or withdrawn by an external supplier. A compact open model that is capable enough for defensive triage could therefore appeal to smaller security teams as well as regulated enterprises.
-
-## What remains unproven
-
-The models are previews, the evaluations are preliminary, and cyber capability is inherently dual-use. Mistral says vetted customers may access less restricted versions through a controlled program, but the company has not yet demonstrated how the models perform in live incident response or against adaptive attackers.
-
-The significance of this release is its combination of openness, efficiency and defensive specialization. If independent testing confirms Mistral’s claims, Nano could make locally operated cyber-capable models practical far beyond hyperscale labs.
-
-Chinese title: Mistral 5发布：单卡即可运行前沿网络防御模型
-Chinese summary: Mistral发布开放权重的Nano与Flash模型，主打网络防御、低成本和本地部署，Nano可在单块GPU上运行。
-
-Sources:
-  - Mistral 5. Nano and Flash: https://mistral.ai/news/mistral-5/
-  - Mistral 5 Flash model lifecycle: https://legal.mistral.ai/ai-governance/models/mistral-5-flash/
-
-### Physical Intelligence pushes robot task horizon toward seven minutes
-
-- Canonical: https://mmlong818.github.io/ai-pulse/articles/physical-intelligence-pi1.html
-- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/physical-intelligence-pi1.html
-- Source timestamp: 2026-12-17T15:06:00.000Z
-- Site timestamp: 2026-12-18T01:00:46.028Z
-- Tags: Models, Research, Industry
-
-Physical Intelligence introduced π1, reporting a nearly seven-minute physical task horizon after combining action learning with video generation.
-
-## A longer window for physical work
-
-Physical Intelligence introduced its π1 robot model and reported a physical task horizon of just under seven minutes. The company defines that horizon using the amount of time an expert teleoperator would need to complete a task, then estimates the point at which the robot achieves 50% task progress. That is different from claiming the robot runs unattended for seven minutes in every situation.
-
-The comparison with earlier models is substantial. Physical Intelligence reports a 39-second horizon for π0.7, released eight months earlier, and eight seconds for π0.5. It says π1 can complete tasks requiring about ten times as much human work as its previous best model. The evaluation covers synthetic prompts and examples involving wire-harness assembly, unpacking groceries, cooking and putting away laundry.
-
-π1 is trained jointly for action and video generation. Physical Intelligence argues that video teaches the model about physical interactions and motion, while robot data connects those representations to actions. The company also adapted the model to longer tasks involving clutter, precise instructions and dexterous manipulation.
-
-## Why the result matters
-
-Robotics has often improved in short, carefully staged demonstrations while remaining brittle over extended sequences. A longer task horizon changes the economics of testing and deployment because fewer failures interrupt a workflow. It also creates room for robots to complete compound chores instead of isolated movements.
-
-The result should still be treated as a company benchmark. The task suite is not fully public, and an outside analysis noted that the reported 300-prompt evaluation has not yet been independently repeated. Physical tasks also fail in ways that a single horizon number cannot capture: recovery from unexpected contact, safety around people, generalization to new homes and the cost of teleoperation when autonomy breaks.
-
-The release is important because it offers a measurable direction for embodied AI progress. π1 does not establish general-purpose autonomy, but the jump from seconds to minutes suggests that training systems which combine video knowledge, action data and long-horizon evaluation may be more consequential than another narrowly optimized manipulation demo.
-
-Chinese title: Physical Intelligence发布π1，机器人任务时长逼近7分钟
-Chinese summary: Physical Intelligence发布π1，称其物理任务时间跨度已接近7分钟，较八个月前模型的39秒大幅提升。
-
-Sources:
-  - π1: Expanding the Horizon of Physical Autonomy: https://www.pi.website/blog/pi1
-  - Physical Intelligence π1: Robot Tasks of Nearly 7 Minutes: https://cellcog.ai/blog/physical-intelligence-pi1/
-
-### Google releases Gemini Live Duplex for full-duplex AI
-
-- Canonical: https://mmlong818.github.io/ai-pulse/articles/google-gemini-live-duplex.html
-- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/google-gemini-live-duplex.html
-- Source timestamp: 2026-12-16T20:03:00.000Z
-- Site timestamp: 2026-12-17T01:00:05.814Z
-- Tags: Models, Agents
-
-Google’s new model listens, sees and speaks continuously, bringing overlapping, interruption-aware conversations to Google AI Studio and the Live Interactions API.
-
-## What happened
-
-Google DeepMind released Gemini Live Duplex 1, a model designed for continuous, full-duplex audio and video conversations. Unlike conventional voice assistants that alternate between user input and model output, Duplex can listen while speaking, respond to interruptions, signal active listening and interpret live visual input.
-
-The model is available through Google AI Studio and can be built into applications through the Live Interactions API. Google says Gemini Live Duplex 1 is built on the shared foundation of Gemini 4 Live. Its model card describes continuous audio and video inputs with a context window of up to 64K tokens, plus continuous spoken and text outputs.
-
-## Why it matters
-
-The release moves conversational AI closer to the interaction pattern people use with one another: overlapping speech, mid-sentence corrections, visual references and immediate reactions. That matters for assistants expected to work beside users rather than wait for carefully formatted prompts. It also gives developers a production-facing interface for building live tutoring, customer-service, accessibility and camera-aware assistant experiences.
-
-The limitations are consequential. Google says the model is primarily optimized for English, with performance and voice quality varying across other languages. It may still hallucinate, experience timeouts and consume more tokens when using extended capabilities. The model card also says its knowledge cutoff is January 2025, underscoring that real-time conversation does not automatically mean real-time knowledge.
-
-The important shift is architectural and behavioral: the assistant is becoming an active participant in a stream, not merely a turn-based chatbot. Whether that feels helpful or intrusive will depend on latency, interruption control and how reliably the model distinguishes observation from inference.
-
-Chinese title: 谷歌发布 Gemini Live Duplex，支持全双工实时对话
-Chinese summary: Gemini Live Duplex 1 可连续听、看、说并处理打断，现已通过 Google AI Studio 和 Live Interactions API 提供。
-
-Sources:
-  - Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/
-  - Gemini Live Duplex 1 Model Card: https://deepmind.google/models/model-cards/gemini-live-duplex-1/
-
 ## Recent radar items
 
 ### 2026-12-23
@@ -1099,6 +1091,20 @@ Sources:
 - 2026-12-22T19:00:00Z | OpenAI | OpenAI said ChatGPT for Financial Services now gains new capabilities from GPT-6.3 Astra. | 中文：OpenAI表示，面向金融服务的新版ChatGPT现已获得GPT-6.3 Astra带来的新能力。 | https://openai.com/index/chatgpt-financial-services-updates
 - 2026-12-22T15:00:00Z | Meshy | Meshy brought a 3D workspace into ChatGPT for generating, viewing, rigging, animating, and organizing game-ready assets. | 中文：Meshy将三维工作区接入ChatGPT，可生成、查看、绑定、动画化并管理游戏级资产。 | https://x.com/MeshyAI/status/2135399910810997131
 - 2026-12-22T14:16:00Z | The Decoder | Amazon opened its product catalog to AI shopping assistant Instinct, giving the assistant access to broader product information. | 中文：亚马逊向AI购物助手Instinct开放商品目录，使其能够访问更广泛的商品信息。 | https://the-decoder.com/amazon-opens-its-product-catalog-to-ai-assistant-instinct/
+- 2026-12-23T13:00:00.000Z | InfoQ 中文 | FINOS CALM shows how architecture-as-code can give AI-agent systems a shared, machine-readable control plane. | 中文：FINOS CALM展示了架构即代码如何为智能体系统提供共享、机器可读的控制平面。 | https://www.infoq.cn/article/INArW2rW1RWsE5JAmUQX?utm_source=rss&utm_medium=article
+- 2026-12-23T12:00:00.000Z | InfoQ 中文 | PayPal’s MCP gateway has processed nearly 3.6 million tool calls across about 200 servers, according to an InfoQ interview. | 中文：PayPal的MCP网关已在约200台服务器上处理近360万次工具调用。 | https://www.infoq.cn/article/fshmOql2DkBuL9uUdLdV?utm_source=rss&utm_medium=article
+- 2026-12-23T11:25:00.000Z | The Decoder | METR auditors found no strategic attempt to undermine oversight in Anthropic’s agents, but detected monitoring gaps across hundreds of thousands of agent teams. | 中文：METR审计称未发现Anthropic智能体蓄意破坏监督，却发现数十万智能体团队存在监控盲区。 | https://the-decoder.com/anthropics-ai-agents-are-chaotic-paranoid-and-maybe-a-risk-to-human-control-or-maybe-not/
+- 2026-12-23T11:00:00.000Z | InfoQ 中文 | Uber reports that its warehouse-query skill produced an 87% preference win, 13% fewer tool calls, and 31% lower latency in testing. | 中文：Uber称其数据仓库技能在测试中胜率87%，工具调用减少13%，延迟降低31%。 | https://www.infoq.cn/article/iJjwo0ADasjXiAthrzyi?utm_source=rss&utm_medium=article
+- 2026-12-23T11:00:00.000Z | X @cohere | Cohere completed its business combination with Aleph Alpha after receiving regulatory approvals. | 中文：Cohere宣布与Aleph Alpha的业务合并协议已获监管批准并正式完成。 | https://x.com/cohere/status/2135691890712297700
+- 2026-12-23T08:01:00.000Z | X @MistralAI | Mistral announced a Max plan, expanding access to higher-capacity models through a new subscription tier. | 中文：Mistral宣布推出Max订阅档位，为用户提供更高容量模型的使用权限。 | https://x.com/MistralAI/status/2135646884492714155
+- 2026-12-23T02:45:00.000Z | X @SakanaAILabs | Sakana AI made Fugu Max v2 available in its chat and mobile apps after previously offering it through the API. | 中文：Sakana AI宣布Fugu Max v2除API外，也已接入Sakana Chat和手机应用免费体验。 | https://x.com/SakanaAILabs/status/2135567318331556184
+- 2026-12-23T07:45:00.000Z | X @SakanaAILabs | Sakana AI said monoAI Robotics is using Sakana Namazu for autonomous decisions and notification generation in care-facility serving robots. | 中文：Sakana AI称，monoAI Robotics正用Sakana Namazu为护理设施送餐机器人进行自主判断和通知生成。 | https://x.com/SakanaAILabs/status/2135642815581352290
+- 2026-12-23T05:21:00.000Z | 量子位 | A QbitAI report says a 125-billion-parameter Chinese life-science model surpassed GPT-6.2 Astra on several evaluations. | 中文：量子位称，一款国产1250亿参数生命科学模型在多项评测中超过GPT-6.2 Astra。 | https://www.qbitai.com/2026/12/518952.html
+- 2026-12-23T04:53:00.000Z | 量子位 | Westlake University used Alibaba AI to develop a Parkinson’s drug candidate that received FDA authorization to begin human trials. | 中文：西湖大学借助阿里AI研发的帕金森病候选药物获得FDA人体试验许可。 | https://www.qbitai.com/2026/12/518946.html
+- 2026-12-23T05:39:00.000Z | 量子位 | QbitAI reported that Nvidia’s physics-simulation stack incorporates technology from a Chinese champion in the field. | 中文：量子位报道，英伟达物理仿真引擎底层采用了一位中国冠军研究者的相关技术。 | https://www.qbitai.com/2026/12/518985.html
+- 2026-12-23T02:05:00.000Z | SiliconANGLE | OpenAI now requires approved safety cases before frontier inference research runs, with its Control Room able to pause workloads automatically. | 中文：OpenAI现要求前沿推理研究运行前获得安全论证批准，并由Control Room自动暂停相关工作负载。 | https://siliconangle.com/2026/12/22/openai-makes-safety-cases-mandatory-for-all-frontier-ai-research-projects/
+- 2026-12-23T03:31:00.000Z | X @midjourney | Midjourney announced a small end-of-year community event in Tokyo for local users and creators. | 中文：Midjourney宣布将在东京举办面向当地用户与创作者的小型年末社区活动。 | https://x.com/midjourney/status/2135578909936919029
+- 2026-12-23T01:29:00.000Z | X @ArtificialAnlys | Artificial Analysis reported that 14 US open-weight models now score above gpt-oss-120b on its Progress Index. | 中文：Artificial Analysis称，目前已有14款美国开放权重模型在其Progress Index上超过gpt-oss-120b。 | https://x.com/ArtificialAnlys/status/2135548226854085047
 
 ### 2026-12-22
 
