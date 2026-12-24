@@ -1,121 +1,110 @@
-# 猫叔的AI资讯雷达｜12月23日晚报：商汤开源 SenseNova Decision 4B，押注轻量多模态决策
+# 猫叔的AI资讯雷达｜12月24日晚报：腾讯开源混元 Hy4.1 Flash，强化低成本智能体
 
-这是「猫叔的AI资讯雷达」12月23日晚报。
+这是「猫叔的AI资讯雷达」12月24日晚报。
 
 本期由 AI 自动检索、筛选、撰写并附原始信源；时间口径按北京时间晚报窗口归档。
 
-**今晚重点**：商汤发布4B参数全模态决策与定位模型，主打更低成本、更快响应，面向边缘设备和视觉智能体部署。
+**今晚重点**：腾讯发布并开源混元 Hy4.1 Flash，OSWorld 2.1 成功率升至 74.9%，价格不变，并获得 vLLM、SGLang 首日支持。
 
 ## 深度简报目录
 
-- 商汤开源 SenseNova Decision 4B，押注轻量多模态决策
-- 上海推出 Token 补贴，扶持 AI 驱动的“一人公司”
-- 物原科技发布 TensorAxiom，押注通用物理基础模型
+- 腾讯开源混元 Hy4.1 Flash，强化低成本智能体
+- OpenAI为 ChatGPT 和 Codex 加入立体声生成功能
 
 ## 快讯预览
 
-- Uber称其数据仓库技能在测试中胜率87%，工具调用减少13%，延迟降低31%。
-- Cohere宣布与Aleph Alpha的业务合并协议已获监管批准并正式完成。
-- Mistral宣布推出Max订阅档位，为用户提供更高容量模型的使用权限。
-- Sakana AI称，monoAI Robotics正用Sakana Namazu为护理设施送餐机器人进行自主判断和通知生成。
-- 量子位报道，英伟达物理仿真引擎底层采用了一位中国冠军研究者的相关技术。
-- 量子位称，一款国产1250亿参数生命科学模型在多项评测中超过GPT-6.2 Astra。
-- 西湖大学借助阿里AI研发的帕金森病候选药物获得FDA人体试验许可。
-- Midjourney宣布将在东京举办面向当地用户与创作者的小型年末社区活动。
-- Sakana AI宣布Fugu Max v2除API外，也已接入Sakana Chat和手机应用免费体验。
-- OpenAI现要求前沿推理研究运行前获得安全论证批准，并由Control Room自动暂停相关工作负载。
+- 亚马逊云科技为 AI 智能体引入硬预算控制，避免账单告警出现时成本已经大幅累积。
+- 一套国产 AI 系统据报道在新药结构预测中取得 82% 的首选成功率。
+- 北大系团队推出科研个人智能体 Fili，可从论文追踪一路延伸到实验工作。
+- 腾讯混元宣布，Hy4.1 Flash 获得 vLLM 与 SGLang 两大推理框架的首日支持。
+- Claude Code 之父透露自己已告别命令行，显示编程工作流正转向更可视化或更隐形的交互方式。
+- 谷歌发布 Gemini Helium，提供百万 token 上下文，标价为每百万输入 token 1.5 美元、输出 token 7.5 美元。
+- OpenAI 发布 GPT-6.2 Cyber，据报道在 ExploitBench Plus 网络安全测试中取得 82.7% 分数。
+- Artificial Analysis 测试显示，Gemini Helium 在编程智能体指数得分 50，且比 Gemini 4 Hydrogen 使用更少轮次、成本更低。
+- WPS 展示了一款面向职场人的 AI 助手，主打接管年终汇报等繁琐任务。
+- 可灵 AI 转发用户分析称，Kling 4.5 Preview 在文生视频和图生视频中均排名第一。
 
-## 1. 商汤开源 SenseNova Decision 4B，押注轻量多模态决策
+## 1. 腾讯开源混元 Hy4.1 Flash，强化低成本智能体
 
-商汤发布4B参数全模态决策与定位模型，主打更低成本、更快响应，面向边缘设备和视觉智能体部署。
+腾讯发布并开源混元 Hy4.1 Flash，OSWorld 2.1 成功率升至 74.9%，价格不变，并获得 vLLM、SGLang 首日支持。
 
-### 发生了什么
+腾讯正式发布并开源 Hy4.1 Flash。这款轻量级混合专家模型面向日常办公、前端开发和电脑操作智能体，权重已同步上线 Hugging Face、ModelScope 与 AtomGit，vLLM 和 SGLang 也在首日提供支持。
 
-商汤发布 SenseNova Decision 4B，一款将视觉理解、决策和定位能力结合起来的轻量级开源全模态模型。IT之家在12月23日12:23 UTC报道了这一消息。商汤的产品定位很明确：在算力、延迟或部署空间受限的环境中，用更小的模型完成对场景的理解和行动选择。
+### 性能提升，价格不变
 
-商汤将模型概括为“快、准、便宜”，目标并不只是聊天应用，也包括视觉智能体、机器人、工业巡检以及其他需要感知环境并作出下一步判断的系统。目前公开材料尚未给出完整技术报告、详细评测方法或独立测试结果，模型的具体开放范围也需要以官方仓库和模型卡为准。
+Hy4.1 Flash 延续 Hy4 Flash 的 2200 亿总参数规模、约 120 亿激活参数和 100 万 token 上下文窗口。腾讯称，新模型重点提升了 PPT、Word 文档和表格处理能力，也改善了前端代码生成，以及网页操作、表单填写和文件整理等任务。
 
-### 为什么重要
+在 OSWorld 2.1 电脑操作基准中，Hy4.1 Flash 的任务成功率为 74.9%，比 Hy4 Flash 提高 6.8 个百分点。腾讯还称，根据志愿者反馈，新模型速度提升 25%，总 token 消耗下降超过 30%。价格则维持不变：输入每百万 token 0.5 元，输出 2 元，缓存命中 0.02 元。
 
-这次发布的价值，在于它显示开源模型竞争正在从“参数越大越好”转向“能否低成本落地”。4B规模更容易部署在本地服务器、边缘设备和预算敏感的生产系统中，也更适合需要持续处理图像、视频或空间信息的应用。
+### 为什么值得关注
 
-但“决策模型”并不自动等于具备前沿能力。许可证、权重是否完整开放、能否复现实验结果，以及模型在陌生环境中的稳定性，仍是关键未知数。猫叔判断，真正值得关注的不是4B这个数字本身，而是商汤能否把全模态推理做成可被机器人和行业软件长期调用的基础组件。
+这次发布的看点在于，腾讯同时给出了开放权重、推理框架首日适配，以及 WorkBuddy、元宝、企业微信、QQ、腾讯新闻和 OpenRouter 等多渠道落地。Hy4.1 Flash 因此不只是一次产品更新，也是在争夺高频智能体任务的实际部署入口。
+
+需要注意的是，授权条款对超过特定营收或用户规模的模型服务商提出了额外要求，OSWorld 成绩目前也主要来自厂商披露，尚未经过独立审计。即便如此，100 万 token 上下文、电脑操作能力和不变的低价组合，仍让它成为今天亚洲 AI 市场最清晰的信号之一：开放模型正在从“可下载”走向“可执行”。
+
+### 猫叔判断
+
+腾讯真正押注的不是 220B 参数，而是权重与 vLLM、SGLang 同日到位；部署门槛降了，商业授权仍可能卡住大规模托管。
 
 **原始信源**
 
-- [商汤发布 SenseNova Decision 4B 轻量级开源全模态决策与定位模型](https://www.ithome.com/1/046/560.htm)
-- [SenseTime FAQ](https://sensetime.com/cn/faq)
+- [Tencent Hunyuan Hy4.1 Flash on Hugging Face](https://huggingface.co/tencent/Hy4.1-flash)
+- [Tencent-Hunyuan/Hy4.1-flash GitHub repository](https://github.com/Tencent-Hunyuan/Hy4.1-flash)
+- [腾讯混元发布 Hy4.1 flash 模型](https://www.ithome.com/1/046/799.htm)
 
-原文链接：[商汤开源 SenseNova Decision 4B，押注轻量多模态决策｜猫叔的AI资讯雷达](https://mmlong818.github.io/ai-pulse/zh/articles/sensnova-decision-4b-open-model.html)
+原文链接：[腾讯开源混元 Hy4.1 Flash，强化低成本智能体｜猫叔的AI资讯雷达](https://mmlong818.github.io/ai-pulse/zh/articles/tencent-hy41-flash-open-weights.html)
 
 ---
 
-## 2. 上海推出 Token 补贴，扶持 AI 驱动的“一人公司”
+## 2. OpenAI为 ChatGPT 和 Codex 加入立体声生成功能
 
-上海出台“沪十条”，为符合条件的AI初创微型企业提供每月最高5000元Token额度，最高支持5万元。
+OpenAI 在 ChatGPT 和 Codex 中上线文本生成分层立体声音频，可制作音效、环境声、配乐和合成语音。
 
-### 发生了什么
+OpenAI 为 ChatGPT 和 Codex 加入专用声音生成模型，付费用户可以通过文字提示生成分层立体声音频。这项能力面向游戏、视频、动画及其他创意项目，试图把原本需要独立音频工具完成的工作直接放进 AI 工作流。
 
-上海推出面向 AI 驱动初创微型企业的政策包，重点扶持通常被称为“一人公司”的 OPC。根据12月23日公布的政策信息，符合条件的企业每月可获得最高5000元的 Token 补贴，累计上限为5万元。
+### 从文字生成声音场景
 
-这并不只是发放云服务抵扣券。上海还提出设立面向 OPC 的专项基金，鼓励区级配套支持，建设汇集智能体和工具组件的云端技能库，发布应用场景目录，并推动政府、事业单位和国企使用 OPC 产品。政策希望吸引的不是偶尔用AI写文案的小团队，而是把模型和智能体作为经营核心的微型企业。
+用户可以描述音效、环境声、器乐和语音，并指定它们在场景中的出现时间。OpenAI 称，系统能够组合完整的分层声音景观；在 GPT-6.3 Astra 的配合下，还可以利用项目中的视觉和音频上下文，让声音与画面事件保持同步。
 
-### 为什么重要
+目前，这项功能已在桌面端和网页端向 Go 及以上付费 ChatGPT 套餐开放，也接入 Codex，但尚未提供 API。OpenAI 文档显示，系统只能根据文字生成新的音频，不能编辑用户上传的录音；对话和旁白可以使用合成声音，但不支持声音克隆。
 
-这项政策把一种正在成形的创业模式正式纳入城市产业政策：极小团队借助基础模型、智能体和自动化软件，覆盖研发、营销、运营和客服等环节。对早期公司来说，补贴实际 Token 消耗，能够直接缓解试错期和刚开始获客时最确定的一项支出。
+### 为什么值得关注
 
-但 Token 补贴本身无法制造客户、独有数据或稳定的销售渠道。政策也可能催生一批在补贴期内活跃、补贴结束后迅速收缩的公司。猫叔认为，真正有含金量的不是每月5000元，而是上海能否把模型额度、智能体工具库和公共采购渠道连成一条创业基础设施，让企业留下可持续的收入，而不是只留下调用记录。
+这次更新的战略意义在于，生成式 AI 正从文字、图片和视频继续延伸到完整的声音制作。OpenAI 把声音生成放进 ChatGPT 和 Codex，实际上是在把产品从聊天入口推向创作工作台。Codex 的接入尤其值得注意：开发者可以在写代码的同时，为游戏或互动媒体快速制作声音原型。
 
-**原始信源**
+不过，限制也很明确：不能编辑上传音频，没有 API，且付费用户仍受使用额度约束。因此，它目前更像 ChatGPT 内部的创作能力，而不是面向专业音频公司的基础设施。它能否成为真正的生产工具，取决于时序、连续性和可控性是否足够稳定，而不只是偶尔生成一段听起来不错的声音。
 
-- [Shanghai to Issue AI Subsidies for Micro-Startups](https://www.citynewsservice.cn/articles/china-biz-buzz/tech/shanghai-to-issue-ai-subsidies-for-micro-startups-amyyxl4m)
-- [上海设立专项基金、发放词元补贴！支持OPC创新创业](https://finance.eastmoney.com/a/202612233962220160.html)
-- [Shanghai OPC token credits of up to RMB 5,000 a month](https://chinaopc.com/en/article/shanghai-opc-token-credit-december)
+### 猫叔判断
 
-原文链接：[上海推出 Token 补贴，扶持 AI 驱动的“一人公司”｜猫叔的AI资讯雷达](https://mmlong818.github.io/ai-pulse/zh/articles/shanghai-ai-token-subsidies.html)
-
----
-
-## 3. 物原科技发布 TensorAxiom，押注通用物理基础模型
-
-物原科技发布 TensorAxiom，称其覆盖12个领域、30项仿真任务，并实现约千倍加速。
-
-### 发生了什么
-
-中国初创公司物原科技发布 TensorAxiom，一款面向工业仿真的通用物理基础模型。公司称，模型围绕八类基本物理机制训练，预训练数据超过1亿条仿真样本，覆盖100多万种三维几何结构。
-
-据12月23日发布的报道，TensorAxiom 已在具身智能、飞机空气动力学、半导体制造、储能和地下勘探等12个领域的30项仿真任务中接受测试。公司宣称模型达到工业级精度，仿真速度约为传统流程的千倍，并开展了三项实物对照实验，包括3D打印、风洞测试和专业测量，以验证仿真优化结果能否在现实中重现。
-
-### 为什么重要
-
-AI辅助工程的瓶颈并不只在于生成设计方案，更在于逐一验证这些方案是否符合物理规律、材料约束和安全要求。如果同一个模型能跨领域迁移有用的物理表示，工程师就能在投入高保真仿真或实体样机之前，先筛选更多方案。
-
-不过，目前的关键数字仍来自公司披露，不能直接视为已被独立验证的行业基准。跨领域“工业级精度”可能掩盖不同的误差容忍度、求解器基线和测试难度；所谓千倍加速，也必须证明没有牺牲高风险工程中的安全裕量。猫叔认为，TensorAxiom最值得看的地方，是它把物理AI从一组定制化模拟器，推进成了一个试图复用的基础模型命题。
+OpenAI 现在能生成声音，却不能编辑上传音频，也没有 API；这是 ChatGPT 的工作流入口，不是专业音频平台的底座。
 
 **原始信源**
 
-- [物原科技发布 TensorAxiom，推动工业仿真迈入通用物理基础模型时代](https://www.cinn.cn/shangxun/2026/12-23/jk3KeVgk.html)
+- [Sound generation in ChatGPT and Codex](https://community.openai.com/t/sound-generation-in-chatgpt-and-codex/1447015)
+- [OpenAI Sound System Card](https://deploymentsafety.openai.com/sound)
+- [Generating sound in ChatGPT and Codex](https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex)
 
-原文链接：[物原科技发布 TensorAxiom，押注通用物理基础模型｜猫叔的AI资讯雷达](https://mmlong818.github.io/ai-pulse/zh/articles/tensoraxiom-industrial-physics-model.html)
+原文链接：[OpenAI为 ChatGPT 和 Codex 加入立体声生成功能｜猫叔的AI资讯雷达](https://mmlong818.github.io/ai-pulse/zh/articles/openai-chatgpt-codex-sound-generation.html)
 
 ## 一句话快讯
-- Uber称其数据仓库技能在测试中胜率87%，工具调用减少13%，延迟降低31%。（[InfoQ 中文](https://www.infoq.cn/article/iJjwo0ADasjXiAthrzyi?utm_source=rss&utm_medium=article)）
-- Cohere宣布与Aleph Alpha的业务合并协议已获监管批准并正式完成。（[X @cohere](https://x.com/cohere/status/2135691890712297700)）
-- Mistral宣布推出Max订阅档位，为用户提供更高容量模型的使用权限。（[X @MistralAI](https://x.com/MistralAI/status/2135646884492714155)）
-- Sakana AI称，monoAI Robotics正用Sakana Namazu为护理设施送餐机器人进行自主判断和通知生成。（[X @SakanaAILabs](https://x.com/SakanaAILabs/status/2135642815581352290)）
-- 量子位报道，英伟达物理仿真引擎底层采用了一位中国冠军研究者的相关技术。（[量子位](https://www.qbitai.com/2026/12/518985.html)）
-- 量子位称，一款国产1250亿参数生命科学模型在多项评测中超过GPT-6.2 Astra。（[量子位](https://www.qbitai.com/2026/12/518952.html)）
-- 西湖大学借助阿里AI研发的帕金森病候选药物获得FDA人体试验许可。（[量子位](https://www.qbitai.com/2026/12/518946.html)）
-- Midjourney宣布将在东京举办面向当地用户与创作者的小型年末社区活动。（[X @midjourney](https://x.com/midjourney/status/2135578909936919029)）
-- Sakana AI宣布Fugu Max v2除API外，也已接入Sakana Chat和手机应用免费体验。（[X @SakanaAILabs](https://x.com/SakanaAILabs/status/2135567318331556184)）
-- OpenAI现要求前沿推理研究运行前获得安全论证批准，并由Control Room自动暂停相关工作负载。（[SiliconANGLE](https://siliconangle.com/2026/12/22/openai-makes-safety-cases-mandatory-for-all-frontier-ai-research-projects/)）
-- Artificial Analysis称，目前已有14款美国开放权重模型在其Progress Index上超过gpt-oss-120b。（[X @ArtificialAnlys](https://x.com/ArtificialAnlys/status/2135548226854085047)）
-- SambaNova正把推理系统定位为适配现有数据中心，而不是要求企业建设专用AI工厂。（[SiliconANGLE](https://siliconangle.com/2026/12/22/sambanova-sustainable-inference-aifactoriesdatacenters/)）
-- Artificial Analysis发布AA-AgentPerf结果，从任务成功率、效率和工具使用行为比较多种智能体系统。（[Artificial Analysis](https://x.com/ArtificialAnlys/status/2135525890364952745)）
+- 亚马逊云科技为 AI 智能体引入硬预算控制，避免账单告警出现时成本已经大幅累积。（[InfoQ 中文](https://www.infoq.cn/article/gVI3R84XyoOflhtsJRkb?utm_source=rss&utm_medium=article)）
+- 一套国产 AI 系统据报道在新药结构预测中取得 82% 的首选成功率。（[量子位](https://www.qbitai.com/2026/12/519324.html)）
+- 北大系团队推出科研个人智能体 Fili，可从论文追踪一路延伸到实验工作。（[量子位](https://www.qbitai.com/2026/12/519301.html)）
+- 腾讯混元宣布，Hy4.1 Flash 获得 vLLM 与 SGLang 两大推理框架的首日支持。（[X @TencentHunyuan](https://x.com/TencentHunyuan/status/2136013556261015944)）
+- Claude Code 之父透露自己已告别命令行，显示编程工作流正转向更可视化或更隐形的交互方式。（[量子位](https://www.qbitai.com/2026/12/519147.html)）
+- 谷歌发布 Gemini Helium，提供百万 token 上下文，标价为每百万输入 token 1.5 美元、输出 token 7.5 美元。（[MarkTechPost](https://www.marktechpost.com/2026/12/23/google-gemini-helium-release/)）
+- OpenAI 发布 GPT-6.2 Cyber，据报道在 ExploitBench Plus 网络安全测试中取得 82.7% 分数。（[MarkTechPost](https://www.marktechpost.com/2026/12/23/openai-gpt-6-2-cyber-release/)）
+- Artificial Analysis 测试显示，Gemini Helium 在编程智能体指数得分 50，且比 Gemini 4 Hydrogen 使用更少轮次、成本更低。（[X @ArtificialAnlys](https://x.com/ArtificialAnlys/status/2135980867759857671)）
+- WPS 展示了一款面向职场人的 AI 助手，主打接管年终汇报等繁琐任务。（[量子位](https://www.qbitai.com/2026/12/519165.html)）
+- 可灵 AI 转发用户分析称，Kling 4.5 Preview 在文生视频和图生视频中均排名第一。（[X @Kling_ai](https://x.com/Kling_ai/status/2135928273834295543)）
+- 亚马逊云科技为 Bedrock AgentCore 引入第三方护栏，让智能体开发者可在生产流程中接入外部安全控制。（[AWS Machine Learning](https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/)）
+- Physical Intelligence 创始人 Pieter Abbeel 称，机器人或能在一年内学会组装家具。（[IT之家](https://www.ithome.com/1/046/636.htm)）
+- 微软新版 Windows 11 照片应用据称大量核心代码由 AI 生成。（[IT之家](https://www.ithome.com/1/046/635.htm)）
+- Google AI Studio 负责人 Logan Kilpatrick 称，个人 AI 智能体会让日常生活像第二份工作。（[Interface Wire](https://interfacewire.com/articles/1-google-ai-studio-chief-personal-ai-agents-make-life-feel-like-work)）
 
 ---
 
-完整日报：[12月23日晚报网页](https://mmlong818.github.io/ai-pulse/zh/day/2026-12-23.html)
+完整日报：[12月24日晚报网页](https://mmlong818.github.io/ai-pulse/zh/day/2026-12-24.html)
 
 历史存档：[猫叔的AI资讯雷达存档](https://mmlong818.github.io/ai-pulse/zh/archive.html)
 
