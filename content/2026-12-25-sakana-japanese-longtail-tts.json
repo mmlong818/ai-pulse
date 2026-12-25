@@ -1,0 +1,36 @@
+{
+  "slug": "sakana-japanese-longtail-tts",
+  "title": "Sakana AI releases open Japanese TTS for rare kanji",
+  "summary": "Sakana AI released open weights and a benchmark aimed at fixing a persistent Japanese TTS weakness: misreading written words rare in speech.",
+  "body": "## What happened\n\nSakana AI released the weights for a Japanese text-to-speech model focused on reading written language, alongside a new benchmark called SpeechFreq-Yomi. The release targets a specific failure mode in speech synthesis: models learn heavily from spoken transcripts, yet are often asked to read books, webpages and formal documents containing kanji words that rarely occur in conversation.\n\nThe model was trained from Qwen3-TTS-1.7B-Base with additional data designed to correct pronunciation errors. Sakana says it generated 139,000 hours of speech using ruby annotations, then used those examples to teach the system how difficult written words should be read. The company has also published the model weights, inference code and benchmark materials, although the weights use a non-commercial license.\n\n## The evidence\n\nSpeechFreq-Yomi divides Japanese words into frequency bands based on their presence in spoken transcripts and tests 15,150 sentences. Sakana reports 96.6% overall accuracy. For words absent from its transcript sample, accuracy rose from 50.0% with real-speech fine-tuning alone to 92.0% after adding its HTR Dataset. The model also scored 95.6% on a benchmark covering Japan’s 2,136 common-use kanji.\n\nThose are vendor-reported results, and the benchmark measures pronunciation correctness rather than naturalness, prosody or expressive range. Sakana acknowledges that the model still produces a narrower range of speaking rates than human speech.\n\n## Why it matters\n\nThis is a useful example of specialization beating scale on a practical language problem. Accurate reading of names, legal terms, historical vocabulary and technical Japanese is essential for accessibility, publishing and document narration. The open release also gives researchers a reproducible way to measure long-tail pronunciation errors instead of hiding them inside an average score. Its commercial restriction and unresolved naturalness gap limit immediate product impact, but the benchmark may prove more durable than the model itself.",
+  "title_zh": "Sakana AI开源日语TTS，专攻生僻汉字读音",
+  "summary_zh": "Sakana AI发布日语TTS开放权重与SpeechFreq-Yomi基准，针对语音数据中罕见、却常见于书面语的汉字误读问题。",
+  "body_zh": "## 发生了什么\n\nSakana AI发布了一款面向书面语朗读的日语文本转语音模型权重，同时推出SpeechFreq-Yomi评测基准。它瞄准的是语音合成中的一个具体短板：模型大量学习口语转写，却经常需要朗读书籍、网页和正式文件，而其中不少汉字词在日常对话里极少出现。\n\n这款模型基于Qwen3-TTS-1.7B-Base继续训练，并加入专门纠正读音错误的数据。Sakana称，团队利用带注音标记的数据合成了13.9万小时语音，再用这些样本训练模型掌握生僻书面词的正确读法。模型权重、推理代码和评测材料均已公开，但权重采用非商业许可。\n\n## 数据怎么看\n\nSpeechFreq-Yomi根据词语在口语转写中的出现频率划分区间，共测试1.515万条句子。Sakana公布的结果显示，模型整体准确率为96.6%。对于从未出现在样本转写中的词语，单独使用真实语音微调时准确率为50.0%，加入HTR Dataset后提升至92.0%。在覆盖日本2136个常用汉字的另一项测试中，模型取得95.6%。\n\n这些数字来自Sakana自测，衡量的是读音正确率，不等于声音自然度、语速变化或情感表现。公司也承认，模型的语速分布仍比真人更窄。\n\n## 为什么重要\n\n这不是靠更大模型解决一切问题的案例，而是一个专业数据集击中了语言应用中的长尾缺陷。人名、法律术语、历史词汇和技术日语的正确朗读，直接关系到无障碍服务、出版和文档播报。开放权重之外，SpeechFreq-Yomi还提供了一个可复现的测量方法，让研究者不必再用平均分掩盖生僻词错误。非商业许可和自然度不足限制了它的即时商业价值，但这个基准或许比模型本身更有长期影响。",
+  "tags": [
+    "Open Source",
+    "AIGC",
+    "Research"
+  ],
+  "sources": [
+    {
+      "title": "TTS Learns from Speech, So It Misreads Writing",
+      "url": "https://pub.sakana.ai/j-tts/"
+    },
+    {
+      "title": "Sakana AI official release post",
+      "url": "https://x.com/SakanaAILabs/status/2136108266761716107"
+    },
+    {
+      "title": "LongTail-TTS model repository",
+      "url": "https://github.com/SakanaAI/longtail-tts"
+    }
+  ],
+  "featured": true,
+  "featured_reason": "It turns a neglected language-specific failure mode into an open model and a measurable benchmark with clear real-world relevance.",
+  "featured_reason_zh": "它把长期被忽视的日语长尾误读问题，转化为开放模型和可复现基准，影响明确且具有全球语言技术价值。",
+  "cat_take_zh": "92%的生僻词读音准确率有价值，但非商业许可限制了落地速度",
+  "cat_take_en": "The 92% rare-word accuracy is meaningful, but its non-commercial license sharply limits immediate deployment.",
+  "date": "2026-12-25",
+  "published": "2026-12-24T14:34:00Z",
+  "published_at": "2026-12-25T01:00:05.748Z"
+}
