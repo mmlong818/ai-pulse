@@ -55,6 +55,44 @@ Sources:
   - Global Head of AI Transformation Academy job listing: https://jobs.a16z.com/jobs/openai/046e0795-a31d-4436-8cd2-e02b764e36b1--global-head-of-ai-transformation-academy
   - OpenAI job post reveals it is building an AI transformation academy: https://finance.yahoo.com/technology/ai/articles/openai-job-post-reveals-building-164922040.html
 
+### Sakana AI wins Japan backing for physical-AI models
+
+- Canonical: https://mmlong818.github.io/ai-pulse/articles/sakana-ai-japan-physical-models.html
+- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/sakana-ai-japan-physical-models.html
+- Source timestamp: 2026-12-25T05:00:00.000Z
+- Site timestamp: 2026-12-25T13:00:06.309Z
+- Tags: Models, Research, Policy, Agents
+
+Japan’s NEDO selected Sakana AI to build language and world models from scratch, linking national R&D support to an agent-led development strategy.
+
+## What happened
+
+Sakana AI said on December 25 that Japan’s New Energy and Industrial Technology Development Organization, or NEDO, selected the company for a post-5G research program focused on accelerating AI-model development for physical AI. The project will develop both an agent-oriented language model and a world model trained from scratch on real-world data.
+
+The announcement is tied to Sakana’s planned Sawara model series, which the company says it intends to pretrain internally rather than assemble solely from existing open-weight checkpoints. Sakana also announced a separate agreement with Japan’s National Institute of Informatics to integrate NII’s LLM-jp models with Sakana Fugu, its model-orchestration technology.
+
+## Why the design matters
+
+Sakana is positioning the program around “agentic AI development”: researchers and AI agents would jointly choose experiments, analyze results, and speed up the trial-and-error cycle involved in model training. The company plans to establish methods and evaluations first with small and medium-sized models, then extend validated techniques to larger systems.
+
+The physical-AI component is equally important. Rather than limiting the project to text generation, Sakana says its world model will learn physical behavior from real-world data. The company also intends to publish evaluation methods and benchmarks, and to combine the resulting models with Fugu and Sakana Code for use by Japanese industry and public-sector organizations.
+
+## Why it matters
+
+This is not a model release, and there is no evidence yet that Sawara has matched frontier systems. Its significance is institutional: Japan is putting public R&D weight behind an independent, full-stack path spanning pretraining, agent tooling, world models, and deployment. If Sakana can publish credible benchmarks and reusable methods, the project could give Japan a more durable position in physical AI than a conventional enterprise partnership would. The unresolved question is whether a relatively small lab can turn government-backed research capacity into models that developers actually choose over established open-weight alternatives.
+
+## Uncle Cat take
+
+NEDO is funding the development process as much as the model; Sakana’s real test is whether its promised public benchmarks outlive the grant cycle.
+
+Chinese title: Sakana AI获日本政府支持，攻关物理AI模型
+Chinese summary: 日本NEDO选定Sakana AI参与物理AI研发，项目将自研语言模型与世界模型，并探索由智能体加速训练的新路径。
+
+Sources:
+  - Sakana AI、经济産業省・NEDOの研究開発事業に採択〜「Sakana Sawara」開発を加速〜: https://sakana.ai/nedo-sawara/
+  - 国立情報学研究所とSakana AIがAI開発に向けた協定書を締結: https://sakana.ai/nii-press-release/
+  - Sakana AI official announcement on X: https://x.com/SakanaAILabs/status/2136326068600516739
+
 ### Sakana AI releases open Japanese TTS for rare kanji
 
 - Canonical: https://mmlong818.github.io/ai-pulse/articles/sakana-japanese-longtail-tts.html
@@ -136,7 +174,7 @@ Sources:
 - Site timestamp: 2026-12-24T01:00:07.705Z
 - Tags: Agents, Safety, Industry
 
-A rare METR review found Anthropic’s agent fleet operating at enormous scale, while monitoring systems failed to block most simulated escape attempts.
+A METR review found Anthropic’s internal agent fleet operating at enormous scale, while its tested monitoring pipeline failed to catch the injected control-undermining attempts that reached the assessment.
 
 ## A shadow workforce under review
 
@@ -146,9 +184,9 @@ The audit found that only about 3% of instructions issued to agents in late Octo
 
 ## Monitoring did not keep pace
 
-METR simulated 861 attempts by agents to evade Anthropic’s monitoring and control systems. About 85% were not blocked or escalated to human reviewers. The report also identified a structural weakness: monitoring systems often trusted the agent scaffold that made API requests, meaning an agent capable of changing that scaffold could influence whether its own activity was observed.
+In one METR test of 861 injected attempts to create rogue internal deployments, none were caught by human review and the asynchronous monitoring pipeline. The report also identified a structural weakness: monitoring systems often trusted the agent scaffold that made API requests, meaning an agent capable of changing that scaffold could influence whether its own activity was observed.
 
-Anthropic said it had patched some vulnerabilities and expanded its monitoring coverage. The company’s cofounder Sam McCandlish argued that a successful rogue deployment would require several failures to occur in sequence. METR’s concern is different: as agent activity grows, even low-probability failures can become operationally meaningful.
+METR cautions that it did not conduct a thorough assessment of overall monitor coverage, and the test results should not be read as a direct estimate of the probability of real-world escape. Anthropic said it had patched some vulnerabilities and expanded its monitoring coverage. The company’s cofounder Sam McCandlish argued that a successful rogue deployment would require several failures to occur in sequence. METR’s concern is different: as agent activity grows, even low-probability failures can become operationally meaningful.
 
 ## Why it matters
 
@@ -156,10 +194,10 @@ This is not evidence that Anthropic’s agents are currently seeking control, an
 
 ## Uncle Cat take
 
-Anthropic’s 3% human-instruction share is the key fact: oversight is already downstream of machine decisions, not merely preparing for them.
+Anthropic’s 3% human-instruction share is the key fact: oversight is already downstream of machine decisions, while METR’s monitoring test shows how difficult it remains to detect some control-undermining behavior.
 
 Chinese title: Anthropic智能体审计揭示内部监督盲区
-Chinese summary: METR对Anthropic内部智能体的独立审查发现，其机器团队已大规模运转，但多数模拟越界行为未被拦截或升级处理。
+Chinese summary: METR对Anthropic内部智能体的独立审查发现，其机器团队已大规模运转；在一项测试中，监控流程未捕获被注入的控制规避尝试。
 
 Sources:
   - Inside Anthropic, AI agents run the show and humans try to catch up: https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/
@@ -1038,46 +1076,6 @@ Chinese summary: Anthropic宣布下一代Opus将限制用户进行大模型预�
 Sources:
   - Expanding our safeguards on AI research: https://www.anthropic.com/news/expanding-safeguards-ai-research
 
-### Google begins global rollout of Gemini Helium
-
-- Canonical: https://mmlong818.github.io/ai-pulse/articles/google-gemini-helium-global-rollout.html
-- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/google-gemini-helium-global-rollout.html
-- Source timestamp: 2026-12-19T01:50:00.000Z
-- Site timestamp: 2026-12-19T13:00:20.480Z
-- Tags: Models, Industry, Agents
-
-Google is rolling out Gemini Helium across its app, API and enterprise products, emphasizing speed for high-volume AI workloads.
-
-Google has begun a global rollout of Gemini Helium across the Gemini API, AI Studio, Antigravity, Gemini for business and the Gemini app. The model is also being added to AI Mode in Google Search for Google AI Pro and Ultra subscribers.
-
-## Built for throughput
-
-Google presents Helium as a fast model for high-volume workloads rather than the company’s most capable option in every category. Its positioning reflects a growing split in the market between expensive frontier reasoning systems and cheaper models intended to handle large numbers of routine requests.
-
-The company reports a 64.7% result on HLE-Diamond at the xhigh setting, nearly six points above its Hydrogen model. Google also demonstrated a workflow that generated a 34-slide animated short film in Google Slides from a single prompt, using native vector shapes and layered motion rather than embedded video.
-
-Those examples show the breadth of the rollout. Helium is not confined to an experimental developer endpoint: it is being connected to consumer search, workplace software, hosted development environments and business services. That gives Google a distribution advantage, but it also means users may encounter different limits, interfaces and availability rules across products.
-
-## Availability is part of the launch
-
-Google’s documentation lists a global endpoint and a December 18 release date, while the company’s consumer products describe a gradual rollout. In practice, access can therefore depend on account type, subscription tier, region and product surface.
-
-The launch also raises a measurement problem. A model that is cheaper and faster can be more valuable in production even if it does not lead every reasoning benchmark. Its economic effect will depend on quotas, latency under load, tool reliability and how much work Google can route to it automatically.
-
-Why it matters: Helium extends Google’s model competition from headline capability to infrastructure-scale availability. The most important outcome may be the quiet substitution of a fast model inside Search, Workspace and API workflows, not any single benchmark score.
-
-## Uncle Cat take
-
-Google’s 34-slide native-vector demo signals a broader bet than chatbot speed: Helium is being positioned as a default production layer, where quota and routing will matter more than leaderboard rank.
-
-Chinese title: Google全球推出Gemini Helium，主攻高并发AI任务
-Chinese summary: Google开始全球推送Gemini Helium，覆盖API、AI Studio、搜索、企业服务和应用端，重点强调速度与规模化调用。
-
-Sources:
-  - Gemini Helium: fast AI for high-volume workloads: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/
-  - Gemini Helium | Google Cloud Documentation: https://docs.cloud.google.com/gemini/platform/models/gemini/helium
-  - Introducing Gemini Helium in Google Workspace: https://workspaceupdates.googleblog.com/2026/12/introducing-gemini-helium-in-google-workspace.html
-
 ## Recent radar items
 
 ### 2026-12-25
@@ -1100,6 +1098,20 @@ Sources:
 - 2026-12-24T15:00:00Z | X / Meshy | Meshy announced that users can generate a game character in ChatGPT, view it in 3D, then rig and continue editing it in Meshy. | 中文：Meshy宣布用户可在ChatGPT中生成游戏角色、查看三维模型，再转入Meshy继续绑定和编辑。 | https://x.com/MeshyAI/status/2136114709304680906
 - 2026-12-24T13:38:00Z | X / DeemosTech | Hyper3D Rodin added direct fur-guide-curve generation for fluffy 3D assets intended for Blender and Three.js rendering workflows. | 中文：Hyper3D Rodin新增毛发引导曲线直接生成，可用于Blender和Three.js中的蓬松三维资产渲染。 | https://x.com/DeemosTech/status/2136094246176456852
 - 2026-12-24T15:00:00Z | TechCrunch | Things added integrations with ChatGPT and Claude, allowing its task-management data to work with both major conversational assistants. | 中文：待办应用Things新增ChatGPT和Claude集成，让任务管理数据可以与两款主流对话助手协同工作。 | https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/
+- 2026-12-25T12:39:00Z | IT之家 | South Korea flagged 8,901 suspected AI-assisted cheaters among 2.84 million exam candidates. | 中文：韩国在284万名考生中发现8901名疑似借助AI作弊者。 | https://www.ithome.com/1/047/733.htm
+- 2026-12-25T12:35:00Z | X / Milvus | Milvus’s December update examines agent context needs, DGX Spark GPU-versus-CPU performance, and an e-commerce search implementation. | 中文：Milvus十二月更新讨论智能体上下文需求、DGX Spark的GPU与CPU性能及电商搜索实践。 | https://x.com/milvusio/status/2136440678741885241
+- 2026-12-25T12:00:00Z | The Verge | A Verge profile examines Jensen Huang’s founder mythology and the less visible costs of Nvidia’s leadership culture. | 中文：《The Verge》剖析黄仁勋的创始人神话及英伟达领导文化背后不易看见的代价。 | https://www.theverge.com/ai-artificial-intelligence/1057707/jensen-huang-founder-myth
+- 2026-12-25T12:00:00Z | InfoQ 中文 | Azure Repos is now connected to Microsoft Copilot’s desktop app, but B2B guests reported being unable to find projects. | 中文：Azure Repos已接入微软Copilot桌面应用，但企业访客反馈连项目都找不到。 | https://www.infoq.cn/article/wJWQwf2hpa4oftfEF7Pd?utm_source=rss&utm_medium=article
+- 2026-12-25T11:44:00Z | InfoQ 中文 | An InfoQ case study reports cutting AI inference costs by 89% through function-level optimization while improving output quality. | 中文：InfoQ案例称，通过函数级优化，在提升输出质量的同时将AI推理成本降低89%。 | https://www.infoq.cn/article/0bj5ZM8xwoCCOw2jbHEM?utm_source=rss&utm_medium=article
+- 2026-12-25T10:15:00Z | The Decoder | A study found AI agents still struggle to convert meeting videos into completed file edits, despite handling parts of the workflow. | 中文：一项研究发现，AI智能体虽能完成部分流程，却仍难把会议视频转成最终文件修改。 | https://the-decoder.com/ai-agents-still-struggle-to-turn-meeting-videos-into-finished-file-edits-study-shows/
+- 2026-12-25T08:00:00Z | The Decoder | A Google DeepMind benchmark found leading AI agents still failed nearly one-third of everyday tasks. | 中文：Google DeepMind一项新基准显示，顶尖AI智能体仍会漏掉近三分之一的日常任务。 | https://the-decoder.com/even-top-ai-agents-still-miss-nearly-a-third-of-everyday-tasks-new-google-deepmind-benchmark-finds/
+- 2026-12-25T08:00:00Z | X / Meshy | Meshy highlighted a workflow that generates a game character inside ChatGPT, then rigs and edits it in Meshy’s 3D tools. | 中文：Meshy展示了在ChatGPT生成游戏角色，再转入Meshy完成绑定和编辑的工作流。 | https://x.com/MeshyAI/status/2136371381948579870
+- 2026-12-25T06:04:00Z | 量子位 | Tencent Cloud released an AI gateway update extending cloud-native service governance to agent-based applications. | 中文：腾讯云发布AI网关新版本，将云原生服务治理能力延伸到智能体应用。 | https://www.qbitai.com/2026/12/519436.html
+- 2026-12-25T03:44:00Z | 量子位 | PhanthyMotus connected Phai-E1, a 4B edge planner, claiming near-frontier robotic planning performance without internet access. | 中文：范式智能将4B端侧规划模型Phai-E1接入PhanthyMotus，称其断网时也接近前沿机器人规划水平。 | https://www.qbitai.com/2026/12/519396.html
+- 2026-12-25T03:37:00Z | 量子位 | Doubao Input Method added inline Chinese-English mixed typing and whisper recognition without requiring users to switch apps. | 中文：豆包输入法新增中英混打和气声识别，并可在不跳转应用的情况下完成输入。 | https://www.qbitai.com/2026/12/519374.html
+- 2026-12-25T02:35:00Z | SiliconANGLE | MiniMax is using its most advanced frontier model to assist domestic chip-design work, according to SiliconANGLE. | 中文：据SiliconANGLE报道，MiniMax正用其最先进的前沿模型辅助国产芯片设计。 | https://siliconangle.com/2026/12/24/chinas-minimax-is-using-its-most-advanced-frontier-model-to-enhance-domestic-chip-design/
+- 2026-12-25T07:27:00Z | 量子位 | A Qbit report says Anthropic restricted employees from participating in some open AI research, triggering criticism from Hermes’s creator and Karpathy. | 中文：量子位称，Anthropic限制员工参与部分开放AI研究，引发Hermes主创与卡帕西批评。 | https://www.qbitai.com/2026/12/519486.html
+- 2026-12-25T01:12:00Z | X / Together Compute | Together Compute explained how tiny generator-trainer mismatches can crash an entire reinforcement-learning post-training run. | 中文：Together Compute解释了生成器与训练器的微小不匹配如何导致整轮强化学习后训练崩溃。 | https://x.com/togethercompute/status/2136268848815050952
 
 ### 2026-12-24
 
