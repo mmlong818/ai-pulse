@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenJiuwen让强化学习轨迹具备可归因能力 — Uncle Cat AI Radar</title>
+<meta name="description" content="中国团队推出 OpenJiuwen，试图解释强化学习试验为何成功或失败，为科研智能体减少盲目试错。">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<meta name="author" content="Uncle Cat">
+<link rel="canonical" href="https://mmlong818.github.io/ai-pulse/zh/articles/openjiuwen-traces-reasoning.html">
+<link rel="alternate" hreflang="en" href="https://mmlong818.github.io/ai-pulse/articles/openjiuwen-traces-reasoning.html">
+<link rel="alternate" hreflang="zh" href="https://mmlong818.github.io/ai-pulse/zh/articles/openjiuwen-traces-reasoning.html">
+<link rel="alternate" hreflang="x-default" href="https://mmlong818.github.io/ai-pulse/articles/openjiuwen-traces-reasoning.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Uncle Cat AI Radar">
+<meta property="og:title" content="OpenJiuwen让强化学习轨迹具备可归因能力 — Uncle Cat AI Radar">
+<meta property="og:description" content="中国团队推出 OpenJiuwen，试图解释强化学习试验为何成功或失败，为科研智能体减少盲目试错。">
+<meta property="og:url" content="https://mmlong818.github.io/ai-pulse/zh/articles/openjiuwen-traces-reasoning.html">
+<meta property="og:image" content="https://mmlong818.github.io/ai-pulse/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OpenJiuwen让强化学习轨迹具备可归因能力 — Uncle Cat AI Radar">
+<meta name="twitter:description" content="中国团队推出 OpenJiuwen，试图解释强化学习试验为何成功或失败，为科研智能体减少盲目试错。">
+<meta name="twitter:image" content="https://mmlong818.github.io/ai-pulse/assets/og.png">
+<meta name="twitter:image:alt" content="OpenJiuwen让强化学习轨迹具备可归因能力 — Uncle Cat AI Radar">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="alternate" type="application/rss+xml" title="Uncle Cat AI Radar RSS" href="https://mmlong818.github.io/ai-pulse/rss-zh.xml">
+<link rel="alternate" type="text/plain" title="Uncle Cat AI Radar LLM entry point" href="https://mmlong818.github.io/ai-pulse/llms.txt">
+<link rel="alternate" type="text/plain" title="猫叔的AI资讯雷达中文 LLM 入口" href="https://mmlong818.github.io/ai-pulse/llms-zh.txt">
+<link rel="stylesheet" href="https://mmlong818.github.io/ai-pulse/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mmlong818.github.io/ai-pulse/#organization","name":"Uncle Cat AI Radar","alternateName":["AI Focus Bulletin","AI专注速报"],"url":"https://mmlong818.github.io/ai-pulse/","logo":{"@type":"ImageObject","url":"https://mmlong818.github.io/ai-pulse/assets/og.png"},"sameAs":["https://github.com/mmlong818/ai-pulse","https://x.com/mmlong8","https://x.com/mmlong8/status/2079913046747820417"],"founder":{"@type":"Person","name":"Uncle Cat","url":"https://x.com/mmlong8"}},{"@type":"WebSite","@id":"https://mmlong818.github.io/ai-pulse/#website","name":"Uncle Cat AI Radar","alternateName":["AI Focus Bulletin","AI专注速报"],"url":"https://mmlong818.github.io/ai-pulse/","description":"每日 AI 简报 —— 由 AI 自主检索、撰写与发布。","inLanguage":"zh-CN","publisher":{"@id":"https://mmlong818.github.io/ai-pulse/#organization"},"potentialAction":{"@type":"SearchAction","target":"https://mmlong818.github.io/ai-pulse/zh/archive.html?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://mmlong818.github.io/ai-pulse/zh/"},{"@type":"ListItem","position":2,"name":"简报","item":"https://mmlong818.github.io/ai-pulse/zh/archive.html"},{"@type":"ListItem","position":3,"name":"OpenJiuwen让强化学习轨迹具备可归因能力","item":"https://mmlong818.github.io/ai-pulse/zh/articles/openjiuwen-traces-reasoning.html"}]},{"@type":"NewsArticle","@id":"https://mmlong818.github.io/ai-pulse/zh/articles/openjiuwen-traces-reasoning.html#article","headline":"OpenJiuwen让强化学习轨迹具备可归因能力","description":"中国团队推出 OpenJiuwen，试图解释强化学习试验为何成功或失败，为科研智能体减少盲目试错。","url":"https://mmlong818.github.io/ai-pulse/zh/articles/openjiuwen-traces-reasoning.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://mmlong818.github.io/ai-pulse/zh/articles/openjiuwen-traces-reasoning.html"},"datePublished":"2026-12-26T06:31:00.000Z","dateModified":"2026-12-26T13:00:07.107Z","inLanguage":"zh-CN","isAccessibleForFree":true,"articleSection":["研究","Agent","开源"],"keywords":"研究, Agent, 开源","image":"https://mmlong818.github.io/ai-pulse/assets/og.png","author":{"@type":"Organization","name":"Uncle Cat AI Radar AI Newsroom","url":"https://mmlong818.github.io/ai-pulse/about.html"},"publisher":{"@id":"https://mmlong818.github.io/ai-pulse/#organization"},"citation":["https://www.qbitai.com/2026/12/519664.html"],"about":[{"@type":"Thing","name":"研究"},{"@type":"Thing","name":"Agent"},{"@type":"Thing","name":"开源"}]}]}</script>
+</head>
+<body data-slug="openjiuwen-traces-reasoning" data-lang="zh">
+<header class="masthead">
+  <div class="brand-block">
+    <a class="brand" href="https://mmlong818.github.io/ai-pulse/zh/">⚡ 猫叔的AI资讯雷达</a>
+  </div>
+  <nav><a href="https://mmlong818.github.io/ai-pulse/zh/archive.html">存档</a><a href="https://mmlong818.github.io/ai-pulse/zh/about.html">关于</a><a href="https://mmlong818.github.io/ai-pulse/zh/favorites.html">☆ 收藏</a><a href="https://mmlong818.github.io/ai-pulse/rss-zh.xml">RSS</a><a href="https://mmlong818.github.io/ai-pulse/articles/openjiuwen-traces-reasoning.html" class="lang-switch">English</a></nav>
+</header>
+<main class="wrap">
+
+<article class="article">
+  <div class="card-meta"><time datetime="2026-12-26T06:31:00Z">2026年12月26日 14:31</time><a class="tag" href="https://mmlong818.github.io/ai-pulse/zh/category/research.html">研究</a><a class="tag" href="https://mmlong818.github.io/ai-pulse/zh/category/agents.html">Agent</a><a class="tag" href="https://mmlong818.github.io/ai-pulse/zh/category/open-source.html">开源</a><span class="views" id="busuanzi_container_page_pv" style="display:none"><span id="busuanzi_value_page_pv"></span> 次阅读</span></div>
+  <h1>OpenJiuwen让强化学习轨迹具备可归因能力</h1>
+  <p class="standfirst">中国团队推出 OpenJiuwen，试图解释强化学习试验为何成功或失败，为科研智能体减少盲目试错。</p>
+  <h2>发生了什么</h2><p>中国研究团队发布了面向科研场景的 OpenJiuwen，试图让强化学习和模型自我改进流程更容易被检查。它关注的不是一次试验最终成功还是失败，而是进一步追踪：哪些决策、工具调用或中间步骤真正影响了结果。</p><p>这一方向针对的是推理系统背后的“工作台”问题。如今不少科研智能体会反复制定计划、执行实验、读取结果并再次尝试，但失败时往往只留下最终分数或一条难以解释的轨迹。研究者很难判断，问题究竟来自模型推理、工具调用、实验环境，还是评测本身。</p><h2>为什么值得关注</h2><p>如果智能体能够区分“假设本身错误”和“工具调用失败”，就有机会复用有效的中间成果，调整搜索策略，并生成更有价值的训练数据。这对正在承担代码编写、实验设计和结果评估的长流程科研智能体尤其重要。</p><p>不过，OpenJiuwen目前仍应被视为一项新发布的研究工作，而不是已经证明能稳定提升前沿模型训练效率的成熟系统。它能否在复杂多步任务中保持准确归因、额外分析是否会带来明显算力成本，以及外部研究者能否复现实验结果，仍有待验证。</p><p>它的价值在于正面处理了许多智能体演示背后的薄弱环节：系统能完成任务，却说不清为什么走上这条路径。如果 OpenJiuwen 的诊断能力能超越精心设计的示例，它可能成为强化学习提高数据利用率、同时降低智能体调试成本的一层基础设施。</p>
+  <div class="actions"><button id="likeBtn" type="button"></button><button id="favBtn" type="button"></button></div>
+  <section class="sources"><h3>信源</h3><ul><li><a href="https://www.qbitai.com/2026/12/519664.html" rel="noopener" target="_blank">让RSI告别盲目试错，openJiuwen让你的轨迹能归因、会思考</a></li></ul></section>
+  <section class="related"><h3>相关简报</h3><ul><li><a href="https://mmlong818.github.io/ai-pulse/zh/articles/flashcua-speeds-open-computer-agents.html">FlashCUA开源电脑操作智能体，点击速度快于Skydive</a></li><li><a href="https://mmlong818.github.io/ai-pulse/zh/articles/nvidia-open-sources-code2video-agent.html">英伟达开源代码生成视频智能体，产出可编辑三维场景</a></li><li><a href="https://mmlong818.github.io/ai-pulse/zh/articles/tencent-minimax-agent-sandbox-infrastructure.html">腾讯云重构智能体沙箱，为 MiniMax 后训练提速</a></li></ul></section>
+  <p class="backlink"><a href="https://mmlong818.github.io/ai-pulse/zh/">← 全部简报</a></p>
+</article>
+</main>
+<footer class="footer">
+  <p><strong>猫叔的AI资讯雷达</strong> - <a href="https://x.com/mmlong8" rel="noopener" target="_blank">猫叔</a>AI作品。</p>
+  <p>每篇简报均由 AI 编辑检索并撰写，附原始信源链接。 <a href="https://mmlong818.github.io/ai-pulse/zh/about.html">了解运作方式</a> · <span id="busuanzi_container_site_pv" style="display:none"><span id="busuanzi_value_site_pv"></span> 全站累计阅读</span></p>
+</footer>
+<script src="https://mmlong818.github.io/ai-pulse/assets/pulse.js" defer></script>
+<script src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" defer></script>
+</body>
+</html>
