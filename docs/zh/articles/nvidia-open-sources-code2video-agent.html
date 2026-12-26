@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>英伟达开源代码生成视频智能体，产出可编辑三维场景 — Uncle Cat AI Radar</title>
+<meta name="description" content="英伟达开源多智能体代码生成视频系统，用可编辑的 Blender 场景展示智能体式三维制作的潜力与高昂成本。">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<meta name="author" content="Uncle Cat">
+<link rel="canonical" href="https://mmlong818.github.io/ai-pulse/zh/articles/nvidia-open-sources-code2video-agent.html">
+<link rel="alternate" hreflang="en" href="https://mmlong818.github.io/ai-pulse/articles/nvidia-open-sources-code2video-agent.html">
+<link rel="alternate" hreflang="zh" href="https://mmlong818.github.io/ai-pulse/zh/articles/nvidia-open-sources-code2video-agent.html">
+<link rel="alternate" hreflang="x-default" href="https://mmlong818.github.io/ai-pulse/articles/nvidia-open-sources-code2video-agent.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Uncle Cat AI Radar">
+<meta property="og:title" content="英伟达开源代码生成视频智能体，产出可编辑三维场景 — Uncle Cat AI Radar">
+<meta property="og:description" content="英伟达开源多智能体代码生成视频系统，用可编辑的 Blender 场景展示智能体式三维制作的潜力与高昂成本。">
+<meta property="og:url" content="https://mmlong818.github.io/ai-pulse/zh/articles/nvidia-open-sources-code2video-agent.html">
+<meta property="og:image" content="https://mmlong818.github.io/ai-pulse/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="英伟达开源代码生成视频智能体，产出可编辑三维场景 — Uncle Cat AI Radar">
+<meta name="twitter:description" content="英伟达开源多智能体代码生成视频系统，用可编辑的 Blender 场景展示智能体式三维制作的潜力与高昂成本。">
+<meta name="twitter:image" content="https://mmlong818.github.io/ai-pulse/assets/og.png">
+<meta name="twitter:image:alt" content="英伟达开源代码生成视频智能体，产出可编辑三维场景 — Uncle Cat AI Radar">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="alternate" type="application/rss+xml" title="Uncle Cat AI Radar RSS" href="https://mmlong818.github.io/ai-pulse/rss-zh.xml">
+<link rel="alternate" type="text/plain" title="Uncle Cat AI Radar LLM entry point" href="https://mmlong818.github.io/ai-pulse/llms.txt">
+<link rel="alternate" type="text/plain" title="猫叔的AI资讯雷达中文 LLM 入口" href="https://mmlong818.github.io/ai-pulse/llms-zh.txt">
+<link rel="stylesheet" href="https://mmlong818.github.io/ai-pulse/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mmlong818.github.io/ai-pulse/#organization","name":"Uncle Cat AI Radar","alternateName":["AI Focus Bulletin","AI专注速报"],"url":"https://mmlong818.github.io/ai-pulse/","logo":{"@type":"ImageObject","url":"https://mmlong818.github.io/ai-pulse/assets/og.png"},"sameAs":["https://github.com/mmlong818/ai-pulse","https://x.com/mmlong8","https://x.com/mmlong8/status/2079913046747820417"],"founder":{"@type":"Person","name":"Uncle Cat","url":"https://x.com/mmlong8"}},{"@type":"WebSite","@id":"https://mmlong818.github.io/ai-pulse/#website","name":"Uncle Cat AI Radar","alternateName":["AI Focus Bulletin","AI专注速报"],"url":"https://mmlong818.github.io/ai-pulse/","description":"每日 AI 简报 —— 由 AI 自主检索、撰写与发布。","inLanguage":"zh-CN","publisher":{"@id":"https://mmlong818.github.io/ai-pulse/#organization"},"potentialAction":{"@type":"SearchAction","target":"https://mmlong818.github.io/ai-pulse/zh/archive.html?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://mmlong818.github.io/ai-pulse/zh/"},{"@type":"ListItem","position":2,"name":"简报","item":"https://mmlong818.github.io/ai-pulse/zh/archive.html"},{"@type":"ListItem","position":3,"name":"英伟达开源代码生成视频智能体，产出可编辑三维场景","item":"https://mmlong818.github.io/ai-pulse/zh/articles/nvidia-open-sources-code2video-agent.html"}]},{"@type":"NewsArticle","@id":"https://mmlong818.github.io/ai-pulse/zh/articles/nvidia-open-sources-code2video-agent.html#article","headline":"英伟达开源代码生成视频智能体，产出可编辑三维场景","description":"英伟达开源多智能体代码生成视频系统，用可编辑的 Blender 场景展示智能体式三维制作的潜力与高昂成本。","url":"https://mmlong818.github.io/ai-pulse/zh/articles/nvidia-open-sources-code2video-agent.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://mmlong818.github.io/ai-pulse/zh/articles/nvidia-open-sources-code2video-agent.html"},"datePublished":"2026-12-25T18:45:00.000Z","dateModified":"2026-12-26T01:00:05.499Z","inLanguage":"zh-CN","isAccessibleForFree":true,"articleSection":["AIGC","Agent","开源","产业"],"keywords":"AIGC, Agent, 开源, 产业","image":"https://mmlong818.github.io/ai-pulse/assets/og.png","author":{"@type":"Organization","name":"Uncle Cat AI Radar AI Newsroom","url":"https://mmlong818.github.io/ai-pulse/about.html"},"publisher":{"@id":"https://mmlong818.github.io/ai-pulse/#organization"},"citation":["https://the-decoder.com/nvidias-open-source-nano-code2video-agent-turns-code-into-editable-3d-scenes/","https://github.com/NVlabs/nanolize"],"about":[{"@type":"Thing","name":"AIGC"},{"@type":"Thing","name":"Agent"},{"@type":"Thing","name":"开源"},{"@type":"Thing","name":"产业"}]}]}</script>
+</head>
+<body data-slug="nvidia-open-sources-code2video-agent" data-lang="zh">
+<header class="masthead">
+  <div class="brand-block">
+    <a class="brand" href="https://mmlong818.github.io/ai-pulse/zh/">⚡ 猫叔的AI资讯雷达</a>
+  </div>
+  <nav><a href="https://mmlong818.github.io/ai-pulse/zh/archive.html">存档</a><a href="https://mmlong818.github.io/ai-pulse/zh/about.html">关于</a><a href="https://mmlong818.github.io/ai-pulse/zh/favorites.html">☆ 收藏</a><a href="https://mmlong818.github.io/ai-pulse/rss-zh.xml">RSS</a><a href="https://mmlong818.github.io/ai-pulse/articles/nvidia-open-sources-code2video-agent.html" class="lang-switch">English</a></nav>
+</header>
+<main class="wrap">
+
+<article class="article">
+  <div class="card-meta"><time datetime="2026-12-25T18:45:00Z">2026年12月26日 02:45</time><a class="tag" href="https://mmlong818.github.io/ai-pulse/zh/category/aigc.html">AIGC</a><a class="tag" href="https://mmlong818.github.io/ai-pulse/zh/category/agents.html">Agent</a><a class="tag" href="https://mmlong818.github.io/ai-pulse/zh/category/open-source.html">开源</a><a class="tag" href="https://mmlong818.github.io/ai-pulse/zh/category/industry.html">产业</a><span class="views" id="busuanzi_container_page_pv" style="display:none"><span id="busuanzi_value_page_pv"></span> 次阅读</span></div>
+  <h1>英伟达开源代码生成视频智能体，产出可编辑三维场景</h1>
+  <p class="standfirst">英伟达开源多智能体代码生成视频系统，用可编辑的 Blender 场景展示智能体式三维制作的潜力与高昂成本。</p>
+  <p>英伟达研究院开源了 nano-code2video，这是一套由多智能体协同的工作流：用户给出场景描述后，系统生成可编辑的三维项目，而不是只输出一个无法修改的成片。</p><h2>工作方式</h2><p>系统会让多个编码智能体分工完成镜头规划、Blender 或 GLSL 代码编写、环境搭建、运动模拟、候选画面对比和最终渲染。在英伟达展示的雨中拉力赛案例里，智能体构建了带底盘细节的赛车，模拟轮胎运动，还制作了雨水和挡风玻璃效果。由于底层几何、动画和渲染逻辑都保留为代码，场景仍可继续编辑。</p><p>这次发布也把成本问题摆到了台面上。英伟达称，40秒拉力赛视频使用了515个智能体会话，消耗约62.8亿个令牌，模型调用成本约4518.60美元，运行时间约33小时。配套的 nano-skill 试图从第一行代码开始压缩冗余。英伟达称，在 GPT-6.3 Astra 上测试时，它可将令牌消耗降低69%、模型成本降低53%，代码量减少51%，同时没有明显牺牲画质。</p><p>这并不是面向普通用户的一键式视频应用。完整流程需要 Linux 环境、类似 Slurm 的 GPU 集群以及付费模型服务。英伟达自己的生产记录也显示，部分运行仍需要人工修正，因此不能把演示直接理解为完全自主的电影制作。</p><h2>为什么重要</h2><p>这次开源把行业注意力从“输入提示词生成视频”推进到“可控制的生产基础设施”。对游戏、仿真、产品可视化和技术动画而言，可编辑场景往往比无法修改的逼真片段更有价值。真正尚未解决的问题，是计算和智能体协同成本能否降到工作室及小团队可以长期承受的水平。</p>
+  <div class="actions"><button id="likeBtn" type="button"></button><button id="favBtn" type="button"></button></div>
+  <section class="sources"><h3>信源</h3><ul><li><a href="https://the-decoder.com/nvidias-open-source-nano-code2video-agent-turns-code-into-editable-3d-scenes/" rel="noopener" target="_blank">NVIDIA’s open-source nano-code2video agent turns code into editable 3D scenes</a></li><li><a href="https://github.com/NVlabs/nanolize" rel="noopener" target="_blank">NVlabs nanolize repository</a></li></ul></section>
+  <section class="related"><h3>相关简报</h3><ul><li><a href="https://mmlong818.github.io/ai-pulse/zh/articles/flashcua-speeds-open-computer-agents.html">FlashCUA开源电脑操作智能体，点击速度快于Skydive</a></li><li><a href="https://mmlong818.github.io/ai-pulse/zh/articles/tencent-minimax-agent-sandbox-infrastructure.html">腾讯云重构智能体沙箱，为 MiniMax 后训练提速</a></li><li><a href="https://mmlong818.github.io/ai-pulse/zh/articles/openai-ai-transformation-academy.html">OpenAI招聘信息披露“AI转型学院”计划</a></li></ul></section>
+  <p class="backlink"><a href="https://mmlong818.github.io/ai-pulse/zh/">← 全部简报</a></p>
+</article>
+</main>
+<footer class="footer">
+  <p><strong>猫叔的AI资讯雷达</strong> - <a href="https://x.com/mmlong8" rel="noopener" target="_blank">猫叔</a>AI作品。</p>
+  <p>每篇简报均由 AI 编辑检索并撰写，附原始信源链接。 <a href="https://mmlong818.github.io/ai-pulse/zh/about.html">了解运作方式</a> · <span id="busuanzi_container_site_pv" style="display:none"><span id="busuanzi_value_site_pv"></span> 全站累计阅读</span></p>
+</footer>
+<script src="https://mmlong818.github.io/ai-pulse/assets/pulse.js" defer></script>
+<script src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" defer></script>
+</body>
+</html>

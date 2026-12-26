@@ -1,0 +1,28 @@
+{
+  "slug": "tencent-minimax-agent-sandbox-infrastructure",
+  "title": "Tencent Cloud Rebuilds Sandbox Layer for MiniMax Training",
+  "summary": "Tencent Cloud says its redesigned agent runtime can launch 160,000 sandboxes per minute, targeting the infrastructure bottleneck in reinforcement learning.",
+  "body": "Tencent Cloud has detailed more than 20 infrastructure changes made with MiniMax to support large-scale reinforcement-learning and post-training experiments for language models. The work focuses on agent sandboxes: isolated virtual environments where models write code, run programs, browse websites and learn from the results.\n\n## Removing the waiting time\n\nTencent Cloud says MiniMax’s development of models from M2.5 through M4 produced a peak of more than 10 million sandbox creations in a single day. In one example, an experiment with 2,000 tasks and 32 parallel attempts per task would require 64,000 environments to become available at roughly the same time. A small number of slow launches can leave expensive training GPUs idle and delay the entire experiment.\n\nThe redesigned Agent Runtime uses parallel lock-free scheduling, a lighter networking layer and elastic block storage. Tencent Cloud says an environment can now start in 60 milliseconds, while the service can create up to 160,000 sandboxes per minute even when different tasks require different images. It also added snapshot forking, allowing researchers to save a task at step 79 and branch multiple new attempts from that state instead of replaying the first 79 steps.\n\nAnother change separates task environments from the agent harness that controls tool use. The two image types can be built independently and combined at runtime, reducing image-management work from maintaining M×N combinations to M+N components.\n\nThese numbers come from Tencent Cloud’s own account, not an independent benchmark, and the article does not disclose comparable production results from other providers. Still, the details are significant because they identify a less visible constraint on frontier-model progress: post-training increasingly depends on running enormous numbers of cheap, stateful environments rather than simply adding more GPU hours.\n\n## Why it matters\n\nAs agents become more capable through repeated tool use, sandbox orchestration becomes part of model strategy. The winners may be determined partly by how quickly they can explore alternative trajectories, resume failed tasks and keep accelerators busy. Tencent’s work with MiniMax is an early example of cloud infrastructure being redesigned around that training loop.",
+  "title_zh": "腾讯云重构智能体沙箱，为 MiniMax 后训练提速",
+  "summary_zh": "腾讯云披露与 MiniMax 完成20余项沙箱改造，称每分钟可创建16万个环境，直击强化学习的基础设施瓶颈。",
+  "body_zh": "腾讯云披露了与 MiniMax 合作完成的20余项基础设施改造，服务于大模型强化学习和后训练实验。核心对象是智能体沙箱：模型可以在隔离的虚拟环境中写代码、运行程序、浏览网页，并根据执行结果不断调整策略。\n\n## 减少训练等待\n\n腾讯云称，MiniMax 从 M2.5 迭代到 M4 的过程中，单日沙箱创建峰值超过1000万个。按照其举例，一轮包含2000个任务、每个任务并行尝试32种方案的实验，需要约6.4万个环境同时准备就绪。只要少数沙箱启动缓慢，就可能让昂贵的训练 GPU 空等，拖慢整轮实验。\n\n改造后的 Agent Runtime 采用并行无锁调度、轻量网络架构和弹性块存储。腾讯云称，单个环境启动时间已降至60毫秒；即使不同任务需要加载不同镜像，每分钟仍可创建16万个沙箱。平台还加入快照分叉：研究人员可以把第79步的环境状态保存下来，再从这个节点同时探索多条路径，无需重新执行前79步。\n\n另一项变化是把任务环境与负责工具调用的智能体执行框架拆开。两类镜像可以独立构建，并在运行时按需组合，使维护数量从 M×N 组合减少为 M+N 个组件。\n\n这些数字来自腾讯云自述，并非独立机构的横向测试，文章也没有披露其他云厂商的可比生产数据。不过，这项工作揭示了一个常被忽略的约束：模型后训练越来越依赖海量、低成本且带状态的运行环境，而不只是继续堆叠 GPU 时长。\n\n## 为什么重要\n\n当智能体通过反复调用工具变得更强，沙箱编排就会成为模型竞争力的一部分。谁能更快探索不同轨迹、从失败节点恢复，并让加速器持续工作，谁就可能在后训练效率上占优势。腾讯与 MiniMax 的合作，正是云基础设施开始围绕这种训练循环重新设计的早期案例。",
+  "tags": [
+    "Agents",
+    "Industry",
+    "Research"
+  ],
+  "sources": [
+    {
+      "title": "腾讯云联合MiniMax完成20余项沙箱优化，为大模型强化学习提速",
+      "url": "https://www.infoq.cn/article/SSZhkXIBkKPQUHFlk898"
+    }
+  ],
+  "featured": false,
+  "featured_reason": "",
+  "featured_reason_zh": "",
+  "cat_take_zh": "每分钟16万个沙箱的价值在于少让GPU空等，但目前仍只有厂商自报数据",
+  "cat_take_en": "The useful metric is less idle GPU time, but 160,000 sandboxes per minute remains a vendor-reported claim.",
+  "date": "2026-12-26",
+  "published": "2026-12-25T16:46:00Z",
+  "published_at": "2026-12-26T01:00:05.499Z"
+}

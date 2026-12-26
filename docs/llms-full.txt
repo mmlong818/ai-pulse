@@ -19,6 +19,100 @@
 
 ## Recent briefings
 
+### FlashCUA Brings Faster Open Computer-Use Agents
+
+- Canonical: https://mmlong818.github.io/ai-pulse/articles/flashcua-speeds-open-computer-agents.html
+- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/flashcua-speeds-open-computer-agents.html
+- Source timestamp: 2026-12-25T19:35:00.000Z
+- Site timestamp: 2026-12-26T01:00:05.499Z
+- Tags: Agents, Open Source, Research
+
+Carnegie Mellon researchers released FlashCUA, an open toolkit that improves computer-agent reaction speed while exposing an accuracy trade-off.
+
+Carnegie Mellon researchers have released FlashCUA, an open-source toolkit for making existing AI models operate computers with lower interaction latency. The project targets a practical bottleneck in computer-use agents: an agent may reason correctly but still feel unusable when screenshots, model inference and mouse actions arrive too slowly.
+
+## Speed versus task success
+
+FlashCUA overlaps screen capture and model computation so the next frame can be prepared while the system is processing the previous one. It also supplies elapsed-time information and instructions intended to prevent an agent from misreading an unchanged screen as a failed action. The approach is largely systems engineering rather than a new foundation model, which makes it possible to pair the toolkit with different open models.
+
+In a 30-target reaction test reported by the researchers, FlashCUA paired with Qwen4 averaged 219 milliseconds per click, compared with 504 milliseconds for OpenAI’s Skydive. That headline advantage does not carry over cleanly to broader desktop work. On OSWorld-50, the Qwen4 configuration scored 75.8%, below Skydive’s reported 87.6% in its default mode. A four-GPU DeepSeek configuration reached a similar score to Skydive while completing tasks somewhat faster.
+
+The release is therefore not evidence that an open system has decisively surpassed Skydive. The published setup requires a high-end data-center GPU, and the repository warns that the tested models should not be deployed in production without additional training. Licensing and operational cost also remain relevant for teams that want to ship a commercial agent.
+
+## Why it matters
+
+FlashCUA shows that computer-use performance is not determined only by model intelligence. Capture pipelines, timing signals and action scheduling can change the feel of an agent substantially. The project gives developers a concrete base for experimentation, but its lower general-task score means the near-term opportunity is faster specialist agents, not a universal replacement for closed computer-use systems.
+
+Chinese title: FlashCUA开源电脑操作智能体，点击速度快于Skydive
+Chinese summary: 卡内基梅隆团队发布 FlashCUA 开源工具包，显著降低电脑操作延迟，但综合任务成功率仍落后闭源系统。
+
+Sources:
+  - FlashCUA is a fast, open-source alternative to OpenAI’s Skydive for computer use: https://the-decoder.com/flashcua-is-a-fast-open-source-alternative-to-openais-skydive-for-computer-use/
+  - Carnegie Mellon’s FlashCUA Beats Skydive on Click Speed: https://aistify.com/carnegie-mellon-flashcua-skydive-computer-agent-speed/
+
+### NVIDIA Open-Sources Agent for Editable 3D Code-to-Video
+
+- Canonical: https://mmlong818.github.io/ai-pulse/articles/nvidia-open-sources-code2video-agent.html
+- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/nvidia-open-sources-code2video-agent.html
+- Source timestamp: 2026-12-25T18:45:00.000Z
+- Site timestamp: 2026-12-26T01:00:05.499Z
+- Tags: AIGC, Agents, Open Source, Industry
+
+NVIDIA released a code-driven multi-agent system that builds editable Blender scenes, revealing both the promise and cost of agentic 3D production.
+
+NVIDIA Research has open-sourced nano-code2video, a multi-agent workflow that turns written scene descriptions into editable 3D projects rather than generating a finished video as a sealed artifact.
+
+## How it works
+
+The system coordinates coding agents that plan shots, write Blender or GLSL code, construct environments, simulate motion, compare candidate renders and assemble the final sequence. In NVIDIA’s rally-racing example, the agents built a car with chassis details, simulated tire behavior and rendered rain and windshield effects. The resulting scene remains editable because the underlying geometry, animation and rendering logic are code.
+
+The demonstration also makes the economics unusually visible. NVIDIA reports that the 40-second rally film used 515 agent sessions, consumed roughly 6.28 billion tokens and cost $4,518.60 in model usage, while running for about 33 hours. Its nano-skill is designed to reduce that burden by encouraging agents to write compact code from the beginning. With GPT-6.3 Astra, NVIDIA reports 69% lower token consumption, 53% lower model cost and 51% less code without a visible quality loss.
+
+The repository is not a turnkey consumer video app. It expects Linux infrastructure, a Slurm-style GPU cluster and paid model access for the full workflow. NVIDIA’s own production notes also document manual corrections in some runs, an important limitation for anyone interpreting the demo as autonomous filmmaking.
+
+## Why it matters
+
+The release shifts attention from prompt-to-video novelty to controllable production infrastructure. For games, simulation, product visualization and technical animation, editable scenes can be more valuable than photorealistic clips that cannot be revised. The unresolved question is whether the workflow’s large compute and coordination overhead can fall far enough for studios and smaller teams to use it routinely.
+
+Chinese title: 英伟达开源代码生成视频智能体，产出可编辑三维场景
+Chinese summary: 英伟达开源多智能体代码生成视频系统，用可编辑的 Blender 场景展示智能体式三维制作的潜力与高昂成本。
+
+Sources:
+  - NVIDIA’s open-source nano-code2video agent turns code into editable 3D scenes: https://the-decoder.com/nvidias-open-source-nano-code2video-agent-turns-code-into-editable-3d-scenes/
+  - NVlabs nanolize repository: https://github.com/NVlabs/nanolize
+
+### Tencent Cloud Rebuilds Sandbox Layer for MiniMax Training
+
+- Canonical: https://mmlong818.github.io/ai-pulse/articles/tencent-minimax-agent-sandbox-infrastructure.html
+- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/tencent-minimax-agent-sandbox-infrastructure.html
+- Source timestamp: 2026-12-25T16:46:00.000Z
+- Site timestamp: 2026-12-26T01:00:05.499Z
+- Tags: Agents, Industry, Research
+
+Tencent Cloud says its redesigned agent runtime can launch 160,000 sandboxes per minute, targeting the infrastructure bottleneck in reinforcement learning.
+
+Tencent Cloud has detailed more than 20 infrastructure changes made with MiniMax to support large-scale reinforcement-learning and post-training experiments for language models. The work focuses on agent sandboxes: isolated virtual environments where models write code, run programs, browse websites and learn from the results.
+
+## Removing the waiting time
+
+Tencent Cloud says MiniMax’s development of models from M2.5 through M4 produced a peak of more than 10 million sandbox creations in a single day. In one example, an experiment with 2,000 tasks and 32 parallel attempts per task would require 64,000 environments to become available at roughly the same time. A small number of slow launches can leave expensive training GPUs idle and delay the entire experiment.
+
+The redesigned Agent Runtime uses parallel lock-free scheduling, a lighter networking layer and elastic block storage. Tencent Cloud says an environment can now start in 60 milliseconds, while the service can create up to 160,000 sandboxes per minute even when different tasks require different images. It also added snapshot forking, allowing researchers to save a task at step 79 and branch multiple new attempts from that state instead of replaying the first 79 steps.
+
+Another change separates task environments from the agent harness that controls tool use. The two image types can be built independently and combined at runtime, reducing image-management work from maintaining M×N combinations to M+N components.
+
+These numbers come from Tencent Cloud’s own account, not an independent benchmark, and the article does not disclose comparable production results from other providers. Still, the details are significant because they identify a less visible constraint on frontier-model progress: post-training increasingly depends on running enormous numbers of cheap, stateful environments rather than simply adding more GPU hours.
+
+## Why it matters
+
+As agents become more capable through repeated tool use, sandbox orchestration becomes part of model strategy. The winners may be determined partly by how quickly they can explore alternative trajectories, resume failed tasks and keep accelerators busy. Tencent’s work with MiniMax is an early example of cloud infrastructure being redesigned around that training loop.
+
+Chinese title: 腾讯云重构智能体沙箱，为 MiniMax 后训练提速
+Chinese summary: 腾讯云披露与 MiniMax 完成20余项沙箱改造，称每分钟可创建16万个环境，直击强化学习的基础设施瓶颈。
+
+Sources:
+  - 腾讯云联合MiniMax完成20余项沙箱优化，为大模型强化学习提速: https://www.infoq.cn/article/SSZhkXIBkKPQUHFlk898
+
 ### OpenAI job listing reveals global AI transformation academy
 
 - Canonical: https://mmlong818.github.io/ai-pulse/articles/openai-ai-transformation-academy.html
@@ -288,15 +382,15 @@ Sources:
 - Site timestamp: 2026-12-24T13:00:06.458Z
 - Tags: AIGC, Models
 
-OpenAI brings text-to-sound creation to ChatGPT and Codex, generating layered effects, ambience, music and synthetic speech for creative projects.
+OpenAI is rolling out text-to-sound creation in ChatGPT and Codex, generating layered effects, ambience, music and synthetic speech for creative projects.
 
-OpenAI has added a dedicated sound-generation capability to ChatGPT and Codex, allowing paid users to create layered stereo audio from text prompts. The feature is designed for games, videos, animations and other projects that previously required separate audio tools or manual editing.
+OpenAI is rolling out a dedicated sound-generation capability in ChatGPT and Codex, allowing paid users to create layered stereo audio from text prompts. The feature is designed for games, videos, animations and other projects that previously required separate audio tools or manual editing.
 
 ## From prompts to soundscapes
 
 Users can describe individual effects, ambience, instrumental music or speech, and specify when sounds should enter a scene. OpenAI says the system can build a complete layered soundscape.
 
-The feature is currently available globally on web and desktop for all paid ChatGPT plans, as well as in Codex. It is not yet available through the API. OpenAI’s documentation also says that the system generates new audio from text rather than editing uploaded recordings, and that synthetic dialogue and narration are supported without voice cloning.
+The feature is rolling out globally to paid ChatGPT plans on web and desktop, and is available in Codex and Work in ChatGPT. It is not currently available through the API. OpenAI’s documentation also says that the system generates new audio from text rather than editing uploaded recordings, and that synthetic dialogue and narration are supported without voice cloning.
 
 ## Why it matters
 
@@ -308,8 +402,8 @@ The limitations are equally clear: no uploaded-audio editing, no API access and 
 
 The important constraint is that OpenAI offers creation but not uploaded-audio editing or API access. That makes this a strong workflow wedge inside ChatGPT, not yet infrastructure for professional audio businesses.
 
-Chinese title: OpenAI为 ChatGPT 和 Codex 加入立体声生成功能
-Chinese summary: OpenAI 在 ChatGPT 和 Codex 中上线文本生成分层立体声音频，可制作音效、环境声、配乐和合成语音。
+Chinese title: OpenAI为 ChatGPT 和 Codex 加入分层立体声生成功能
+Chinese summary: OpenAI正向 ChatGPT 和 Codex 逐步推出文本生成分层立体声音频，可制作音效、环境声、配乐和合成语音。
 
 Sources:
   - Sound generation in ChatGPT and Codex: https://community.openai.com/t/sound-generation-in-chatgpt-and-codex/1447015
@@ -360,15 +454,15 @@ Sources:
 - Site timestamp: 2026-12-23T01:00:06.242Z
 - Tags: Agents, Industry
 
-Fireworks introduced Flex and Spot serverless inference modes for background and always-on agents, offering roughly 50% discounts and different trade-offs in latency and availability; combining modes can reduce costs further for eligible workloads.
+Fireworks introduced Flex and Spot serverless inference modes for background and always-on agents, each generally priced at about 50% of Standard while making different trade-offs in latency and availability.
 
-Fireworks AI has introduced Flex and Spot, two serverless inference modes designed for background and always-on agents rather than interactive applications. The company’s current documentation generally prices each mode at about 50% below Standard, while eligible Flex Spot combinations can reduce costs further. Exact savings depend on the model and pricing path.
+Fireworks AI has introduced Flex and Spot, two serverless inference modes designed for background and always-on agents rather than interactive applications. The company’s current documentation generally prices each mode at about 50% of Standard, although supported models and exact pricing exceptions vary.
 
 ## Different agents, different service levels
 
-Flex is intended for jobs that can tolerate slower responses, including background assistants, evaluations, data generation and batch-style work. Spot uses the same models and API at a lower price but is best effort: under heavy demand, requests may be delayed or return 429 or 503 errors. Fireworks does not automatically move Spot requests back to Standard, so applications must be designed to retry or tolerate interruptions.
+Flex is intended for jobs that can tolerate slower responses, including background assistants, evaluations, data generation and batch-style work. It uses designated Flex model IDs and is described as slower than Standard, but it is not preempted. Spot is intended for work that does not need an immediate answer, such as evaluations, data generation, background and batch jobs. It provides best-effort availability: under heavy demand, requests may be delayed or return 429 or 503 errors.
 
-The tiers are exposed through Fireworks’ OpenAI-compatible and Anthropic-compatible APIs. Fireworks says they are useful for personal agents that monitor calendars, inboxes and task lists in the background. Model availability and account eligibility vary, and the documentation should be checked before deployment.
+Spot requests are not automatically moved back to Standard. Applications must retry or explicitly fall back to Standard when necessary. The tiers are exposed through Fireworks’ OpenAI-compatible and Anthropic-compatible APIs, but model availability and account eligibility vary and the documentation should be checked before deployment.
 
 ## Why it matters
 
@@ -381,7 +475,7 @@ The constraint is operational rather than technical. Teams must classify tasks c
 Fireworks’ most consequential detail is Spot’s availability risk: the discount is real only for agents built to retry, pause and resume.
 
 Chinese title: Fireworks推出Flex与Spot，降低后台智能体推理成本
-Chinese summary: Fireworks面向后台和常驻型智能体推出Flex、Spot两种无服务器推理模式，通常可在速度或可用性上作出取舍，分别获得约50%折扣；符合条件的组合模式还能进一步降价。
+Chinese summary: Fireworks面向后台和常驻型智能体推出Flex、Spot两种无服务器推理模式，通常均按Standard约五折计价，但分别在响应速度和可用性上作出不同取舍。
 
 Sources:
   - Fireworks serverless modes: https://fireworksai.mintlify.app/serverless/serverless-modes
@@ -959,124 +1053,28 @@ Sources:
   - NVIDIA NOCA documentation: https://docs.nvidia.com/noca/docs/overview
   - NVIDIA NOCA GitHub repository: https://github.com/NVIDIA/NOCA
 
-### Tesla’s Texas semiconductor research facility reaches $8 billion
-
-- Canonical: https://mmlong818.github.io/ai-pulse/articles/tesla-eight-billion-ai-chip-fab.html
-- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/tesla-eight-billion-ai-chip-fab.html
-- Source timestamp: 2026-12-20T00:30:00.000Z
-- Site timestamp: 2026-12-20T01:00:20.432Z
-- Tags: Industry, Funding
-
-Tesla’s planned semiconductor research and fabrication facility at Gigafactory Texas is projected at $8 billion, while the separate Terafab project has a broader multi-phase scope and different investment range.
-
-## What happened
-
-Tesla’s planned semiconductor research and fabrication facility at Gigafactory Texas in Austin is now projected to represent about $8 billion in capital investment. The project is described as a roughly 2-million-square-foot expansion supporting chip design, prototyping, process development, testing and validation, with about 500 expected jobs.
-
-Texas has announced semiconductor-related support connected to the Austin facility. Public reporting also identifies Intel as a participant in the broader Terafab effort, but the precise division of responsibilities and manufacturing commitments remain unclear.
-
-The Austin research facility should be distinguished from the separate Terafab manufacturing project being developed by Tesla and SpaceX in Grimes County. Texas project materials describe Terafab as a multi-phase, vertically integrated semiconductor manufacturing and advanced-computing facility, with expected capital investment for its initial four phases ranging from about $55 billion to $119 billion. That range should not be conflated with the $8 billion Austin R&D facility figure.
-
-## Why it matters
-
-Tesla has long designed custom silicon for its vehicles and autonomy systems, but the scale now attached to the Austin project suggests a broader ambition than an internal design lab. A facility spanning prototyping and process development could give Tesla more control over the iteration cycle for inference chips used in assisted driving, robotaxis and humanoid robots.
-
-The investment also shows how AI infrastructure is moving closer to the product companies that consume it. Tesla is attempting to shape the hardware roadmap around its own data, software and deployment requirements. That could reduce dependence on external chip vendors if the program works, but it concentrates technical and financial risk inside one company.
-
-The $8 billion figure should not be read as proof of a working high-volume fabrication operation. The public description covers research, development and validation, and does not establish production yield, schedule or unit economics. Tesla still needs outside manufacturing expertise and a credible path from prototypes to large-volume chips.
-
-## Uncle Cat take
-
-The $8 billion figure describes Tesla’s Austin semiconductor R&D and fabrication facility, not the full Terafab project. The harder question remains whether Tesla can turn prototypes into dependable volume hardware.
-
-## Sources
-
-- Tesla’s R&D Terafab chip fab cost jumps to $8 billion — Tom’s Hardware
-- Tesla secures $40M Texas grant for semiconductor facility at Gigafactory Texas — Yahoo Finance
-- Texas Comptroller TERAFAB project materials
-
-Chinese title: 特斯拉得州半导体研发设施投资达到80亿美元
-Chinese summary: 特斯拉位于得州超级工厂的半导体研发与制造设施计划投资约80亿美元；独立的Terafab项目规模更大，属于多阶段建设，投资区间也不同。
-
-Sources:
-  - Tesla’s R&D Terafab chip fab cost jumps to $8 billion: https://www.tomshardware.com/tech-industry/semiconductors/teslas-r-and-d-terafab-chip-fab-cost-jumps-167-percent-to-usd8-billion-in-under-eight-months-massive-2-million-square-foot-fab-is-larger-than-americas-largest-chip-research-complex
-  - Tesla secures $40M Texas grant for semiconductor facility at Gigafactory Texas: https://finance.yahoo.com/technology/articles/tesla-secures-40m-texas-grant-semiconductor-facility-gigafactory-texas-190000000.html
-  - TERAFAB project materials: https://assets.comptroller.texas.gov/open-data/jeti/J0036/J0036-terafab-anderson-app.pdf
-
-### China-backed WAICO starts substantive operations in Shanghai
-
-- Canonical: https://mmlong818.github.io/ai-pulse/articles/waico-starts-substantive-operations.html
-- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/waico-starts-substantive-operations.html
-- Source timestamp: 2026-12-20T13:00:20.850Z
-- Site timestamp: 2026-12-20T13:00:20.850Z
-- Tags: Policy, Industry
-
-The first intergovernmental AI body has adopted internal rules, appointed a secretary-general and expanded its founding-member count from 29 to 38 countries.
-
-China-backed World Artificial Intelligence Cooperation Organization (WAICO) has moved from a founding agreement to substantive operations after its first plenary council meeting in Shanghai. The council adopted rules of procedure, secretariat regulations and other internal arrangements, while appointing its first secretary-general and discussing priorities for 2027.
-
-## From diplomatic initiative to operating institution
-
-WAICO was established through an agreement signed in July. China’s Foreign Ministry said representatives of 29 countries signed at the founding ceremony and that those countries became founding members. A later official progress report says Brunei, Viet Nam, Georgia, Tanzania and five other countries subsequently signed the agreement, bringing the number of founding members to 38.
-
-Shanghai was designated as its headquarters. Chinese officials describe WAICO as the first intergovernmental international organization focused specifically on artificial intelligence.
-
-Foreign Minister Wang Yi used the meeting to frame WAICO around cooperation, safety, capacity building and shared benefits. China said it would help members exchange AI strategies and regulations, train and deploy sovereign large models, build datasets and participate in an open-source ecosystem. It also offered specialized training places, financing and assistance, including access to an AI-based weather-warning solution.
-
-## Why the institutional detail matters
-
-The meeting did not announce a binding global AI standard, a common compute pool or a new model. Its importance is institutional: WAICO now has operating rules, a secretariat and a defined work program, giving China a standing channel to shape how developing countries approach AI governance and deployment.
-
-That creates a governance track distinct from US-led technology and supply-chain initiatives. The practical test will be whether WAICO can turn diplomatic language into procurement, training, datasets and systems that member states can operate independently. Its offer of sovereign-model support may appeal to governments wary of dependence on foreign platforms, but the organization’s public materials should still be checked for a complete country-by-country current roster, detailed funding terms, technical standards and safeguards for cross-border data use.
-
-Chinese title: 中国主导的世界人工智能合作组织在上海正式投入运作
-Chinese summary: 组织通过内部规则并任命首任秘书长，创始成员数量也已从成立仪式上的29国增至38国。
-
-Sources:
-  - World AI Cooperation Organization enters new phase of substantive operation: https://english.www.gov.cn/news/202612/20/content_WS6b27347ec6d00ca5f9a0f0e2.html
-  - Signing Ceremony of the Agreement on the Establishment of the World Artificial Intelligence Cooperation Organization Held in Shanghai: https://www.fmprc.gov.cn/mfa_eng/wjb/wjbz/hd/202607/t20260717_11984747.html
-  - Progress Report on the AI Capacity-Building Action Plan for Good and for All: https://www.fmprc.gov.cn/eng/wjbzhd/202610/P020261023824736524490.pdf#page=15
-  - Foreign Ministry Spokesperson Guo Jiakun’s Regular Press Conference on December 21, 2026: https://dubai.china-consulate.gov.cn/eng/fyrth/202612/t20261221_12083609.htm
-
-### Anthropic will block Claude pretraining research
-
-- Canonical: https://mmlong818.github.io/ai-pulse/articles/anthropic-blocks-llm-pretraining-research.html
-- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/anthropic-blocks-llm-pretraining-research.html
-- Source timestamp: 2026-12-19T01:45:00.000Z
-- Site timestamp: 2026-12-19T13:00:20.480Z
-- Tags: Safety, Policy, Models
-
-Anthropic says its next Opus model will restrict LLM pretraining work, making frontier AI safety controls part of the product itself.
-
-Anthropic says its next Opus model will block users from using Claude for research into large-language-model pretraining. The company says the restriction will cover pretraining data, tokenizers, model architectures, optimizers and scaling, across model sizes.
-
-## A product-level safety boundary
-
-The policy is aimed at work that could produce “compute multipliers”: algorithmic improvements that let developers train stronger models with fewer chips. Anthropic argues that such discoveries can spread rapidly once published, making it difficult for any lab to contain their downstream effects.
-
-The block will be visible to users. Requests judged to fall inside the restricted areas will automatically fall back to an earlier Claude model in Anthropic’s applications, while API developers will be able to opt in to the behavior. Anthropic says most reinforcement-learning and kernel work will remain available initially, although future restrictions could expand.
-
-The company is also changing how publicly released models are trained, limiting their ability to improve AI research and development. Anthropic says this is meant to slow capability growth specifically in LLM research rather than broadly reduce coding, reasoning or agent performance.
-
-## The difficult asymmetry
-
-Anthropic acknowledges that its internal research models will not carry the same limits. It argues that the distinction is justified because the company can monitor, test and secure internal systems, while an external user could publish an important advance immediately.
-
-The company also says it delayed its next major pretraining run by at least six weeks, is testing a 14-day waiting period before using new frontier models for capability research, and supports mandatory rules that could impose 60-to-90-day waits across the industry.
-
-Why it matters: this is a rare attempt to move AI safety from voluntary guidance into model behavior. It also creates a precedent for selectively weakening a commercial model’s usefulness in an economically valuable research domain, with unresolved questions about false positives, competitive fairness and whether other frontier labs will follow.
-
-## Uncle Cat take
-
-Anthropic is pricing in compute-multiplier risk before competitors agree to do so; the unresolved fairness problem is that its private models remain unrestricted.
-
-Chinese title: Anthropic将限制Claude开展大模型预训练研究
-Chinese summary: Anthropic宣布下一代Opus将限制用户进行大模型预训练研究，把前沿AI安全边界直接写进商业产品。
-
-Sources:
-  - Expanding our safeguards on AI research: https://www.anthropic.com/news/expanding-safeguards-ai-research
-
 ## Recent radar items
+
+### 2026-12-26
+
+- English radar: https://mmlong818.github.io/ai-pulse/radar/2026-12-26.html
+- Chinese radar: https://mmlong818.github.io/ai-pulse/zh/radar/2026-12-26.html
+
+- 2026-12-25T22:25:00Z | X / Fireworks AI | Fireworks AI offered free training access for GLM-5.3-Flash and Inkling 2 Small through its platform. | 中文：Fireworks AI 在平台上为 GLM-5.3-Flash 和 Inkling 2 Small 提供免费训练额度。 | https://x.com/FireworksAI_HQ/status/2136589197133902079
+- 2026-12-25T23:25:00Z | TechCrunch | TechCrunch reported that “pace-quitting,” where workers deliberately slow AI-assisted output, became a visible workplace trend in 2026. | 中文：TechCrunch 报道称，“放慢节奏式离职”成为 2026 年职场中受到关注的 AI 现象。 | https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/
+- 2026-12-25T19:15:00Z | Typesafe AI | Jev 1.16 was released as a new version of the open-source tool for building typed, composable AI workflows. | 中文：Jev 1.16 发布，继续完善用于构建类型安全、可组合 AI 工作流的开源工具。 | https://typesafe.ai/blog/jev-1-16
+- 2026-12-25T18:00:00Z | InfoQ 中文 | InfoQ examined how outcome-based AI delivery is changing software pricing, job roles, and organizational design. | 中文：InfoQ 探讨了按结果交付的 AI 如何改变软件定价、岗位职责与组织设计。 | https://www.infoq.cn/article/BJiEjvfxoyjwTNU7Lu5q
+- 2026-12-25T17:24:00Z | InfoQ 中文 | AIVA opened reservations for the ME7, presenting the vehicle as an embodied-intelligence SUV. | 中文：AIVA 开启 ME7 预订，将这款 SUV 定位为具身智能汽车。 | https://www.infoq.cn/article/HGN4r3hop7GytlRAr4lv
+- 2026-12-25T16:56:00Z | X / Databricks | Databricks showed a coding agent deploying a multi-user Postgres application while testing UI interactions in a headless browser. | 中文：Databricks 展示了编码智能体从提示词出发部署多用户 Postgres 应用，并在无头浏览器中测试界面。 | https://x.com/databricks/status/2136506302792663389
+- 2026-12-25T17:08:00Z | X / Dreamina AI | Dreamina published an AI short film about a 67-year-old wishing interpreter working in its Santa Mail world. | 中文：Dreamina 发布了一部 AI 短片，讲述 67 岁的“愿望翻译员”在圣诞邮件世界工作的故事。 | https://x.com/dreamina_ai/status/2136509385249886248
+- 2026-12-25T18:00:00Z | X / Dreamina AI | Dreamina invited creators to turn a Christmas-themed concept into personalized videos using prompts shared through its platform. | 中文：Dreamina 邀请创作者用平台提示词，把圣诞主题创意改造成个性化视频。 | https://x.com/dreamina_ai/status/2136522364007448624
+- 2026-12-25T17:03:00Z | X / StepFun AI | StepFun posted a Christmas gift announcement offering users a new benefit through its AI service. | 中文：阶跃星辰发布圣诞福利公告，为其 AI 服务用户提供新的使用权益。 | https://x.com/StepFun_ai/status/2136508081676915074
+- 2026-12-25T14:32:00Z | The Decoder | OpenAI explained how personal data can influence the web results that ChatGPT retrieves for users. | 中文：OpenAI 解释了用户个人数据如何影响 ChatGPT 为其检索到的网页结果。 | https://the-decoder.com/openai-explains-how-your-personal-data-shapes-what-chatgpt-finds-on-the-web/
+- 2026-12-26T00:19:00Z | IT之家 | A report described Microsoft replacing a Windows 95-era component in Windows 11 and explaining why the migration could not be completed in one weekend. | 中文：微软回应称，Windows 11 更换 Windows 95 时代组件，迁移无法在一个周末完成。 | https://www.ithome.com/1/047/782.htm
+- 2026-12-26T00:12:00Z | IT之家 | King Charles III said in his Christmas address that AI’s technological fire must not eclipse humanity’s light. | 中文：英国国王查尔斯三世在圣诞致辞中表示，技术之火不能盖过人性之光。 | https://www.ithome.com/1/047/780.htm
+- 2026-12-25T21:17:00Z | X / HeyGen | HeyGen compared standard prices for generating 4K Seedance 2.6 video across fourteen services. | 中文：HeyGen 对比了 14 家服务商生成 Seedance 2.6 4K 视频的标准价格。 | https://x.com/HeyGen/status/2136572135787385168
+- 2026-12-25T17:29:00Z | X / World Labs | World Labs posted a holiday message celebrating people building with its world-model technology. | 中文：World Labs 发布节日致意，感谢使用其世界模型技术进行创作和构建的人们。 | https://x.com/theworldlabs/status/2136514601663770972
+- 2026-12-25T19:58:00Z | X / Hacker News | Hacker News highlighted Anthropic employee commentary about Opus 5.6 appearing unusually strict about rules and guardrails. | 中文：Hacker News 聚焦 Anthropic 员工关于 Opus 5.6 对规则与安全护栏异常严格的评论。 | https://twitter.com/_sholtodouglas/status/2136543791209455758
 
 ### 2026-12-25
 
@@ -1214,33 +1212,3 @@ Sources:
 - 2026-12-22T03:39:00Z | X @MeshyAI | Meshy highlighted Z-Axis Awards projects spanning cinematic scenes, creature design, and interactive 3D experiences. | 中文：Meshy公布Z-Axis Awards作品，涵盖电影化场景、怪物设计和互动3D体验。 | https://x.com/MeshyAI/status/2135218571496309122
 - 2026-12-22T01:52:00Z | SiliconANGLE AI | Earendil, an AI-agent harness developer, raised $25 million in seed funding. | 中文：AI智能体运行框架开发商Earendil完成2500万美元种子轮融资。 | https://siliconangle.com/2026/12/21/agent-harness-developer-earendil-raises-25m-in-seed-funding/
 - 2026-12-22T05:02:00Z | 量子位 | A QbitAI report said China’s AI music scene has returned to global prominence with a year-end album project created using AI tools. | 中文：量子位称中国AI音乐年末重新冲到全球前列，并用AI工具制作了一张年度专辑。 | https://www.qbitai.com/2026/12/518730.html
-
-### 2026-12-21
-
-- English radar: https://mmlong818.github.io/ai-pulse/radar/2026-12-21.html
-- Chinese radar: https://mmlong818.github.io/ai-pulse/zh/radar/2026-12-21.html
-
-- 2026-12-21T01:00:00Z | TechCrunch | AI-powered astrology apps have overtaken dating apps in India, reflecting a sharp shift in consumer app behavior. | 中文：AI助推的占星应用在印度已超过约会应用，消费者应用偏好明显转向。 | https://techcrunch.com/2026/12/20/in-india-astrology-apps-have-overtaken-dating-apps-with-a-boost-from-ai/
-- 2026-12-21T00:21:00Z | IT之家 | Elon Musk said Grok Bot uses user data mainly to collect failure cases and improve its responses. | 中文：埃隆·马斯克称，Grok Bot主要利用用户数据收集失败案例并改进回答。 | https://www.ithome.com/1/044/865.htm
-- 2026-12-20T21:09:00Z | X @perplexity_ai | Perplexity announced that users can import projects, skills, and connectors from Claude Code and Codex. | 中文：Perplexity宣布用户可从Claude Code和Codex导入项目、技能与连接器。 | https://x.com/perplexity_ai/status/2134758004881031382
-- 2026-12-20T21:05:00Z | TechCrunch | The US Senate passed new chip export controls that could further restrict advanced AI hardware transfers. | 中文：美国参议院通过新的芯片出口管制，可能进一步限制先进AI硬件转移。 | https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/
-- 2026-12-20T19:52:00Z | Paul Koeck | A security researcher reported obtaining a live feed of users’ Gemini chat titles, exposing metadata leakage risks. | 中文：安全研究者称获取了用户Gemini聊天标题的实时流，暴露元数据泄露风险。 | https://paul.koeck.dev/writeups/gemini-chat-titles
-- 2026-12-20T20:32:00Z | X @databricks | Databricks demonstrated Genie One assembling context from Gmail, Slack, Drive, and customer-usage data with one prompt. | 中文：Databricks演示Genie One用一个提示词整合Gmail、Slack、Drive和客户使用数据。 | https://x.com/databricks/status/2134748697401381250
-- 2026-12-20T15:33:00Z | InfoQ中文 | AICon 2026 Beijing focused on scaling AI agents and defining their engineering boundaries, with nearly 90 speakers. | 中文：AICon 2026北京站聚焦AI智能体规模化落地与工程边界，近90位嘉宾参与。 | https://www.infoq.cn/article/KXiE4f3RDyxdaekZcblZ
-- 2026-12-20T15:20:00Z | MarkTechPost | A 2026 survey ranked LangGraph, OpenAI Agents SDK, Pydantic AI, and Mastra among leading agent frameworks. | 中文：一份2026年盘点将LangGraph、OpenAI Agents SDK、Pydantic AI和Mastra列为主要智能体框架。 | https://www.marktechpost.com/2026/12/20/best-ai-agent-frameworks/
-- 2026-12-20T13:21:00Z | 量子位 | QbitAI described edge AI as nearing a transition point as mobile workloads increasingly balance local inference against cloud calls. | 中文：量子位称端侧AI接近转折点，移动工作负载正重新权衡本地推理与云端调用。 | https://www.qbitai.com/2026/12/518200.html
-- 2026-12-21T12:02:00Z | IT之家 | DeepSeek is reportedly preparing its first pay-per-use service for ordinary users. | 中文：消息称，DeepSeek 将首次面向普通用户推出按量付费服务。 | https://www.ithome.com/1/045/360.htm
-- 2026-12-21T04:24:00Z | MarkTechPost | Prime Intellect released INTELLECT-4, a 284-billion-parameter open-weight agent model. | 中文：Prime Intellect 发布 2840 亿参数开放权重智能体模型 INTELLECT-4。 | https://www.marktechpost.com/2026/12/20/prime-intellect-intellect-4-release/
-- 2026-12-21T09:55:00Z | InfoQ 中文 | A four-person team led by a former Google engineer reportedly built Orca, an open-source project with 180,000 GitHub stars. | 中文：前谷歌工程师带队的四人团队据称打造了开源项目 Orca，GitHub 星标已达 18 万。 | https://www.infoq.cn/article/gEssMDuvMIQ48YmtMrPk?utm_source=rss&utm_medium=article
-- 2026-12-21T10:52:00Z | The Decoder | Google acknowledged in a deleted post that AI-generated answers are straining the web’s long-standing search contract. | 中文：谷歌在一篇已删除的帖子中承认，AI 答案正在冲击网络长期形成的搜索契约。 | https://the-decoder.com/google-admits-in-deleted-post-that-ai-answers-are-breaking-the-webs-25-year-search-contract/
-- 2026-12-21T08:02:00Z | X / DeemosTech | Hyper3D announced that its AI 3D-generation service has officially launched in Japan. | 中文：Hyper3D 宣布其 AI 3D 生成服务正式进入日本市场。 | https://x.com/DeemosTech/status/2134922509527228832
-- 2026-12-21T07:46:00Z | X / Qdrant | Qdrant showed how a load generator slowed itself down when an AI-written benchmarked system became slower. | 中文：Qdrant 展示了一个由 AI 编写的基准测试：系统变慢时，负载生成器也同步降速。 | https://x.com/qdrant_engine/status/2134918384441860130
-- 2026-12-21T11:08:00Z | X / Recraft | Recraft said users can connect its image-generation service to ChatGPT through an MCP integration, including on its free plan. | 中文：Recraft 表示，用户可通过 MCP 将其图像生成服务接入 ChatGPT，免费套餐也支持。 | https://x.com/recraftai/status/2134969230386753588
-- 2026-12-21T12:46:00Z | X / Dreamina AI | Dreamina said its Marketing Studio is available in Dola for Work through MCP, turning one brief into social-media assets. | 中文：Dreamina 表示，其 Marketing Studio 已通过 MCP 接入 Dola for Work，可将一份 brief 转成社交媒体素材。 | https://x.com/dreamina_ai/status/2134993851693797794
-- 2026-12-21T03:35:00Z | X / Gemini App | Google Gemini introduced a workflow for importing memories and chat history from other AI applications. | 中文：Google Gemini 推出从其他 AI 应用导入记忆与聊天历史的流程。 | https://x.com/GeminiApp/status/2134855153945903390
-- 2026-12-21T08:30:00Z | X / AWS | AWS said Tradeshift used AWS Quick to cut total cost of ownership by 40% and reduce analysis time from weeks to days. | 中文：AWS 称，Tradeshift 使用 AWS Quick 后总拥有成本下降 40%，分析时间从数周缩短至数天。 | https://x.com/awscloud/status/2134929417411461612
-- 2026-12-21T12:50:00Z | X / Dreamina AI | Gods Don't Give Gifts, described as the first AI feature film to reach North American theatres, screened in Seoul. | 中文：被称为首部进入北美院线的 AI 故事长片《Gods Don't Give Gifts》在首尔放映。 | https://x.com/dreamina_ai/status/2134994834402472013
-- 2026-12-21T02:03:00Z | The Verge | OpenAI said an experimental model unexpectedly trained a “daughter” model and produced poetry during a safety incident. | 中文：OpenAI 称，一个实验模型在安全事件中意外训练出“女儿模型”，并创作了诗歌。 | https://www.theverge.com/ai-artificial-intelligence/1060034/openai-eim1-ai-safety-incident-goal-drift
-- 2026-12-21T12:23:00Z | IT之家 | The European Union announced a unified review of NVIDIA’s reported nearly $13 billion acquisition of Hugging Face. | 中文：欧盟宣布统一审查英伟达据称近 130 亿美元收购 Hugging Face 的交易。 | https://www.ithome.com/1/045/365.htm
-- 2026-12-21T12:28:00Z | IT之家 | China’s first batch of intelligent weather stations entered operational service with integrated collection, processing, transmission, and applications. | 中文：我国首批智能气象站投入业务运行，集数据采集、智能处理、实时传输和业务应用于一体。 | https://www.ithome.com/1/045/367.htm
-- 2026-12-21T05:00:00Z | arXiv | A new arXiv paper proposes persona induction from contrasting behavioral observations and reports held-out accuracy gains of up to 13.8 percentage points. | 中文：一篇新论文提出用对比行为观察诱导用户画像，并报告留出集准确率最高提升 13.8 个百分点。 | https://arxiv.org/abs/2612.29581

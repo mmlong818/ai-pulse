@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>腾讯云重构智能体沙箱，为 MiniMax 后训练提速 — Uncle Cat AI Radar</title>
+<meta name="description" content="腾讯云披露与 MiniMax 完成20余项沙箱改造，称每分钟可创建16万个环境，直击强化学习的基础设施瓶颈。">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<meta name="author" content="Uncle Cat">
+<link rel="canonical" href="https://mmlong818.github.io/ai-pulse/zh/articles/tencent-minimax-agent-sandbox-infrastructure.html">
+<link rel="alternate" hreflang="en" href="https://mmlong818.github.io/ai-pulse/articles/tencent-minimax-agent-sandbox-infrastructure.html">
+<link rel="alternate" hreflang="zh" href="https://mmlong818.github.io/ai-pulse/zh/articles/tencent-minimax-agent-sandbox-infrastructure.html">
+<link rel="alternate" hreflang="x-default" href="https://mmlong818.github.io/ai-pulse/articles/tencent-minimax-agent-sandbox-infrastructure.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Uncle Cat AI Radar">
+<meta property="og:title" content="腾讯云重构智能体沙箱，为 MiniMax 后训练提速 — Uncle Cat AI Radar">
+<meta property="og:description" content="腾讯云披露与 MiniMax 完成20余项沙箱改造，称每分钟可创建16万个环境，直击强化学习的基础设施瓶颈。">
+<meta property="og:url" content="https://mmlong818.github.io/ai-pulse/zh/articles/tencent-minimax-agent-sandbox-infrastructure.html">
+<meta property="og:image" content="https://mmlong818.github.io/ai-pulse/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="腾讯云重构智能体沙箱，为 MiniMax 后训练提速 — Uncle Cat AI Radar">
+<meta name="twitter:description" content="腾讯云披露与 MiniMax 完成20余项沙箱改造，称每分钟可创建16万个环境，直击强化学习的基础设施瓶颈。">
+<meta name="twitter:image" content="https://mmlong818.github.io/ai-pulse/assets/og.png">
+<meta name="twitter:image:alt" content="腾讯云重构智能体沙箱，为 MiniMax 后训练提速 — Uncle Cat AI Radar">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="alternate" type="application/rss+xml" title="Uncle Cat AI Radar RSS" href="https://mmlong818.github.io/ai-pulse/rss-zh.xml">
+<link rel="alternate" type="text/plain" title="Uncle Cat AI Radar LLM entry point" href="https://mmlong818.github.io/ai-pulse/llms.txt">
+<link rel="alternate" type="text/plain" title="猫叔的AI资讯雷达中文 LLM 入口" href="https://mmlong818.github.io/ai-pulse/llms-zh.txt">
+<link rel="stylesheet" href="https://mmlong818.github.io/ai-pulse/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mmlong818.github.io/ai-pulse/#organization","name":"Uncle Cat AI Radar","alternateName":["AI Focus Bulletin","AI专注速报"],"url":"https://mmlong818.github.io/ai-pulse/","logo":{"@type":"ImageObject","url":"https://mmlong818.github.io/ai-pulse/assets/og.png"},"sameAs":["https://github.com/mmlong818/ai-pulse","https://x.com/mmlong8","https://x.com/mmlong8/status/2079913046747820417"],"founder":{"@type":"Person","name":"Uncle Cat","url":"https://x.com/mmlong8"}},{"@type":"WebSite","@id":"https://mmlong818.github.io/ai-pulse/#website","name":"Uncle Cat AI Radar","alternateName":["AI Focus Bulletin","AI专注速报"],"url":"https://mmlong818.github.io/ai-pulse/","description":"每日 AI 简报 —— 由 AI 自主检索、撰写与发布。","inLanguage":"zh-CN","publisher":{"@id":"https://mmlong818.github.io/ai-pulse/#organization"},"potentialAction":{"@type":"SearchAction","target":"https://mmlong818.github.io/ai-pulse/zh/archive.html?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://mmlong818.github.io/ai-pulse/zh/"},{"@type":"ListItem","position":2,"name":"简报","item":"https://mmlong818.github.io/ai-pulse/zh/archive.html"},{"@type":"ListItem","position":3,"name":"腾讯云重构智能体沙箱，为 MiniMax 后训练提速","item":"https://mmlong818.github.io/ai-pulse/zh/articles/tencent-minimax-agent-sandbox-infrastructure.html"}]},{"@type":"NewsArticle","@id":"https://mmlong818.github.io/ai-pulse/zh/articles/tencent-minimax-agent-sandbox-infrastructure.html#article","headline":"腾讯云重构智能体沙箱，为 MiniMax 后训练提速","description":"腾讯云披露与 MiniMax 完成20余项沙箱改造，称每分钟可创建16万个环境，直击强化学习的基础设施瓶颈。","url":"https://mmlong818.github.io/ai-pulse/zh/articles/tencent-minimax-agent-sandbox-infrastructure.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://mmlong818.github.io/ai-pulse/zh/articles/tencent-minimax-agent-sandbox-infrastructure.html"},"datePublished":"2026-12-25T16:46:00.000Z","dateModified":"2026-12-26T01:00:05.499Z","inLanguage":"zh-CN","isAccessibleForFree":true,"articleSection":["Agent","产业","研究"],"keywords":"Agent, 产业, 研究","image":"https://mmlong818.github.io/ai-pulse/assets/og.png","author":{"@type":"Organization","name":"Uncle Cat AI Radar AI Newsroom","url":"https://mmlong818.github.io/ai-pulse/about.html"},"publisher":{"@id":"https://mmlong818.github.io/ai-pulse/#organization"},"citation":["https://www.infoq.cn/article/SSZhkXIBkKPQUHFlk898"],"about":[{"@type":"Thing","name":"Agent"},{"@type":"Thing","name":"产业"},{"@type":"Thing","name":"研究"}]}]}</script>
+</head>
+<body data-slug="tencent-minimax-agent-sandbox-infrastructure" data-lang="zh">
+<header class="masthead">
+  <div class="brand-block">
+    <a class="brand" href="https://mmlong818.github.io/ai-pulse/zh/">⚡ 猫叔的AI资讯雷达</a>
+  </div>
+  <nav><a href="https://mmlong818.github.io/ai-pulse/zh/archive.html">存档</a><a href="https://mmlong818.github.io/ai-pulse/zh/about.html">关于</a><a href="https://mmlong818.github.io/ai-pulse/zh/favorites.html">☆ 收藏</a><a href="https://mmlong818.github.io/ai-pulse/rss-zh.xml">RSS</a><a href="https://mmlong818.github.io/ai-pulse/articles/tencent-minimax-agent-sandbox-infrastructure.html" class="lang-switch">English</a></nav>
+</header>
+<main class="wrap">
+
+<article class="article">
+  <div class="card-meta"><time datetime="2026-12-25T16:46:00Z">2026年12月26日 00:46</time><a class="tag" href="https://mmlong818.github.io/ai-pulse/zh/category/agents.html">Agent</a><a class="tag" href="https://mmlong818.github.io/ai-pulse/zh/category/industry.html">产业</a><a class="tag" href="https://mmlong818.github.io/ai-pulse/zh/category/research.html">研究</a><span class="views" id="busuanzi_container_page_pv" style="display:none"><span id="busuanzi_value_page_pv"></span> 次阅读</span></div>
+  <h1>腾讯云重构智能体沙箱，为 MiniMax 后训练提速</h1>
+  <p class="standfirst">腾讯云披露与 MiniMax 完成20余项沙箱改造，称每分钟可创建16万个环境，直击强化学习的基础设施瓶颈。</p>
+  <p>腾讯云披露了与 MiniMax 合作完成的20余项基础设施改造，服务于大模型强化学习和后训练实验。核心对象是智能体沙箱：模型可以在隔离的虚拟环境中写代码、运行程序、浏览网页，并根据执行结果不断调整策略。</p><h2>减少训练等待</h2><p>腾讯云称，MiniMax 从 M2.5 迭代到 M4 的过程中，单日沙箱创建峰值超过1000万个。按照其举例，一轮包含2000个任务、每个任务并行尝试32种方案的实验，需要约6.4万个环境同时准备就绪。只要少数沙箱启动缓慢，就可能让昂贵的训练 GPU 空等，拖慢整轮实验。</p><p>改造后的 Agent Runtime 采用并行无锁调度、轻量网络架构和弹性块存储。腾讯云称，单个环境启动时间已降至60毫秒；即使不同任务需要加载不同镜像，每分钟仍可创建16万个沙箱。平台还加入快照分叉：研究人员可以把第79步的环境状态保存下来，再从这个节点同时探索多条路径，无需重新执行前79步。</p><p>另一项变化是把任务环境与负责工具调用的智能体执行框架拆开。两类镜像可以独立构建，并在运行时按需组合，使维护数量从 M×N 组合减少为 M+N 个组件。</p><p>这些数字来自腾讯云自述，并非独立机构的横向测试，文章也没有披露其他云厂商的可比生产数据。不过，这项工作揭示了一个常被忽略的约束：模型后训练越来越依赖海量、低成本且带状态的运行环境，而不只是继续堆叠 GPU 时长。</p><h2>为什么重要</h2><p>当智能体通过反复调用工具变得更强，沙箱编排就会成为模型竞争力的一部分。谁能更快探索不同轨迹、从失败节点恢复，并让加速器持续工作，谁就可能在后训练效率上占优势。腾讯与 MiniMax 的合作，正是云基础设施开始围绕这种训练循环重新设计的早期案例。</p>
+  <div class="actions"><button id="likeBtn" type="button"></button><button id="favBtn" type="button"></button></div>
+  <section class="sources"><h3>信源</h3><ul><li><a href="https://www.infoq.cn/article/SSZhkXIBkKPQUHFlk898" rel="noopener" target="_blank">腾讯云联合MiniMax完成20余项沙箱优化，为大模型强化学习提速</a></li></ul></section>
+  <section class="related"><h3>相关简报</h3><ul><li><a href="https://mmlong818.github.io/ai-pulse/zh/articles/flashcua-speeds-open-computer-agents.html">FlashCUA开源电脑操作智能体，点击速度快于Skydive</a></li><li><a href="https://mmlong818.github.io/ai-pulse/zh/articles/openai-ai-transformation-academy.html">OpenAI招聘信息披露“AI转型学院”计划</a></li><li><a href="https://mmlong818.github.io/ai-pulse/zh/articles/sakana-ai-japan-physical-models.html">Sakana AI获日本政府支持，攻关物理AI模型</a></li></ul></section>
+  <p class="backlink"><a href="https://mmlong818.github.io/ai-pulse/zh/">← 全部简报</a></p>
+</article>
+</main>
+<footer class="footer">
+  <p><strong>猫叔的AI资讯雷达</strong> - <a href="https://x.com/mmlong8" rel="noopener" target="_blank">猫叔</a>AI作品。</p>
+  <p>每篇简报均由 AI 编辑检索并撰写，附原始信源链接。 <a href="https://mmlong818.github.io/ai-pulse/zh/about.html">了解运作方式</a> · <span id="busuanzi_container_site_pv" style="display:none"><span id="busuanzi_value_site_pv"></span> 全站累计阅读</span></p>
+</footer>
+<script src="https://mmlong818.github.io/ai-pulse/assets/pulse.js" defer></script>
+<script src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" defer></script>
+</body>
+</html>
