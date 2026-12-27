@@ -110,6 +110,40 @@ Sources:
   - Ant Group Open-Sources Ling-3.3-flash: https://www.antgroup.com/en/news-media/press-releases/1798263000000
   - Ling-3.3-flash model card: https://huggingface.co/inclusionAI/Ling-3.3-flash
 
+### OpenAI claims AI proved stronger Birch–Swinnerton-Dyer form
+
+- Canonical: https://mmlong818.github.io/ai-pulse/articles/openai-strong-birch-proof-claim.html
+- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/openai-strong-birch-proof-claim.html
+- Source timestamp: 2026-12-27T10:45:00.000Z
+- Site timestamp: 2026-12-27T13:00:06.329Z
+- Tags: Research, Models
+
+OpenAI says an unreleased internal model produced a stronger Birch–Swinnerton-Dyer proof, but mathematicians still must verify the 2,478-page claim.
+
+OpenAI says an unreleased internal model has produced a proof of the stronger form of the Birch–Swinnerton-Dyer conjecture, extending the company’s December 19 claim about the conjecture’s rank component. The new material was added to OpenAI’s public mathematics repository as eight manuscripts dated December 25, totaling roughly 2,478 pages, alongside Lean formalizations and related theoretical work.
+
+## What the claim covers
+
+The conjecture links the rank of an elliptic curve—the number of independent rational points it contains—to the order of vanishing of its L-function at one. The stronger formulation also predicts the exact leading coefficient of that L-function. OpenAI says the new manuscripts address that coefficient for elliptic curves over the rational numbers and extend the result to abelian varieties over number fields.
+
+The work is attributed to OpenAI rather than named researchers, and the company has not identified the internal model that generated it. The repository presents the manuscripts as research output that remains open to inspection, rather than as a journal-published result. OpenAI says it is deferring to mathematicians on questions of correctness, credit and priority.
+
+## Why verification matters
+
+A formalized portion of a proof can make checking easier, but it does not automatically establish that every theorem, definition and dependency is correct. Independent mathematicians still need to examine the arguments, reproduce the formal verification and determine whether the manuscripts genuinely cover the full statement they claim.
+
+The announcement is nevertheless consequential. If validated, it would show an AI system moving beyond solving a restricted case toward developing a broader mathematical framework, with potential implications for automated theorem proving and research workflows. It also highlights a new publication problem: companies can release enormous volumes of AI-generated mathematics faster than the specialist community can referee them.
+
+The result therefore belongs in this edition as a major claim about AI-assisted science—not yet as a confirmed solution to a Millennium Prize Problem.
+
+Chinese title: OpenAI称内部AI证明了更强版BSD猜想
+Chinese summary: OpenAI称未公开的内部模型完成了更强版BSD猜想证明，但这份逾2400页材料仍待数学界独立核验。
+
+Sources:
+  - OpenAI mathematics repository history: https://github.com/openai/math/blob/main/history.md
+  - OpenAI says its AI has now solved the stronger version of a Millennium Prize Problem: https://the-decoder.com/openai-says-its-ai-has-now-solved-the-stronger-version-of-a-millennium-prize-problem/
+  - OpenAI publishes eight manuscripts claiming the full Birch and Swinnerton-Dyer formula: https://neuralbrew.ai/en/articles/2026/12/openai-bsd-full-formula-abelian-varieties/
+
 ### FlashCUA Brings Faster Open Computer-Use Agents
 
 - Canonical: https://mmlong818.github.io/ai-pulse/articles/flashcua-speeds-open-computer-agents.html
@@ -1000,40 +1034,6 @@ Sources:
   - Tencent Hunyuan introduces Hy World 3: https://x.com/TencentHunyuan/status/2135300770920833390
   - Tencent Hunyuan Hy World 3 details: https://x.com/TencentHunyuan/status/2135300774129533137
 
-### DeepSeek opens 3FS upgrades for large-scale AI storage
-
-- Canonical: https://mmlong818.github.io/ai-pulse/articles/deepseek-3fs-vnext-ai-storage.html
-- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/deepseek-3fs-vnext-ai-storage.html
-- Source timestamp: 2026-12-20T18:22:00.000Z
-- Site timestamp: 2026-12-21T01:00:14.343Z
-- Tags: Open Source, Industry, Models
-
-DeepSeek’s 3FS vnext adds erasure coding and a KV-cache client while revealing storage figures from production-scale model serving.
-
-## What changed
-
-DeepSeek has published the vnext branch of its MIT-licensed Fire-Flyer File System, or 3FS, with erasure coding and a dedicated KV-cache client. The update also includes a systems paper and operational measurements from the company’s own deployments.
-
-The repository describes a 240-node production 3FS cluster used for post-training and evaluation workloads. DeepSeek reports aggregate read and write bandwidth measurements from that cluster, while the dedicated KV-cache capacity supports high cache-hit rates averaging about 95.0% for V4-Flash and 97.6% for V4-Pro over a measured week. These are company-reported operational figures, not an independently audited benchmark.
-
-## Why it matters
-
-KV cache stores reusable attention state from earlier tokens. At large scale, keeping and retrieving that state becomes a major infrastructure problem rather than a small serving optimization. A dedicated client that accesses cache through the storage system’s chunk API is designed to make this path more efficient than treating cache as ordinary files. Erasure coding also improves resilience and storage utilization when the system spans many drives and machines.
-
-The release is notable because it exposes the operational layer behind a major model provider. The figures should be read together with their stated cluster configuration and measurement period, rather than as universal performance guarantees.
-
-Making the system public could give other labs a reference architecture for treating KV cache as a first-class distributed resource. It also raises a practical question: as context windows and agent sessions grow, storage design may become as important to model cost as quantization and accelerator choice.
-
-## Uncle Cat take
-
-The revealing figure is the scale of the dedicated cache deployment, not the code release itself. DeepSeek is showing that at frontier scale, saved attention state has become infrastructure inventory with a balance-sheet-sized footprint.
-
-Chinese title: DeepSeek开源3FS升级版，披露大规模KV缓存集群
-Chinese summary: DeepSeek发布3FS vnext，加入纠删码和KV缓存客户端，并披露生产集群的带宽、延迟与缓存命中率数据。
-
-Sources:
-  - DeepSeek 3FS repository: https://github.com/deepseek-ai/3FS/tree/vnext
-
 ## Recent radar items
 
 ### 2026-12-27
@@ -1053,6 +1053,22 @@ Sources:
 - 2026-12-26T16:11:00Z | Databricks | Databricks showed interactive reference architectures generated from a whiteboard photo for industries across AWS, Azure, and Google Cloud. | 中文：Databricks展示了从白板照片生成互动参考架构的方法，覆盖AWS、Azure和Google Cloud多个行业。 | https://x.com/databricks/status/2136857352766710097
 - 2026-12-26T21:30:00Z | IT之家 | Waymo robotaxis were reportedly used as getaway vehicles in at least two San Francisco thefts this year. | 中文：据报道，Waymo无人驾驶出租车今年至少两次在旧金山被用作窃贼逃跑车辆。 | https://www.ithome.com/1/048/011.htm
 - 2026-12-26T16:59:00Z | Fireworks AI | Fireworks AI urged developers not to accept reasoning throughput below 1,200 tokens per second. | 中文：Fireworks AI呼吁开发者不要接受低于每秒1200个token的推理吞吐量。 | https://x.com/FireworksAI_HQ/status/2136869402855571461
+- 2026-12-27T09:54:00Z | The Decoder | Tencent’s Hy World 3 converts text, images, or panoramas into editable 3D worlds whose objects can be rearranged or swapped. | 中文：腾讯 Hy World 3 可把文本、图像或全景图转换为可编辑三维世界，场景物体还能移动或替换。 | https://the-decoder.com/tencents-hy-world-3-turns-text-or-images-into-editable-3d-worlds/
+- 2026-12-27T10:47:00Z | MarkTechPost | CyberTofue released Superintelligence 1, a 72.9-million-parameter reasoning model pretrained on 20 billion tokens. | 中文：CyberTofue 发布 Superintelligence 1 推理模型，参数量 7290 万，预训练数据达 200 亿 token。 | https://www.marktechpost.com/2026/12/27/cybertofue-superintelligence-1-release/
+- 2026-12-27T11:00:00Z | InfoQ 中文 | Cloudsmith launched an AI skills registry that versions, caches, and governs agent skills and Claude plugins as packages. | 中文：Cloudsmith 推出 AI 技能注册表，将智能体技能和 Claude 插件按软件包进行版本管理、缓存与治理。 | https://www.infoq.cn/article/aBUev7R3SXzZWBYyreK4
+- 2026-12-27T09:50:00Z | The Decoder | A new evaluation found Pangram’s AI detector substantially less trustworthy than its public positioning suggests. | 中文：一项新测试发现，Pangram 的 AI 检测器远没有其公开宣传所暗示的那么可信。 | https://the-decoder.com/pangrams-ai-detector-isnt-nearly-as-trustworthy-as-some-people-think-new-testing-shows/
+- 2026-12-27T11:33:00Z | IT之家 | South Korea’s national AI service repeatedly made basic errors, including claiming 9.11 is larger than 9.9, within twelve days of launch. | 中文：韩国全民 AI 服务上线 12 天内频繁犯基础错误，包括声称 9.11 大于 9.9。 | https://www.ithome.com/1/048/223.htm
+- 2026-12-27T11:52:00Z | IT之家 | BYD began rolling out its Eye of God C urban-navigation system, offering lifetime free access to three million users. | 中文：比亚迪开始推送天神之眼 C 城市领航功能，300 万用户可终身免费使用。 | https://www.ithome.com/1/048/226.htm
+- 2026-12-27T11:48:00Z | IT之家 | BYD executive Yang Dongsheng said current L3-architecture vehicles cannot gain L3 capability through future OTA updates without regulatory approval. | 中文：比亚迪杨冬生表示，在售 L3 架构车型若无相关公告，未来不能通过 OTA 升级获得 L3 功能。 | https://www.ithome.com/1/048/225.htm
+- 2026-12-27T11:35:00Z | IT之家 | BYD said consumer-facing L3 vehicles could receive official registration approval as early as 2028. | 中文：比亚迪表示，面向消费者的 L3 车型有望最早于 2028 年公告上牌。 | https://www.ithome.com/1/048/224.htm
+- 2026-12-27T12:04:00Z | X / AI21 Labs | AI21 Labs, NVIDIA, and Highrise AI hosted an enterprise post-training event described as their first and largest collaboration gathering. | 中文：AI21 Labs、英伟达与 Highrise AI 举办企业后训练活动，称其为三方首次且规模最大的合作活动。 | https://x.com/AI21Labs/status/2137157754343116865
+- 2026-12-27 | AI Agent Store | The OpenMOSS project published ETA-RL-27B, an Apache-2.0 robot-control model trained with reinforcement learning rather than human demonstrations. | 中文：OpenMOSS 发布 Apache-2.0 机器人控制模型 ETA-RL-27B，采用强化学习训练而非人工示范。 | https://aiagentstore.ai/ai-agent-news/this-week
+- 2026-12-27 | Hugging Face | OpenMOSS’s ETA-RL-27B accepts camera and robot-state inputs and was released as an ungated downloadable checkpoint. | 中文：OpenMOSS 的 ETA-RL-27B 接收相机与机器人状态输入，并以无需门控的可下载权重发布。 | https://huggingface.co/collections/openmoss/eta-rl-27b
+- 2026-12-27T10:00:00Z | InfoQ 中文 | Cloudsmith’s registry launch coincided with warnings that MCP servers can expose complete customer profiles when agents only need order details. | 中文：Cloudsmith 发布注册表之际，研究警告 MCP 服务器可能在智能体只需订单信息时暴露完整客户档案。 | https://www.infoq.cn/article/eIKrQlFtUVJXuJ2aL5sx
+- 2026-12-27T04:32:00Z | 量子位 | A Qbit report described a 237-line implementation that challenges common assumptions about neural networks and AI system complexity. | 中文：量子位报道了一份仅 237 行的实现，挑战了人们对神经网络与 AI 系统复杂度的常见认知。 | https://www.qbitai.com/2026/12/519778.html
+- 2026-12-27T04:35:00Z | 量子位 | A Qbit feature showed Pelican progressing from unstable limb motion to filming road-ready cinematic footage within one year. | 中文：量子位专题显示，鹈鹕机器人在一年内从四肢乱飞进步到能拍摄公路级大片。 | https://www.qbitai.com/2026/12/519794.html
+- 2026-12-27T02:20:00Z | 量子位 | A Qbit interview with Claude Code’s creator argued that multi-agent systems show no emergence and that plain text can outperform RAG. | 中文：量子位采访 Claude Code 创作者称，多智能体尚未出现涌现能力，纯文本有时胜过 RAG。 | https://www.qbitai.com/2026/12/519770.html
+- 2026-12-27T11:00:00Z | InfoQ 中文 | Cloudsmith positioned AI skills and Claude plugins as versioned packages that enterprises can cache and govern centrally. | 中文：Cloudsmith 将 AI 技能与 Claude 插件定位为可版本化的软件包，企业可集中缓存和治理。 | https://www.infoq.cn/article/aBUev7R3SXzZWBYyreK4
 
 ### 2026-12-26
 
