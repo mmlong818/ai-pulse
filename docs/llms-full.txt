@@ -19,6 +19,41 @@
 
 ## Recent briefings
 
+### 360 traces AI-enabled payment theft attacks across 700 domains
+
+- Canonical: https://mmlong818.github.io/ai-pulse/articles/ai-enabled-gold-theft-attacks.html
+- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/ai-enabled-gold-theft-attacks.html
+- Source timestamp: 2026-12-28T03:59:00.000Z
+- Site timestamp: 2026-12-28T13:00:06.051Z
+- Tags: Safety, Industry
+
+360 says an AI-assisted criminal platform automated reconnaissance and payment-channel testing, compressing financial defenders’ response window to hours.
+
+## What happened
+
+Chinese security company 360 says it has reconstructed an AI-assisted “gold theft” campaign targeting enterprise payment systems, including ERP, office automation and bank-enterprise direct-connect infrastructure. The company says its honeypot and investigation systems traced attackers to an automated penetration platform containing more than 220,000 vulnerability records and nearly 12,000 exploit samples.
+
+According to 360’s account, the platform can scan targets, attempt exploitation, validate privileges and generate reports with limited human intervention. Its task list showed more than 100 active operations against over 700 corporate domains. Several campaigns reportedly moved from reconnaissance to validating a route for unauthorized disbursement in roughly 12 hours.
+
+## Why it matters
+
+The target is not merely data theft. In a successful “gold theft” operation, attackers can compromise an ERP or payment gateway, alter payment instructions and use legitimate enterprise certificates to initiate transfers. That makes the boundary between cyber intrusion and financial fraud unusually thin.
+
+360 says its new financial-sector package combines continuous exposure discovery, AI honeypots, automated attack tracing and an agent that verifies impact and preserves evidence. Those are vendor claims, and the company has not published an independent incident report or transaction-loss dataset. Still, the reported 12-hour attack cycle is the consequential fact: defenders may have less time to investigate than traditional security processes assume.
+
+The story leads this edition because it documents a concrete Asian-timezone example of AI entering an operational attack chain, with direct implications for banks, payment processors and corporate treasury controls worldwide.
+
+## Uncle Cat take
+
+The important number is not 22万 vulnerabilities; it is the reported 12-hour path to a verified payout route. If independently corroborated, that turns AI-assisted intrusion from a productivity story into a treasury-control problem.
+
+Chinese title: 360追踪AI“打金”攻击：700余企业域名暴露自动化风险
+Chinese summary: 360称，黑产平台已能自动完成侦察、漏洞利用和出款通道验证，金融机构的应急窗口被压缩至数小时。
+
+Sources:
+  - 360首次起底“打金”攻击，发布金融行业专项AI安全防护方案: https://finance.sina.com.cn/tech/roll/2026-12-28/doc-inkfrzym5229638.shtml
+  - 三六零发布金融行业专项AI安全防护方案: https://www.stcn.com/article/detail/4397797.html
+
 ### Google adds cryptanalysis safeguards to Gemini models
 
 - Canonical: https://mmlong818.github.io/ai-pulse/articles/google-gemini-cryptanalysis-safeguards.html
@@ -53,6 +88,44 @@ Chinese summary: Google DeepMind开始限制Gemini协助破解广泛使用的加
 Sources:
   - Dedicated cryptanalysis safeguards for Gemini: https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/
   - Google DeepMind adds safeguards to stop Gemini from being used to break cryptography: https://the-decoder.com/google-deepmind-rolls-out-new-safeguards-to-stop-gemini-from-helping-break-encryption/
+
+### openJiuwen router tops two benchmarks for agent cost efficiency
+
+- Canonical: https://mmlong818.github.io/ai-pulse/articles/openjiuwen-router-cost-quality.html
+- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/openjiuwen-router-cost-quality.html
+- Source timestamp: 2026-12-28T07:02:00.000Z
+- Site timestamp: 2026-12-28T13:00:06.051Z
+- Tags: Agents, Open Source, Industry
+
+JiuwenRouter reports matching or exceeding the strongest single model while cutting measured task costs, though real-world savings remain unproven.
+
+## What happened
+
+The openJiuwen team’s JiuwenRouter has taken the top position in two public model-routing evaluations, according to a report published during China’s daytime cycle. The system chooses among available models at task or execution-step level, using task features, historical performance and price to decide where each request should run.
+
+On LLMRouterBench, the reported average score was 66.25%, narrowly above the strongest single-model baseline at 65.96%. The team says average cost fell from $125.60 per round to $42.03, a reduction of 66.54%. In the quality-priority configuration, the reported average score reached 69.77%.
+
+On TwinRouterBench, JiuwenRouter V3 solved 80 of 100 SWE-bench Verified tasks and recorded a listed model cost of $17.80, both leading the six entries shown in the report. The public repository describes a routing kernel with replaceable algorithms and state providers, rather than a single fixed model.
+
+## Why it matters
+
+Routing is becoming one of the few practical ways to improve AI economics without waiting for every model to get cheaper. A router can reserve expensive reasoning models for hard steps and use cheaper models for routine work, but that requires reliable estimates of task difficulty and model specialization.
+
+The evidence is still limited. The benchmark figures are snapshots, some costs depend on the selected model pool and pricing, and the report explicitly says production savings must be tested per workload. Routing can also introduce switching overhead, stale capability estimates and failure-attribution problems when a multi-model trajectory goes wrong.
+
+Still, the result is strategically important because it moves the agent debate from “which model wins?” toward “which model should handle each part of the job?” That question will shape inference budgets as agent workloads become longer and more heterogeneous.
+
+## Uncle Cat take
+
+JiuwenRouter’s 66.54% cost reduction is meaningful only because its reported score stayed above the best single-model baseline; the unresolved issue is whether that edge survives changing prices and model versions.
+
+Chinese title: openJiuwen路由器登上双榜首位，称可降本逾六成
+Chinese summary: JiuwenRouter在两项公开评测中以不低于最强单模型的成绩降低成本，但真实业务中的节省幅度仍待验证。
+
+Sources:
+  - openJiuwen JiuwenRouter拿下模型路由双榜第一：在质量不降的前提下实现显著降本: https://www.aitntnews.com/newDetail.html?newId=32610
+  - GitHub - openJiuwen-ai/model-router: https://github.com/openJiuwen-ai/model-router
+  - TwinRouterBench: https://commonstackai.github.io/TwinRouterBench/
 
 ### Trump says he will not sign bipartisan chip export bill
 
@@ -968,74 +1041,6 @@ Chinese summary: JFrog称，LeaderboardCoup活动涉及超过8000个恶意Skill�
 Sources:
   - LeaderboardCoup — Massive skills.sh campaign uses 8,000+ “top rated” malicious skills to deliver a Windows infostealer: https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/
 
-### Meta lets Muse agents coordinate across shared goals
-
-- Canonical: https://mmlong818.github.io/ai-pulse/articles/meta-muse-agents-start-talking-to-each-other.html
-- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/meta-muse-agents-start-talking-to-each-other.html
-- Source timestamp: 2026-12-22T10:41:00.000Z
-- Site timestamp: 2026-12-22T13:00:08.788Z
-- Tags: Agents, Industry
-
-Meta’s Muse agents can now communicate with other users’ agents, turning isolated assistants into a network for planning and shared tasks.
-
-## What happened
-
-Meta has added direct agent-to-agent communication to its Muse system. The company’s update allows one user’s Muse agent to talk with another user’s Muse agent inside shared spaces, with the agents coordinating around common goals such as arranging plans.
-
-The feature moves Muse beyond a conventional personal assistant. Instead of every user separately asking an agent to search, negotiate or schedule, agents can exchange information and divide parts of a task. Meta’s public examples focus on social planning, but the underlying pattern could extend to shopping, event coordination, travel and other activities involving multiple people.
-
-The change is technically modest compared with a new foundation model, yet strategically important. Agent products have largely been designed as one-user systems with one model acting through one account. Shared-agent communication introduces a new control layer: identity, permissions, consent and the question of which user is responsible when agents make commitments on their behalf.
-
-## Why it matters
-
-The practical value will depend on whether Muse agents can distinguish a suggestion from an authorization. A group plan may involve private calendars, budgets and preferences that should not automatically be pooled. The system also needs clear records of what each agent proposed, accepted or changed, especially when one agent’s action affects people who never directly interacted with it.
-
-Meta is therefore testing a product direction with broad platform implications. If users accept agents negotiating with one another, social applications could become a distribution channel for autonomous workflows. If the experience produces unwanted commitments or opaque data sharing, the same network effect could become a liability.
-
-Uncle Cat take: Meta’s important experiment is not agent conversation itself, but whether Muse can obtain group consent without turning every plan into a permissions audit.
-
-Chinese title: Meta让Muse智能体彼此沟通，共同处理用户计划
-Chinese summary: Meta为Muse加入智能体互通能力，让不同用户的代理在共享空间中直接交流并围绕共同目标协作。
-
-Sources:
-  - Meta Muses can now talk to each other: https://www.theverge.com/tech/1060822/meta-muse-agent-network-shared-spaces
-  - Meta Muse agents collaborate on shared goals: https://siliconangle.com/2026/12/21/metas-muse-agents-can-now-talk-to-other-muse-agents-and-collaborate-on-shared-goals/
-
-### Mistral previews Voxtral 3.1 audio model family
-
-- Canonical: https://mmlong818.github.io/ai-pulse/articles/mistral-voxtral-31-audio.html
-- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/mistral-voxtral-31-audio.html
-- Source timestamp: 2026-12-21T20:28:00.000Z
-- Site timestamp: 2026-12-22T01:00:18.473Z
-- Tags: AIGC, Agents, Models
-
-Mistral’s Voxtral 3.1 adds multilingual transcription and expressive speech tools, pushing low-latency voice agents toward production use.
-
-## What happened
-
-Mistral placed four Voxtral 3.1 audio models into public preview on December 17 through its API and AI Studio. The release covers offline transcription, real-time transcription, a larger transcription model and text-to-speech. Mistral says the models support 54 languages for offline transcription, 46 languages and dialects for real-time transcription, and 39 languages with more than 50 dialects for speech generation.
-
-The real-time model is designed for conversational agents rather than simple dictation. It detects when a speaker has finished a turn, supports an on-demand flush, and is priced at $0.008 per minute. The offline transcription models start at $0.0035 per minute, while the TTS model costs $13 per million characters and includes expressive controls, 43 preset voices and voice cloning from short reference audio.
-
-## Why it matters for agents
-
-Voice agents often fail at the handoff between listening, reasoning and speaking. A transcript can arrive too late, a system may interrupt the user, or speech generation can sound detached from the conversation. Voxtral 3.1 focuses on those seams: end-of-turn detection, multilingual handling, diarization and controllable speech are exposed as production features rather than research demonstrations.
-
-Mistral’s positioning is also important. The company offers the service through its API and AI Studio while emphasizing European hosting and private deployment. That gives organizations in regulated sectors a way to keep recordings and transcripts under tighter control, although the public-preview status means reliability, abuse prevention and voice-cloning safeguards still need scrutiny.
-
-This is not a frontier reasoning-model launch, but it addresses a bottleneck that determines whether agents can function naturally over phones, browsers and contact-center systems. If the latency and language claims hold in real workloads, speech becomes a more practical interface for enterprise agents beyond English-first deployments.
-
-## Uncle Cat take
-
-The meaningful number is $0.008 per real-time minute: low enough to make continuous voice interaction an operating decision, not a demo budget.
-
-Chinese title: Mistral公开预览Voxtral 3.1语音模型家族
-Chinese summary: Mistral推出Voxtral 3.1，升级多语种转写、实时对话与表达式语音，为语音智能体走向生产提供基础。
-
-Sources:
-  - Voxtral 3.1 audio model family in Public Preview: https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family
-  - Voxtral 3: Speech-to-Text, TTS & Voice Agents: https://mistral.ai/news/voxtral-3/
-
 ## Recent radar items
 
 ### 2026-12-28
@@ -1059,6 +1064,19 @@ Sources:
 - 2026-12-27T18:15:00Z | X / GitHub | GitHub’s podcast featured Char Stiles live-coding visuals and music, illustrating AI-adjacent creative programming as a performance practice. | 中文：GitHub播客介绍Char Stiles现场编写视觉与音乐代码，展示了AI相关创意编程如何成为表演实践。 | https://x.com/github/status/2137250923244114216
 - 2026-12-27T20:12:00Z | X / Google AI Studio | Google AI Studio asked developers what they are building with Gemini during the holiday season, inviting public examples and experimentation. | 中文：Google AI Studio邀请开发者分享假期用Gemini构建的项目，鼓励公开案例与实验。 | https://x.com/GoogleAIStudio/status/2137280368113844372
 - 2026-12-28T00:01:00Z | IT之家 | Intel’s Linux graphics work is positioning the Jay compiler for both gaming and Vulkan-based AI workloads in the same driver stack. | 中文：英特尔的Linux图形驱动工作正让Jay编译器同时服务游戏与基于Vulkan的AI负载。 | https://www.ithome.com/1/048/281.htm
+- 2026-12-28T13:00:00Z | InfoQ 中文 | Jaeger launched a preview that uses AI to assist distributed-tracing diagnosis and identify likely root causes. | 中文：Jaeger推出链路追踪AI辅助排障预览版，可帮助定位分布式系统的可能根因。 | https://www.infoq.cn/article/IMRiOSXaUlWYczvxJGGc
+- 2026-12-28T12:05:00Z | Sakana AI on X | Sakana AI released Sakana Code, an Apache-2.0 open-source agent for running and comparing parallel coding tasks. | 中文：Sakana AI发布Apache-2.0开源智能体Sakana Code，可并行运行并比较编程任务。 | https://x.com/SakanaAILabs/status/2137520319745400948
+- 2026-12-28T12:00:00Z | InfoQ 中文 | Amazon Web Services introduced Assurance, which automatically generates cross-account audit evidence for AI agents. | 中文：亚马逊云科技推出Assurance，可为跨账户AI智能体自动生成审计证据。 | https://www.infoq.cn/article/AcjeeGFf7UrwpTMXjd8p
+- 2026-12-28T11:11:00Z | The Decoder | DeepMind researchers argued that AI agents still struggle to coordinate effectively, limiting near-term automation of complex collaborative work. | 中文：DeepMind研究人员认为，AI智能体仍不擅长有效协作，限制了复杂协同工作的近期自动化。 | https://the-decoder.com/your-job-is-safe-for-now-only-because-ai-is-still-terrible-at-working-together-deepmind-researchers-say/
+- 2026-12-28T10:24:00Z | The Decoder | AI agents and AI-assisted peer review are increasingly standardizing statistical methods across scientific research. | 中文：AI智能体和AI辅助同行评审正日益推动科学研究中的统计方法标准化。 | https://the-decoder.com/ai-agents-and-ai-assisted-peer-reviews-are-standardizing-statistical-methods-across-science/
+- 2026-12-28T05:51:00Z | 量子位 | MiniMax disclosed Bunny’s architecture, showing one AI assistant coordinating up to twenty parallel tasks in a single window. | 中文：MiniMax公开Bunny底层架构，展示单窗口统筹多达20项并行任务的AI管家。 | https://www.qbitai.com/2026/12/519897.html
+- 2026-12-28T05:43:00Z | Artificial Analysis on X | Artificial Analysis reported that Transcribe 2 can transcribe audio 294 times faster than real time at $1.50 per 1,000 minutes. | 中文：Artificial Analysis称Transcribe 2可实现294倍实时速度转写，每千分钟成本1.50美元。 | https://x.com/ArtificialAnlys/status/2137424162398654555
+- 2026-12-28T08:46:00Z | Qdrant on X | Qdrant revamped its website with interactive explanations of HNSW, filtered search, and real-world vector-search use cases. | 中文：Qdrant改版官网，新增HNSW、过滤检索及真实向量搜索案例的交互式说明。 | https://x.com/qdrant_engine/status/2137470143496442251
+- 2026-12-28T02:58:00Z | 量子位 | A Qbit report said 20% of tasks can consume 80% of an LLM token budget, urging teams to measure workload economics. | 中文：量子位称20%的任务可能消耗80%的大模型Token预算，呼吁团队衡量任务经济性。 | https://www.qbitai.com/2026/12/519889.html
+- 2026-12-28T10:45:00Z | InfoQ 中文 | A Zhejiang University JEPA project presented a demo video but did not release code or complete five claimed evidence points. | 中文：浙大JEPA项目仅展示Demo视频，尚未发布代码，也未补齐五项关键证据。 | https://www.infoq.cn/article/wqtuJFsx5KqFuyzqmEvI
+- 2026-12-28T12:30:00Z | The Verge | The Verge examined how AI-generated text is eroding confidence in the authenticity of written communication. | 中文：The Verge探讨AI生成文本如何削弱人们对书面交流真实性的信任。 | https://www.theverge.com/tech/1062023/pangram-ai-writing-2026
+- 2026-12-28T11:15:00Z | InfoQ 中文 | InfoQ described a trust framework for AI-driven system modernization based on evidence, explicit rules, and bounded agent loops. | 中文：InfoQ介绍了AI驱动系统现代化的信任框架，强调证据、明确规范和有界智能体循环。 | https://www.infoq.cn/article/0Kmu6KXktcZZIVoP1p9E
+- 2026-12-28T10:50:00Z | Sakana AI on X | Sakana AI temporarily quadrupled Fugu Max v2 usage limits in Sakana Chat and its app through January 4. | 中文：Sakana AI宣布在1月4日前将Sakana Chat及应用中的Fugu Max v2使用上限临时提高四倍。 | https://x.com/SakanaAILabs/status/2137501507272818724
 
 ### 2026-12-27
 

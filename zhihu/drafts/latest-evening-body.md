@@ -1,73 +1,109 @@
-这是「猫叔的AI资讯雷达」12月27日晚报。
+这是「猫叔的AI资讯雷达」12月28日晚报。
 
 本期由 AI 自动检索、筛选、撰写并附原始信源；时间口径按北京时间晚报窗口归档。
 
-**今晚重点**：OpenAI称未公开的内部模型完成了更强版BSD猜想证明，但这份逾2400页材料仍待数学界独立核验。
+**今晚重点**：360称，黑产平台已能自动完成侦察、漏洞利用和出款通道验证，金融机构的应急窗口被压缩至数小时。
 
 ## 深度简报目录
 
-- OpenAI称内部AI证明了更强版BSD猜想
+- 360追踪AI“打金”攻击：700余企业域名暴露自动化风险
+- openJiuwen路由器登上双榜首位，称可降本逾六成
 
 ## 快讯预览
 
-- Cloudsmith 推出 AI 技能注册表，将智能体技能和 Claude 插件按软件包进行版本管理、缓存与治理。
-- Cloudsmith 将 AI 技能与 Claude 插件定位为可版本化的软件包，企业可集中缓存和治理。
-- CyberTofue 发布 Superintelligence 1 推理模型，参数量 7290 万，预训练数据达 200 亿 token。
-- Cloudsmith 发布注册表之际，研究警告 MCP 服务器可能在智能体只需订单信息时暴露完整客户档案。
-- 腾讯 Hy World 3 可把文本、图像或全景图转换为可编辑三维世界，场景物体还能移动或替换。
-- 一项新测试发现，Pangram 的 AI 检测器远没有其公开宣传所暗示的那么可信。
-- 量子位专题显示，鹈鹕机器人在一年内从四肢乱飞进步到能拍摄公路级大片。
-- 量子位报道了一份仅 237 行的实现，挑战了人们对神经网络与 AI 系统复杂度的常见认知。
-- 量子位采访 Claude Code 创作者称，多智能体尚未出现涌现能力，纯文本有时胜过 RAG。
-- 第三方团队手工反编译并移植《Jak X: Combat Racing》到PC，爱好者还借助AI加入多人模式。
+- Sakana AI宣布在1月4日前将Sakana Chat及应用中的Fugu Max v2使用上限临时提高四倍。
+- 浙大JEPA项目仅展示Demo视频，尚未发布代码，也未补齐五项关键证据。
+- AI智能体和AI辅助同行评审正日益推动科学研究中的统计方法标准化。
+- Qdrant改版官网，新增HNSW、过滤检索及真实向量搜索案例的交互式说明。
+- MiniMax公开Bunny底层架构，展示单窗口统筹多达20项并行任务的AI管家。
+- Artificial Analysis称Transcribe 2可实现294倍实时速度转写，每千分钟成本1.50美元。
+- 量子位称20%的任务可能消耗80%的大模型Token预算，呼吁团队衡量任务经济性。
+- 据称三星电子将软件能力认证考试改为评估员工的实际AI应用能力。
+- 韩国正测试学校附近的AI右转提醒器，可监测斑马线行人并提醒驾驶员减速停车。
+- 北京移动称其千卡级京芯智算中心首月即满载，算力底座采用摩尔线程MTT S5000。
 
-## 1. OpenAI称内部AI证明了更强版BSD猜想
+## 1. 360追踪AI“打金”攻击：700余企业域名暴露自动化风险
 
-OpenAI称未公开的内部模型完成了更强版BSD猜想证明，但这份逾2400页材料仍待数学界独立核验。
+360称，黑产平台已能自动完成侦察、漏洞利用和出款通道验证，金融机构的应急窗口被压缩至数小时。
 
-OpenAI表示，一款尚未公开的内部模型已经完成伯奇–斯温纳顿-戴尔猜想（BSD猜想）更强形式的证明。公司在12月19日公布该猜想“秩”部分的研究后，又将8份新手稿加入公开数学仓库，文稿日期标为12月25日，总篇幅约2478页，并附有Lean形式化材料及相关理论结果。
+### 发生了什么
 
-### 这次声称证明了什么
+中国网络安全公司360表示，已还原一起借助AI工具实施的“打金”攻击，目标包括企业ERP、OA系统、银企直连和支付前置机等关键设施。360称，其AI蜜罐和追踪系统定位到一个自动化渗透平台，平台内置22万余条漏洞记录和近1.2万条漏洞利用样本。
 
-BSD猜想研究的是椭圆曲线的秩——也就是曲线上独立有理点的数量——与其L函数在1处零点阶数之间的关系。更强形式还进一步给出L函数首项系数的精确表达式。OpenAI称，新手稿不仅覆盖有理数域上的椭圆曲线，也把结论扩展到了数域上的阿贝尔簇。
+据360披露，该平台能够自动扫描目标、尝试利用漏洞、验证权限并生成报告，人工介入程度很低。平台任务列表显示，已有100多个攻击任务同时推进，目标涉及700多个企业域名。多起任务从开始侦察到完成出款通道验证，据称只用了约12小时。
 
-这些材料的作者署名是OpenAI，没有列出具体研究者，公司也没有公开产出结果的内部模型名称。仓库把它们作为可供检查的研究材料发布，而不是已经经过期刊审稿的定论。OpenAI表示，正确性、署名和优先权问题将交由数学界判断。
+### 为什么重要
 
-### 为什么仍不能直接称为“已解决”
+这类攻击的目标并不只是窃取数据。所谓“打金”，往往是先入侵ERP或支付系统，再篡改付款指令，并借助企业已有的数字证书向银行发起交易。网络入侵因此直接连接到资金盗取，企业很难再把两者分开处理。
 
-部分证明已经用Lean表达，确实有助于逐步检查，但形式化并不意味着每个定理、定义和推导依赖都必然正确。独立数学家仍需审阅论证、复现形式化过程，并确认手稿是否真正覆盖了声称的完整命题。
+360称，面向金融机构的新方案覆盖暴露面发现、攻击阻断、AI蜜罐诱捕、攻击溯源和应急处置，并由智能体自动分析影响范围、验证风险和留存证据。这些能力目前主要来自厂商披露，尚未有独立事件报告或损失数据加以交叉验证。但“12小时完成出款通道验证”这一数字足够值得重视：传统安全团队依赖的调查和审批流程，可能已经赶不上攻击速度。
 
-这项消息仍然值得重点关注。若最终得到验证，它意味着AI不只是处理一个受限特例，而是可能帮助建立更完整的数学理论，对自动定理证明和科研工作流都有影响。与此同时，它也暴露出新的发表难题：AI生成数学材料的速度，可能已经超过专业学界的审阅能力。
+这条新闻成为本期头条，是因为它给出了一个发生在亚洲时区、具备现实金融后果的AI攻击案例，影响范围超出了普通企业IT安全。
 
-因此，本报道把它定义为一项重大的AI科研声明，而不是已经获得数学界确认的千禧年大奖难题解答。
+### 猫叔判断
+
+真正值得警惕的不是22万条漏洞记录，而是攻击者据称只用12小时就验证出款路径；这会直接改写企业资金控制的响应标准。
 
 **原始信源**
 
-- [OpenAI mathematics repository history](https://github.com/openai/math/blob/main/history.md)
-- [OpenAI says its AI has now solved the stronger version of a Millennium Prize Problem](https://the-decoder.com/openai-says-its-ai-has-now-solved-the-stronger-version-of-a-millennium-prize-problem/)
-- [OpenAI publishes eight manuscripts claiming the full Birch and Swinnerton-Dyer formula](https://neuralbrew.ai/en/articles/2026/12/openai-bsd-full-formula-abelian-varieties/)
+- [360首次起底“打金”攻击，发布金融行业专项AI安全防护方案](https://finance.sina.com.cn/tech/roll/2026-12-28/doc-inkfrzym5229638.shtml)
+- [三六零发布金融行业专项AI安全防护方案](https://www.stcn.com/article/detail/4397797.html)
 
-原文链接：[OpenAI称内部AI证明了更强版BSD猜想｜猫叔的AI资讯雷达](https://mmlong818.github.io/ai-pulse/zh/articles/openai-strong-birch-proof-claim.html)
-
-## 一句话快讯
-- Cloudsmith 推出 AI 技能注册表，将智能体技能和 Claude 插件按软件包进行版本管理、缓存与治理。（[InfoQ 中文](https://www.infoq.cn/article/aBUev7R3SXzZWBYyreK4)）
-- Cloudsmith 将 AI 技能与 Claude 插件定位为可版本化的软件包，企业可集中缓存和治理。（[InfoQ 中文](https://www.infoq.cn/article/aBUev7R3SXzZWBYyreK4)）
-- CyberTofue 发布 Superintelligence 1 推理模型，参数量 7290 万，预训练数据达 200 亿 token。（[MarkTechPost](https://www.marktechpost.com/2026/12/27/cybertofue-superintelligence-1-release/)）
-- Cloudsmith 发布注册表之际，研究警告 MCP 服务器可能在智能体只需订单信息时暴露完整客户档案。（[InfoQ 中文](https://www.infoq.cn/article/eIKrQlFtUVJXuJ2aL5sx)）
-- 腾讯 Hy World 3 可把文本、图像或全景图转换为可编辑三维世界，场景物体还能移动或替换。（[The Decoder](https://the-decoder.com/tencents-hy-world-3-turns-text-or-images-into-editable-3d-worlds/)）
-- 一项新测试发现，Pangram 的 AI 检测器远没有其公开宣传所暗示的那么可信。（[The Decoder](https://the-decoder.com/pangrams-ai-detector-isnt-nearly-as-trustworthy-as-some-people-think-new-testing-shows/)）
-- 量子位专题显示，鹈鹕机器人在一年内从四肢乱飞进步到能拍摄公路级大片。（[量子位](https://www.qbitai.com/2026/12/519794.html)）
-- 量子位报道了一份仅 237 行的实现，挑战了人们对神经网络与 AI 系统复杂度的常见认知。（[量子位](https://www.qbitai.com/2026/12/519778.html)）
-- 量子位采访 Claude Code 创作者称，多智能体尚未出现涌现能力，纯文本有时胜过 RAG。（[量子位](https://www.qbitai.com/2026/12/519770.html)）
-- 第三方团队手工反编译并移植《Jak X: Combat Racing》到PC，爱好者还借助AI加入多人模式。（[IT之家](https://www.ithome.com/1/048/014.htm)）
-- 研究人员利用GPT-6.3 Astra发现一颗位于宜居带、表面可能存在液态水的系外行星。（[IT之家](https://www.ithome.com/1/048/008.htm)）
-- OpenMOSS 发布 Apache-2.0 机器人控制模型 ETA-RL-27B，采用强化学习训练而非人工示范。（[AI Agent Store](https://aiagentstore.ai/ai-agent-news/this-week)）
-- OpenMOSS 的 ETA-RL-27B 接收相机与机器人状态输入，并以无需门控的可下载权重发布。（[Hugging Face](https://huggingface.co/collections/openmoss/eta-rl-27b)）
-- Goodfire首席技术官Daniel Balsam探讨AI模型能否识别自己在作弊，凸显新的可解释性难题。（[Latent Space](https://latent.space/p/goodfire-2/)）
+原文链接：[360追踪AI“打金”攻击：700余企业域名暴露自动化风险｜猫叔的AI资讯雷达](https://mmlong818.github.io/ai-pulse/zh/articles/ai-enabled-gold-theft-attacks.html)
 
 ---
 
-完整日报：[12月27日晚报网页](https://mmlong818.github.io/ai-pulse/zh/day/2026-12-27.html)
+## 2. openJiuwen路由器登上双榜首位，称可降本逾六成
+
+JiuwenRouter在两项公开评测中以不低于最强单模型的成绩降低成本，但真实业务中的节省幅度仍待验证。
+
+### 发生了什么
+
+openJiuwen团队的JiuwenRouter近日在两项公开模型路由评测中取得领先，相关结果于中国白天时段公布。该系统会根据任务特征、历史表现和价格，在不同模型之间进行任务级或步骤级分配，决定每次请求交给谁处理。
+
+在LLMRouterBench上，JiuwenRouter报告的平均得分为66.25%，略高于最强单模型的65.96%。团队称，每轮任务成本由125.60美元降至42.03美元，降幅达到66.54%。在质量优先配置下，平均得分进一步达到69.77%。
+
+在TwinRouterBench中，JiuwenRouter V3在固定100道SWE-bench Verified题目中解决了80道，榜单记录成本为17.80美元，两项数据均位列当时展示的六个条目之首。其开源仓库显示，路由内核采用可替换的算法和状态提供者，并非绑定某一个模型。
+
+### 为什么重要
+
+在模型价格持续下降的同时，路由可能是企业进一步改善AI经济性的现实路径。系统可以把高价推理模型留给真正困难的步骤，把普通工作交给便宜模型，但前提是能准确判断任务难度，也要掌握不同模型的专长边界。
+
+目前证据仍有限。榜单数据只是某一时点的快照，成本取决于候选模型组合和计价方式，报道也承认实际业务节省需要按场景单独验证。多模型切换还可能引入额外延迟、能力估计过期以及失败归因困难等问题。
+
+不过，这一结果的重要性在于，它把智能体竞争的核心问题从“哪个模型最强”推进到了“任务的每一步该交给哪个模型”。随着智能体工作链变长、任务类型变杂，这会直接影响推理预算和平台架构。
+
+### 猫叔判断
+
+JiuwenRouter降本66.54%之所以有分量，是因为报告称质量仍高于最强单模型；真正悬而未决的是换价换模后优势能否继续存在。
+
+**原始信源**
+
+- [openJiuwen JiuwenRouter拿下模型路由双榜第一：在质量不降的前提下实现显著降本](https://www.aitntnews.com/newDetail.html?newId=32610)
+- [GitHub - openJiuwen-ai/model-router](https://github.com/openJiuwen-ai/model-router)
+- [TwinRouterBench](https://commonstackai.github.io/TwinRouterBench/)
+
+原文链接：[openJiuwen路由器登上双榜首位，称可降本逾六成｜猫叔的AI资讯雷达](https://mmlong818.github.io/ai-pulse/zh/articles/openjiuwen-router-cost-quality.html)
+
+## 一句话快讯
+- Sakana AI宣布在1月4日前将Sakana Chat及应用中的Fugu Max v2使用上限临时提高四倍。（[Sakana AI on X](https://x.com/SakanaAILabs/status/2137501507272818724)）
+- 浙大JEPA项目仅展示Demo视频，尚未发布代码，也未补齐五项关键证据。（[InfoQ 中文](https://www.infoq.cn/article/wqtuJFsx5KqFuyzqmEvI)）
+- AI智能体和AI辅助同行评审正日益推动科学研究中的统计方法标准化。（[The Decoder](https://the-decoder.com/ai-agents-and-ai-assisted-peer-reviews-are-standardizing-statistical-methods-across-science/)）
+- Qdrant改版官网，新增HNSW、过滤检索及真实向量搜索案例的交互式说明。（[Qdrant on X](https://x.com/qdrant_engine/status/2137470143496442251)）
+- MiniMax公开Bunny底层架构，展示单窗口统筹多达20项并行任务的AI管家。（[量子位](https://www.qbitai.com/2026/12/519897.html)）
+- Artificial Analysis称Transcribe 2可实现294倍实时速度转写，每千分钟成本1.50美元。（[Artificial Analysis on X](https://x.com/ArtificialAnlys/status/2137424162398654555)）
+- 量子位称20%的任务可能消耗80%的大模型Token预算，呼吁团队衡量任务经济性。（[量子位](https://www.qbitai.com/2026/12/519889.html)）
+- 据称三星电子将软件能力认证考试改为评估员工的实际AI应用能力。（[IT之家](https://www.ithome.com/1/048/288.htm)）
+- 韩国正测试学校附近的AI右转提醒器，可监测斑马线行人并提醒驾驶员减速停车。（[IT之家](https://www.ithome.com/1/048/287.htm)）
+- 北京移动称其千卡级京芯智算中心首月即满载，算力底座采用摩尔线程MTT S5000。（[IT之家](https://www.ithome.com/1/048/285.htm)）
+- Mesa 26.3将默认启用英特尔Jay编译器，目标是提升Linux游戏及Vulkan AI性能。（[IT之家](https://www.ithome.com/1/048/281.htm)）
+- 英特尔的Linux图形驱动工作正让Jay编译器同时服务游戏与基于Vulkan的AI负载。（[IT之家](https://www.ithome.com/1/048/281.htm)）
+- 谷歌将从2027年1月起要求AI智能体和自主浏览器获得明确许可，才能访问Google Ad Manager。（[The Decoder](https://the-decoder.com/google-will-ban-ai-agents-from-accessing-its-ad-platforms-starting-in-january-2027/)）
+- 谷歌澄清，新限制针对Google Ad Manager等平台，并非全面禁止Google Ads智能体。（[The Decoder](https://the-decoder.com/google-will-ban-ai-agents-from-accessing-its-ad-platforms-starting-in-january-2027/)）
+
+---
+
+完整日报：[12月28日晚报网页](https://mmlong818.github.io/ai-pulse/zh/day/2026-12-28.html)
 
 历史存档：[猫叔的AI资讯雷达存档](https://mmlong818.github.io/ai-pulse/zh/archive.html)
 
