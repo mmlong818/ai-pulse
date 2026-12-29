@@ -1,109 +1,99 @@
-这是「猫叔的AI资讯雷达」12月28日晚报。
+这是「猫叔的AI资讯雷达」12月29日晚报。
 
 本期由 AI 自动检索、筛选、撰写并附原始信源；时间口径按北京时间晚报窗口归档。
 
-**今晚重点**：360称，黑产平台已能自动完成侦察、漏洞利用和出款通道验证，金融机构的应急窗口被压缩至数小时。
+**今晚重点**：微软测试显示，自组织编程智能体团队可能优于固定或层级式团队，但这项预印本仍等待外部复现。
 
 ## 深度简报目录
 
-- 360追踪AI“打金”攻击：700余企业域名暴露自动化风险
-- openJiuwen路由器登上双榜首位，称可降本逾六成
+- 微软研究：自组织编程智能体团队更快更省
+- Codex Cloud上线浏览器版iPhone应用实时预览
 
 ## 快讯预览
 
-- Sakana AI宣布在1月4日前将Sakana Chat及应用中的Fugu Max v2使用上限临时提高四倍。
-- 浙大JEPA项目仅展示Demo视频，尚未发布代码，也未补齐五项关键证据。
-- AI智能体和AI辅助同行评审正日益推动科学研究中的统计方法标准化。
-- Qdrant改版官网，新增HNSW、过滤检索及真实向量搜索案例的交互式说明。
-- MiniMax公开Bunny底层架构，展示单窗口统筹多达20项并行任务的AI管家。
-- Artificial Analysis称Transcribe 2可实现294倍实时速度转写，每千分钟成本1.50美元。
-- 量子位称20%的任务可能消耗80%的大模型Token预算，呼吁团队衡量任务经济性。
-- 据称三星电子将软件能力认证考试改为评估员工的实际AI应用能力。
-- 韩国正测试学校附近的AI右转提醒器，可监测斑马线行人并提醒驾驶员减速停车。
-- 北京移动称其千卡级京芯智算中心首月即满载，算力底座采用摩尔线程MTT S5000。
+- Google ML Kit 的 Decisions API 为 Android 开发者带来了基于文本和图像的端侧决策能力。
+- 据报道，在计划中的 IPO 前，OpenAI 将重点从用户增长转向收入与效率。
+- 微软测试发现，编码代理在没有管理者代理监督时，表现更好且成本更低。
+- 据报道，研究人员诱导 Amazon Health AI 暴露内部工具和架构后，该助手还指出了自身代码的潜在缺陷。
+- Sand.ai 发布了 MAGI-2 的推理代码与权重；这款 4820 亿参数视频模型的商业使用需要书面许可。
+- Meshy 展示了通过 VITURE Liquid 将 3D 模型呈现在用户房间中的效果，把生成式 3D 资产连接到可穿戴混合现实。
+- OpenAI 的 Codex Cloud 现在允许用户在浏览器中构建并预览 iPhone 和 iPad 应用，无需本地配置 Xcode。
+- RoboScience 发布免费平台 Dodopod，旨在让任何人都能创造新的机器人行为与实验。
+- Google Gemini 应用突出展示了 Images 标签和 Create images 快捷入口，可为用户照片应用全新视觉风格。
+- 用户反映 Claude 的一项欺诈预防测试可能在缺乏明确同意的情况下检查设备后，Anthropic 将其移除。
 
-## 1. 360追踪AI“打金”攻击：700余企业域名暴露自动化风险
+## 1. 微软研究：自组织编程智能体团队更快更省
 
-360称，黑产平台已能自动完成侦察、漏洞利用和出款通道验证，金融机构的应急窗口被压缩至数小时。
+微软测试显示，自组织编程智能体团队可能优于固定或层级式团队，但这项预印本仍等待外部复现。
 
-### 发生了什么
+### 换一种方式组织智能体
 
-中国网络安全公司360表示，已还原一起借助AI工具实施的“打金”攻击，目标包括企业ERP、OA系统、银企直连和支付前置机等关键设施。360称，其AI蜜罐和追踪系统定位到一个自动化渗透平台，平台内置22万余条漏洞记录和近1.2万条漏洞利用样本。
+微软研究人员正在测试“自主管理智能体团队”（SMAT）：编程智能体共同决定要招募多少队友、认领哪些任务，以及何时退出。系统没有长期存在的主智能体负责分派工作，而是让成员共享工作区，在项目推进过程中自行发现缺口、创建角色或结束角色。
 
-据360披露，该平台能够自动扫描目标、尝试利用漏洞、验证权限并生成报告，人工介入程度很低。平台任务列表显示，已有100多个攻击任务同时推进，目标涉及700多个企业域名。多起任务从开始侦察到完成出款通道验证，据称只用了约12小时。
+这一结果之所以值得关注，是因为多智能体系统通常会增加一层管理者。在微软实验中，SMAT在最难的ProgramBench任务上取得73.05%的平均隐藏测试通过率，高于固定32个智能体团队的64.14%，成本则低了略高于40%。一次演示从单个智能体起步，最终扩展到147个活跃智能体，在约三小时内构建出近12.5万行代码的SMT求解器。
+
+### 层级结构卡在哪里
+
+研究人员在复现FFmpeg时观察到一个具体问题：某个智能体发现缺少视频代码，却没有成员主动接手。在另一种设置中，主智能体即使收到队友提醒，也没有安排人补写音频部分。SMAT把招募和任务归属变成团队共同承担的职责，而不是主管独享的权限。
+
+但这并不意味着无领导群体天然有效。这项工作仍是预印本，测试任务由研究团队选择，结果也依赖特定模型、工具链和共享记忆机制。能够生成147个智能体，也可能带来基准测试没有呈现的审查、合并和安全负担。
 
 ### 为什么重要
 
-这类攻击的目标并不只是窃取数据。所谓“打金”，往往是先入侵ERP或支付系统，再篡改付款指令，并借助企业已有的数字证书向银行发起交易。网络入侵因此直接连接到资金盗取，企业很难再把两者分开处理。
-
-360称，面向金融机构的新方案覆盖暴露面发现、攻击阻断、AI蜜罐诱捕、攻击溯源和应急处置，并由智能体自动分析影响范围、验证风险和留存证据。这些能力目前主要来自厂商披露，尚未有独立事件报告或损失数据加以交叉验证。但“12小时完成出款通道验证”这一数字足够值得重视：传统安全团队依赖的调查和审批流程，可能已经赶不上攻击速度。
-
-这条新闻成为本期头条，是因为它给出了一个发生在亚洲时区、具备现实金融后果的AI攻击案例，影响范围超出了普通企业IT安全。
-
-### 猫叔判断
-
-真正值得警惕的不是22万条漏洞记录，而是攻击者据称只用12小时就验证出款路径；这会直接改写企业资金控制的响应标准。
+更深层的影响其实是经济问题：如果智能体只在任务需要时扩张，团队就能把推理预算花在补足专业能力上，而不是长期维持一个管理者。不过，这一结论尚未在微软体系之外得到验证；面对大规模自动生成的代码，额外检查成本也可能吞掉节省下来的费用。下一步最关键的证据，是独立团队拿到代码后能否复现结果。
 
 **原始信源**
 
-- [360首次起底“打金”攻击，发布金融行业专项AI安全防护方案](https://finance.sina.com.cn/tech/roll/2026-12-28/doc-inkfrzym5229638.shtml)
-- [三六零发布金融行业专项AI安全防护方案](https://www.stcn.com/article/detail/4397797.html)
+- [AI coding agents work better and cheaper when you fire their boss, Microsoft tests suggest](https://the-decoder.com/ai-coding-agents-work-better-and-cheaper-when-you-fire-their-boss-microsoft-tests-suggest/)
+- [Self-Managing Agent Teams Achieve Collective Intelligence](https://huggingface.co/papers/2612.34628)
+- [Microsoft researchers find AI coding agents do better without a boss](https://www.arageek.com/en/microsoft-researchers-find-ai-coding-agents-do-better-without-a-boss)
 
-原文链接：[360追踪AI“打金”攻击：700余企业域名暴露自动化风险｜猫叔的AI资讯雷达](https://mmlong818.github.io/ai-pulse/zh/articles/ai-enabled-gold-theft-attacks.html)
+原文链接：[微软研究：自组织编程智能体团队更快更省｜猫叔的AI资讯雷达](https://mmlong818.github.io/ai-pulse/zh/articles/microsoft-self-managing-coding-agents.html)
 
 ---
 
-## 2. openJiuwen路由器登上双榜首位，称可降本逾六成
+## 2. Codex Cloud上线浏览器版iPhone应用实时预览
 
-JiuwenRouter在两项公开评测中以不低于最强单模型的成绩降低成本，但真实业务中的节省幅度仍待验证。
+OpenAI让Codex Cloud用户可在浏览器交互预览iPhone和iPad应用，降低开发门槛，但打包签名仍离不开Mac。
 
-### 发生了什么
+### 更新了什么
 
-openJiuwen团队的JiuwenRouter近日在两项公开模型路由评测中取得领先，相关结果于中国白天时段公布。该系统会根据任务特征、历史表现和价格，在不同模型之间进行任务级或步骤级分配，决定每次请求交给谁处理。
+OpenAI为Codex Cloud加入了iPhone和iPad应用实时预览。拥有Codex Cloud权限的ChatGPT Plus、Pro和Business用户，可以直接描述想做的应用，让Codex修改代码，并在浏览器里操作结果。它不是静态截图，而是支持点击、滚动等交互的可用预览，代码任务和测试反馈被放进了同一个工作环境。
 
-在LLMRouterBench上，JiuwenRouter报告的平均得分为66.25%，略高于最强单模型的65.96%。团队称，每轮任务成本由125.60美元降至42.03美元，降幅达到66.54%。在质量优先配置下，平均得分进一步达到69.77%。
+这项更新的价值，在于把早期验证从传统的本地配置中拆了出来。开发者现在可以在iPhone或桌面浏览器里试用SwiftUI界面，不必先安装Xcode或准备一台Mac。对于独立开发者和不熟悉苹果开发流程的用户来说，这意味着可以先判断一个想法是否值得继续，再投入完整的开发环境。
 
-在TwinRouterBench中，JiuwenRouter V3在固定100道SWE-bench Verified题目中解决了80道，榜单记录成本为17.80美元，两项数据均位列当时展示的六个条目之首。其开源仓库显示，路由内核采用可替换的算法和状态提供者，并非绑定某一个模型。
+### 仍未跨过的边界
+
+它还不能替代苹果的工具链。浏览器里的实时版本只是预览，并不是完成签名的原生应用；用户仍需要一台运行Xcode的Mac，才能按正常流程构建、签名并安装应用。此次更新也没有覆盖Android预览。
+
+因此，这个发布的意义清晰但有限：Codex Cloud缩短了自然语言需求到可操作界面的距离，却没有绕过苹果对签名和发布的控制。最直接的竞争压力，会落在那些把移动端预览限定为桌面流程的应用原型工具上。
 
 ### 为什么重要
 
-在模型价格持续下降的同时，路由可能是企业进一步改善AI经济性的现实路径。系统可以把高价推理模型留给真正困难的步骤，把普通工作交给便宜模型，但前提是能准确判断任务难度，也要掌握不同模型的专长边界。
-
-目前证据仍有限。榜单数据只是某一时点的快照，成本取决于候选模型组合和计价方式，报道也承认实际业务节省需要按场景单独验证。多模型切换还可能引入额外延迟、能力估计过期以及失败归因困难等问题。
-
-不过，这一结果的重要性在于，它把智能体竞争的核心问题从“哪个模型最强”推进到了“任务的每一步该交给哪个模型”。随着智能体工作链变长、任务类型变杂，这会直接影响推理预算和平台架构。
-
-### 猫叔判断
-
-JiuwenRouter降本66.54%之所以有分量，是因为报告称质量仍高于最强单模型；真正悬而未决的是换价换模后优势能否继续存在。
+真正值得关注的并不是AI会不会写SwiftUI，这已经逐渐成为常规能力，而是智能体开始接管从写代码到获得移动端反馈的完整回路。只要OpenAI继续补上构建、签名和测试环节，浏览器就可能成为移动应用创作的第一入口。眼下，必须依赖Mac仍是这项能力的现实天花板。
 
 **原始信源**
 
-- [openJiuwen JiuwenRouter拿下模型路由双榜第一：在质量不降的前提下实现显著降本](https://www.aitntnews.com/newDetail.html?newId=32610)
-- [GitHub - openJiuwen-ai/model-router](https://github.com/openJiuwen-ai/model-router)
-- [TwinRouterBench](https://commonstackai.github.io/TwinRouterBench/)
+- [OpenAI's Codex Cloud brings live previews of iPhone and iPad apps to your browser](https://the-decoder.com/openais-codex-cloud-brings-live-previews-of-iphone-and-ipad-apps-to-your-browser/)
+- [Codex Cloud lets you preview iPhone apps without a Mac](https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/)
 
-原文链接：[openJiuwen路由器登上双榜首位，称可降本逾六成｜猫叔的AI资讯雷达](https://mmlong818.github.io/ai-pulse/zh/articles/openjiuwen-router-cost-quality.html)
+原文链接：[Codex Cloud上线浏览器版iPhone应用实时预览｜猫叔的AI资讯雷达](https://mmlong818.github.io/ai-pulse/zh/articles/codex-cloud-iphone-previews.html)
 
 ## 一句话快讯
-- Sakana AI宣布在1月4日前将Sakana Chat及应用中的Fugu Max v2使用上限临时提高四倍。（[Sakana AI on X](https://x.com/SakanaAILabs/status/2137501507272818724)）
-- 浙大JEPA项目仅展示Demo视频，尚未发布代码，也未补齐五项关键证据。（[InfoQ 中文](https://www.infoq.cn/article/wqtuJFsx5KqFuyzqmEvI)）
-- AI智能体和AI辅助同行评审正日益推动科学研究中的统计方法标准化。（[The Decoder](https://the-decoder.com/ai-agents-and-ai-assisted-peer-reviews-are-standardizing-statistical-methods-across-science/)）
-- Qdrant改版官网，新增HNSW、过滤检索及真实向量搜索案例的交互式说明。（[Qdrant on X](https://x.com/qdrant_engine/status/2137470143496442251)）
-- MiniMax公开Bunny底层架构，展示单窗口统筹多达20项并行任务的AI管家。（[量子位](https://www.qbitai.com/2026/12/519897.html)）
-- Artificial Analysis称Transcribe 2可实现294倍实时速度转写，每千分钟成本1.50美元。（[Artificial Analysis on X](https://x.com/ArtificialAnlys/status/2137424162398654555)）
-- 量子位称20%的任务可能消耗80%的大模型Token预算，呼吁团队衡量任务经济性。（[量子位](https://www.qbitai.com/2026/12/519889.html)）
-- 据称三星电子将软件能力认证考试改为评估员工的实际AI应用能力。（[IT之家](https://www.ithome.com/1/048/288.htm)）
-- 韩国正测试学校附近的AI右转提醒器，可监测斑马线行人并提醒驾驶员减速停车。（[IT之家](https://www.ithome.com/1/048/287.htm)）
-- 北京移动称其千卡级京芯智算中心首月即满载，算力底座采用摩尔线程MTT S5000。（[IT之家](https://www.ithome.com/1/048/285.htm)）
-- Mesa 26.3将默认启用英特尔Jay编译器，目标是提升Linux游戏及Vulkan AI性能。（[IT之家](https://www.ithome.com/1/048/281.htm)）
-- 英特尔的Linux图形驱动工作正让Jay编译器同时服务游戏与基于Vulkan的AI负载。（[IT之家](https://www.ithome.com/1/048/281.htm)）
-- 谷歌将从2027年1月起要求AI智能体和自主浏览器获得明确许可，才能访问Google Ad Manager。（[The Decoder](https://the-decoder.com/google-will-ban-ai-agents-from-accessing-its-ad-platforms-starting-in-january-2027/)）
-- 谷歌澄清，新限制针对Google Ad Manager等平台，并非全面禁止Google Ads智能体。（[The Decoder](https://the-decoder.com/google-will-ban-ai-agents-from-accessing-its-ad-platforms-starting-in-january-2027/)）
+- Google ML Kit 的 Decisions API 为 Android 开发者带来了基于文本和图像的端侧决策能力。（[InfoQ 中文](https://www.infoq.cn/article/b6XVwu0y7Lv1WlTaaz7d?utm_source=rss&utm_medium=article)）
+- 据报道，在计划中的 IPO 前，OpenAI 将重点从用户增长转向收入与效率。（[The Decoder](https://the-decoder.com/openai-prioritizes-revenue-and-efficiency-over-user-growth-ahead-of-its-planned-ipo/)）
+- 微软测试发现，编码代理在没有管理者代理监督时，表现更好且成本更低。（[The Decoder](https://the-decoder.com/ai-coding-agents-work-better-and-cheaper-when-you-fire-their-boss-microsoft-tests-suggest/)）
+- 据报道，研究人员诱导 Amazon Health AI 暴露内部工具和架构后，该助手还指出了自身代码的潜在缺陷。（[The Decoder](https://the-decoder.com/amazons-health-ai-points-out-potential-security-flaws-in-its-own-code/)）
+- Sand.ai 发布了 MAGI-2 的推理代码与权重；这款 4820 亿参数视频模型的商业使用需要书面许可。（[Sand.ai GitHub](https://github.com/SandAI-org/MAGI-2)）
+- Meshy 展示了通过 VITURE Liquid 将 3D 模型呈现在用户房间中的效果，把生成式 3D 资产连接到可穿戴混合现实。（[Meshy AI](https://x.com/MeshyAI/status/2137797715878920517)）
+- OpenAI 的 Codex Cloud 现在允许用户在浏览器中构建并预览 iPhone 和 iPad 应用，无需本地配置 Xcode。（[OpenAI Developers](https://teapawt.org/OpenAIDevs/status/2137619257206976604)）
+- RoboScience 发布免费平台 Dodopod，旨在让任何人都能创造新的机器人行为与实验。（[量子位](https://www.qbitai.com/2026/12/519999.html)）
+- Google Gemini 应用突出展示了 Images 标签和 Create images 快捷入口，可为用户照片应用全新视觉风格。（[Gemini App](https://x.com/GeminiApp/status/2137731721760227552)）
+- 用户反映 Claude 的一项欺诈预防测试可能在缺乏明确同意的情况下检查设备后，Anthropic 将其移除。（[Claude Support](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude)）
 
 ---
 
-完整日报：[12月28日晚报网页](https://mmlong818.github.io/ai-pulse/zh/day/2026-12-28.html)
+完整日报：[12月29日晚报网页](https://mmlong818.github.io/ai-pulse/zh/day/2026-12-29.html)
 
 历史存档：[猫叔的AI资讯雷达存档](https://mmlong818.github.io/ai-pulse/zh/archive.html)
 

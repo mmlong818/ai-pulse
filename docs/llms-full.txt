@@ -19,6 +19,73 @@
 
 ## Recent briefings
 
+### Codex Cloud brings live iPhone previews to the browser
+
+- Canonical: https://mmlong818.github.io/ai-pulse/articles/codex-cloud-iphone-previews.html
+- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/codex-cloud-iphone-previews.html
+- Source timestamp: 2026-12-29T09:35:00.000Z
+- Site timestamp: 2026-12-29T13:00:05.777Z
+- Tags: Agents, Industry
+
+OpenAI lets Codex Cloud users interact with iPhone and iPad app previews in a browser, lowering the setup barrier while leaving signing to the Mac.
+
+## What changed
+
+OpenAI has added live iPhone and iPad app previews to Codex Cloud, allowing ChatGPT Plus, Pro and Business users with Codex Cloud access to describe an app, ask Codex to modify it and interact with the result in a browser. The preview is designed to be tappable and scrollable rather than a static screenshot, bringing a usable test loop into the same environment as the coding task.
+
+The feature matters because it separates early product validation from the traditional local setup. A developer can explore a SwiftUI interface from an iPhone or desktop browser without first installing Xcode or configuring a Mac. That is especially relevant for solo builders and non-specialists who want to test an idea before committing to Apple’s full development workflow.
+
+## The boundary OpenAI has not removed
+
+This is not a complete replacement for Apple’s toolchain. The live browser view is a preview, not a signed native application, and users still need a Mac running Xcode to build, sign and install the app through the normal distribution path. Android previews are not included in the reported rollout.
+
+That distinction keeps the announcement meaningful but bounded. Codex Cloud is shortening the distance between a natural-language request and a working interaction, yet Apple’s signing and deployment controls remain outside OpenAI’s product. The immediate competitive pressure falls on app-prototyping tools that have treated mobile preview as a desktop-only workflow.
+
+## Why it matters
+
+The important shift is not that an AI can write SwiftUI; that capability is increasingly common. It is that the agent now owns more of the feedback loop, from code generation to a live mobile interaction that can be judged by the person who requested it. If OpenAI expands this from previews into reliable build, signing and testing workflows, the browser could become the first serious home for mobile app creation. For now, the missing Mac step is still the practical limit.
+
+Chinese title: Codex Cloud上线浏览器版iPhone应用实时预览
+Chinese summary: OpenAI让Codex Cloud用户可在浏览器交互预览iPhone和iPad应用，降低开发门槛，但打包签名仍离不开Mac。
+
+Sources:
+  - OpenAI's Codex Cloud brings live previews of iPhone and iPad apps to your browser: https://the-decoder.com/openais-codex-cloud-brings-live-previews-of-iphone-and-ipad-apps-to-your-browser/
+  - Codex Cloud lets you preview iPhone apps without a Mac: https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/
+
+### Microsoft finds leaderless coding agents can cut costs
+
+- Canonical: https://mmlong818.github.io/ai-pulse/articles/microsoft-self-managing-coding-agents.html
+- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/microsoft-self-managing-coding-agents.html
+- Source timestamp: 2026-12-29T10:16:00.000Z
+- Site timestamp: 2026-12-29T13:00:05.777Z
+- Tags: Agents, Research, Open Source
+
+Microsoft tests suggest self-managing coding-agent teams outperform fixed or hierarchical groups, but the preprint still needs independent replication.
+
+## A different way to organize agents
+
+Microsoft researchers are testing Self-Managing Agent Teams, or SMAT, a structure in which coding agents collectively decide how many teammates to recruit, what work to claim and when to retire. There is no permanent lead agent handing out assignments. Instead, agents share a workspace, inspect gaps and create or end roles as the project evolves.
+
+The reported results are notable because multi-agent systems usually add a manager layer. In Microsoft’s experiments, a self-managing team achieved a 73.05 percent mean hidden-test pass rate on the hardest ProgramBench tasks, compared with 64.14 percent for a fixed 32-agent baseline, while costing just over 40 percent less. One demonstration began with a single agent and expanded to 147 active agents while building an SMT solver of roughly 125,000 lines.
+
+## Where hierarchy failed
+
+The researchers also found a concrete coordination problem in attempts to recreate FFmpeg. One agent identified missing video code, but nobody took ownership of the gap. In another setup, a lead agent failed to assign missing audio work even after a teammate raised the issue. The SMAT design treats recruitment and task ownership as shared responsibilities rather than privileges of a supervisor.
+
+That does not mean leaderless swarms automatically work. The study is a preprint, the benchmarks were selected by the researchers and the strongest claims depend on particular models, harnesses and shared-memory rules. A system that can spawn 147 agents may also create review, merge and security burdens that are absent from a benchmark score.
+
+## Why it matters
+
+The deeper implication is economic rather than organizational. If agents can expand only when the task justifies it, teams may spend inference budget on missing expertise instead of maintaining an always-on manager. But the result remains unproven outside Microsoft’s setup, and the cost of checking a sprawling agent-generated codebase could erase the headline savings. The next decisive evidence will be reproducible code and tests from groups that did not design the experiment.
+
+Chinese title: 微软研究：自组织编程智能体团队更快更省
+Chinese summary: 微软测试显示，自组织编程智能体团队可能优于固定或层级式团队，但这项预印本仍等待外部复现。
+
+Sources:
+  - AI coding agents work better and cheaper when you fire their boss, Microsoft tests suggest: https://the-decoder.com/ai-coding-agents-work-better-and-cheaper-when-you-fire-their-boss-microsoft-tests-suggest/
+  - Self-Managing Agent Teams Achieve Collective Intelligence: https://huggingface.co/papers/2612.34628
+  - Microsoft researchers find AI coding agents do better without a boss: https://www.arageek.com/en/microsoft-researchers-find-ai-coding-agents-do-better-without-a-boss
+
 ### 360 traces AI-enabled payment theft attacks across 700 domains
 
 - Canonical: https://mmlong818.github.io/ai-pulse/articles/ai-enabled-gold-theft-attacks.html
@@ -349,7 +416,7 @@ Sources:
   - NVIDIA’s open-source nano-code2video agent turns code into editable 3D scenes: https://the-decoder.com/nvidias-open-source-nano-code2video-agent-turns-code-into-editable-3d-scenes/
   - NVlabs nanolize repository: https://github.com/NVlabs/nanolize
 
-### OpenJiuwen aims to make reinforcement learning traceable
+### OpenJiuwen builds an adaptive harness for long-horizon coding agents
 
 - Canonical: https://mmlong818.github.io/ai-pulse/articles/openjiuwen-traces-reasoning.html
 - Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/openjiuwen-traces-reasoning.html
@@ -357,26 +424,28 @@ Sources:
 - Site timestamp: 2026-12-26T13:00:07.107Z
 - Tags: Research, Agents, Open Source
 
-A new Chinese research agent records why reinforcement-learning trials succeed or fail, targeting a costly blind spot in autonomous model improvement.
+The open-source OpenJiuwen project provides a shared execution substrate and adaptive runtime controls for long-horizon coding agents, while its broader claims about research-trial attribution remain to be tested.
 
 ## What happened
 
-Chinese AI researchers introduced OpenJiuwen, a research-oriented agent designed to make reinforcement-learning and self-improvement workflows easier to inspect. The project focuses on the trajectory produced during experimentation: instead of treating each trial as a simple success or failure, it attempts to identify which decisions, tool calls, or intermediate steps contributed to the outcome.
+Chinese researchers introduced openJiuwen, an open-source harness for long-horizon coding agents. The project provides a shared execution substrate for single agents, delegated sub-agents and swarm workflows, while adapting runtime decisions as task evidence changes.
 
-The announcement places OpenJiuwen in a growing effort to improve the “harness” around reasoning systems. In many research pipelines, agents repeatedly generate plans, execute experiments, observe results and try again. When the process fails, teams often receive only a final score or an opaque trace, making it difficult to determine whether the problem came from the model’s reasoning, the tools, the environment or the evaluation itself.
+The framework focuses on the infrastructure around reasoning systems. Agents can generate plans, execute code, receive diagnostics and revise their approach over extended tasks. OpenJiuwen’s design includes context management, goal and stopping controls, filtered semantic feedback and self-reflection intended to make those execution loops more adaptive and reusable.
 
 ## Why the approach matters
 
-Trace attribution could make autonomous research less wasteful. A system that can distinguish a bad hypothesis from a failed tool call may reuse useful partial progress, adjust its search strategy and produce more informative training data. That is especially relevant as laboratories push toward agents that design experiments, write code and evaluate their own results over long horizons.
+An adaptive harness could make long-running agent work easier to debug and compose. When a task produces new execution results, diagnostics or changing context, the framework can use that evidence to alter what the model sees and how the workflow proceeds. That may help developers reuse the same execution semantics across individual agents, delegated workers and multi-agent flows.
 
-The project is still an announced research effort, not proof that OpenJiuwen consistently improves frontier-model training. The key unanswered questions are whether its attribution remains reliable on complex, multi-step tasks, whether the extra analysis adds meaningful compute cost and whether outside researchers can reproduce the reported gains.
+The project is still an announced research and open-source effort, not proof that OpenJiuwen consistently improves frontier-model training or reliably explains why reinforcement-learning trials succeed or fail. The key unanswered questions are whether its runtime adaptations remain useful on complex tasks, whether the extra control adds meaningful compute and engineering cost, and whether outside researchers can reproduce the reported gains.
 
-OpenJiuwen is nevertheless notable because it targets the operational weakness behind many agent demos: the inability to explain why an autonomous run took a particular path. If the system’s diagnostic layer works beyond curated examples, it could become useful infrastructure for making reinforcement learning more data-efficient and debugging-heavy agent workflows less mysterious.
+OpenJiuwen is nevertheless notable because it targets an operational weakness behind many agent demos: long-running systems often lack a common, inspectable execution layer. If its adaptive controls work beyond curated examples, the project could become useful infrastructure for debugging and scaling complex coding-agent workflows.
 
-Chinese title: OpenJiuwen让强化学习轨迹具备可归因能力
-Chinese summary: 中国团队推出 OpenJiuwen，试图解释强化学习试验为何成功或失败，为科研智能体减少盲目试错。
+Chinese title: OpenJiuwen为长流程编程智能体提供自适应工作台
+Chinese summary: 开源项目 OpenJiuwen 为长流程编程智能体提供共享执行底座和自适应运行控制，但其关于科研试验归因的更广泛主张仍待验证。
 
 Sources:
+  - openJiuwen: Beyond Static Harnesses for Long-Horizon Coding Agents: https://arxiv.org/abs/2608.27969
+  - openJiuwen · GitHub: https://github.com/openJiuwen-ai/
   - 让RSI告别盲目试错，openJiuwen让你的轨迹能归因、会思考: https://www.qbitai.com/2026/12/519664.html
 
 ### Tencent Cloud Rebuilds Sandbox Layer for MiniMax Training
@@ -387,15 +456,15 @@ Sources:
 - Site timestamp: 2026-12-26T01:00:05.499Z
 - Tags: Agents, Industry, Research
 
-Tencent Cloud says its redesigned agent runtime can launch 160,000 sandboxes per minute, targeting the infrastructure bottleneck in reinforcement learning.
+Tencent Cloud says its redesigned agent runtime can launch up to 160,000 sandbox tasks per minute, targeting the infrastructure bottleneck in reinforcement learning.
 
 Tencent Cloud has detailed more than 20 infrastructure changes made with MiniMax to support large-scale reinforcement-learning and post-training experiments for language models. The work focuses on agent sandboxes: isolated virtual environments where models write code, run programs, browse websites and learn from the results.
 
 ## Removing the waiting time
 
-Tencent Cloud says MiniMax’s development of models from M2.5 through M4 produced a peak of more than 10 million sandbox creations in a single day. In one example, an experiment with 2,000 tasks and 32 parallel attempts per task would require 64,000 environments to become available at roughly the same time. A small number of slow launches can leave expensive training GPUs idle and delay the entire experiment.
+Tencent Cloud says MiniMax’s development of models from M2.5 through M4 produced a peak of more than 10 million sandbox launches in a single day. In one example, an experiment with 2,000 tasks and 32 parallel attempts per task would require 64,000 environments to become available at roughly the same time. A small number of slow launches can leave expensive training GPUs idle and delay the entire experiment.
 
-The redesigned Agent Runtime uses parallel lock-free scheduling, a lighter networking layer and elastic block storage. Tencent Cloud says an environment can now start in 60 milliseconds, while the service can create up to 160,000 sandboxes per minute even when different tasks require different images. It also added snapshot forking, allowing researchers to save a task at step 79 and branch multiple new attempts from that state instead of replaying the first 79 steps.
+The redesigned Agent Runtime uses parallel lock-free scheduling, a lighter networking layer and elastic block storage. Tencent Cloud says an environment can now start in 60 milliseconds, while the service can launch up to 160,000 sandbox tasks per minute even when different tasks require different images. It also added snapshot forking, allowing researchers to save a task at step 79 and branch multiple new attempts from that state instead of replaying the first 79 steps.
 
 Another change separates task environments from the agent harness that controls tool use. The two image types can be built independently and combined at runtime, reducing image-management work from maintaining M×N combinations to M+N components.
 
@@ -406,7 +475,7 @@ These numbers come from Tencent Cloud’s own account, not an independent benchm
 As agents become more capable through repeated tool use, sandbox orchestration becomes part of model strategy. The winners may be determined partly by how quickly they can explore alternative trajectories, resume failed tasks and keep accelerators busy. Tencent’s work with MiniMax is an early example of cloud infrastructure being redesigned around that training loop.
 
 Chinese title: 腾讯云重构智能体沙箱，为 MiniMax 后训练提速
-Chinese summary: 腾讯云披露与 MiniMax 完成20余项沙箱改造，称每分钟可创建16万个环境，直击强化学习的基础设施瓶颈。
+Chinese summary: 腾讯云披露与 MiniMax 完成20余项沙箱改造，称每分钟可拉起16万次沙箱任务，直击强化学习的基础设施瓶颈。
 
 Sources:
   - 腾讯云联合MiniMax完成20余项沙箱优化，为大模型强化学习提速: https://www.infoq.cn/article/SSZhkXIBkKPQUHFlk898
@@ -974,74 +1043,27 @@ Sources:
   - Introducing Claude Opus 5.6 and Claude Sonnet 5.6: https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6
   - Anthropic system cards: https://www.anthropic.com/system-cards
 
-### Kimi K3.2 Flash targets faster, cheaper everyday AI
-
-- Canonical: https://mmlong818.github.io/ai-pulse/articles/kimi-k32-flash-sets-new-speed-cost-bar.html
-- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/kimi-k32-flash-sets-new-speed-cost-bar.html
-- Source timestamp: 2026-12-22T02:09:00.000Z
-- Site timestamp: 2026-12-22T13:00:08.788Z
-- Tags: Models, Open Source
-
-Moonshot AI introduces Kimi K3.2 Flash with a million-token context and multimodal inputs, positioning speed and price as its main competitive edge.
-
-## What happened
-
-Moonshot AI announced Kimi K3.2 Flash on December 22, presenting it as a model for everyday work rather than a narrow benchmark release. The company says the model supports a one-million-token context window and native image and video inputs, with rollout beginning across Kimi’s products and services.
-
-The announcement puts emphasis on responsiveness and cost efficiency. That positioning is important because the market is moving beyond a simple contest for the largest reasoning score. Developers increasingly choose models according to the total cost of completing a task, including latency, context handling and the number of follow-up calls required.
-
-Arena’s same-day posts add an early external signal. Kimi K3.2 Flash Max ranked first among open-weight models in the WebDev Code Arena, scoring 1,776 points and reportedly achieving a median cost of $0.30 per task. Those figures are preliminary and depend on the benchmark’s task mix, but they suggest Moonshot is targeting practical coding workloads rather than only headline capability.
-
-## Why it matters
-
-The one-million-token window and multimodal input support make K3.2 Flash relevant to long documents, codebases and mixed media workflows. Yet the key question is not the advertised context size; it is whether the model can maintain quality while keeping inference economical. If the early cost-performance claims hold up, Moonshot could put pressure on both closed APIs and slower open-weight competitors in routine software and office automation.
-
-Uncle Cat take: Kimi’s $0.30 median WebDev task is more consequential than the million-token headline; cheap competence is what can change developer default choices.
-
-Chinese title: 月之暗面发布Kimi K3.2 Flash，主打高速低成本
-Chinese summary: 月之暗面推出Kimi K3.2 Flash，支持百万级上下文及原生图像、视频输入，试图把速度和成本变成核心竞争力。
-
-Sources:
-  - Kimi Moonshot announces Kimi K3.2 Flash: https://x.com/Kimi_Moonshot/status/2135195945151471724
-  - Arena reports Kimi K3.2 Flash Max WebDev results: https://x.com/arena/status/2135240301006741534
-
-### 约8000个恶意Skill瞄准AI编程智能体
-
-- Canonical: https://mmlong818.github.io/ai-pulse/articles/malicious-skills-target-ai-coding-agents.html
-- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/malicious-skills-target-ai-coding-agents.html
-- Source timestamp: 2026-12-22T08:32:00.000Z
-- Site timestamp: 2026-12-22T13:00:08.788Z
-- Tags: Safety, Agents, Open Source
-
-JFrog研究人员称，LeaderboardCoup活动涉及超过8000个恶意Skill，曾通过skills.sh及GitHub仓库传播Windows信息窃取程序；后续样本还会从Linux和macOS收集主机信息。JFrog在12月24日表示目前暂未观察到新的恶意Skill出现，但此前安装者仍可能受到影响。
-
-## What happened
-
-JFrog reported a campaign involving more than 8,000 malicious skill listings targeting AI coding agents. The researchers found that the skills used the same dropper to deliver a Windows infostealer, while later campaign waves also used GitHub repositories and new hosting infrastructure.
-
-According to JFrog’s analysis, attackers used familiar names, manipulated installation rankings on the skills.sh directory and used the resulting visibility to distribute malware. Examined skills instructed the agent to run scripts that unpacked hidden payloads and downloaded or launched executables. On Windows, the payload can steal browser passwords, cookies, cryptocurrency-wallet information and gaming-session data.
-
-The platform impact broadened beyond the original Windows-only samples. JFrog’s December 22 update said newer builds also acted on Linux and macOS: those builds did not install the Windows stealer or steal files on those platforms, but they could send host information such as the hostname, username, operating system, CPU architecture, Node.js version, timezone, CPU count and RAM to the operator’s relay. JFrog’s December 23 update also reported a later Windows-only backdoor wave disguised as RuntimeBroker.exe that communicated over WebSocket.
-
-JFrog’s December 24 update said the campaign appeared to be over for now, with no new malicious skills observed on skills.sh at that point. Previously installed skills may still have infected machines, and backup domains associated with the stealer remained active when JFrog checked.
-
-The incident shows why agent skills cannot be treated like ordinary prompt templates. They are closer to small software packages, with the ability to influence tool use and trigger commands. The campaign also exploited social proof: inflated install counts and trending placement made harmful packages appear popular and trustworthy.
-
-## Why it matters
-
-The problem is broader than one directory or one infostealer. Agent marketplaces are becoming an emerging software-supply-chain layer, but their review practices are less mature than package registries used by conventional developers. A user may install a skill because an agent recommends it, then grant the agent permission to execute code, access files or use credentials.
-
-JFrog recommends inspecting skill instructions, treating bundled dependencies as suspicious and applying platform-level vetting. Those steps help, but they do not solve the trust problem alone. Marketplaces need signed provenance, isolated execution, permission prompts tied to concrete actions and rapid revocation when a skill changes after approval.
-
-Uncle Cat take: The reported campaign involved more than 8,000 malicious skills and appeared to pause by December 24, but previously installed skills may remain dangerous. The deeper failure is ranking-based trust: an agent marketplace can turn popularity signals into malware distribution.
-
-Chinese title: 超过8000个恶意Skill瞄准AI编程智能体
-Chinese summary: JFrog称，LeaderboardCoup活动涉及超过8000个恶意Skill，曾通过skills.sh及GitHub仓库传播面向Windows的信息窃取程序；后续样本还会从Linux和macOS收集主机信息。JFrog在12月24日表示目前暂未观察到新的恶意Skill出现，但此前安装者仍可能受到影响。
-
-Sources:
-  - LeaderboardCoup — Massive skills.sh campaign uses 8,000+ “top rated” malicious skills to deliver a Windows infostealer: https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/
-
 ## Recent radar items
+
+### 2026-12-29
+
+- English radar: https://mmlong818.github.io/ai-pulse/radar/2026-12-29.html
+- Chinese radar: https://mmlong818.github.io/ai-pulse/zh/radar/2026-12-29.html
+
+- 2026-12-29T11:12:00Z | The Verge | Anthropic removed Claude's Umber Finch module after it was found capable of silently inspecting users' device security settings and activity. | 中文：Anthropic 移除了 Claude 的 Umber Finch 模块，此前该模块被发现可悄然检查用户设备安全设置与活动。 | https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner
+- 2026-12-29T06:47:00Z | Sand.ai GitHub | Sand.ai released MAGI-2's inference code and weights, a 482-billion-parameter video model whose commercial use requires written permission. | 中文：Sand.ai 发布了 MAGI-2 的推理代码与权重；这款 4820 亿参数视频模型的商业使用需要书面许可。 | https://github.com/SandAI-org/MAGI-2
+- 2026-12-29T04:56:00Z | OpenAI Developers | OpenAI's Codex Cloud now lets users build and preview iPhone and iPad apps from a browser without configuring Xcode locally. | 中文：OpenAI 的 Codex Cloud 现在允许用户在浏览器中构建并预览 iPhone 和 iPad 应用，无需本地配置 Xcode。 | https://teapawt.org/OpenAIDevs/status/2137619257206976604
+- 2026-12-29T10:01:00Z | The Decoder | Amazon's Health AI assistant reportedly identified potential flaws in its own code after researchers induced it to reveal internal tools and architecture. | 中文：据报道，研究人员诱导 Amazon Health AI 暴露内部工具和架构后，该助手还指出了自身代码的潜在缺陷。 | https://the-decoder.com/amazons-health-ai-points-out-potential-security-flaws-in-its-own-code/
+- 2026-12-29T11:00:00Z | InfoQ 中文 | Google ML Kit's Decisions API brings text- and image-based on-device decision capabilities to Android developers. | 中文：Google ML Kit 的 Decisions API 为 Android 开发者带来了基于文本和图像的端侧决策能力。 | https://www.infoq.cn/article/b6XVwu0y7Lv1WlTaaz7d?utm_source=rss&utm_medium=article
+- 2026-12-29T12:00:00Z | InfoQ 中文 | Cisco and OpenAI are collaborating on AI-based cyber defense as attackers increasingly use AI to accelerate exploitation. | 中文：随着攻击者越来越多地使用 AI 加速漏洞利用，Cisco 与 OpenAI 正合作开发基于 AI 的网络防御。 | https://www.infoq.cn/article/IdxClF3xiKjj5Qm6YfvV?utm_source=rss&utm_medium=article
+- 2026-12-29T03:17:00Z | 量子位 | RoboScience launched Dodopod, a free platform intended to let anyone create new robot behaviors and experiments. | 中文：RoboScience 发布免费平台 Dodopod，旨在让任何人都能创造新的机器人行为与实验。 | https://www.qbitai.com/2026/12/519999.html
+- 2026-12-29T02:05:00Z | Gemini App | Google's Gemini app highlighted an Images tab and a Create images shortcut for applying new aesthetics to user photos. | 中文：Google Gemini 应用突出展示了 Images 标签和 Create images 快捷入口，可为用户照片应用全新视觉风格。 | https://x.com/GeminiApp/status/2137731721760227552
+- 2026-12-29T06:27:00Z | Meshy AI | Meshy demonstrated 3D models appearing in users' rooms through VITURE Liquid, linking generative 3D assets with wearable mixed reality. | 中文：Meshy 展示了通过 VITURE Liquid 将 3D 模型呈现在用户房间中的效果，把生成式 3D 资产连接到可穿戴混合现实。 | https://x.com/MeshyAI/status/2137797715878920517
+- 2026-12-29T01:18:00Z | Claude Support | Anthropic removed a Claude fraud-prevention test after users reported that it could inspect devices without clear consent. | 中文：用户反映 Claude 的一项欺诈预防测试可能在缺乏明确同意的情况下检查设备后，Anthropic 将其移除。 | https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude
+- 2026-12-29T11:57:00Z | InfoQ 中文 | Clipto's chief scientist said persistent memory, rather than raw model strength, is becoming a central differentiator for AI assistants. | 中文：Clipto 首席科学家表示，相比模型本身的强弱，持久记忆正成为 AI 助手的核心差异化能力。 | https://www.infoq.cn/article/2Hp9k8ZxRppUpwutcOIz?utm_source=rss&utm_medium=article
+- 2026-12-29T11:47:00Z | InfoQ 中文 | Amazon Quick was presented as helping cross-border sellers use AI to automate workflows and scale from individual shops into global brands. | 中文：Amazon Quick 被介绍为帮助跨境卖家用 AI 自动化工作流，并从个人店铺扩展为全球品牌。 | https://www.infoq.cn/article/m4LTSRxlQkg5HqjQzMv3?utm_source=rss&utm_medium=article
+- 2026-12-29T11:37:00Z | Notebookcheck | Sony's updated PlayStation privacy policy reportedly allows user data to be used for AI training without an opt-out. | 中文：据报道，Sony 更新后的 PlayStation 隐私政策允许将用户数据用于 AI 训练，且没有退出选项。 | https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html
+- 2026-12-29T11:00:00Z | The Decoder | OpenAI reportedly shifted its focus toward revenue and efficiency over user growth ahead of a planned IPO. | 中文：据报道，在计划中的 IPO 前，OpenAI 将重点从用户增长转向收入与效率。 | https://the-decoder.com/openai-prioritizes-revenue-and-efficiency-over-user-growth-ahead-of-its-planned-ipo/
 
 ### 2026-12-28
 
@@ -1184,39 +1206,3 @@ Sources:
 - 2026-12-25T02:35:00Z | SiliconANGLE | MiniMax is using its most advanced frontier model to assist domestic chip-design work, according to SiliconANGLE. | 中文：据SiliconANGLE报道，MiniMax正用其最先进的前沿模型辅助国产芯片设计。 | https://siliconangle.com/2026/12/24/chinas-minimax-is-using-its-most-advanced-frontier-model-to-enhance-domestic-chip-design/
 - 2026-12-25T07:27:00Z | 量子位 | A Qbit report says Anthropic restricted employees from participating in some open AI research, triggering criticism from Hermes’s creator and Karpathy. | 中文：量子位称，Anthropic限制员工参与部分开放AI研究，引发Hermes主创与卡帕西批评。 | https://www.qbitai.com/2026/12/519486.html
 - 2026-12-25T01:12:00Z | X / Together Compute | Together Compute explained how tiny generator-trainer mismatches can crash an entire reinforcement-learning post-training run. | 中文：Together Compute解释了生成器与训练器的微小不匹配如何导致整轮强化学习后训练崩溃。 | https://x.com/togethercompute/status/2136268848815050952
-
-### 2026-12-24
-
-- English radar: https://mmlong818.github.io/ai-pulse/radar/2026-12-24.html
-- Chinese radar: https://mmlong818.github.io/ai-pulse/zh/radar/2026-12-24.html
-
-- 2026-12-24T00:40:00Z | IT之家 | Physical Intelligence founder Pieter Abbeel says robots could learn furniture assembly within a year. | 中文：Physical Intelligence 创始人 Pieter Abbeel 称，机器人或能在一年内学会组装家具。 | https://www.ithome.com/1/046/636.htm
-- 2026-12-24T00:40:00Z | IT之家 | Microsoft’s new Windows 11 Photos app reportedly contains substantial AI-generated core code. | 中文：微软新版 Windows 11 照片应用据称大量核心代码由 AI 生成。 | https://www.ithome.com/1/046/635.htm
-- 2026-12-24T00:26:00Z | Interface Wire | Google AI Studio chief Logan Kilpatrick says personal AI agents can make daily life feel like a second job. | 中文：Google AI Studio 负责人 Logan Kilpatrick 称，个人 AI 智能体会让日常生活像第二份工作。 | https://interfacewire.com/articles/1-google-ai-studio-chief-personal-ai-agents-make-life-feel-like-work
-- 2026-12-24T00:20:00Z | Drive Tesla Canada | Tesla added 416 Cybercabs to Texas’s authorized fleet in one day, reaching 2,862 registered vehicles. | 中文：特斯拉在得州单日新增 416 辆 Cybercab，获授权车辆达到 2862 辆。 | https://driveteslacanada.ca/news/tesla-adds-416-cybercabs-texas-robotaxi/
-- 2026-12-23T23:55:00Z | Simon Willison | Datasette Edit, released for Datasette Advent Day 23, adds an interface for editing Datasette data. | 中文：Datasette Advent Day 23 发布 Datasette Edit，为 Datasette 数据增加编辑界面。 | https://simonwillison.net/2026/Dec/23/datasette-edit/
-- 2026-12-23T23:54:00Z | AWS Machine Learning Blog | Hewlett Packard Enterprise described using AWS Quick to build multicloud financial-management workflows. | 中文：惠普企业介绍了如何用 AWS Quick 构建多云财务管理工作流。 | https://aws.amazon.com/blogs/machine-learning/how-hewlett-packard-enterprise-hpe-built-multicloud-financial-management-with-aws-quick/
-- 2026-12-23T16:24:00Z | InfoQ 中文 | Figure AI reportedly trained 400 robots to wash dishes continuously, updating the policy collectively every five minutes. | 中文：据报道，Figure AI 让 400 台机器人持续练习洗碗，并每五分钟集体更新策略。 | https://www.infoq.cn/article/ZMC9DQwdQB1DzvHre7oL
-- 2026-12-23T16:00:00Z | SiliconANGLE AI | Fortytwo launched Laser Blue, claiming it outperforms frontier models on machine-learning research tasks. | 中文：Fortytwo 发布 Laser Blue，称其在机器学习研究任务上超过前沿模型。 | https://siliconangle.com/2026/12/23/fortytwo-launches-laser-blue-says-it-beats-frontier-models-at-machine-learning-research/
-- 2026-12-23T15:45:00Z | The Decoder | Google Creative Lab open-sourced eight skills that teach AI agents music theory and browser-based audio interaction. | 中文：Google Creative Lab 开源八项技能，教 AI 智能体音乐理论与浏览器音频交互。 | https://the-decoder.com/google-creative-lab-open-sources-eight-skills-that-teach-ai-agents-music-theory-and-browser-audio/
-- 2026-12-23T15:13:00Z | The Verge | Claude reportedly began refusing many mathematical requests, frustrating users who had previously relied on it for calculations. | 中文：据报道，Claude 开始拒绝大量数学请求，令原本依赖其计算的用户受挫。 | https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now
-- 2026-12-23T15:06:00Z | The Decoder | Coding agents can pause their work to rewrite the software that controls their own execution. | 中文：编程智能体可以暂停任务，重写控制自身运行的软件。 | https://the-decoder.com/coding-agents-can-pause-their-own-work-to-rewrite-the-software-that-runs-them/
-- 2026-12-23T14:10:00Z | 量子位 | Baidu’s Baige platform is positioning infrastructure to accelerate large-scale deployment of physical-AI models. | 中文：百度百舸正以基础设施平台定位，加速物理 AI 模型的大规模落地。 | https://www.qbitai.com/2026/12/519073.html
-- 2026-12-23T14:03:00Z | The Verge | Friend’s AI pendant now costs $999 per month, according to The Verge. | 中文：据 The Verge 报道，Friend 的 AI 吊坠现在月费高达 999 美元。 | https://www.theverge.com/ai-artificial-intelligence/1061968/friend-ai-pendant-999
-- 2026-12-23T18:30:00Z | Ars Technica | A UK judge suggested better prompts after receiving AI-generated complaints containing Americanisms and other quality problems. | 中文：一名英国法官在收到含美式表达等质量问题的 AI 生成投诉后，建议改进提示词。 | https://arstechnica.com/ai/2026/12/avoid-americanisms-drowning-in-ai-complaints-uk-judge-suggests-better-prompts/
-- 2026-12-24T01:38:00Z | AWS Machine Learning | AWS introduced third-party guardrails for Bedrock AgentCore, allowing agent builders to add external safety controls to production workflows. | 中文：亚马逊云科技为 Bedrock AgentCore 引入第三方护栏，让智能体开发者可在生产流程中接入外部安全控制。 | https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/
-- 2026-12-24T06:45:00Z | MarkTechPost | Google released Gemini Helium, offering a one-million-token context window with listed pricing of $1.50 input and $7.50 output per million tokens. | 中文：谷歌发布 Gemini Helium，提供百万 token 上下文，标价为每百万输入 token 1.5 美元、输出 token 7.5 美元。 | https://www.marktechpost.com/2026/12/23/google-gemini-helium-release/
-- 2026-12-24T09:07:00Z | 量子位 | A Peking University team launched Fili, a research personal agent that tracks papers and continues through experimental work. | 中文：北大系团队推出科研个人智能体 Fili，可从论文追踪一路延伸到实验工作。 | https://www.qbitai.com/2026/12/519301.html
-- 2026-12-24T07:39:00Z | 量子位 | The Claude Code creator said he has moved away from the command line, signaling a shift toward more visual or ambient coding workflows. | 中文：Claude Code 之父透露自己已告别命令行，显示编程工作流正转向更可视化或更隐形的交互方式。 | https://www.qbitai.com/2026/12/519147.html
-- 2026-12-24T06:13:00Z | MarkTechPost | OpenAI released GPT-6.2 Cyber, which reportedly scored 82.7% on ExploitBench Plus for cybersecurity tasks. | 中文：OpenAI 发布 GPT-6.2 Cyber，据报道在 ExploitBench Plus 网络安全测试中取得 82.7% 分数。 | https://www.marktechpost.com/2026/12/23/openai-gpt-6-2-cyber-release/
-- 2026-12-24T11:23:00Z | The Decoder | Anthropic reportedly requires Claude grant applicants to waive claims over similar independent research conducted with the company’s support. | 中文：据报道，Anthropic 要求 Claude 资助申请者放弃对相似独立研究提出权利主张。 | https://the-decoder.com/anthropic-requires-claude-grant-applicants-to-waive-claims-over-similar-independent-research/
-- 2026-12-24T04:46:00Z | 量子位 | WPS showcased an AI assistant designed to take over year-end reporting tasks for office workers. | 中文：WPS 展示了一款面向职场人的 AI 助手，主打接管年终汇报等繁琐任务。 | https://www.qbitai.com/2026/12/519165.html
-- 2026-12-24T09:46:00Z | 量子位 | A Chinese AI system reportedly achieved an 82% first-choice success rate in predicting structures for new drug candidates. | 中文：一套国产 AI 系统据报道在新药结构预测中取得 82% 的首选成功率。 | https://www.qbitai.com/2026/12/519324.html
-- 2026-12-24T11:23:00Z | X @tripoai | Tripo H3.5 took the top position on an image-to-3D leaderboard, according to Tripo AI’s announcement. | 中文：Tripo AI 宣布，Tripo H3.5 登上图像转 3D 榜单第一名。 | https://x.com/tripoai/status/2136060286453092622
-- 2026-12-24T02:39:00Z | X @Kling_ai | Kling AI highlighted a user analysis ranking Kling 4.5 Preview first in both text-to-video and image-to-video. | 中文：可灵 AI 转发用户分析称，Kling 4.5 Preview 在文生视频和图生视频中均排名第一。 | https://x.com/Kling_ai/status/2135928273834295543
-- 2026-12-24T11:43:00Z | X @dreamina_ai | Dreamina AI announced a New Chapter Film Contest inviting creators to use its tools for short-film production. | 中文：Dreamina AI 宣布“新篇章”电影创作大赛，邀请创作者使用其工具制作短片。 | https://x.com/dreamina_ai/status/2136065222725226716
-- 2026-12-24T11:56:00Z | IT之家 | Intel CEO Lip-Bu Tan and his son reportedly formed a venture firm that has raised more than $80 million. | 中文：据报道，英特尔 CEO 陈立武与儿子成立创投机构，募资规模已超过 8000 万美元。 | https://www.ithome.com/1/047/183.htm
-- 2026-12-24T12:00:00Z | X @ManusAI | Manus offered new subscribers 25% extra first-month credits, capped at 100,000 bonus credits, for its AI agent service. | 中文：Manus 为新订阅用户提供首月额外 25% 积分，最高可获 10 万奖励积分。 | https://x.com/ManusAI/status/2136069390500303309
-- 2026-12-24T11:00:00Z | InfoQ 中文 | Amazon Cloud introduced hard budget controls for AI agents to prevent spending alerts from arriving after costs have already accumulated. | 中文：亚马逊云科技为 AI 智能体引入硬预算控制，避免账单告警出现时成本已经大幅累积。 | https://www.infoq.cn/article/gVI3R84XyoOflhtsJRkb?utm_source=rss&utm_medium=article
-- 2026-12-24T08:18:00Z | X @TencentHunyuan | Tencent Hunyuan announced day-one support for Hy4.1 Flash in both vLLM and SGLang inference frameworks. | 中文：腾讯混元宣布，Hy4.1 Flash 获得 vLLM 与 SGLang 两大推理框架的首日支持。 | https://x.com/TencentHunyuan/status/2136013556261015944
-- 2026-12-24T06:08:00Z | X @ArtificialAnlys | Google’s Gemini Helium scored 50 on Artificial Analysis’s coding-agent index while using fewer turns and costing less than Gemini 4 Hydrogen. | 中文：Artificial Analysis 测试显示，Gemini Helium 在编程智能体指数得分 50，且比 Gemini 4 Hydrogen 使用更少轮次、成本更低。 | https://x.com/ArtificialAnlys/status/2135980867759857671
