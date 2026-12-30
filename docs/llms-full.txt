@@ -63,6 +63,38 @@ Sources:
   - Detailed ADR article: https://dev48.org/en/articles/zero-training-reward-hack-detection-with-60-fewer-rollouts
   - AI21 targets reward hacks before reinforcement learning: https://thedefiant.io/frontier/ai/ai21-targets-reward-hacks-before-reinforcement-learning
 
+### Qwen-Image-3.5 pushes image editing toward production use
+
+- Canonical: https://mmlong818.github.io/ai-pulse/articles/qwen-image-35-reframes-editing.html
+- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/qwen-image-35-reframes-editing.html
+- Source timestamp: 2026-12-30T08:05:00.000Z
+- Site timestamp: 2026-12-30T13:00:11.010Z
+- Tags: Models, AIGC, Industry
+
+Alibaba’s new image model combines multi-reference editing, transparent output and long iterative consistency, narrowing the gap between generation and design production.
+
+Alibaba released Qwen-Image-3.5 on December 30, positioning it as a unified model for image generation and editing rather than a one-shot prompt engine. The model accepts up to 10 reference images, supports regional selection and brush annotations, and is designed to preserve visual identity across more than 100 rounds of iterative edits.
+
+## Editing is the product
+
+The practical emphasis is on workflows used by design and commerce teams. Qwen-Image-3.5 can combine people, products, backgrounds and styles from separate references, while native four-channel RGBA output allows it to generate transparent assets such as logos, icons and product cutouts without a separate background-removal step. Alibaba also says the system can render text in dozens of languages and uses an agentic architecture to improve prompt interpretation and real-world knowledge.
+
+The release is available through Alibaba Cloud Model Studio in international regions including Singapore, the United States, Germany and Japan, as well as China. Alibaba’s documentation provides API examples and editing workflows, making the launch more consequential than a leaderboard announcement: developers can test it inside existing production pipelines immediately.
+
+## Why it matters
+
+Image models have improved rapidly at creating attractive first drafts, but repeated, localized changes remain the more expensive bottleneck. Supporting many references, masks, transparent output and long edit chains targets that bottleneck directly. Alibaba’s own claims still need independent testing, especially around consistency after dozens of edits and multilingual typography. Even so, Qwen-Image-3.5 is an important Asian-cycle release because it treats image generation as an editable asset workflow, not merely a visual demo.
+
+**Uncle Cat take:** The meaningful feature is not the leaderboard rank; it is native RGBA plus 100-plus edit continuity, which could remove several manual steps from commercial design work.
+
+Chinese title: 通义千问发布图像3.5，主攻连续编辑与商业生产
+Chinese summary: 阿里新图像模型支持最多10张参考图、透明背景和超百轮连续编辑，试图把生成式图片直接推进到商业设计流程。
+
+Sources:
+  - Qwen-Image-3.5 - Alibaba Cloud Model Studio Documentation: https://www.alibabacloud.com/help/en/model-studio/qwen-image-3-5
+  - Generate and edit images with Qwen - Alibaba Cloud: https://www.alibabacloud.com/help/en/model-studio/qwen-image-edit-guide
+  - Alibaba Qwen Releases Qwen-Image-3.5 for 100+ Round Image Editing: https://www.marktechpost.com/2026/12/30/alibaba-qwen-image-3-5-image-editing-model/
+
 ### Robbyant Raises $890 Million for General Robot Models
 
 - Canonical: https://mmlong818.github.io/ai-pulse/articles/robbyant-robot-brain-funding.html
@@ -108,6 +140,38 @@ Sources:
   - Robbyant raises $890M to build a general-purpose robot brain: https://siliconangle.com/2026/12/29/robbyant-raises-890m-to-build-a-general-purpose-robot-brain/
   - Ant Group’s embodied AI spin-off Robbyant raises US$896.2 million: https://www.scmp.com/tech/tech-trends/article/3379636/ant-groups-embodied-ai-spin-robbyant-raises-us8962-million-maiden-funding-round
   - Robbyant official announcement: https://x.com/robbyant_brain/status/2137730345852424245
+
+### Xiaomi unveils Robotics-2 as a general-purpose robot base
+
+- Canonical: https://mmlong818.github.io/ai-pulse/articles/xiaomi-robotics-2-foundation-model.html
+- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/xiaomi-robotics-2-foundation-model.html
+- Source timestamp: 2026-12-30T07:52:00.000Z
+- Site timestamp: 2026-12-30T13:00:11.010Z
+- Tags: Models, Industry, Agents
+
+Xiaomi’s new robotics model aims to connect perception, planning and physical action, reflecting China’s shift from humanoid demos toward reusable robot foundations.
+
+Xiaomi introduced Xiaomi-Robotics-2 on December 30, describing it as a foundation model for general-purpose robots operating in the physical world. The announcement places Xiaomi among a growing group of Chinese technology companies trying to move beyond isolated manipulation demos toward a reusable intelligence layer that can transfer across tasks and robot bodies.
+
+## From demonstrations to a base model
+
+The release is significant because it frames robotics as a model problem rather than only a hardware problem. A general robot base model must connect visual perception, language or task instructions, action planning and low-level control under real-world uncertainty. Xiaomi’s description emphasizes that Robotics-2 is intended to serve as a common foundation for robots, rather than a single-purpose controller tied to one factory workflow.
+
+The launch comes amid a dense Asian robotics cycle. Chinese labs and manufacturers are increasingly presenting models, simulation platforms and hardware together, seeking to close the loop from training data to deployment. That strategy matters because useful robot intelligence depends on the interaction between the model, the body, the training environment and the cost of collecting failures.
+
+## What remains unproven
+
+Xiaomi has not yet supplied enough public evidence to establish how broadly the model transfers, what training data it uses, whether weights or evaluation code will be released, or how it performs outside controlled demonstrations. Those omissions make it premature to treat Robotics-2 as a general-purpose breakthrough.
+
+Still, the timing and positioning matter. Xiaomi brings consumer-electronics scale, manufacturing access and a large installed hardware ecosystem to a field where many model efforts remain research prototypes. If the company can turn Robotics-2 into a platform shared across multiple robot forms, it could become more consequential than a single humanoid product launch. For now, the story is a credible strategic signal, with deployment evidence still outstanding.
+
+**Uncle Cat take:** Xiaomi’s hardware reach makes Robotics-2 worth watching, but without transfer benchmarks or released artifacts, “general-purpose” remains a product thesis rather than a demonstrated capability.
+
+Chinese title: 小米发布Robotics-2，押注通用机器人基座模型
+Chinese summary: 小米推出面向真实世界的机器人基座模型，试图把感知、规划和执行能力沉淀为可跨任务复用的平台。
+
+Sources:
+  - 小米发布Xiaomi-Robotics-2，走向真实世界的通用机器人基座模型: https://www.qbitai.com/2026/12/520099.html
 
 ### Codex Cloud brings live iPhone previews to the browser
 
@@ -1009,65 +1073,6 @@ Sources:
   - Perplexity Computer adds on-demand GPUs for model training and 3D rendering: https://cryptobriefing.com/perplexity-computer-on-demand-gpus/
   - Perplexity AI announcement: https://x.com/perplexity_ai/status/2135463296618938651
 
-### SenseNova Decision 4B brings lightweight multimodal AI to open release
-
-- Canonical: https://mmlong818.github.io/ai-pulse/articles/sensnova-decision-4b-open-model.html
-- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/sensnova-decision-4b-open-model.html
-- Source timestamp: 2026-12-23T12:23:00.000Z
-- Site timestamp: 2026-12-23T13:00:05.524Z
-- Tags: Models, Open Source, Agents
-
-SenseTime has released a 4-billion-parameter multimodal decision model aimed at faster, cheaper spatial understanding and positioning on constrained hardware.
-
-## What happened
-
-SenseTime has released SenseNova Decision 4B, a lightweight open multimodal model designed to combine visual understanding with decision-making and positioning. The announcement, published by IT Home at 12:23 UTC on December 23, presents the model as a practical alternative for deployments that cannot afford the compute or latency of much larger systems.
-
-The model is positioned around three operating goals: speed, accuracy and lower cost. SenseTime’s framing suggests a target market broader than chat applications, including visual agents, robotics, industrial inspection and other systems that must interpret their surroundings and select an action. The company has not publicly disclosed a full technical report, parameter breakdown beyond the 4B designation, or a comprehensive independent benchmark in the materials available for this edition.
-
-## Why it matters
-
-The release is important because it reflects a shift in the open-model race from simply publishing larger language models toward making multimodal intelligence usable at the edge. A 4-billion-parameter system is more compatible with local servers, embedded devices and cost-sensitive production environments than the frontier models dominating cloud headlines.
-
-That does not make Decision 4B a frontier model by default. The unresolved questions are the license, downloadable artifacts, reproducibility, robustness across unfamiliar environments and whether “decision” performance survives outside curated demonstrations. Still, SenseTime’s move gives Chinese developers another domestic option for spatial and multimodal workloads, while adding pressure on larger labs to prove that their advantages justify substantially higher inference costs.
-
-Chinese title: 商汤开源 SenseNova Decision 4B，押注轻量多模态决策
-Chinese summary: 商汤发布4B参数全模态决策与定位模型，主打更低成本、更快响应，面向边缘设备和视觉智能体部署。
-
-Sources:
-  - 商汤发布 SenseNova Decision 4B 轻量级开源全模态决策与定位模型: https://www.ithome.com/1/046/560.htm
-  - SenseTime FAQ: https://sensetime.com/cn/faq
-
-### Shanghai offers token credits to AI-driven one-person companies
-
-- Canonical: https://mmlong818.github.io/ai-pulse/articles/shanghai-ai-token-subsidies.html
-- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/shanghai-ai-token-subsidies.html
-- Source timestamp: 2026-12-23T12:10:00.000Z
-- Site timestamp: 2026-12-23T13:00:05.524Z
-- Tags: Policy, Industry, Agents
-
-Shanghai will subsidize model usage for AI-driven microbusinesses, making token credits part of a broader policy push to institutionalize one-person companies.
-
-## What happened
-
-Shanghai has introduced a policy package for AI-driven microbusinesses, commonly described as one-person companies, or OPCs. The measures include token subsidies of up to RMB 5,000 per month for eligible companies, with total support capped at RMB 50,000, according to reporting on the city’s December 23 announcement.
-
-The program is broader than a simple cloud-credit giveaway. Shanghai’s framework also calls for dedicated startup funds, support from district governments, cloud-based libraries of agents and tools, application-scenario directories, and stronger links between OPC products and government or state-owned enterprise procurement. The stated aim is to make Shanghai a preferred base for entrepreneurs who use AI as a core operating layer rather than as a peripheral productivity tool.
-
-## Why it matters
-
-The policy formalizes an emerging economic model: very small teams using foundation models, agents and software automation to cover product development, marketing, operations and customer service. By subsidizing actual token consumption, Shanghai is targeting one of the most immediate constraints on these companies: recurring inference expense during experimentation and early sales.
-
-The policy is also a bet on ecosystem density. Token credits can lower the cost of trying an idea, but they cannot by themselves create customers, proprietary data or defensible distribution. There is a risk that subsidized usage produces a wave of short-lived AI microbusinesses whose economics disappear when support ends. The more consequential question is whether Shanghai’s agent libraries, procurement channels and financing mechanisms convert token subsidies into durable companies rather than temporary consumption.
-
-Chinese title: 上海推出 Token 补贴，扶持 AI 驱动的“一人公司”
-Chinese summary: 上海出台“沪十条”，为符合条件的AI初创微型企业提供每月最高5000元Token额度，最高支持5万元。
-
-Sources:
-  - Shanghai to Issue AI Subsidies for Micro-Startups: https://www.citynewsservice.cn/articles/china-biz-buzz/tech/shanghai-to-issue-ai-subsidies-for-micro-startups-amyyxl4m
-  - 上海设立专项基金、发放词元补贴！支持OPC创新创业: https://finance.eastmoney.com/a/202612233962220160.html
-  - Shanghai OPC token credits of up to RMB 5,000 a month: https://chinaopc.com/en/article/shanghai-opc-token-credit-december
-
 ## Recent radar items
 
 ### 2026-12-30
@@ -1087,6 +1092,21 @@ Sources:
 - 2026-12-29T17:24:00Z | X / Krea | Krea published a tutorial showing an entire Blender film workflow built through Krea MCP without manually opening Blender. | 中文：Krea发布教程，展示通过Krea MCP完成整套Blender影片流程，全程无需手动打开Blender。 | https://x.com/krea_ai/status/2137963010887147701
 - 2026-12-29T22:44:00Z | The Verge | Meta’s AI chief Alexandr Wang was recorded calling humans “stupid” and predicting a post-AI society where people may not work. | 中文：Meta AI负责人Alexandr Wang录音中称人类“愚蠢”，并预测AI社会可能不再需要人工作。 | https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording
 - 2026-12-29T17:35:00Z | The Decoder | A report said a hacker stole code from two Google Gemini models, highlighting the security value of protecting model artifacts alongside user data. | 中文：报道称黑客窃取了两个Google Gemini模型的代码，凸显模型资产与用户数据同样需要保护。 | https://the-decoder.com/hacker-steals-code-from-two-of-googles-gemini-ai-models/
+- 2026-12-30T13:00:00Z | The Verge | Nvidia’s AI-company financing strategy may leave neocloud startups exposed if the chipmaker reduces support. | 中文：英伟达若减少支持，依赖其融资与订单的新型云厂商可能暴露资金风险。 | https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing
+- 2026-12-30T12:47:00Z | IT之家 | OpenAI-backed 1X has delivered its first NEO humanoid robots, initially limiting recipients to employees, friends, and family. | 中文：OpenAI 投资的 1X 已交付首批 NEO 人形机器人，但用户暂限员工、亲友。 | https://www.ithome.com/1/050/017.htm
+- 2026-12-30T11:21:00Z | The Decoder | Anthropic has limited Zero Data Retention for businesses using Claude Opus 5.6, narrowing a privacy option for enterprise customers. | 中文：Anthropic 限制企业使用 Claude Opus 5.6 的零数据保留选项，企业隐私选择减少。 | https://the-decoder.com/anthropic-limits-zero-data-retention-for-businesses-using-claude-opus-5-6/
+- 2026-12-30T11:00:00Z | The Verge | Google removed the Camera Coach feature from Pixel phones after promoting it as an AI launch capability. | 中文：谷歌从 Pixel 手机上移除了曾在发布时重点宣传的 AI 相机教练功能。 | https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature
+- 2026-12-30T10:56:00Z | MarkTechPost | An explainer examines agent harnesses, including their architecture, operating costs, and failure modes in long-running tasks. | 中文：一篇解析文章梳理了智能体运行框架在架构、成本和长任务失败模式上的关键问题。 | https://www.marktechpost.com/2026/12/30/what-is-an-agent-harness/
+- 2026-12-30T03:13:00Z | X @MeshyAI | Meshy launched Meshy T3 with cleaner topology, improved character-face geometry, and controllable polygon counts. | 中文：Meshy 发布 T3，改进拓扑连续性和角色面部几何，并支持多边形数量控制。 | https://x.com/MeshyAI/status/2138111309707432055
+- 2026-12-30T03:23:00Z | X @Kimi_Moonshot | Moonshot said researchers are already building specialized models on Kimi’s open weights and introduced a research-oriented Kimi workflow. | 中文：月之暗面称研究者已基于 Kimi 开放权重构建专用模型，并推出面向科研的 Kimi 工作流。 | https://x.com/Kimi_Moonshot/status/2138113841242529881
+- 2026-12-30T06:06:00Z | 量子位 | Alibaba released Qwen-Audio-4, with its speech-synthesis system reported as ranking first globally. | 中文：阿里发布 Qwen-Audio-4，报道显示其语音合成能力位居全球第一。 | https://www.qbitai.com/2026/12/520085.html
+- 2026-12-30T08:09:00Z | 量子位 | Gaode launched ABot-Sim 0, an embodied-AI simulation platform covering training workflows and reporting over 90% success in real-robot picking. | 中文：高德发布具身智能仿真平台 ABot-Sim 0，打通训练链路，真机补拣货成功率超 90%。 | https://www.qbitai.com/2026/12/520106.html
+- 2026-12-30T06:13:00Z | 量子位 | Bilibili’s annual AI Arena review found creators born after 2000 made up more than half of participants, with lifestyle tests especially popular. | 中文：哔哩哔哩年度 AI 竞技场显示，00 后创作者占比过半，生活兴趣类测评最受欢迎。 | https://www.qbitai.com/2026/12/520088.html
+- 2026-12-30T06:35:00Z | X @SakanaAILabs | Sakana AI CEO David Ha told Nikkei that foundation models may be history’s fastest-depreciating assets and discussed industrial deployment. | 中文：Sakana AI CEO David Ha 称，基础模型可能是人类史上贬值最快的资产，并谈及工业应用。 | https://x.com/SakanaAILabs/status/2138162090422780170
+- 2026-12-30T12:20:00Z | IT之家 | Lenovo began selling its AI PC P7 with 80GB memory, advertised as capable of running models up to 125B parameters locally. | 中文：联想开售 AI 主机 P7，配备 80GB 内存，宣称最高可本地运行 1250 亿参数 MoE 模型。 | https://www.ithome.com/1/050/011.htm
+- 2026-12-30T01:28:00Z | Simon Willison | Simon Willison highlighted Jarvis, a new AI-related project or development in his December 30 technical roundup. | 中文：Simon Willison 在 12 月 30 日的技术更新中介绍了 Jarvis 项目及其 AI 相关进展。 | https://simonwillison.net/2026/Dec/30/jarvis/
+- 2026-12-30T10:00:00Z | InfoQ 中文 | Devframe was announced as a framework-agnostic foundation for pluggable development tools. | 中文：Devframe 发布，定位为支持可插拔开发工具的框架无关基础架构。 | https://www.infoq.cn/article/eUWaqIfApBLcBNB44exF?utm_source=rss&utm_medium=article
+- 2026-12-30T12:41:00Z | IT之家 | Frore released the AirJet Mini G3 solid-state active cooling chip, claiming one-third higher heat-removal capability. | 中文：Frore 发布 AirJet Mini G3 固态主动散热芯片，宣称解热能力提升三分之一。 | https://www.ithome.com/1/050/015.htm
 
 ### 2026-12-29
 
