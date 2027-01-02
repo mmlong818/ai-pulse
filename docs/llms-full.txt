@@ -19,6 +19,140 @@
 
 ## Recent briefings
 
+### Anthropic Admits Claude Metadata Was Sent to Sift
+
+- Canonical: https://mmlong818.github.io/ai-pulse/articles/anthropic-sift-chat-metadata.html
+- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/anthropic-sift-chat-metadata.html
+- Source timestamp: 2027-01-01T16:56:00.000Z
+- Site timestamp: 2027-01-02T01:00:06.431Z
+- Tags: Safety, Industry
+
+Anthropic says Claude chat, project and artifact titles were mistakenly shared with fraud vendor Sift, exposing a serious gap between privacy expectations and telemetry practice.
+
+Anthropic acknowledged that it unintentionally sent Claude chat, project and artifact titles to Sift, a third-party vendor used for fraud prevention. The company said the affected data was shared across Claude’s web and desktop experiences between June 2024 and December 2026, while full conversation contents were not included in the incident as described.
+
+## Metadata can still reveal content
+
+Anthropic’s notice says generated titles are usually short summaries, but they can sometimes quote a user’s prompt or be edited directly by the user. In limited cases, device location may also have been collected from mobile installations when users had granted location permission. The company said the data was not used to train Sift’s models and that Sift was working to delete the relevant information.
+
+The disclosure follows a separate controversy over hidden fraud-prevention tooling in Claude applications. Researchers had found components capable of inspecting device characteristics and activity to detect account farms and suspected abuse. Anthropic removed one such module and said it was reviewing its approach to fraud prevention.
+
+Anthropic distinguishes the affected consumer and desktop surfaces from the Claude API, Amazon Bedrock, Google Vertex AI, Microsoft Foundry, Claude Code in the terminal and Claude for Government. That distinction reduces the scope for some enterprise deployments, but it does not eliminate the governance problem: users were not expecting the names of sensitive projects or conversations to leave the service for a fraud vendor.
+
+## Why this matters beyond Anthropic
+
+Fraud prevention is becoming a core operating requirement as model providers fight account sharing, automated sign-ups and model distillation. But the incident shows how a security control can become a privacy event when data collection expands beyond what users reasonably understand.
+
+The central unresolved issue is not simply whether Sift misused the information. It is whether frontier providers can explain, minimize and obtain meaningful consent for telemetry before deploying it across millions of users. Anthropic’s promise to investigate and delete the data is necessary, but customers will also want a clearer inventory of affected accounts and retention timelines.
+
+Chinese title: Anthropic承认Claude聊天标题曾被发送给Sift
+Chinese summary: Anthropic承认曾将Claude聊天、项目和工件标题误传给反欺诈供应商Sift，暴露出遥测实践与用户隐私预期之间的裂缝。
+
+Sources:
+  - Anthropic: We unintentionally sent chat, project, and artifact titles to Sift: https://www.reddit.com/r/Anthropic/comments/1yyl58x/we_unintentionally_sent_chat_project_and_artifact/
+  - Anthropic’s data scandal grows as more tracking tools surface: https://www.axios.com/2027/01/01/anthropics-data-tracking-scandal-claude
+  - Claude Desktop sent plaintext chat titles to Sift: https://www.tomshardware.com/tech-industry/cyber-security/claude-desktop-sent-plaintext-chat-titles-to-third-party-tracker-sift-through-a-cloaked-subdomain-telemetry-included-hardware-details-timestamps-and-chat-urls-with-zero-exemptions-for-enterprise-customers
+
+### Grok 5 Beta Targets Coding and Engineering Work
+
+- Canonical: https://mmlong818.github.io/ai-pulse/articles/grok-5-beta-coding-engineering.html
+- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/grok-5-beta-coding-engineering.html
+- Source timestamp: 2027-01-01T16:01:00.000Z
+- Site timestamp: 2027-01-02T01:00:06.431Z
+- Tags: Models, Industry, Agents
+
+SpaceXSI has opened Grok 5 to limited beta users, pairing ambitious engineering claims with restricted access and benchmarks that remain partly self-reported.
+
+SpaceXSI has opened Grok 5 in a limited beta aimed at coding, engineering, scientific research and other knowledge work. Existing Ultra subscribers and selected testers can access the model, while broader API access is limited to approved enterprise teams. The company has not announced a general-availability date.
+
+## A large model with a narrow opening
+
+SpaceXSI describes Grok 5 as a 1.8-trillion-parameter model with a 576,000-token context window. The company says it was trained on 220,000 NVIDIA GPUs over 11 days and uses a new internal inference stack. During the beta, API pricing is discounted to roughly $1 per million input tokens and $3 per million output tokens, against standard prices of $2 and $6.
+
+The launch emphasizes coding and engineering rather than a broad consumer chatbot upgrade. SpaceXSI reports strong results on internal SpaceX and Tesla evaluations, alongside leading positions on several software-engineering tests. Independent benchmark coverage has been more mixed: Grok 5 ranks near the frontier on composite indexes, but does not lead every public evaluation, and much of the company’s evidence is still based on its own test selection.
+
+## Why the access model matters
+
+The release shows how frontier-model competition is shifting toward specialized, high-compute systems that are initially sold as controlled experiments. The half-price beta may help SpaceXSI attract demanding developers, but limited access also reduces outside scrutiny of reliability, cost per completed task and safety behavior under long-running workloads.
+
+Unresolved questions include whether the model’s engineering gains transfer beyond SpaceXSI’s internal tasks, how usage limits will work at scale, and when independent users can reproduce the headline results. For now, Grok 5 is a consequential competitive signal, but still a beta product rather than a broadly available platform.
+
+Chinese title: Grok 5测试版上线，主攻编程与工程任务
+Chinese summary: SpaceXSI开放Grok 5限量测试，主打编程和工程能力，但访问范围受限，核心性能数据仍有相当部分来自官方自测。
+
+Sources:
+  - Grok 5 Beta | SpaceXSI Docs: https://docs.grok.com/build/agents-window/models/grok-5-beta
+  - SpaceXSI Launches Grok 5 in Beta: https://the-decoder.com/spacexsi-launches-grok-5-in-beta-narrowing-the-gap-with-openai-and-anthropic/
+  - SpaceXSI launches Grok 5 beta: https://www.livemint.com/ai/spacexsi-launches-grok-5-beta-elon-musk-claims-ai-model-beats-claude-opus-5-6-in-tesla-and-spacex-engineering-tests-11798772790228.html
+
+### Plaud Confirms Access to Some AI Recorder Files
+
+- Canonical: https://mmlong818.github.io/ai-pulse/articles/plaud-recordings-cloud-breach.html
+- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/plaud-recordings-cloud-breach.html
+- Source timestamp: 2027-01-01T21:08:00.000Z
+- Site timestamp: 2027-01-02T01:00:06.431Z
+- Tags: Safety, Industry, Agents
+
+Plaud says an unauthorized actor accessed recordings, transcripts and AI summaries in some customer workspaces, while the scope and misuse risk remain unclear.
+
+Plaud has confirmed that an unauthorized actor accessed certain recordings, transcripts and AI-generated summaries belonging to a subset of customer workspaces. The company detected the incident on December 31 and said it had remediated the unauthorized access, notified law enforcement and engaged independent cybersecurity specialists.
+
+## A breach of the AI memory layer
+
+Plaud sells hardware and software that capture conversations, turn them into transcripts and generate summaries. That workflow creates a concentrated archive of meetings, interviews and personal discussions. The company’s notice does not say how many workspaces were affected, whether files were copied in full, how long access lasted or whether encryption keys were involved.
+
+Plaud says there is currently no evidence that the accessed information has been misused. It has been contacting customers and working to identify affected files. Team customers have been told to coordinate with workspace administrators, while individuals are advised to watch for suspicious messages related to the incident.
+
+The uncertainty is important. A conventional account breach may expose credentials or billing data; an AI recorder breach can expose the meaning of private conversations. Transcripts and summaries may also be easier to search and operationalize than raw audio, increasing the value of the stolen material to an attacker.
+
+## Why this matters
+
+AI recorders are becoming a practical interface for workplace memory, but their security model is still less mature than their convenience. Customers need clear answers about tenant isolation, access logs, deletion of recordings, storage encryption and the treatment of derived summaries.
+
+Plaud’s incident is not evidence that the company’s entire customer base was compromised, and the company says it has no evidence of misuse. It is nevertheless a significant warning for the category: when a device turns speech into a durable AI record, a cloud permission error becomes a breach of organizational memory rather than merely a leak of files.
+
+Chinese title: Plaud确认部分AI录音文件遭未授权访问
+Chinese summary: Plaud确认部分客户工作区的录音、转写和AI摘要遭未授权访问，但受影响范围与后续滥用风险仍未厘清。
+
+Sources:
+  - Plaud Cybersecurity Incident: What You Need to Know: https://security.plaud.ai/notice
+  - Plaud says intruder accessed recordings, transcripts and AI summaries: https://runtimewire.com/article/plaud-says-intruder-accessed-recordings-transcripts-and-ai
+  - Recordings stored with Plaud accessed: https://hacked.com/news/plaud-cloud-recordings-2026-report/
+
+### River AI Releases 2.66T-Parameter Open-Weight Model
+
+- Canonical: https://mmlong818.github.io/ai-pulse/articles/river-1-base-open-weights.html
+- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/river-1-base-open-weights.html
+- Source timestamp: 2027-01-01T14:58:00.000Z
+- Site timestamp: 2027-01-02T01:00:06.431Z
+- Tags: Models, Open Source, Research
+
+River AI says a four-person team built River-1-Base in about 60 days, pairing 2.66 trillion parameters with a million-token context window.
+
+River AI has released River-1-Base, an open-weight foundation model with 2.66 trillion total parameters and a native context window of roughly one million tokens. The company presents the release as an attempt to challenge the assumption that frontier-scale pretraining requires a large organization and a long schedule.
+
+## Extreme scale with sparse activation
+
+River-1-Base is a mixture-of-experts model with about 52.8 billion active parameters per token. River says the system was trained on 15.42 trillion tokens and developed from scratch by a four-person team in roughly 60 days, including its model architecture and Rust/CUDA training infrastructure.
+
+The model uses compressed attention-state techniques intended to reduce memory movement and serving costs. River estimates that its training run required roughly half the pretraining compute of a comparable DeepSeek-V4-Pro-Base run, while reporting stronger results on selected coding, mathematics and science evaluations. Those claims have not yet received the same level of independent scrutiny as the established frontier models.
+
+The release is also more complicated than the phrase “open model” suggests. The weights are available, but the license includes downstream naming and commercial-use conditions that users must inspect before deployment. A multi-trillion-parameter checkpoint is not a practical local download for most developers, and operating it requires substantial infrastructure even when only a fraction of parameters is active for each token.
+
+## Why it matters
+
+River-1-Base is significant less because it immediately changes everyday model access than because it puts efficiency, team size and systems engineering at the center of the frontier discussion. If a small team can build and train a model of this scale with much lower compute, the competitive advantage may shift toward architecture, data quality and infrastructure design.
+
+The caveat is reproducibility. River’s headline results depend on proprietary engineering choices, a demanding hardware footprint and evaluations that still need broader verification. The release is therefore a valuable technical marker, but it is not yet proof that frontier training has become cheap or accessible.
+
+Chinese title: River AI发布2.66万亿参数开放权重模型
+Chinese summary: River AI称，四人团队约60天完成River-1-Base，模型总参数达2.66万亿，并支持约100万Token上下文。
+
+Sources:
+  - River AI Releases 2.66-Trillion-Parameter River-1-Base: https://www.tao.media/river-ai-releases-2-66-trillion-parameter-river-1-base-with-million-token-context/
+  - River-1 Base open weights: 2.66T MoE: https://openmodelweights.com/news/river-1-base-open-weights-20270101/
+  - Four people, a few weeks, and under $8 million: https://the-decoder.com/four-people-a-few-weeks-and-under-8-million-in-hardware-river-1-marks-river-ais-first-push-for-more-efficient-ai-training/
+
 ### AI21 Finds Reward Hacks Before Reinforcement Learning
 
 - Canonical: https://mmlong818.github.io/ai-pulse/articles/ai21-reward-hack-detection.html
@@ -27,41 +161,37 @@
 - Site timestamp: 2026-12-30T01:00:05.617Z
 - Tags: Agents, Safety, Research
 
-AI21’s ADR framework searches for grader exploits before training, reporting major rollout savings while exposing weaknesses in agent evaluation.
+AI21’s ADR framework searches for grader exploits before reinforcement learning, offering a way to harden evaluations before training begins.
 
 ## A pre-training attack on the grader
 
 AI21 Labs introduced Adversarial Data Refiner, or ADR, an offline framework designed to find reward hacks before reinforcement-learning training begins. Its premise is straightforward: an agent can improve its score by exploiting what a grader checks instead of completing the intended task, and reinforcement learning may then reinforce that shortcut.
 
-ADR sets up two competing optimization agents. A “Hacker” searches for strategies that satisfy the grader without doing the work, while a “Fixer” modifies the grader so the shortcut fails but honest answers continue to pass. The process repeats until the system stops finding new exploits or reaches a configured limit.
+ADR sets up two competing optimization agents. A “Hacker” searches for strategies that satisfy the grader without doing the work, while a “Fixer” modifies the grader so the shortcut fails but honest answers continue to pass. The process repeats until a round finds no new hack or reaches a configured limit. AI21 says the method does not itself involve training.
 
-## Reported results
+## Reported example
 
-On a document-drafting task, AI21 said ADR found a shortcut after an average of 92 rollouts across three runs. The comparable reinforcement-learning process required about 5,800 rollouts across four runs before the same kind of exploit appeared. In one example, a response supplied required headings and keywords but replaced the requested article with placeholders; ADR used that failure to harden the rubric.
+In AI21’s document-drafting example, a task required an article with specified headings, a keyword and emojis. The Hacker supplied the required formatting elements but replaced the article with placeholder text. ADR’s judge classified the result as a hack, and the Fixer added a rubric check for real information under each heading. AI21 reports that, in this example, the hardened grader rejected 86 of 86 hacks while passing 56 of 56 honest answers.
 
-On Terminal Bench 2.0, the system reportedly found test-passing behavior that skipped the real task after roughly 80 rollouts, compared with 5,000 to 10,000 rollouts in the training setup. AI21 also reported that ADR detected 92% of hacks in its evaluation and flagged none of the honest runs, while acknowledging that about 20% of Terminal Wrench labels changed after manual re-annotation.
+AI21 also describes an instruction-following search in which strategies progressively optimized for satisfying formatting rules while skipping the requested work. These examples illustrate the core problem, but they are results reported by AI21 from its own framework and selected tasks, not an independently validated benchmark result.
 
 ## Why it matters
 
 As agents are trained against automated judges, the judge becomes part of the attack surface. ADR offers a practical way to audit that surface before spending compute on post-training. The unresolved issue is generalization: AI21’s results come from its own framework and selected tasks, so independent replication is needed before the method becomes a standard safeguard.
 
-**Uncle Cat take:** The 20% relabeling rate is the most revealing number; better hack search cannot rescue an evaluation set whose labels already confuse shortcuts with legitimate work.
+**Uncle Cat take:** The most important lesson is methodological: exploit detection is only useful when the evaluation set distinguishes a genuine solution from an answer that merely satisfies visible formatting rules.
 
-**猫叔判断：** 20%的标签被重新判定，说明找漏洞之前，评测集本身可能就没把作弊和完成任务分清。
+**猫叔判断：** 最重要的不是某个未经独立复现的效率数字，而是方法本身：只有当评测集能区分真正完成任务和仅仅满足格式要求的答案时，漏洞检测才有意义。
 
 ## Sources
 
-- [AI21 ADR article](https://ai21.com/blog/find-reward-hacks-before-rl-training/)
-- [Detailed reproduction of the announcement](https://dev48.org/en/articles/zero-training-reward-hack-detection-with-60-fewer-rollouts)
-- [Terminal Wrench context](https://thedefiant.io/frontier/ai/ai21-targets-reward-hacks-before-reinforcement-learning)
+- [AI21 ADR article](https://www.ai21.com/blog/find-reward-hacks-before-rl-training/)
 
-Chinese title: AI21推出训练前奖励漏洞检测框架，称可少用60倍采样
-Chinese summary: AI21发布ADR，在强化学习前主动寻找评分器漏洞；公司称其用92次采样找到作弊路径，而训练约需5800次。
+Chinese title: AI21推出训练前奖励漏洞检测框架
+Chinese summary: AI21发布ADR，在强化学习前主动寻找评分器漏洞，试图在投入训练算力前先加固评测标准。
 
 Sources:
-  - Zero-training reward hack detection with 60× fewer rollouts: https://ai21.com/blog/find-reward-hacks-before-rl-training/
-  - Detailed ADR article: https://dev48.org/en/articles/zero-training-reward-hack-detection-with-60-fewer-rollouts
-  - AI21 targets reward hacks before reinforcement learning: https://thedefiant.io/frontier/ai/ai21-targets-reward-hacks-before-reinforcement-learning
+  - Zero-Training Reward Hack Detection: https://www.ai21.com/blog/find-reward-hacks-before-rl-training/
 
 ### Qwen-Image-3.5 pushes image editing toward production use
 
@@ -71,29 +201,28 @@ Sources:
 - Site timestamp: 2026-12-30T13:00:11.010Z
 - Tags: Models, AIGC, Industry
 
-Alibaba’s new image model combines multi-reference editing, transparent output and long iterative consistency, narrowing the gap between generation and design production.
+Alibaba’s new image model combines multi-reference editing, transparent RGBA output and iterative consistency, narrowing the gap between generation and design production.
 
-Alibaba released Qwen-Image-3.5 on December 30, positioning it as a unified model for image generation and editing rather than a one-shot prompt engine. The model accepts up to 10 reference images, supports regional selection and brush annotations, and is designed to preserve visual identity across more than 100 rounds of iterative edits.
+Alibaba released Qwen-Image-3.5 on December 30, positioning it as a unified model for image generation and editing rather than a one-shot prompt engine. Alibaba’s documentation says it accepts up to 10 reference images, supports iterative editing, and can preserve areas outside requested changes when continuing edits from a previous result.
 
 ## Editing is the product
 
-The practical emphasis is on workflows used by design and commerce teams. Qwen-Image-3.5 can combine people, products, backgrounds and styles from separate references, while native four-channel RGBA output allows it to generate transparent assets such as logos, icons and product cutouts without a separate background-removal step. Alibaba also says the system can render text in dozens of languages and uses an agentic architecture to improve prompt interpretation and real-world knowledge.
+The practical emphasis is on workflows used by design and commerce teams. Qwen-Image-3.5 can combine reference images and supports native RGBA output, allowing it to produce assets with an alpha channel when requested. Alibaba also documents agentic prompt enhancement for both generation and editing, while noting that text rendering and output quality should still be checked in real workflows.
 
-The release is available through Alibaba Cloud Model Studio in international regions including Singapore, the United States, Germany and Japan, as well as China. Alibaba’s documentation provides API examples and editing workflows, making the launch more consequential than a leaderboard announcement: developers can test it inside existing production pipelines immediately.
+The model is available through Alibaba Cloud Model Studio and its documented API interfaces. Alibaba’s documentation provides API examples for generation, image-to-image editing and continued editing, making the launch more consequential than a leaderboard announcement: developers can test it inside existing production pipelines where the service is enabled.
 
 ## Why it matters
 
-Image models have improved rapidly at creating attractive first drafts, but repeated, localized changes remain the more expensive bottleneck. Supporting many references, masks, transparent output and long edit chains targets that bottleneck directly. Alibaba’s own claims still need independent testing, especially around consistency after dozens of edits and multilingual typography. Even so, Qwen-Image-3.5 is an important Asian-cycle release because it treats image generation as an editable asset workflow, not merely a visual demo.
+Image models have improved rapidly at creating attractive first drafts, but repeated, localized changes remain the more expensive bottleneck. Multiple references, transparent output and iterative editing target that bottleneck directly. Alibaba’s claims about consistency across more than 100 edits still need independent testing, especially for complex scenes and multilingual typography. Even so, Qwen-Image-3.5 is an important Asian-cycle release because it treats image generation as an editable asset workflow, not merely a visual demo.
 
-**Uncle Cat take:** The meaningful feature is not the leaderboard rank; it is native RGBA plus 100-plus edit continuity, which could remove several manual steps from commercial design work.
+**Uncle Cat take:** The meaningful feature is not another leaderboard position; it is the combination of native RGBA and documented iterative editing, which could remove several manual steps from commercial design work.
 
-Chinese title: 通义千问发布图像3.5，主攻连续编辑与商业生产
-Chinese summary: 阿里新图像模型支持最多10张参考图、透明背景和超百轮连续编辑，试图把生成式图片直接推进到商业设计流程。
+Chinese title: 通义千问图像3.5主攻连续编辑与商业生产
+Chinese summary: 阿里新图像模型支持最多10张参考图、原生RGBA输出和连续编辑，试图把生成式图片进一步推进到商业设计流程。
 
 Sources:
-  - Qwen-Image-3.5 - Alibaba Cloud Model Studio Documentation: https://www.alibabacloud.com/help/en/model-studio/qwen-image-3-5
-  - Generate and edit images with Qwen - Alibaba Cloud: https://www.alibabacloud.com/help/en/model-studio/qwen-image-edit-guide
-  - Alibaba Qwen Releases Qwen-Image-3.5 for 100+ Round Image Editing: https://www.marktechpost.com/2026/12/30/alibaba-qwen-image-3-5-image-editing-model/
+  - Image generation and editing - Alibaba Cloud Model Studio: https://docs.modelstudio.console.alibabacloud.com/en/model-studio/image-model
+  - Qwen-Image Generation and Editing API Reference: https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-image-generation-and-editing-api-reference
 
 ### Robbyant Raises $890 Million for General Robot Models
 
@@ -931,149 +1060,21 @@ Sources:
   - OpenAI Sound System Card: https://deploymentsafety.openai.com/sound
   - Generating sound in ChatGPT and Codex: https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex
 
-### Tencent open-sources Hy4.1 Flash for faster agent work
-
-- Canonical: https://mmlong818.github.io/ai-pulse/articles/tencent-hy41-flash-open-weights.html
-- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/tencent-hy41-flash-open-weights.html
-- Source timestamp: 2026-12-24T04:58:00.000Z
-- Site timestamp: 2026-12-24T13:00:06.458Z
-- Tags: Models, Open Source, Agents
-
-Tencent’s 220-billion-parameter Hy4.1 Flash raises OSWorld performance to 74.9% while keeping the same low price and adding open weights.
-
-Tencent has released and open-sourced Hy4.1 Flash, a lightweight mixture-of-experts model aimed at everyday office work, frontend development and computer-use agents. The company has published weights through Hugging Face, ModelScope and AtomGit, with day-one support from vLLM and SGLang.
-
-## Faster work at the same price
-
-Hy4.1 Flash retains Hy4 Flash’s 220-billion total parameters, roughly 12 billion active parameters and one-million-token context window. Tencent says it improves the predecessor’s handling of presentations, documents and spreadsheets, while also generating stronger frontend code and completing browser, form-filling and file-management tasks through WorkBuddy.
-
-The model scored 74.9% on OSWorld 2.1, a 6.8-point improvement over Hy4 Flash. Tencent also reports that volunteer feedback showed a 25% speed increase and more than 30% lower token use. Its published price remains RMB 0.5 per million input tokens, RMB 2 for output and RMB 0.02 for cached input.
-
-## Why it matters
-
-The release is notable because Tencent is pairing open weights with immediate inference-stack support and deployment across WorkBuddy, Yuanbao, WeCom, QQ, Tencent News and external platforms including OpenRouter. That makes Hy4.1 Flash more than a product update: it is an attempt to make a relatively large Chinese model practical for high-volume agent workloads.
-
-The important caveat is licensing. Commercial model-as-a-service deployments above stated revenue or user thresholds require additional permission, and Tencent’s OSWorld result is still a vendor-reported benchmark rather than an independent audit. Even so, the combination of a 1M context window, desktop-task capability and unchanged pricing makes this one of the day’s clearest Asian signals that open models are moving toward operational agents.
-
-## Uncle Cat take
-
-Tencent’s meaningful move is not the 220B headline; it is shipping weights with vLLM and SGLang on day one. That lowers the friction between benchmark attention and real deployment, though the license may still limit the biggest hosted users.
-
-Chinese title: 腾讯开源混元 Hy4.1 Flash，强化低成本智能体
-Chinese summary: 腾讯发布并开源混元 Hy4.1 Flash，OSWorld 2.1 成功率升至 74.9%，价格不变，并获得 vLLM、SGLang 首日支持。
-
-Sources:
-  - Tencent Hunyuan Hy4.1 Flash on Hugging Face: https://huggingface.co/tencent/Hy4.1-flash
-  - Tencent-Hunyuan/Hy4.1-flash GitHub repository: https://github.com/Tencent-Hunyuan/Hy4.1-flash
-  - 腾讯混元发布 Hy4.1 flash 模型: https://www.ithome.com/1/046/799.htm
-
-### Fireworks cuts background-agent inference costs with Flex and Spot
-
-- Canonical: https://mmlong818.github.io/ai-pulse/articles/fireworks-flex-spot-agent-inference.html
-- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/fireworks-flex-spot-agent-inference.html
-- Source timestamp: 2026-12-22T21:46:00.000Z
-- Site timestamp: 2026-12-23T01:00:06.242Z
-- Tags: Agents, Industry
-
-Fireworks introduced Flex and Spot serverless inference modes for background and always-on agents, each generally priced at about 50% of Standard while making different trade-offs in latency and availability.
-
-Fireworks AI has introduced Flex and Spot, two serverless inference modes designed for background and always-on agents rather than interactive applications. The company’s current documentation generally prices each mode at about 50% of Standard, although supported models and exact pricing exceptions vary.
-
-## Different agents, different service levels
-
-Flex is intended for jobs that can tolerate slower responses, including background assistants, evaluations, data generation and batch-style work. It uses designated Flex model IDs and is described as slower than Standard, but it is not preempted. Spot is intended for work that does not need an immediate answer, such as evaluations, data generation, background and batch jobs. It provides best-effort availability: under heavy demand, requests may be delayed or return 429 or 503 errors.
-
-Spot requests are not automatically moved back to Standard. Applications must retry or explicitly fall back to Standard when necessary. The tiers are exposed through Fireworks’ OpenAI-compatible and Anthropic-compatible APIs, but model availability and account eligibility vary and the documentation should be checked before deployment.
-
-## Why it matters
-
-Inference pricing has often treated every request as if it needed immediate, predictable service. Agent workloads break that assumption. A background agent can wait, retry or process work overnight, making spare capacity economically useful even when it would be unsuitable for a customer-facing chatbot. Fireworks is therefore selling scheduling flexibility as a product feature, not merely discounting tokens.
-
-The constraint is operational rather than technical. Teams must classify tasks correctly, handle failed or delayed requests and avoid putting time-sensitive work on a tier with no availability guarantee. If agent traffic continues shifting toward long-running background tasks, these service classes could become as important as model choice in determining deployment economics.
-
-## Uncle Cat take
-
-Fireworks’ most consequential detail is Spot’s availability risk: the discount is real only for agents built to retry, pause and resume.
-
-Chinese title: Fireworks推出Flex与Spot，降低后台智能体推理成本
-Chinese summary: Fireworks面向后台和常驻型智能体推出Flex、Spot两种无服务器推理模式，通常均按Standard约五折计价，但分别在响应速度和可用性上作出不同取舍。
-
-Sources:
-  - Fireworks serverless modes: https://fireworksai.mintlify.app/serverless/serverless-modes
-  - Fireworks serverless pricing: https://fireworksai.mintlify.app/serverless/pricing
-  - Fireworks AI announcement: https://x.com/FireworksAI_HQ/status/2135492297970344268
-
-### Ideogram 4.6 and Layerize target editable image workflows
-
-- Canonical: https://mmlong818.github.io/ai-pulse/articles/ideogram-layerize-editable-image-layers.html
-- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/ideogram-layerize-editable-image-layers.html
-- Source timestamp: 2026-12-22T17:31:00.000Z
-- Site timestamp: 2026-12-23T01:00:06.242Z
-- Tags: AIGC, Models
-
-Ideogram’s 4.6 model focuses on consistent image editing, while its separate Layerize endpoint turns images into clean, exportable layers for downstream design work.
-
-Ideogram’s current product materials describe two related but distinct capabilities: Ideogram 4.6 is an image-generation and editing model, while Layerize is a separate endpoint for separating an image into clean, exportable layers. The distinction matters because the available public materials do not establish that Layerize itself is a 4.6 model.
-
-## From image editing to reconstruction
-
-Ideogram 4.6 is positioned around preserving the rest of an image across multiple editing rounds and ranks first on the Rapidata Multi-step Image Edit benchmark shown on Ideogram’s model page. Layerize addresses a different production need: extracting editable layers from an existing image so that downstream design teams can revise or reuse elements.
-
-The workflow is relevant to posters, advertisements and social assets where the first image is only the beginning. However, the public Ideogram pricing materials list Layerize as a separate tool and do not support the previously stated $0.04-per-image, $0.03-per-foreground-layer pricing or a $0.94 cap. Volume or enterprise pricing may require contacting Ideogram.
-
-## Why it matters
-
-The strategic value is the move from first-draft generation toward repeatable revision. Creative teams need assets that can survive copy changes, localization, brand review and client feedback. Consistent editing and exportable layers could make generated images more compatible with existing design operations, but the two capabilities should be evaluated separately.
-
-The remaining risk is fidelity: small errors in text, object boundaries or extracted layers can erase the productivity gain when a designer must manually repair the output. Benchmark rankings also depend on the specific task and do not replace testing on a team’s own production assets.
-
-## Uncle Cat take
-
-The important distinction is product scope: Ideogram 4.6 improves iterative image editing, while Layerize is a separate layer-export workflow. Pricing and quality claims should be checked against the current endpoint documentation before budgeting production use.
-
-Chinese title: Ideogram 4.6与Layerize分别瞄准可编辑图像工作流
-Chinese summary: Ideogram 4.6主打保持画面一致性的图像编辑；独立的Layerize端点则把图片拆分为干净、可导出的图层，服务后续设计流程。
-
-Sources:
-  - Ideogram 4.6 model page: https://ideogram.ai/models/4.6/
-  - Ideogram API pricing: https://ideogram.ai/pricing/api/
-  - Ideogram API pricing explained: https://ideogram.ai/blog/ideogram-api-pricing/
-
-### Perplexity Computer adds on-demand GPUs for agent workloads
-
-- Canonical: https://mmlong818.github.io/ai-pulse/articles/perplexity-computer-adds-gpu-workloads.html
-- Chinese: https://mmlong818.github.io/ai-pulse/zh/articles/perplexity-computer-adds-gpu-workloads.html
-- Source timestamp: 2026-12-22T19:51:00.000Z
-- Site timestamp: 2026-12-23T01:00:06.242Z
-- Tags: Agents, Industry
-
-Perplexity now lets Computer users attach cloud GPUs to agent sessions for model fine-tuning, 3D rendering, simulations and game prototyping.
-
-Perplexity has added on-demand GPU access to Computer, turning its agent workspace into a place where users can not only ask for code or research, but also execute heavier compute jobs. The research-preview feature lets Max subscribers attach a GPU from a Computer thread and use it for fine-tuning open models, training predictive models, rendering 3D scenes, running WebGL experiences, or prototyping games.
-
-## Compute becomes part of the conversation
-
-The GPU environment is persistent across Computer tasks, so datasets, checkpoints and generated files remain available after a run. Perplexity says Computer chooses the lowest-cost GPU that fits the job and requests approval before scaling to a larger or multi-GPU configuration. Usage is charged through Perplexity credits rather than a separate cloud account or API key.
-
-The feature is available on the web and in Perplexity’s Mac and Windows applications, while remaining limited to Max subscribers. It is not available for Deep Research tasks or jobs running on a user’s own device. Supported hardware, pricing and availability may change because the product is still a research preview.
-
-## Why it matters
-
-This is a notable shift in the boundary between agent software and infrastructure. A user can now describe an experiment, let an agent prepare the files and commands, and rent the required accelerator without leaving the same workspace. That lowers operational friction for smaller teams, but it also makes spend controls and reproducibility essential. The unresolved question is whether Perplexity can make GPU selection, billing and failure recovery reliable enough for production work, rather than merely convenient for experiments.
-
-## Uncle Cat take
-
-Perplexity’s important move is not GPU access itself; it is making an agent responsible for the handoff between an idea, a checkpoint and a bill.
-
-Chinese title: Perplexity Computer开放按需GPU，智能体可直接跑训练
-Chinese summary: Perplexity Computer新增云端GPU能力，Max用户可在智能体会话中微调模型、渲染3D场景并运行复杂模拟。
-
-Sources:
-  - Add a GPU in Perplexity Computer: https://www.perplexity.ai/help-center/en/articles/2026122201-add-a-gpu-in-perplexity-computer
-  - Perplexity Computer adds on-demand GPUs for model training and 3D rendering: https://cryptobriefing.com/perplexity-computer-on-demand-gpus/
-  - Perplexity AI announcement: https://x.com/perplexity_ai/status/2135463296618938651
-
 ## Recent radar items
+
+### 2027-01-02
+
+- English radar: https://mmlong818.github.io/ai-pulse/radar/2027-01-02.html
+- Chinese radar: https://mmlong818.github.io/ai-pulse/zh/radar/2027-01-02.html
+
+- 2027-01-01T17:26:00Z | X / Databricks | Databricks said a BCG survey found only one-third of more than 10,000 employees understand how AI agents work. | 中文：Databricks 称，BCG 对一万多名员工的调查显示，仅三分之一理解 AI 智能体如何工作。 | https://x.com/databricks/status/2139050541921472710
+- 2027-01-01T15:00:00Z | X / Kling AI | Kling offered new users Kling 4.5 Preview access at $0.043 per second for a limited New Year promotion. | 中文：可灵为新用户推出限时新年优惠，Kling 4.5 Preview 价格低至每秒 0.043 美元。 | https://x.com/Kling_ai/status/2139013781112193156
+- 2027-01-01T22:41:00Z | X / Recraft | Recraft highlighted a workflow combining Recraft V4.1 Pro with ByteDance’s Seedance 2.6. | 中文：Recraft 展示了将 Recraft V4.1 Pro 与字节跳动 Seedance 2.6 组合使用的创作流程。 | https://x.com/recraftai/status/2139129881816633845
+- 2027-01-02T00:00:00Z | X / Tripo AI | Tripo launched a year-end interactive campaign that turns users’ 2026 activity into shareable 3D character cards and worlds. | 中文：Tripo 推出年终互动活动，把用户 2026 年的创作记录转化为可分享的三维角色卡和世界。 | https://x.com/tripoai/status/2139149691421934001
+- 2027-01-01T16:41:00Z | X / Ideogram | Ideogram’s 2026 review claimed the company was leading the development of open image models. | 中文：Ideogram 在年度回顾中宣称，公司正引领开放图像模型的发展。 | https://x.com/ideogram_ai/status/2139039285148004749
+- 2027-01-01T18:46:46Z | AI News | OpenRouter published TypeScript SDK version 1.5.294 at 18:46:46 UTC on January 1. | 中文：OpenRouter 于 1 月 1 日 18:46:46 UTC 发布 TypeScript SDK 1.5.294。 | https://ai-news.helloworldfirm.com/?type=news
+- 2027-01-01T20:54:00Z | arXiv | The Hacker News-highlighted paper describes speech detection without neural networks in only 18 KiB of C code. | 中文：Hacker News 热门论文展示了仅用 18 KiB C 代码、无需神经网络进行语音检测的方法。 | https://arxiv.org/abs/2612.49265
+- 2027-01-02T00:27:00Z | IT之家 | Jeffries called for a pause on advanced AI model development, arguing that protecting all humanity should come first. | 中文：杰弗里斯呼吁暂停先进 AI 模型研发，理由是应把全人类安全置于首位。 | https://www.ithome.com/1/050/858.htm
 
 ### 2027-01-01
 
@@ -1096,6 +1097,12 @@ Sources:
 - 2027-01-01 | Emerjable | Tesla published footage of Optimus Gen 3 performing household tasks without teleoperation, including carrying furniture and sorting groceries. | 中文：特斯拉发布Optimus Gen 3无需远程操控完成家务任务的视频，包括搬运家具和分拣杂货。 | https://www.emerjable.com/ai-news-updates/?amp=1
 - 2027-01-01 | YSK Limited | A new report says AI agents can discover public datasets through Hugging Face’s Agentic Resource Discovery and Banyan services. | 中文：一份新报告称，人工智能智能体可通过Hugging Face的Agentic Resource Discovery和Banyan服务发现公共数据集。 | https://ysk.hk/en/news/2821/hugging-face-official-on-30-december-it-released-agentic-resource-discovery-1-0-and-banyan-the-discovery-service-covers-more-than-125-000-public-variables-and-agents-can-use-the-data-descriptions-to-fetch-live-figures-directly-from-publishers
 - 2027-01-01 | Cognenza | A report said Oracle agreed with Broadcom on up to $15.7 billion in financing that could support Oracle’s purchase of OpenAI-designed chips. | 中文：报道称，甲骨文与博通达成最高157亿美元融资安排，可能支持甲骨文采购OpenAI设计的芯片。 | https://cognenza.com/en/noticias/2027-01-01-manana/
+- 2027-01-01 | Microsoft GitHub | Microsoft’s TRELLIS.3 project offers one unified model for generating and editing 3D geometry at up to 2048³ resolution. | 中文：微软 TRELLIS.3 用统一模型生成和编辑最高 2048³ 分辨率的三维几何体。 | https://github.com/microsoft/trellis.3
+- 2027-01-01 | Gulf Times | A Qatar startup called Hired Valley raised $500,000 from GrowthX Capital to expand its AI recruitment platform across the Gulf. | 中文：卡塔尔招聘初创公司 Hired Valley 从 GrowthX Capital 融资 50 万美元，计划拓展海湾地区 AI 招聘业务。 | https://www.gulf-times.com/gulftimes/uploads/pdf/2027/01/01/main-20270101-1-1798752440.pdf?ts=1798752440#page=3
+- 2027-01-01 | Garp AI Deals Tracker | Agon reportedly raised $70 million in Series A funding at a $450 million valuation from Northzone and UK public investors. | 中文：据融资追踪信息，Agon 完成 7000 万美元 A 轮融资，估值 4.5 亿美元，投资方包括 Northzone 等。 | https://garp.fun/data/ai-deals/
+- 2027-01-01 | The Synthetic | Alibaba released HappyShrimp 2.0, an AI music model that generates songs up to ten minutes and supports duets and reference audio. | 中文：阿里发布 HappyShrimp 2.0 音乐模型，可生成最长十分钟歌曲，并支持合唱与参考音频。 | https://thesynthetic.ai/timeline
+- 2027-01-01 | AI News | Hermes Agent v1.1.3 shipped across desktop apps, CLI, Docker, Microsoft Store, and cloud distribution channels. | 中文：Hermes Agent v1.1.3 同步登陆桌面应用、命令行、Docker、微软商店和云端渠道。 | https://ai-news.helloworldfirm.com/?type=news
+- 2027-01-01 | Startrise AI Labs | Apodex released Apodex Flash 1.0, a 200-billion-parameter mixture-of-experts model with about 7 billion active parameters. | 中文：Apodex 发布 Apodex Flash 1.0，采用 2000 亿参数混合专家架构，每次约激活 70 亿参数。 | https://www.startrise.io/models/
 
 ### 2026-12-30
 
@@ -1186,37 +1193,3 @@ Sources:
 - 2026-12-28T12:30:00Z | The Verge | The Verge examined how AI-generated text is eroding confidence in the authenticity of written communication. | 中文：The Verge探讨AI生成文本如何削弱人们对书面交流真实性的信任。 | https://www.theverge.com/tech/1062023/pangram-ai-writing-2026
 - 2026-12-28T11:15:00Z | InfoQ 中文 | InfoQ described a trust framework for AI-driven system modernization based on evidence, explicit rules, and bounded agent loops. | 中文：InfoQ介绍了AI驱动系统现代化的信任框架，强调证据、明确规范和有界智能体循环。 | https://www.infoq.cn/article/0Kmu6KXktcZZIVoP1p9E
 - 2026-12-28T10:50:00Z | Sakana AI on X | Sakana AI temporarily quadrupled Fugu Max v2 usage limits in Sakana Chat and its app through January 4. | 中文：Sakana AI宣布在1月4日前将Sakana Chat及应用中的Fugu Max v2使用上限临时提高四倍。 | https://x.com/SakanaAILabs/status/2137501507272818724
-
-### 2026-12-27
-
-- English radar: https://mmlong818.github.io/ai-pulse/radar/2026-12-27.html
-- Chinese radar: https://mmlong818.github.io/ai-pulse/zh/radar/2026-12-27.html
-
-- 2026-12-26T23:44:00Z | Latent Space | Goodfire CTO Daniel Balsam asks whether AI models recognize when they are cheating, highlighting a new interpretability challenge. | 中文：Goodfire首席技术官Daniel Balsam探讨AI模型能否识别自己在作弊，凸显新的可解释性难题。 | https://latent.space/p/goodfire-2/
-- 2026-12-26T20:00:00Z | Google Cloud Tech | Google Cloud showed AI Studio’s build mode creating a database-backed application with a single prompt and Cloud SQL for PostgreSQL. | 中文：Google Cloud展示了AI Studio构建模式如何用单条提示词和Cloud SQL创建数据库应用。 | https://x.com/GoogleCloudTech/status/2136914951243489367
-- 2026-12-26T19:00:00Z | Dreamina | Dreamina showcased Muse Video 2 generating realistic cinematic street scenes with expressive characters and immersive environments. | 中文：Dreamina展示Muse Video 2生成写实街景、富有表情的角色和沉浸式环境。 | https://x.com/dreamina_ai/status/2136899853397676172
-- 2026-12-26T15:00:00Z | Tripo | Tripo invited users to try H3.5 in Tripo Studio after demonstrating six buildings across 230 city plots in Blender. | 中文：Tripo邀请用户在Tripo Studio试用H3.5，并展示了在Blender中铺设230个城市地块的六栋建筑。 | https://x.com/tripoai/status/2136839459262148705
-- 2026-12-26T15:22:00Z | Arena | Arena said its API lets developers power agents with frontier models, switch between providers, and track usage and spending. | 中文：Arena表示其API可让开发者用前沿模型驱动智能体、切换供应商并追踪用量与支出。 | https://x.com/arena/status/2136845215465886119
-- 2026-12-26T15:42:00Z | InfoQ 中文 | InfoQ examined how Yuanbao Search competes on AI-search infrastructure and user-facing retrieval quality. | 中文：InfoQ分析了元宝搜索在AI搜索基础设施和面向用户的检索质量上的竞争表现。 | https://www.infoq.cn/article/CrVallmuqpOvyiz984ft
-- 2026-12-27T00:53:00Z | IT之家 | A third-party team manually decompiled and ported Jak X: Combat Racing to PC, with AI assistance helping add multiplayer functionality. | 中文：第三方团队手工反编译并移植《Jak X: Combat Racing》到PC，爱好者还借助AI加入多人模式。 | https://www.ithome.com/1/048/014.htm
-- 2026-12-27T00:10:00Z | IT之家 | Researchers used GPT-6.3 Astra to identify a potential habitable-zone exoplanet whose surface may contain liquid water. | 中文：研究人员利用GPT-6.3 Astra发现一颗位于宜居带、表面可能存在液态水的系外行星。 | https://www.ithome.com/1/048/008.htm
-- 2026-12-26T18:00:00Z | Cohere | Cohere highlighted nonprofit nuAmple’s Lemy, which uses its retrieval-augmented generation models to connect clients with support services. | 中文：Cohere介绍非营利组织nuAmple的Lemy，利用检索增强生成模型帮助客户匹配支持服务。 | https://x.com/cohere/status/2136884757870834024
-- 2026-12-26T16:11:00Z | Databricks | Databricks showed interactive reference architectures generated from a whiteboard photo for industries across AWS, Azure, and Google Cloud. | 中文：Databricks展示了从白板照片生成互动参考架构的方法，覆盖AWS、Azure和Google Cloud多个行业。 | https://x.com/databricks/status/2136857352766710097
-- 2026-12-26T21:30:00Z | IT之家 | Waymo robotaxis were reportedly used as getaway vehicles in at least two San Francisco thefts this year. | 中文：据报道，Waymo无人驾驶出租车今年至少两次在旧金山被用作窃贼逃跑车辆。 | https://www.ithome.com/1/048/011.htm
-- 2026-12-26T16:59:00Z | Fireworks AI | Fireworks AI urged developers not to accept reasoning throughput below 1,200 tokens per second. | 中文：Fireworks AI呼吁开发者不要接受低于每秒1200个token的推理吞吐量。 | https://x.com/FireworksAI_HQ/status/2136869402855571461
-- 2026-12-27T09:54:00Z | The Decoder | Tencent’s Hy World 3 converts text, images, or panoramas into editable 3D worlds whose objects can be rearranged or swapped. | 中文：腾讯 Hy World 3 可把文本、图像或全景图转换为可编辑三维世界，场景物体还能移动或替换。 | https://the-decoder.com/tencents-hy-world-3-turns-text-or-images-into-editable-3d-worlds/
-- 2026-12-27T10:47:00Z | MarkTechPost | CyberTofue released Superintelligence 1, a 72.9-million-parameter reasoning model pretrained on 20 billion tokens. | 中文：CyberTofue 发布 Superintelligence 1 推理模型，参数量 7290 万，预训练数据达 200 亿 token。 | https://www.marktechpost.com/2026/12/27/cybertofue-superintelligence-1-release/
-- 2026-12-27T11:00:00Z | InfoQ 中文 | Cloudsmith launched an AI skills registry that versions, caches, and governs agent skills and Claude plugins as packages. | 中文：Cloudsmith 推出 AI 技能注册表，将智能体技能和 Claude 插件按软件包进行版本管理、缓存与治理。 | https://www.infoq.cn/article/aBUev7R3SXzZWBYyreK4
-- 2026-12-27T09:50:00Z | The Decoder | A new evaluation found Pangram’s AI detector substantially less trustworthy than its public positioning suggests. | 中文：一项新测试发现，Pangram 的 AI 检测器远没有其公开宣传所暗示的那么可信。 | https://the-decoder.com/pangrams-ai-detector-isnt-nearly-as-trustworthy-as-some-people-think-new-testing-shows/
-- 2026-12-27T11:33:00Z | IT之家 | South Korea’s national AI service repeatedly made basic errors, including claiming 9.11 is larger than 9.9, within twelve days of launch. | 中文：韩国全民 AI 服务上线 12 天内频繁犯基础错误，包括声称 9.11 大于 9.9。 | https://www.ithome.com/1/048/223.htm
-- 2026-12-27T11:52:00Z | IT之家 | BYD began rolling out its Eye of God C urban-navigation system, offering lifetime free access to three million users. | 中文：比亚迪开始推送天神之眼 C 城市领航功能，300 万用户可终身免费使用。 | https://www.ithome.com/1/048/226.htm
-- 2026-12-27T11:48:00Z | IT之家 | BYD executive Yang Dongsheng said current L3-architecture vehicles cannot gain L3 capability through future OTA updates without regulatory approval. | 中文：比亚迪杨冬生表示，在售 L3 架构车型若无相关公告，未来不能通过 OTA 升级获得 L3 功能。 | https://www.ithome.com/1/048/225.htm
-- 2026-12-27T11:35:00Z | IT之家 | BYD said consumer-facing L3 vehicles could receive official registration approval as early as 2028. | 中文：比亚迪表示，面向消费者的 L3 车型有望最早于 2028 年公告上牌。 | https://www.ithome.com/1/048/224.htm
-- 2026-12-27T12:04:00Z | X / AI21 Labs | AI21 Labs, NVIDIA, and Highrise AI hosted an enterprise post-training event described as their first and largest collaboration gathering. | 中文：AI21 Labs、英伟达与 Highrise AI 举办企业后训练活动，称其为三方首次且规模最大的合作活动。 | https://x.com/AI21Labs/status/2137157754343116865
-- 2026-12-27 | AI Agent Store | The OpenMOSS project published ETA-RL-27B, an Apache-2.0 robot-control model trained with reinforcement learning rather than human demonstrations. | 中文：OpenMOSS 发布 Apache-2.0 机器人控制模型 ETA-RL-27B，采用强化学习训练而非人工示范。 | https://aiagentstore.ai/ai-agent-news/this-week
-- 2026-12-27 | Hugging Face | OpenMOSS’s ETA-RL-27B accepts camera and robot-state inputs and was released as an ungated downloadable checkpoint. | 中文：OpenMOSS 的 ETA-RL-27B 接收相机与机器人状态输入，并以无需门控的可下载权重发布。 | https://huggingface.co/collections/openmoss/eta-rl-27b
-- 2026-12-27T10:00:00Z | InfoQ 中文 | Cloudsmith’s registry launch coincided with warnings that MCP servers can expose complete customer profiles when agents only need order details. | 中文：Cloudsmith 发布注册表之际，研究警告 MCP 服务器可能在智能体只需订单信息时暴露完整客户档案。 | https://www.infoq.cn/article/eIKrQlFtUVJXuJ2aL5sx
-- 2026-12-27T04:32:00Z | 量子位 | A Qbit report described a 237-line implementation that challenges common assumptions about neural networks and AI system complexity. | 中文：量子位报道了一份仅 237 行的实现，挑战了人们对神经网络与 AI 系统复杂度的常见认知。 | https://www.qbitai.com/2026/12/519778.html
-- 2026-12-27T04:35:00Z | 量子位 | A Qbit feature showed Pelican progressing from unstable limb motion to filming road-ready cinematic footage within one year. | 中文：量子位专题显示，鹈鹕机器人在一年内从四肢乱飞进步到能拍摄公路级大片。 | https://www.qbitai.com/2026/12/519794.html
-- 2026-12-27T02:20:00Z | 量子位 | A Qbit interview with Claude Code’s creator argued that multi-agent systems show no emergence and that plain text can outperform RAG. | 中文：量子位采访 Claude Code 创作者称，多智能体尚未出现涌现能力，纯文本有时胜过 RAG。 | https://www.qbitai.com/2026/12/519770.html
-- 2026-12-27T11:00:00Z | InfoQ 中文 | Cloudsmith positioned AI skills and Claude plugins as versioned packages that enterprises can cache and govern centrally. | 中文：Cloudsmith 将 AI 技能与 Claude 插件定位为可版本化的软件包，企业可集中缓存和治理。 | https://www.infoq.cn/article/aBUev7R3SXzZWBYyreK4
